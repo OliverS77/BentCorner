@@ -250,7 +250,8 @@ class SphereOffTest(unittest.TestCase):
     def test_german(self):
         from locales import de
         from ui import joinui, qsync
-        for t in (qsync.TYPE_THERE, joinui.JOIN_HOW_CODE):
+        for t in (joinui.JOIN_HOW_CODE, qsync.SHOW_HEAD, qsync.TAP_SHOW, qsync.ENTER_HEAD, joinui.MERGE_HEAD,
+                  joinui.MERGE_HEAD_NAMED, joinui.NO_MERGE, joinui.NO_MERGE_LINE, joinui.MERGED, joinui.MERGED_UNDO):
             self.assertIn(t, de.TEXTS)
 
 
@@ -299,13 +300,14 @@ class FollowUpTest(unittest.TestCase):
         b.ctrl.settings["sync_backup"] = False
         b.ctrl.sync_engine.on = lambda: False
         b.ctrl.sync_join_code = lambda code: None
-        b.__dict__["devices_add"] = {"mode": "enter"}
+        b.ctrl.sync_orbit_ok = lambda: True
+        b.ctrl.sync_status["join"] = "busy"                           # this device is joining
         p = page(b)
         labels = [x[1][0] for x in find(p, "button")]
-        self.assertNotIn(qsync.SHOW_CODE, labels)
         self.assertNotIn(qsync.TO_BACKUP, labels)
         self.assertNotIn(qsync.NEED_BACKUP, [x[1][0] for x in find(p, "note")])
-        self.assertIn(qsync.ENTER_CODE, labels)
+        tap = [x for x in find(p, "button") if qsync.TAP_SHOW in x[1][0]][0]
+        self.assertIs(tap[2].get("enabled"), False)
 
 
 class FreshDeviceTest(unittest.TestCase):

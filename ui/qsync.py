@@ -126,9 +126,8 @@ RM_ASK1 = ('Remove {name}? It no longer syncs afterwards; your other devices aut
            'deletes your data there; a backup of it stays on the device for another 30 days. If it never goes '
            "online again, everything stays there – we can't delete it.")
 RM_WITH = "Removed with it: {names}"   # legal A8 „Mit entfernt: …“ – only when it added devices itself, before the question
-RM_YES, RM_NO = "Yes", "No"
+RM_YES, RM_NO = "Remove", "Cancel"   # A-8 (Fassung A, Oliver 30.11.): say what it does
 RM_BUSY1 = "Removing {name} …"
-RM_DONE1 = "{name} is removed. Your other devices get the new key automatically."   # legal: they fetch it on their next run
 RM_CONFLICT = "The list of devices has just changed – look again and try once more."
 RM_X = "Remove {name}"   # the ✕'s tooltip
 # the join request (a device restored from a backup file without a code, 14 days – performance' sync_join_request_*);
@@ -143,39 +142,6 @@ JOIN_WAIT = ("This device wants to join your devices. It joins on {date} if none
 JOIN_DECLINED = "One of your devices declined. This device doesn't sync; your data here stays."
 JOIN_DECLINED_UNTIL = ("One of your devices declined. This device doesn't sync; your data here stays. You can ask again "
                        "from {date}.")   # legal 08.11. (A3: 7 days, the date from the server)
-NAME_THIS = "Name of this device"   # legal 07.11. – asked on the NEW device when adding (Oliver 07.11.)
-
-
-def name_items(ui, b, refresh):
-    """The name, given on the joining device right after its code was accepted (performance' join_n, sync_join_name):
-    prefilled „Device N“ (empty with the placeholder when the number isn't known), [Save] once – then the list."""
-    ctrl = b.ctrl
-    st = getattr(ctrl, "sync_status", None) or {}
-    mem = b.__dict__.setdefault("devices_name", {})
-    if st.get("join") not in ("busy", "ok", "choice"):
-        mem.clear()   # the join is over: the next one (the same PC again) asks again
-        return []
-    if mem.get("done") or not hasattr(ctrl, "sync_join_name"):
-        return []
-    n = int(st.get("join_n") or 0)
-    if not mem.get("edited"):   # the proposal follows join_n (it comes after the first drawing) until the user types
-        from system import nicknames   # Oliver/lead 12.11.: the proposal is this device's nickname
-        nick = ctrl.sync_my_nick() if hasattr(ctrl, "sync_my_nick") else None
-        mem["typed"] = nicknames.render(nick, nicknames.lang()) if nick else (default_name("pc", n) if n else "")
-    typed = mem["typed"]
-
-    def keep(v):
-        mem["typed"] = v
-        mem["edited"] = True
-
-    def save():
-        ctrl.sync_join_name(mem.get("typed", ""))
-        mem.clear()
-        mem["done"] = True
-        refresh()
-    return [ui.label(f"<b>{tr(NAME_THIS)}</b>", rich=True),
-            ui.row([ui.edit(typed, keep, key="devname_join", live=keep, placeholder=tr("Device"), enter=lambda _t: save()),
-                    ui.button(tr(SAVE), save, primary=True), ui.stretch()])]
 
 
 def _day(ms):
@@ -259,7 +225,10 @@ def list_items(ui, b, refresh, on):
                 b.__dict__["devices_off"] = {"ask": plan}
                 b.__dict__.pop("devices_rm", None)   # one question at a time
                 refresh()
-            keys.append(ui.button("✕", sign_out, tip=tr(SIGN_OUT)))
+            # A-9 (Fassung A): not a ✕ – a quiet „Sign out this device ›“ at the right of its own row, where the other
+            # rows have their ✕ (lead 30.11.: between the rows it read as if it belonged to the next device)
+            if not (b.__dict__.get("devices_off") or {}).get("ask"):
+                keys.append(ui.tag(tr(SIGN_OUT) + " ›", sign_out, plain=True))
         # U3 (lead 11.11.): [Rename] [✕] in every row – the same keys, so „Rename“ is always at the same place
         out.append(ui.row([ui.label(line + (f"<br><span style='color:gray'>{html.escape(sub)}</span>" if sub else ""),
                                     rich=True), ui.stretch()] + keys))
@@ -327,92 +296,94 @@ def _leave_items(ui, b, refresh):
     return []
 
 
-def _add_items(ui, b, refresh, orbit_ok, backup_on):
-    """One „Add a device“ (PLAN-EINFACH B): [Show a code] [Enter a code] – the same on every device. Outside Full Orbit
-    or without the online backup: the same place, dimmed keys and the way there."""
-    ctrl = b.ctrl
-    mem = b.__dict__.setdefault("devices_add", {})   # "mode": "show" | "enter"
-    dim = ui.row([ui.button(tr(SHOW_CODE), lambda: None, enabled=False),
-                  ui.button(tr(ENTER_CODE), lambda: None, enabled=False), ui.stretch()])
-    if not orbit_ok:
-        def to_orbit():
-            ctrl.stream.show_page("settings", back=True)
-            ctrl.show_settings("privacy")   # the Orbit slider (the veil's "Change level" goes there too)
-        from ui import backupui   # the same key as on Backup (lead 07.11.: one wording)
-        return [ui.note(tr(ORBIT_NEED)), dim, ui.row([ui.button(tr(backupui.ORBIT_SETTINGS), to_orbit), ui.stretch()])]
-    # without the online backup only [Show a code] waits for it – [Enter a code] always works: joining switches the sync
-    # on and takes the other device's backup (ports/lead 07.11.: a fresh device never sets up its own first)
-    from ui import joinui
-    mode = mem.get("mode")
-    if not backup_on and mode in ("show", "setup"):
-        mode = mem["mode"] = None
-    if mode == "setup":   # [Set up protection code] under the list (no code yet): the offer in place of the two keys
-        return _setup_items(ui, b, refresh, mem)
-    fetched = bool((getattr(ctrl, "pair", None) or {}).get("fetched"))
-    if mode == "show" and fetched:   # picked up (lead 07.11.): the box back to its two keys – the list above shows the device
-        mode = mem["mode"] = None
-    sst = getattr(ctrl, "sync_status", None) or {}
-    if mode == "enter" and (sst.get("join") in ("ok", "choice") or sst.get("left")):
-        # joined (or signed out): closed – no code left in its field (lead 08.11.)
-        mode = mem["mode"] = None
-        joinui._ui_state(b).pop("code", None)
+# Fassung A (Oliver 30.11.2026 via Gordon/lead, docs/entscheidungen/geraete-verbinden.md): ONE box for both directions,
+# always open – „show a code“ (a blurred field, the code is made only when tapped) next to „code from your other
+# device“. Outside Full Orbit the 13+/Full Orbit line sits right above it (legal 29.11.: not ticked beforehand, without
+# it nothing starts and nothing reaches the server) – no detour through the Orbit settings.
+SHOW_HEAD = "Enter on the new device:"
+TAP_SHOW = "Tap to show a code"
+ENTER_HEAD = "Code from your other device:"
 
-    def pick(m):
-        def f():
-            if mem.get("mode") == "enter" and m != "enter":
-                joinui._cam_off(ctrl)
-            mem["mode"] = None if mem.get("mode") == m else m   # a second click folds it again
-            if mem["mode"] == "enter":   # signed out earlier, joining again: the „leaves the sync“ line is over –
-                sst.pop("left", None)    # otherwise it closes the field at once (performance' guide run 09.11.)
-            pr = getattr(ctrl, "pair", None) or {}
-            if mem["mode"] == "show" and (pr.get("fetched") or not (pr.get("code") and ctrl.pair_left()))                     and not pr.get("busy"):
-                ctrl.pair_show()   # „Show a code“ shows one at once – the first time too (performance' guide run)
+
+def full_ok(ctrl, mem):
+    """May this box talk to the server? Full Orbit already, or the line ticked on this visit of the page."""
+    return bool(getattr(ctrl, "sync_orbit_ok", lambda: True)() or mem.get("full_ok"))
+
+
+def consent_items(ui, ctrl, mem, refresh):
+    """The setup's link-page line (legal 16.11., LINK_LINE) and the two switches into Full Orbit (13+ and „Understood“,
+    lead/legal 04.12.: as Orbit-Wahl B, onboarding.join_switches) above the box – only outside Full Orbit. Both on:
+    Full Orbit now (the level of before kept); one off again: that level back."""
+    from system import orbit
+    from ui import onboarding
+
+    def flip(on):
+        if on == bool(mem.get("full_ok")):
             refresh()
-        return f
-    # lead 11.11. (Oliver's step 2, too much text): while this device joins (Enter a code, no backup of its own yet) the
-    # dimmed [Show a code] and the „turn on the backup“ hint stay away – they belong to the other way round
-    joining = mode == "enter" and not backup_on
-    keys = [ui.button(tr(ENTER_CODE), pick("enter"), active=True, enabled=hasattr(ctrl, "sync_join_code"))] if joining         else [ui.button(tr(SHOW_CODE), pick("show"), active=mode == "show", enabled=backup_on),
-              ui.button(tr(ENTER_CODE), pick("enter"), active=mode == "enter", enabled=hasattr(ctrl, "sync_join_code"))]
-    out = [ui.note(tr(ADD_HOW)), ui.row(keys + [ui.stretch()])]
-    if not backup_on and not joining:
-        out += [ui.note(tr(NEED_BACKUP)),
-                ui.row([ui.button(tr(TO_BACKUP), lambda: ctrl.show_settings("backup")), ui.stretch()])]
-    if mode == "show":
-        out += _couple(ui, ctrl)
-    elif mode == "enter":
-        out += joinui.join_items(ui, b, refresh)
-    return out
-
-
-def _setup_items(ui, b, refresh, mem):
-    """[Set up protection code] from the line under the list (Oliver 13.11.: a code is voluntary, also with several
-    devices): the known offer – generate / own, never „without code“ here – then back to the two keys."""
-    from ui import backupui
-    ctrl = b.ctrl
-
-    def close():
-        mem.clear()
+            return
+        if on:
+            mem.setdefault("full_prev", orbit.level(ctrl.settings))
+            orbit.set_level(ctrl, "full")
+            mem["full_ok"] = True
+        else:
+            prev = mem.pop("full_prev", None)
+            if prev and prev != "full" and not getattr(ctrl, "sync_on", lambda: False)():
+                orbit.set_level(ctrl, prev)
+            mem["full_ok"] = False
         refresh()
-    st = mem.setdefault("rescue", {"second": True})
-    return backupui.rescue_items(ui, ctrl, st, refresh, on_back=close, on_done=close, form=getattr(b, "form", None))
-
-
-def no_code_items(ui, b, refresh, on):
-    """legal 13.11. (1f): with other devices and no protection code – a quiet line under the list, [Set up protection
-    code]. No pop-up, no must."""
-    ctrl = b.ctrl
-    if not on or getattr(ctrl, "guard_on", lambda: True)() or not getattr(ctrl, "sync_has_others", lambda: False)():
+    if getattr(ctrl, "sync_orbit_ok", lambda: True)() and not mem.get("full_ok"):
         return []
-    from ui import backupui
-    mem = b.__dict__.setdefault("devices_add", {})
+    return [ui.label(tr(onboarding.LINK_LINE))] + onboarding.join_switches(ui, ctrl.settings, mem, flip)
 
-    def setup():
-        mem.clear()
-        mem["mode"] = "setup"
+
+def _show_items(ui, b, refresh, allowed, backup_on):
+    """„Enter on the new device:“ – the blurred field; one tap makes the code and shows it (legal 29.11.: blurred until
+    tapped stays – here it is ONE tap, the code is made only then). [Hide] [Copy], its clock, legal's lines."""
+    ctrl = b.ctrl
+    p = getattr(ctrl, "pair", None) or {}
+    out = [ui.label(tr(SHOW_HEAD), bold=True)]
+    joining = (getattr(ctrl, "sync_status", None) or {}).get("join") in ("busy", "need_guard")
+
+    def show():
+        ctrl.pair_show(reveal=True)
         refresh()
-    return [ui.note(tr(backupui.NO_CODE_HINT)),
-            ui.row([ui.button(tr(backupui.ADD_SET_UP), setup, enabled=mem.get("mode") != "setup"), ui.stretch()])]
+    tap = ui.button("●●●●● ●●●●●   " + tr(TAP_SHOW), show, enabled=allowed and not joining and not p.get("busy"))
+    if not allowed or joining:   # lead 11.11.: while this device joins, the other way round stays quiet
+        return out + [ui.row([tap, ui.stretch()])]
+    if not backup_on:   # showing hands this device's online backup over – it needs one first
+        return out + [ui.note(tr(NEED_BACKUP)),
+                      ui.row([ui.button(tr(TO_BACKUP), lambda: ctrl.show_settings("backup")), ui.stretch()])]
+    left = ctrl.pair_left() if hasattr(ctrl, "pair_left") else 0
+    if p.get("busy"):   # it syncs first (T2 07.11.), then the code – unseen, only this line
+        return out + [ui.label(tr("This device syncs first – then the code comes …"))]
+    if p.get("code") and left and not p.get("fetched"):
+        img = f"image://cards/{p['img']}" + ("" if p.get("shown") else "_blur")
+        return out + [ui.row([ui.image(img, 280, 60), ui.stretch()]),
+                      ui.row([ui.button(tr("Hide") if p.get("shown") else tr("Show"), ctrl.pair_toggle),
+                              ui.button(tr("Copy"), ctrl.pair_copy),
+                              ui.label(tr(f"Valid for {left // 60}:{left % 60:02d}")), ui.stretch()]),
+                      ui.note(tr("Enter this code only on your own devices – don't show or send it to anyone. It works "
+                                 "for 10 minutes and only once.")),
+                      ui.label(tr(A1), bold=True)]   # legal A1: bold, in the content
+    if p.get("error"):
+        out.append(ui.label(p["error"]))
+    elif p.get("until") and not p.get("fetched"):
+        out.append(ui.label(tr("The code has expired – make a new one.")))
+    return out + [ui.row([tap, ui.stretch()])]
+
+
+def _add_items(ui, b, refresh, orbit_ok, backup_on):
+    """„Add a device“: the Full Orbit line (only outside it), then both halves side by side."""
+    from ui import joinui
+    ctrl = b.ctrl
+    mem = b.__dict__.setdefault("devices_add", {})   # "full_ok", "full_prev": the line on this visit
+    allowed = full_ok(ctrl, mem)
+    sst = getattr(ctrl, "sync_status", None) or {}
+    if sst.get("join") in ("ok", "choice") or sst.get("left"):   # joined / signed out: nothing typed stays in the field
+        joinui._ui_state(b).pop("code", None)
+    enter = [ui.label(tr(ENTER_HEAD), bold=True)] + joinui.join_items(ui, b, refresh, ready=allowed, box=True)
+    halves = ui.row([ui.col(_show_items(ui, b, refresh, allowed, backup_on)), ui.col(enter)], spacing=24)
+    return consent_items(ui, ctrl, mem, refresh) + [halves]
 
 
 # ---------- „A protection code was set up on {device}.“ (Oliver 13.11. via Gordon; performance' guard_set_by) ----------
@@ -457,8 +428,8 @@ def page(ui, b):
     refresh = b.form.refresh
 
     gate = gate_items(ui, ctrl, b.__dict__.setdefault("devices_gate", {}), refresh, getattr(b, "form", None))
-    items = gate + join_wait_items(ui, ctrl) + name_items(ui, b, refresh) + code_set_items(ui, b) \
-        + list_items(ui, b, refresh, on) + no_code_items(ui, b, refresh, on)
+    # A-4 (Oliver 30.11.): no name field after joining – the list names the device
+    items = gate + join_wait_items(ui, ctrl) + code_set_items(ui, b) + list_items(ui, b, refresh, on)
     if (getattr(ctrl, "pair", None) or {}).get("fetched"):   # legal A3 after a pickup (B5: the ✕ in the list above)
         items.append(ui.note(tr(A3).format(mail=contacts.MAIL)))
     if on and st.get("emptied") and not eng.meta.get("empty_not_now"):
@@ -490,8 +461,8 @@ def page(ui, b):
     framed = expiryui.items(ui, ctrl) + foreign + join_request_group(ui, b, refresh) + framed
     groups = framed + [ui.group(tr(LIST_TITLE), notice + items)]
     choice = joinui.choice_items(ui, ctrl, refresh, b.__dict__.setdefault("devices_choice", {}))
-    if choice:   # both devices have data: the comparison in place of „Add a device“
-        groups.append(ui.group(tr("Both devices have data"), choice))
+    if choice:   # both devices have data: the one sentence + [Merge] in place of the keys (Oliver 30.11.)
+        groups.append(ui.group(tr(ADD_TITLE), choice))
     else:
         groups.append(ui.group(tr(ADD_TITLE), _add_items(ui, b, refresh, orbit_ok, backup_on or on)))
     aside = joinui.aside_items(ui, b, refresh)
@@ -534,44 +505,6 @@ def gate_items(ui, ctrl, mem, refresh, form=None):
     return out
 
 
-TYPE_THERE = "Type this code on your other device under “Enter a code”."   # the web's line (ports 11.11.)
-
-
-def _couple(ui, ctrl):
-    p = getattr(ctrl, "pair", None) or {}
-    out = [ui.note(tr("Show a code here and enter it on your phone in the Bent°Corner web app – then both stay in "
-                      "sync."))]
-    if p.get("fetched"):   # picked up: the box goes back to its keys (_add_items); A3 stands under the list
-        return out
-    left = ctrl.pair_left()
-    if p.get("busy"):   # it syncs first (T2 07.11.), then the code – the joining device then sees this one's data
-        out.append(ui.label(tr("This device syncs first – then the code comes …")))
-    elif p.get("code") and left:
-        img = f"image://cards/{p['img']}" + ("" if p.get("shown") else "_blur")
-        if p.get("turn"):   # the sphere (PAIRING §2: the main way – the phone's camera reads it while it turns)
-            from ui import sphere
-            ball = (ui.frames(p["img"] + "_s", p["turn"], 300, 300, sphere.FPS) if p.get("shown")
-                    else ui.image(f"image://cards/{p['img']}_sblur", 300, 300))
-            out += [ui.row([ball, ui.stretch()]),
-                    ui.note(tr("Point your phone's camera at the turning sphere – or type the code below."))]
-        else:   # lead/ports 11.11.: no sphere (SPHERE off) – the web's sentence in its place
-            out.append(ui.note(tr(TYPE_THERE)))
-        out += [ui.row([ui.image(img, 280, 60), ui.stretch()]),
-                ui.row([ui.button(tr("Hide") if p.get("shown") else tr("Show"), ctrl.pair_toggle),
-                        ui.button(tr("Copy"), ctrl.pair_copy),
-                        ui.label(tr(f"Valid for {left // 60}:{left % 60:02d}")), ui.stretch()]),
-                ui.note(tr("Enter this code only on your own devices – don't show or send it to anyone. It works for "
-                           "10 minutes and only once.")),
-                ui.label(tr(A1), bold=True)]   # legal A1: bold, in the content
-    else:
-        if p.get("error"):
-            out.append(ui.label(p["error"]))
-        elif p.get("until"):
-            out.append(ui.label(tr("The code has expired – make a new one.")))
-        out.append(ui.row([ui.button(tr("Show a code for a new device"), ctrl.pair_show), ui.stretch()]))
-    return out
-
-
 def _remove_items(ui, b, refresh):
     """Under the device's row (B5, no pop-up): legal's A8 with „Removed with it: …“ when it added devices itself; with a
     protection code its field (A4), without „[Yes] [No]“ (Oliver); then busy / done / the list changed / an error."""
@@ -599,8 +532,10 @@ def _remove_items(ui, b, refresh):
     state = st.get("remove")
     if rm.get("sent") and state == "busy":
         return [ui.label(tr(RM_BUSY1).format(name=name))]
-    if rm.get("sent") and state == "ok":
-        return [ui.row([ui.label(tr(RM_DONE1).format(name=name)), ui.stretch(), ui.button(tr("OK"), close)])]
+    if rm.get("sent") and state == "ok":   # A-8: no [OK] – the row goes by itself with the list
+        b.__dict__.pop("devices_rm", None)
+        st.pop("remove", None)
+        return []
     if rm.get("sent") and state == "conflict":
         return [ui.row([ui.label(tr(RM_CONFLICT)), ui.stretch(), ui.button(tr("OK"), close)])]
     if rm.get("sent") and state == "error":

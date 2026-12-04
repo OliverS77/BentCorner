@@ -174,10 +174,12 @@ TEXTS = {
     'Base look': 'Grundlook',
     'Base look changed – applies everywhere after a restart.': 'Grundlook geändert – wirkt überall erst nach einem Neustart.',
     'Below the name': 'Unter dem Namen',
-    "Bent°Corner can't read along – so you send what you see: name, card back and the titles of their shared lists and binders. Oliver reviews every report and blocks the ID if needed.": 'Bent°Corner kann nichts mitlesen – deshalb schickst du mit, was du siehst: Name, Kartenrückseite und die Titel der ausgelegten Listen und Binder. Oliver schaut sich jede Meldung an und sperrt die ID, wenn nötig.',
+    "Bent°Corner can't read along – so you send what you see: name, card back and the titles of their shared lists, binders and decks. Oliver reviews every report and blocks the ID if needed.": 'Bent°Corner kann nichts mitlesen – deshalb schickst du mit, was du siehst: Name, Kartenrückseite und die Titel der ausgelegten Listen, Binder und Decks. Oliver schaut sich jede Meldung an und sperrt die ID, wenn nötig.',
     'Bent°Corner data': 'Bent°Corner-Daten',
     "Bent°Corner doesn't store your data anywhere on the internet – it belongs only to you and lives only on this computer. The app takes good care of it (logs save continuously, there's undo and silent backups). But only a copy in another place protects against a broken or stolen computer – ideally two: e.g. a USB stick and a cloud folder (OneDrive, Google Drive, Dropbox).": 'Bent°Corner speichert deine Daten nirgends im Internet – sie gehören nur dir und liegen nur auf diesem Computer. Die App passt gut auf sie auf (Logs speichern laufend, es gibt Rückgängig und stille Sicherungen). Gegen einen kaputten oder gestohlenen Computer hilft aber nur eine Kopie an einem anderen Ort – am besten zwei: z. B. ein USB-Stick und ein Cloud-Ordner (OneDrive, Google Drive, Dropbox).',
-    'Bent°Corner is free and is not sold. If you like, you can buy me a coffee – thank you!': 'Bent°Corner ist kostenlos und wird nicht verkauft. Wer mag, kann mir einen Kaffee ausgeben – danke!',
+    "Bent°Corner is free – no ads, no subscription – and it's meant to stay that way. It still costs money: the server, the signing certificate for the Windows app and the domain. If you like, you can chip in with a coffee – voluntary, nothing in return. Thank you!":
+        'Bent°Corner ist kostenlos, ohne Werbung und ohne Abo – und soll es bleiben. Kosten entstehen trotzdem: für den Server, das Signatur-Zertifikat der Windows-App und die Domain. Wer mag, kann mit einem Kaffee etwas dazu beitragen – freiwillig und ohne Gegenleistung. Danke!',
+    'Buy me a coffee': 'Kaffee ausgeben',
     "Bent°Corner may add these images to its card database – I'm allowed to share them.": 'Bent°Corner darf diese Bilder in seine Kartendatenbank aufnehmen – ich darf sie weitergeben.',
     'Bent°Corner may also pass them on to other fan projects like TCGdex (optional).': 'Bent°Corner darf sie auch an andere Fan-Projekte wie TCGdex weitergeben (freiwillig).',
     'Bent°Corner picks the best candidates itself (commanders checked on EDHREC, 60-card decks by color + theme)': 'Bent°Corner sucht selbst die besten Kandidaten (Commander mit EDHREC-Prüfung, 60er nach Farbe + Thema)',
@@ -2693,6 +2695,7 @@ TEXTS.update({  # Test page (opening-hand chances)
     "No decks yet – build one under “Decks” or import a list, then test it here.": "Noch keine Decks – bau eins unter „Decks“ oder importiere eine Liste, dann teste es hier.",
     "This deck has no cards yet.": "Dieses Deck hat noch keine Karten.",
     "How likely is your opening hand?": "Wie wahrscheinlich ist deine Starthand?",
+    "Playtest": "Playtest",   # the Decks tab: Decks | Playtest (Oliver 04.12.2026)
     "Play": "Spielen", "Test your decks – soon against friends too": "Teste deine Decks – bald auch gegen Freunde",
     "Basic Pokémon": "Basis-Pokémon",
     "Hand": "Hand",
@@ -2847,8 +2850,8 @@ TEXTS.update({  # EDHREC off (terms forbid automated requests) – texts without
     "Online lookups (Scryfall …) contain only the cards you look up – no identifier. Commander Spellbook and EDHTop16 only from Near Orbit on and with their switch on: to Spellbook the card list of the Commander deck you open or edit (or the link you load), to EDHTop16 only the commander's name. There is no tracking.":
         "Online-Abfragen (Scryfall …) enthalten nur die Karten, die du nachschlägst – keine Kennung. Commander Spellbook und EDHTop16 nur ab Nahem Orbit und mit eingeschaltetem Schalter: an Spellbook die Kartenliste des Commander-Decks, das du öffnest oder änderst (oder der Link, den du lädst), an EDHTop16 nur der Name des Commanders. Tracking gibt es nicht.",
     "Combos and tournament data (Commander Spellbook, EDHTop16)": "Kombos und Turnierdaten (Commander Spellbook, EDHTop16)",
-    "When you open or edit a Commander deck, its card list (names and counts) goes to commanderspellbook.com to find combos and estimate the bracket, and the commander's name to edhtop16.com for tournament numbers. Off: combos only from a small list in the app, no tournament numbers.":
-        "Öffnest oder änderst du ein Commander-Deck, geht seine Kartenliste (Namen und Anzahl) an commanderspellbook.com – für Kombos und die Bracket-Schätzung – und der Name des Commanders an edhtop16.com – für Turnierzahlen. Aus: Kombos nur aus einer kleinen Liste in der App, keine Turnierzahlen.",
+    "When you open or edit a Commander deck, its card list (names and counts) goes to commanderspellbook.com to find combos and estimate the bracket, and the commander's name to edhtop16.com for tournament numbers. Off: combos only from a small list in the app, no tournament numbers. Also for decks your friends share with you.":
+        "Öffnest oder änderst du ein Commander-Deck, geht seine Kartenliste (Namen und Anzahl) an commanderspellbook.com – für Kombos und die Bracket-Schätzung – und der Name des Commanders an edhtop16.com – für Turnierzahlen. Aus: Kombos nur aus einer kleinen Liste in der App, keine Turnierzahlen. Auch für Decks, die Freunde mit dir teilen.",
     "Loading a deck by link goes through Commander Spellbook – from Near Orbit on, with the Spellbook switch on. You can paste the list as text.":
         "Ein Deck per Link laden geht über Commander Spellbook – ab Nahem Orbit, wenn der Spellbook-Schalter an ist. Du kannst die Liste als Text einfügen.",
 })
@@ -3819,8 +3822,8 @@ RULES += [  # „Mit Freunden geteilt“ – Sätze mit Zahlen (die Teile davor 
     ('In addition you share (.+) with these (\\d+) friends – change them one by one below\\.', 'Außerdem teilst du \\1 mit diesen \\2 Freunden – unten einzeln änderbar.'),
     ('In addition you share (.+) with this friend – change them one by one below\\.', 'Außerdem teilst du \\1 mit diesem Freund – unten einzeln änderbar.'),
     ('(\\d+) binders', '\\1 Binder'),
-    ('Almost full: you share (\\d+) of at most (\\d+) things \\(lists per game and binders\\)\\.', 'Fast voll: du teilst \\1 von höchstens \\2 Dingen (Listen je Spiel und Binder).'),
-    ('The mailbox holds at most (\\d+) shared things \\(lists per game and binders\\) – take something back first\\.', 'Der Briefkasten fasst höchstens \\1 geteilte Dinge (Listen je Spiel und Binder) – nimm erst etwas zurück.'),
+    ('Almost full: you share (\\d+) of at most (\\d+) things \\(lists and decks per game, binders\\)\\.', 'Fast voll: du teilst \\1 von höchstens \\2 Dingen (Listen und Decks je Spiel, Binder).'),
+    ('The mailbox holds at most (\\d+) shared things \\(lists and decks per game, binders\\) – take something back first\\.', 'Der Briefkasten fasst höchstens \\1 geteilte Dinge (Listen und Decks je Spiel, Binder) – nimm erst etwas zurück.'),
 ]
 TEXTS.update({
     'You share your whole library with 1 friend (all cards and counts).': 'Du teilst deine ganze Bibliothek mit 1 Freund (alle Karten und Anzahlen).',
@@ -4540,6 +4543,27 @@ RULES += [(r"… and (.+?) more – Lists → Wishlist\.", r"… und \1 weitere 
           (r"(.+?) price alerts triggered – Lists → Price alerts", r"\1 Preisalarme ausgelöst – Listen → Preisalarme"),
           (r"Trade offer from (.+?) received – Orbit → Friends → Trade offers",
            r"Tauschangebot von \1 erhalten – Orbit → Freunde → Tauschangebote")]
+TEXTS.update({  # Geräte verbinden, Fassung A (Oliver 30.11.2026 über Gordon/lead; legal 30.11. frei, Sätze 1/2/4/5 wörtlich) – performance
+    "Both devices have data – they are merged. Bent°Corner sets this device's state aside first.":
+        "Beide Geräte haben Daten – sie werden zusammengeführt. Den Stand dieses Geräts legt Bent°Corner vorher beiseite.",
+    "Don't merge": "Nicht zusammenführen",
+    "This device: {here} · {name}: {there}": "Dieses Gerät: {here} · {name}: {there}",
+    "Name and card back come from this device.": "Name und Kartenrücken kommen von diesem Gerät.",
+    "This device and “{name}” both have data – they are merged. Bent°Corner sets this device's state aside first.":
+        "Dieses Gerät und „{name}“ haben beide Daten – sie werden zusammengeführt. Den Stand dieses Geräts legt Bent°Corner vorher beiseite.",
+    "Then nothing is merged, and this device doesn't sync.": "Dann wird nichts zusammengeführt, und dieses Gerät gleicht nicht ab.",
+    "Merged.": "Zusammengeführt.",
+    "No other device to hand?": "Kein anderes Gerät zur Hand?",
+    "With your protection code": "Mit deinem Schutz-Code",
+    "First switch on the switches above.": "Schalte zuerst die Schalter oben ein.",   # legal 04.12.
+    "Without a protection code you need another of your devices or a backup file to restore.":
+        "Ohne Schutz-Code brauchst du zum Wiederherstellen ein anderes deiner Geräte oder eine Sicherungsdatei.",
+    "Enter on the new device:": "Auf dem neuen Gerät eingeben:",
+    "Tap to show a code": "Antippen, um einen Code zu zeigen",
+    "Code from your other device:": "Code von deinem anderen Gerät:",
+    "brings back this device's earlier state – sync then stays off here, and your other devices keep what was merged.":
+        "holt den Stand dieses Geräts von vorher zurück – der Abgleich bleibt dann hier aus, auf deinen anderen Geräten bleibt das Zusammengeführte.",
+})
 
 # Weniger Text Runde 2 am PC (library 30.11.2026): legals Zeilen (29./30.11.) und scanners EN-Kurzzeilen
 # (labs/_scanner/textliste-en/EN.md) – Web gleich; der volle Text von vorher steht dahinter, Wortlaut unverändert
@@ -4574,8 +4598,8 @@ TEXTS.update({
 
 # Orbit-Wahl B am PC (library 30.11.2026): legals Satz und Schalter wörtlich (30.11.), Web gleich (orbitslider.js)
 TEXTS.update({
-    "Keep in mind: friends see your name, your card back and the names of your lists and binders – and can report them to us.":
-        "Bedenke: Freunde sehen deinen Namen, deine Kartenrückseite und die Namen deiner Listen und Binder – und können sie uns melden.",
+    "Keep in mind: friends see your name, your card back and the names of your lists, binders and decks – and can report them to us.":
+        "Bedenke: Freunde sehen deinen Namen, deine Kartenrückseite und die Namen deiner Listen, Binder und Decks – und können sie uns melden.",
     "Understood": "Verstanden",
     "This switches on Full Orbit.": "Damit schaltest du den Ganzen Orbit ein.",
 })
@@ -4589,6 +4613,33 @@ TEXTS.update({
     'iPad': 'iPad',
     'ChromeOS': 'ChromeOS',
 })
+
+# Deck teilen PC (library 04.12.2026, Entwurf – vor dem Bau über lead zu legal: labs\_library\deckteilen\TEXTE.md)
+TEXTS.update({
+    "Share with friends": "Mit Freunden teilen",
+    "Only your friends see it – name, format and cards. No prices, no notes.":
+        "Nur deine Freunde sehen es – Name, Format und Karten. Keine Preise, keine Notizen.",
+    "Your friends see the deck like one of their own – with combos and tournament data. For that their app looks up the card list, without your name and without the deck's name.":
+        "Deine Freunde sehen das Deck wie ein eigenes – mit Kombos und Turnierdaten. Dafür schlägt ihre App die Kartenliste nach, ohne deinen Namen und ohne den Decknamen.",
+    "Shared with you": "Mit dir geteilt",
+    "DECKS": "DECKS",
+    "Isn't sharing a deck with you right now.": "Teilt gerade kein Deck mit dir.",
+    "All cards in this deck": "Alle Karten dieses Decks",
+    "1 deck": "1 Deck",
+    "Shared with you – from all games": "Mit dir geteilt – aus allen Spielen",
+})
+RULES += [  # Deck teilen PC (library 04.12.2026, Entwurf)
+    ("From\\ (.+?)\\ ·\\ view\\ only\\ –\\ values\\ with\\ your\\ prices\\ \\(≈\\)\\.", "Von \\1 · nur ansehen – Werte mit deinen Preisen (≈)."),
+    ("Shared\\ by\\ (.+?)\\ ·\\ view\\ only", "Geteilt von \\1 · nur ansehen"),
+    ("(\\d+)\\ decks", "\\1 Decks"),
+    ("Decks\\ not\\ posted:\\ (.+)", "Decks nicht geteilt: \\1"),
+    # the board_gone note, neutral (legal 04.12.; replaces „… teilt seine Listen … darum ist es …“)
+    ("(.+?)\\ no\\ longer\\ shares\\ lists\\ in\\ (.+?)\\ with\\ you\\ –\\ they're\\ gone\\ on\\ your\\ side\\.",
+     "\\1 teilt in \\2 keine Listen mehr mit dir – sie sind bei dir verschwunden."),
+    ("(.+?)\\ no\\ longer\\ shares\\ a\\ binder\\ in\\ (.+?)\\ with\\ you\\ –\\ it's\\ gone\\ on\\ your\\ side\\.",
+     "\\1 teilt einen Binder in \\2 nicht mehr mit dir – er ist bei dir verschwunden."),
+    ("Switch\\ to\\ (.+?)\\ to\\ open\\ it", "Wechsle zu \\1, um es zu öffnen"),
+]
 
 # „Was ist neu?“ – Highlights von 0.9.12 (version.HIGHLIGHTS; legal 04.12. über lead) – performance
 TEXTS.update({
@@ -4604,4 +4655,27 @@ TEXTS.update({
         'Neue Sets: Der Download-Kreis zeigt dir, wenn es neue Karten gibt, mit ihrer Größe – lade sie mit „Neue Sets laden“ oder schalte „Karten automatisch aktuell halten“ ein. Unter „Deine Geräte“ zeigt jedes Gerät sein System und seine Art, z. B. „Windows 11 · PC“.',
     'Signed by us – and a new Orbit page':
         'Von uns signiert – und eine eigene Orbit-Seite',
+})
+
+# the one-time 13+ window for users from before (legal 04.12., way (a); lead: the link)
+TEXTS.update({
+    "We can't check your age. This window appears only once; afterwards the question is under Settings → Friends & privacy. If you are younger or your parents don't agree, please switch Full Orbit off there. Your answer stays on your device.":
+        "Wir können dein Alter nicht prüfen. Dieses Fenster kommt nur einmal; die Frage steht danach unter Einstellungen → Freunde & Privatsphäre. Bist du jünger oder sind deine Eltern nicht einverstanden, schalte den Ganzen Orbit dort bitte aus. Die Antwort bleibt auf deinem Gerät.",
+    "Switch Full Orbit off ›": "Ganzen Orbit ausschalten ›",
+})
+
+# „Was ist neu?“ – highlights of 0.9.13 (version.HIGHLIGHTS; legal 04.12. via lead) – performance
+TEXTS.update({
+    'Share decks with friends: one switch per deck under “Deck info”. Your friends see the deck like one of their own – with combos and tournament data.':
+        'Decks mit Freunden teilen: ein Schalter je Deck unter „Deck-Infos“. Deine Freunde sehen das Deck wie ein eigenes – mit Kombos und Turnierdaten.',
+    "Linking devices is easier: one box “Add device” for both directions. If both devices have data, you can merge them – this device's state is set aside first and can be brought back. “Your devices” is now in the profile menu.":
+        'Geräte verbinden ist einfacher: ein Kasten „Gerät hinzufügen“ für beide Richtungen. Haben beide Geräte Daten, kannst du sie zusammenführen – der Stand dieses Geräts wird vorher beiseitegelegt und lässt sich zurückholen. „Deine Geräte“ steht jetzt im Profil-Menü.',
+    '“Play” is now “Playtest”, a sub-tab of Decks – like Logs | Stats.':
+        '„Spielen“ heißt jetzt „Playtest“ und ist ein Unter-Tab von Decks – wie Logs | Statistik.',
+    'The light look: texts in the deck info are easy to read again. New users start with the card back “Starry night”.':
+        'Helles Aussehen: Texte in den Deck-Infos sind wieder gut lesbar. Neue Nutzer starten mit dem Kartenrücken „Sternennacht“.',
+    'About Bent°Corner: a new paragraph on why Bent°Corner is free and is meant to stay free, and which costs come up anyway – with “Buy me a coffee”.':
+        'Über Bent°Corner: ein neuer Absatz, warum Bent°Corner kostenlos ist und es bleiben soll und welche Kosten trotzdem anfallen – mit „Kaffee ausgeben“.',
+    'Share decks with friends – and easier device linking':
+        'Decks mit Freunden teilen – und Geräte einfacher verbinden',
 })

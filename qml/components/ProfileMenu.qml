@@ -28,7 +28,7 @@ Item {
             spacing: 4
             Repeater {
                 model: [{key: "profile", text: shell.text("Profile")}, {key: "edit", text: shell.text("Edit")}]
-                       .concat(shell.syncBuilt ? [{key: "devices", text: shell.text("Devices")}] : [])
+                       .concat(shell.syncBuilt ? [{key: "devices", text: shell.text("Your devices")}] : [])   // A-1: the page's own name (Fassung A)
                 Btn {
                     required property var modelData
                     width: col.width; height: 44

@@ -16,14 +16,26 @@ Item {
         id: head
         x: 20; y: 12
         width: root.width - 40; height: 40
-        Btn { id: backB; height: 38; width: 150; backDir: -1; text: shell.text("All decks"); onClicked: de.back() }
+        // a friend's deck (Deck teilen 04.12.): back to the friend, view only – no editing keys
+        Btn { id: backB; height: 38; width: 150; backDir: -1; text: de.readOnly ? shell.text("Back") : shell.text("All decks"); onClicked: de.back() }
         Item {
             id: nameBox
             x: backB.width + 12; height: 38; z: 30
             // what is left beside the keys – never more (lead 06.11.: at 1280 px a fixed 200 slid the name under the format
             // key); the name then ends in „…“ (RenameField elides)
             width: Math.max(0, head.width - x - rightRow.width - 12)
+            Row {   // name big, „Shared by … · view only“ grey and smaller beside it (lead 04.12.)
+                visible: de.readOnly
+                x: 6; anchors.verticalCenter: parent.verticalCenter
+                spacing: 14
+                Text { id: roName; width: Math.min(implicitWidth, nameBox.width - 12 - roOwner.implicitWidth - 14)
+                       elide: Text.ElideRight; anchors.verticalCenter: parent.verticalCenter
+                       text: de.name; color: T.text; font.family: T.font; font.pixelSize: 20; font.bold: true }
+                Text { id: roOwner; anchors.verticalCenter: parent.verticalCenter
+                       text: de.owner; color: T.muted; font.family: T.font; font.pixelSize: 13 }
+            }
             RenameField {   // click on the name = rename, like everywhere (review .101)
+                visible: !de.readOnly
                 x: 6; anchors.verticalCenter: parent.verticalCenter
                 width: Math.min(implicitWidth, parent.width - 12); height: 30
                 text: de.name; pixelSize: 20; bold: true
@@ -40,7 +52,7 @@ Item {
             id: rightRow
             anchors.right: parent.right
             spacing: 8
-            DropList { height: 38; width: 150; items: de.formats; current: de.format; onPicked: function (k) { de.setFormat(k) } }
+            DropList { height: 38; width: 150; items: de.formats; current: de.format; enabled: !de.readOnly; onPicked: function (k) { de.setFormat(k) } }
             Text {
                 id: sumT
                 anchors.verticalCenter: parent.verticalCenter
@@ -53,17 +65,17 @@ Item {
                    color: "#d9b46a"; font.family: T.font; font.pixelSize: 13; font.bold: true }
             Btn { id: disB; height: 38; visible: de.dirty; danger: true; text: shell.text("Discard")
                   tip: shell.text("Undo all changes since the last save"); onClicked: de.discard() }
-            Btn { id: saveB; height: 38; text: shell.text("Save"); enabled: de.dirty; active: de.dirty
+            Btn { id: saveB; height: 38; visible: !de.readOnly; text: shell.text("Save"); enabled: de.dirty; active: de.dirty
                   tip: shell.text("Save the deck changes (Ctrl+S)"); onClicked: de.save() }
-            Btn { id: expB; height: 38; visible: !head.compact; text: shell.text("Export") + "  ▾"; onClicked: de.exportMenu() }
-            Btn { id: builtB; height: 38; text: shell.text("Built"); checkable: true; checked: de.built
+            Btn { id: expB; height: 38; visible: !head.compact && !de.readOnly; text: shell.text("Export") + "  ▾"; onClicked: de.exportMenu() }
+            Btn { id: builtB; height: 38; visible: !de.readOnly; text: shell.text("Built"); checkable: true; checked: de.built
                   tip: shell.text("I really built this deck – its cards are in use: they no longer count as free for suggestions, upgrades and other decks")
                   onClicked: de.toggleBuilt() }
-            Btn { id: verB; height: 38; visible: !head.compact; text: shell.text("Versions ▾")
+            Btn { id: verB; height: 38; visible: !head.compact && !de.readOnly; text: shell.text("Versions ▾")
                   tip: shell.text("Save as a new version, compare with another deck, put into a folder")
                   onClicked: de.versionsMenu() }
-            Btn { id: delB; height: 38; visible: !head.compact; danger: true; text: shell.text("Delete"); onClicked: de.deleteDeck() }
-            Btn { id: moreB; height: 38; width: 44; visible: head.compact; text: "⋯"
+            Btn { id: delB; height: 38; visible: !head.compact && !de.readOnly; danger: true; text: shell.text("Delete"); onClicked: de.deleteDeck() }
+            Btn { id: moreB; height: 38; width: 44; visible: head.compact && !de.readOnly; text: "⋯"
                   tip: shell.text("Export, versions, delete"); onClicked: de.moreMenu() }
         }
     }
@@ -71,8 +83,9 @@ Item {
     // ================= Search =================
     Item {
         id: search
-        x: 20; y: head.y + head.height + 10
-        width: root.width - 40; height: 36
+        visible: !de.readOnly   // a friend's deck: nothing to add – and no empty strip (height 0, lead 04.12.)
+        x: 20; y: head.y + head.height + (de.readOnly ? 0 : 10)
+        width: root.width - 40; height: de.readOnly ? 0 : 36
         Row {
             id: modes
             spacing: 8
@@ -311,7 +324,7 @@ Item {
                 Text { anchors.verticalCenter: parent.verticalCenter; width: parent.width - (de.subset ? 190 : 0)
                        text: de.hint; textFormat: Text.StyledText; elide: Text.ElideRight
                        color: T.muted; font.family: T.font; font.pixelSize: 13 }
-                Btn { visible: de.subset; anchors.right: parent.right; height: 30; compact: true
+                Btn { visible: de.subset && !de.readOnly; anchors.right: parent.right; height: 30; compact: true
                       text: shell.text("✕  back to search"); onClicked: de.backToSearch() }
             }
             Rectangle {   // row from the deck list is dragged here: out of the deck
@@ -403,7 +416,7 @@ Item {
                 property var a
                 property string which
                 spacing: 6
-                visible: !!(a && a.shown)
+                visible: !!(a && a.shown) && !de.readOnly   // a friend's deck: no deck buttons
                 Text { text: parent.a && parent.a.label ? parent.a.label : ""; textFormat: Text.StyledText
                        color: T.text; font.family: T.font; font.pixelSize: 14 }
                 Flow {
@@ -699,6 +712,7 @@ Item {
                 }
                 Row {
                     id: listBtns
+                    visible: !de.readOnly
                     y: parent.height - height
                     spacing: 6
                     readonly property real bw: (listTab.width - 3 * 6) / 4

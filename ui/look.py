@@ -180,6 +180,19 @@ def install_color_hook():
         QtGui.QColor = ThemedColor
 
 
+_HEX6 = re.compile(r"#[0-9a-fA-F]{6}(?![0-9a-fA-F])")
+
+
+def themed_html(html):
+    """Rich text with the colors of the look (library 04.12., light look: Deck info was almost white on white): the
+    same redirection drawing gets (install_color_hook, _color_map) for #rrggbb inside html – the palette's defaults and
+    the loose UI tones; content colors (mana, rarities) are not in the map and stay. Only the light look: in Gray and
+    Neon the html keeps its colors as before (a cyan heading, an orange bracket – not changed unasked)."""
+    if not is_light() or not _color_map or not html or "#" not in html:
+        return html
+    return _HEX6.sub(lambda m: _color_map.get(m.group(0).lower(), m.group(0)), html)
+
+
 def color(key, area=None):
     """Current color of a palette entry (hex) – with an area: its own color, otherwise the global one."""
     default = next(d for k, _, d in PALETTE if k == key)
@@ -421,7 +434,7 @@ SKIN_COLORS = [("rar_common", "Name: Common", "#c3c8da"), ("rar_uncommon", "Name
                ("mana_generic", "Mana: Generisch (2, X …)", "#c9c9c9"), ("mana_text", "Mana: Schrift", "#111111")]
 # Areas (pages) with their own background – without their own color the app background applies
 AREAS = [("stats", "Statistik"), ("sessions", "Log"), ("scan", "Scannen"), ("library", "Bibliothek"),
-         ("decks", "Deckbau"), ("testing", "Spielen"), ("import", "Import"), ("trade", "Tausch"),
+         ("decks", "Deckbau"), ("testing", "Playtest"), ("import", "Import"), ("trade", "Tausch"),
          ("settings", "Einstellungen")]
 SKIN_COLORS += [(f"bg_{k}", label, None) for k, label in AREAS]
 _SKIN_DEFAULT = {k: d for k, _, d in SKIN_COLORS}

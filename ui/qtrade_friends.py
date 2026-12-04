@@ -289,7 +289,10 @@ class FriendsBackend(QtCore.QObject):
     @QtCore.Slot(str)
     def openFriend(self, fid):
         if not fid.startswith("@") and trade.friend(fid) is None and self._relay_code(fid):
-            return   # on the mailbox, nothing shared yet: there is no page of theirs to show
+            bare = self._bare_friend(fid)   # shares only decks or binders (lead 04.12.): a page with only „Profile“
+            if bare:
+                self.page.open_friend(fid, bare=bare)
+            return   # on the mailbox, nothing shared: there is no page of theirs to show
         if fid.startswith("@"):   # friend from another game: into that game (Oliver, review .101 – a2)
             key, _, real = fid[1:].partition(":")
             d = self.page.foreign_file(key, real)
@@ -309,6 +312,19 @@ class FriendsBackend(QtCore.QObject):
             page.open_foreign(key, d)
             return
         self.page.open_friend(fid)
+
+    def _bare_friend(self, fid):
+        """A mailbox friend without a list file: {id, name, back} if they share decks or binders with me (any game),
+        else None."""
+        from collection import frienddecks
+        from net import relay
+        code = self._relay_code(fid)
+        f = relay.friends(self.ctrl.settings).get(code) or {} if code else {}
+        has = any(k.partition("/")[2].startswith("binder-") for k in f.get("boards") or {}) \
+            or bool(frienddecks.names(code) if code else [])
+        if not has:
+            return None
+        return {"id": fid, "name": f.get("name") or relay.pretty(code), "back": relay.shown_back(f)}
 
     @QtCore.Slot()
     def exportFriend(self):
@@ -378,7 +394,8 @@ class FriendsBackend(QtCore.QObject):
 
     @QtCore.Property("QVariantList", notify=changed)
     def friendTabs(self):
-        return [{"key": k, "text": self.page.tab_text(k)} for k, _ in self.page.FRIEND_TABS]
+        keys = ["profile"] if getattr(self.page, "bare", False) else [k for k, _ in self.page.FRIEND_TABS]
+        return [{"key": k, "text": self.page.tab_text(k)} for k in keys]
 
     @QtCore.Property(str, notify=changed)
     def friendTab(self):
@@ -453,7 +470,8 @@ class FriendsBackend(QtCore.QObject):
         from net import relay
         d = self._friend()
         code = self._relay_code(d.get("id") or "")
-        out = {"name": textsafe.name(d.get("name") or "?"), "back": back_image(d.get("back")), "binders": [], "shared": bool(code)}
+        out = {"name": textsafe.name(d.get("name") or "?"), "back": back_image(d.get("back")), "binders": [], "decks": [],
+               "shared": bool(code)}
         if not code:
             from system import orbit
             out["line"] = (tr("Doesn't share a profile via the server – only the trade file.") if orbit.FILE_FRIENDS
@@ -461,7 +479,7 @@ class FriendsBackend(QtCore.QObject):
             return out
         s = self.ctrl.settings
         rf = relay.friends(s).get(code) or {}
-        out["line"] = tr("Their shared binders – from all games")
+        out["line"] = tr("Shared with you – from all games")   # binders and decks (Deck teilen 04.12., neutral)
         cur = games.current().key
         keys = [cur] + [k for k, _n, ready in games.GAMES if ready and k != cur]
         for g in keys:
@@ -470,6 +488,18 @@ class FriendsBackend(QtCore.QObject):
                 out["binders"].append({"slot": slot, "title": title, "old": bool(old), "game": g,
                                        "icon": self._game_icon(g), "have": have,
                                        "tip": "" if have else tr(f"You don't have {games.nick_of(g)} installed")})
+        # Deck teilen (lead/legal 04.12.): the decks they share with me – their local copy, all games
+        from collection import frienddecks
+        for g in keys:
+            have = g == cur
+            for fd in frienddecks.load(code, g):
+                n = sum(int(c[2]) for c in fd.get("cards") or [] if c[3] == "main") + len(fd.get("commanders") or [])
+                fmt = fd.get("format") or ""
+                out["decks"].append({"id": fd.get("id") or "", "title": textsafe.name(fd.get("name") or "?"), "game": g,
+                                     "icon": self._game_icon(g), "have": have,
+                                     "sub": " · ".join(x for x in (tr(fmt.capitalize()) if fmt else "",
+                                                                   tr(f"{n} cards")) if x),
+                                     "tip": "" if have else tr(f"Switch to {games.nick_of(g)} to open it")})
         out["backHidden"] = bool(rf.get("hide_back"))
         return out
 
@@ -489,6 +519,23 @@ class FriendsBackend(QtCore.QObject):
             return
         ctrl, nm, game = self.ctrl, textsafe.name(d.get("name") or "?"), game or games.current().key
         ctrl._relay_bg("binder_get", lambda: (relay.fetch_binder(ctrl.settings, code, game, slot), nm, game))
+
+    @QtCore.Slot(str)
+    def openFriendDeck(self, deck_id):
+        """A deck the friend shares with me (open game): on the Decks page, view only – the way back leads here."""
+        from collection import frienddecks
+        from cards import carddb
+        d = self._friend()
+        code = self._relay_code(d.get("id") or "")
+        fd = next((x for x in frienddecks.load(code) if x.get("id") == deck_id), None) if code else None
+        if fd is None:
+            return
+        prints = [(c[0], c[1]) for c in fd["cards"]] + [tuple(p) for p in fd["commanders"]]
+        deck = frienddecks.as_deck(fd, carddb.by_prints(prints),
+                                   {"code": code, "name": textsafe.name(d.get("name") or "?")})
+        self.ctrl.stream.show_page("decks", back=True)
+        self.ctrl.deck_page.open_deck(deck)
+        self.ctrl.deck_page.editor.show_tab(1)
 
     @QtCore.Property(str, notify=changed)
     def foreign(self):

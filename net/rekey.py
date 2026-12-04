@@ -264,8 +264,8 @@ def finish(settings):
         try:
             relay._post(settings, "/v1/send", _send_payload(settings, code, pend["friends"][code]))
         except relay.RelayError as e:
-            if e.status not in (403, 404, 410):
-                continue   # not reachable now: next time
+            if e.status not in (403, 404, 410) or (e.data or {}).get("dev_required"):
+                continue   # not reachable now (or this device isn't registered yet – a strict box, Weg A): next time
         told += 1
         pend["friends"].pop(code, None)
     if not pend.get("friends"):
@@ -276,5 +276,6 @@ def finish(settings):
 def _send_payload(settings, to, data):
     frm, t = relay.my_code(settings), int(time.time())
     digest = hashlib.sha256(data.encode("ascii")).hexdigest()
-    return {"from": frm, "to": relay.norm(to), "t": t, "data": data,
-            "sig": relay._signed(settings, f"send|{frm}|{relay.norm(to)}|{digest}|{t}")}
+    line = f"send|{frm}|{relay.norm(to)}|{digest}|{t}"
+    return relay._dev(settings, {"from": frm, "to": relay.norm(to), "t": t, "data": data,
+                                 "sig": relay._signed(settings, line)}, line)   # Weg A: a registered device signs too

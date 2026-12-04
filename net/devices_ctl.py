@@ -323,6 +323,8 @@ class DevicesControl:
         devkeys.device_bits_off(self.settings)
         devkeys.forget()
         _drop_friend_files()
+        from collection import frienddecks
+        frienddecks.drop_all()   # Deck teilen: they came under the old ID too
         e = getattr(self, "sync_engine", None)
         if e is not None:
             e.switch_off()

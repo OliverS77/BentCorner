@@ -21,6 +21,8 @@ SETUP_LINE = ("+ Back up and sync your collection, decks, lists, binders, alerts
               "devices, end-to-end encrypted")
 ONLY_FULL = "Online backup is available in Full Orbit."
 BACKUP_HINT = "On top, an encrypted backup is kept on our server; your own backup file still makes sense."
+# legal 29.11. (Fassung A: no protection code page in the setup) – where the online backup goes on, visible
+SETUP_NOCODE = "Without a protection code you need another of your devices or a backup file to restore."
 ON_LINE = "Your data is also kept end-to-end encrypted on our server – we can't read it."
 CARD = ("New in Full Orbit: your collection, decks, lists, binders, alerts, trade offers and friends can now be backed "
         "up end-to-end encrypted on our server and synced between your devices – we can't read them. Nothing is "
@@ -137,6 +139,8 @@ def setup_sync(st, level, refresh):
         refresh()
     # legal 16.11. (Oliver: shorter): one line, the lines of before behind „More ›“
     notes = [tr("Backs up your collection, lists and friends encrypted on our server and syncs them between your devices.")] if full else [tr(ONLY_FULL)]
+    if on:   # legal 29.11.: the protection code isn't offered here any more – say what that means, in sight
+        notes.append(tr(SETUP_NOCODE))
     more = ([tr(SETUP_LINE)] + ([tr(BACKUP_HINT)] if on else [])) if full else []
     return {"text": tr(SWITCH), "on": on, "enabled": full, "notes": notes, "more": more, "fn": flip}
 
@@ -807,6 +811,39 @@ def nocode_hint_items(ui, ctrl, st, refresh, on):
     return [ui.label(tr(NOCODE_HINT)),
             ui.row([ui.button(tr(ADD_SET_UP), lambda: done(True), primary=True),
                     ui.button(tr("Later"), lambda: done(False)), ui.stretch()])]
+
+
+def nocode_notice_due(ctrl):
+    """Fassung A (Oliver 30.11.2026 via Gordon/lead): the protection code is no longer offered in the setup – instead
+    the tip comes ONCE as the notice at the top (like the backup's expiry). The same „once“ as the line under the switch
+    (settings["sync_nocode_hint"]): it stays until a code is set up or the tip is closed (legal 29.11.) – never while
+    the server's answer is unknown (it may have a code). -> {"kind", "text", "key"} or None"""
+    if not built():
+        return None
+    from system import orbit
+    s = getattr(ctrl, "settings", None) or {}
+    ss = status(ctrl)
+    if orbit.level(s) != "full" or s.get("sync_backup") is not True or s.get("sync_nocode_hint")             or getattr(ctrl, "guard_on", lambda: True)() or ss.get("gate") == "missing" or ss.get("reached") is False:
+        return None
+    return {"kind": "nocode", "text": tr(NOCODE_HINT), "key": ADD_SET_UP}
+
+
+def nocode_notice_closed(ctrl):
+    ctrl.settings["sync_nocode_hint"] = 1   # closed on purpose: gone for good (legal: never by itself)
+    if hasattr(ctrl, "settings_changed"):
+        ctrl.settings_changed()
+
+
+def nocode_notice_act(ctrl):
+    """[Set up protection code]: Settings → Backup with the known offer open (without „Without protection code“)."""
+    nocode_notice_closed(ctrl)
+    ctrl.stream.show_page("settings", back=True)
+    ctrl.show_settings("backup")
+    b = (getattr(getattr(ctrl, "shell", None), "backends", None) or {}).get("settings")
+    if b is not None:
+        b.__dict__.setdefault("backup_ui", {})["rescue"] = {"second": True}
+        if hasattr(b, "form"):
+            b.form.refresh()
 
 
 def settings_items(ui, ctrl, b, refresh, more=()):

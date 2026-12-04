@@ -1,6 +1,7 @@
 // Navigation as a fixed bar: every tab stays in its place (the hand learns where „Decks“ is).
 // Oliver 30.11.2026 (docs/entscheidungen/orbit-listen.md, sketch labs/_library/leiste-0912):
-//   game picker | Scan · Logs | Library · Decks · Lists · Play | Import/Export | Orbit · Profile · Settings (icons)
+//   game picker | Scan · Logs | Library · Decks · Lists | Import/Export | Orbit · Profile · Settings (icons)
+//   (Play left the bar 04.12.2026: Decks | Playtest inside the Decks tab)
 // a thin line in every „|“ (also after the game picker and before the icons), all gaps the same width; the tab groups
 // sit between the game picker and the icons. The active tab carries the dot (Btn).
 // (There used to be a carousel next to it – removed, the bar always stays the same.)
@@ -9,7 +10,8 @@ import QtQuick
 Item {
     id: nav
     property var items: []            // [{key, text}] – only for the names
-    property var groups: [["scan", "sessions"], ["library", "decks", "trade", "testing"], ["import"]]   // "trade" = Lists
+    property var groups: [["scan", "sessions"], ["library", "decks", "trade"], ["import"]]   // "trade" = Lists
+    // "testing" (Playtest): a view of the Decks tab since 04.12.2026 (Oliver) – no tab of its own at the top
     property var side: ["orbit", "profile", "settings"]   // stats: a view of the "Sessions" tab (SessionsHead)
     readonly property int nGaps: groups.length + 1   // gaps with a line: after the game picker, between groups, before the icons
     property string current: "scan"
@@ -138,6 +140,7 @@ Item {
     function wOf(i) { return i >= nMain ? iconW : tabW(i) }
     function setCurrent(key, animate) {
         if (key === "stats") key = "sessions"   // stats: a view of the Sessions tab
+        if (key === "testing") key = "decks"    // Playtest: a view of the Decks tab
         var a = indexOf(current), b = indexOf(key)
         if (b < 0) return
         if (a >= 0 && a !== b) direction = b > a ? 1 : -1

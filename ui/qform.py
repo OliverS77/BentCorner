@@ -127,6 +127,8 @@ class UI:
             rich = textsafe.looks_rich(html)
         if rich:   # the safety net: only our own tags, no remote image, no on…= (review T3/H2-3, lead 10.11.)
             html = textsafe.rich(html)
+            from ui import look   # fixed dark-look colors in the html -> the look's (light look, library 04.12.)
+            html = look.themed_html(html)
         return {"t": "label", "html": html, "rich": bool(rich), "wrap": wrap, "tip": tip, "color": color,
                 "bold": bold, "big": big, "px": px, "fixed": fixed, "font": font}
 

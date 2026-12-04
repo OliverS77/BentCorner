@@ -10,7 +10,8 @@ Item {
     property string view: "sessions"     // sessions | stats
     property string sub: ""
     readonly property bool viewsUp: true
-    readonly property var views: [{ key: "sessions", text: shell.text("Logs") }, { key: "stats", text: shell.text("Stats") }]
+    // the views as words in the heading – the Decks tab uses the same head: "Decks | Playtest" (Oliver 04.12.2026)
+    property var views: [{ key: "sessions", text: shell.text("Logs") }, { key: "stats", text: shell.text("Stats") }]
     width: parent ? parent.width : 0
     height: 34
     FontMetrics { id: fmBig; font.family: T.font; font.pixelSize: 21; font.bold: true }

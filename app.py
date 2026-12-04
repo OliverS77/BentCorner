@@ -333,7 +333,7 @@ from ui.scanview import ScanView  # noqa: E402
 # the same width (P5: the page itself says “Import/Export”). Two words stacked (\n): two small lines next to the icon
 # (review .93, Oliver) – the width counts only the longer line
 NAV_ITEMS = (("stats", "Statistik"), ("sessions", "Logs\nStats"), ("scan", "Scannen"),
-             ("library", "Bibliothek"), ("decks", "Decks"), ("testing", "Spielen"), ("import", "Import\nExport"),
+             ("library", "Bibliothek"), ("decks", "Decks"), ("testing", "Playtest"), ("import", "Import\nExport"),
              ("trade", "Lists"), ("orbit", "Orbit"), ("settings", "Einstellungen"), ("profile", "Profil"))
 # Oliver 30.11. (docs/entscheidungen/orbit-listen.md): the tab "trade" is only "Lists" now (key kept: start page, way
 # back, settings); friends, trade offers and what you share live on the page "orbit" (icon top right, where the
@@ -1712,6 +1712,7 @@ class MainWindow(ScanControl, JobQueue, UpkeepControl, RelayControl, SyncControl
         """After "What's new?" (or none): the Orbit question once (users from before Orbit), then once the page
         "Shared with friends"."""
         self.orbit_once()
+        self.orbit_age_once()
         self.shared_once()
 
     def shared_once(self):
@@ -1783,6 +1784,37 @@ class MainWindow(ScanControl, JobQueue, UpkeepControl, RelayControl, SyncControl
                            note=tr(orbit.AGE_NOTE), flash=pending.get("flash", False), lead=tr(orbit.SEE))
                 if see and pending["lv"] == "full" else None,
                 ui.row([ui.stretch(), ui.button(tr("Done"), lambda: apply(d), primary=not blocked(), dim=blocked())]),
+            ], spacing=12)
+        qdialogs.show(tr("Bent°Corner Orbit"), build, wait=False, on_close=done)
+
+    def orbit_age_once(self):
+        """lead/legal 04.12. (web asks since 161): in Full Orbit without an age answer on this device, asked ONCE – the
+        same block as in the Orbit window for users from before (legal 30.11.: legal's sentence above, no „Understood“,
+        the 13+ switch stays). Closing without the switch is fine: Settings and the profile keep asking (as before)."""
+        from ui import onboarding
+        s = self.settings
+        if not orbit.age_once_due(s) or onboarding.active(s):
+            return
+
+        def done(_r=None):
+            s["orbit_age_asked"] = True
+            self.settings_changed()
+
+        def leave(d):   # „Switch Full Orbit off ›“ (lead 04.12.): closes (mark set) and goes to the place in the settings
+            d.close("leave")
+            self.stream.show_page("settings", tab="privacy", back=True)
+
+        def build(ui, d):
+            from system import contacts
+            # legal 04.12.: the terms line as when Full Orbit is turned on, the window's own grey line (AGE_NOTE_ONCE)
+            terms = tr(orbit.TERMS_LINE).replace("{url}", contacts.SITE + "/nutzung.html")
+            return ui.col([
+                ui.label(tr("Bent°Corner Orbit"), big=True),
+                ui.consent(tr(orbit.AGE), orbit.age_ok(s),
+                           lambda on: (orbit.confirm_age(s), self.settings_changed(), d.form.soon()) if on else None,
+                           head=terms, note=tr(orbit.AGE_NOTE_ONCE), lead=tr(orbit.SEE)),
+                ui.row([ui.button(tr(orbit.LEAVE_LINK), lambda: leave(d)), ui.stretch(),
+                        ui.button(tr("Done"), lambda: d.close("ok"), primary=True)]),
             ], spacing=12)
         qdialogs.show(tr("Bent°Corner Orbit"), build, wait=False, on_close=done)
 

@@ -376,7 +376,32 @@ def _add_extra_presets():
 
 
 _add_extra_presets()
-DEFAULT_BACK = PRESETS[0][2]
+# DEFAULT_BACK = the Magic pixel copy: what "never chosen" looks like (profiles ensure() creates without a choice, the
+# fallback for a missing or unreadable back, friends without a back) – it must stay Magic, or everyone who never chose
+# would switch (lead/ports 04.12.2026; the web export's "default" is this one). shared_back() never sends it.
+DEFAULT_BACK = GAME_PRESETS["mtg"]
+# NEW_USER_BACK = the back a real first install starts with (Oliver 04.12.2026: Sternennacht) – only the setup's
+# profile step preselects it and stores it once (onboarding.py); not on linking, not from a backup, not for an
+# existing profile. The web export writes it as "new_default" (ports).
+NEW_USER_BACK = next(p[2] for p in PRESETS if p[0] == "nacht")
+
+
+# "new_back" in the profile (lead/ports 04.12.2026): the back is one nobody picked – Sternennacht of a first install or
+# the Magic placeholder of ensure(). Only on this device, never synced (syncops takes name, back, id). On the first
+# sync with an account that already has a back, the account's back stays (unchosen_back, syncops.seed_ops) – else a new
+# device would switch every device of its owner. Picking a back drops the mark.
+NEW_BACK = "new_back"
+
+
+def unchosen_back(profile):
+    """True: this device's back may give way to the account's on the first sync – marked "new_back", or an older
+    profile with the Magic copy (the placeholder before the mark existed)."""
+    p = profile or {}
+    b = p.get("back")
+    if p.get(NEW_BACK) or not b or b == DEFAULT_BACK:
+        return True
+    # an older stored form of the Magic copy counts too; anything unreadable stays as it is (never taken over)
+    return isinstance(b, str) and parse(b) is not None and normalize(b) == normalize(DEFAULT_BACK)
 
 
 # ---------- Profile ----------
@@ -386,11 +411,17 @@ def get(settings):
     return p if p and p.get("id") else None
 
 
-def ensure(settings, name="", back=None):
-    """Create the profile (once) – the ID stays the same forever afterwards."""
+def ensure(settings, name="", back=None, auto=False):
+    """Create the profile (once) – the ID stays the same forever afterwards.
+    back = a back the user picked (drops the "new_back" mark); auto=True: a back nobody picked (the setup's
+    Sternennacht left as it was). A profile created without a back gets the Magic placeholder, marked too."""
     p = dict(settings.get("profile") or {})
     p.setdefault("id", uuid.uuid4().hex)
     p["name"] = (name or p.get("name") or "").strip()[:40]
+    if back and not auto:
+        p.pop(NEW_BACK, None)
+    elif not p.get("back") or back:
+        p[NEW_BACK] = True
     p["back"] = back or p.get("back") or DEFAULT_BACK
     settings["profile"] = p
     return p

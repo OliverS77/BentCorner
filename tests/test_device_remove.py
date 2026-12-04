@@ -51,7 +51,8 @@ class RemoveOneTest(unittest.TestCase):
         self.assertEqual(len(xs(p)), 2)                                     # the other devices' ✕
         self.assertFalse(any(x[2].get("hover") for x in xs(p)))           # U4 (lead 11.11.): always visible
         own = [x for x in find(p, "button") if x[1][0] == "✕" and x[2].get("tip") == qsync.SIGN_OUT]
-        self.assertEqual(len(own), 1)                                       # this device: ✕ = sign out
+        self.assertEqual(own, [])                                           # A-9: ✕ always means „remove“
+        self.assertEqual(len([x for x in find(p, "tag") if x[1][0] == qsync.SIGN_OUT + " ›"]), 1)
         self.assertNotIn(qsync.SIGN_OUT, [x[1][0] for x in find(p, "button")])   # no wide key in the row any more
         self.assertNotIn(qsync.RM_KEY, [g[1] for g in find(p, "group")])    # the box „Remove device“ is gone
 
@@ -72,7 +73,9 @@ class RemoveOneTest(unittest.TestCase):
         self.assertEqual(calls, [("b", None)])
         self.assertIn(qsync.RM_BUSY1.format(name="Laptop"), texts(page(b), "label"))
         b.ctrl.sync_status["remove"] = "ok"
-        self.assertIn(qsync.RM_DONE1.format(name="Laptop"), texts(page(b), "label"))
+        p = page(b)                                                         # A-8: no [OK], nothing left to close
+        self.assertNotIn("OK", texts(p, "button"))
+        self.assertNotIn("devices_rm", b.__dict__)
 
     def test_plan_asked_again_until_the_list_is_there(self):
         # box run 12.11.: ✕ right after adding – the first answer is empty (the list is being fetched), the next one not
@@ -110,52 +113,49 @@ class RemoveOneTest(unittest.TestCase):
         self.assertIn(qsync.RM_CONFLICT, texts(page(b), "label"))
 
     def test_picked_up_box_back_and_a_new_code(self):
-        # lead 07.11.: picked up -> the box back to [Show a code] [Enter a code], no „Coupled ✓“; showing again works
-        # without a restart (a new code); legal A3 under the list
+        # lead 07.11.: picked up -> the blurred field again, no „Coupled ✓“; showing again works without a restart (a
+        # new code); legal A3 under the list. Fassung A (30.11.): one tap on the field makes the code
         b, _ = setup(guarded=True)
         shown = []
 
-        def pair_show():
-            shown.append(1)
+        def pair_show(reveal=False):
+            shown.append(reveal)
             b.ctrl.pair = {"code": "", "fetched": False}
         b.ctrl.pair_show = pair_show
         b.ctrl.sync_orbit_ok = lambda: True
         b.ctrl.sync_join_code = lambda code: None
-        press(page(b), qsync.SHOW_CODE)
+        press(page(b), "●●●●● ●●●●●   " + qsync.TAP_SHOW)
         b.ctrl.pair = {"fetched": True}                                      # the other device picked it up
         p = page(b)
         from system import contacts
         self.assertIn(qsync.A3.format(mail=contacts.MAIL), texts(p, "note"))
         self.assertNotIn("<b>Coupled ✓</b>", texts(p, "label"))
-        self.assertNotIn("Show a code for a new device", texts(p, "button"))   # folded: only the two keys
-        self.assertIn(qsync.SHOW_CODE, texts(p, "button"))
-        self.assertIn(qsync.ENTER_CODE, texts(p, "button"))
-        press(p, qsync.SHOW_CODE)                                            # the second time: a new code
-        self.assertEqual(shown, [1, 1])                                      # the first press made one too
-        self.assertEqual(b.devices_add.get("mode"), "show")
+        press(p, "●●●●● ●●●●●   " + qsync.TAP_SHOW)                                                       # the second time: a new code
+        self.assertEqual(shown, [True, True])
 
 
 class ShowDirectTest(unittest.TestCase):
     def test_first_time_a_code_at_once(self):
-        # performance' guide run 08.11.: the very first „Show a code“ shows one – no extra key in between
+        # performance' guide run 08.11.: the very first tap shows one – no extra key in between
         b, _ = setup(guarded=True)
         shown = []
-        b.ctrl.pair_show = lambda: shown.append(1)
+        b.ctrl.pair_show = lambda reveal=False: shown.append(reveal)
         b.ctrl.sync_orbit_ok = lambda: True
         b.ctrl.pair = {}
-        press(page(b), qsync.SHOW_CODE)
-        self.assertEqual(shown, [1])
+        press(page(b), "●●●●● ●●●●●   " + qsync.TAP_SHOW)
+        self.assertEqual(shown, [True])
 
     def test_a_valid_code_is_kept(self):
+        # a code that still applies is shown (with its own [Hide]) – no field to tap, nothing new made
         b, _ = setup()
-        shown = []
-        b.ctrl.pair_show = lambda: shown.append(1)
+        b.ctrl.pair_show = lambda reveal=False: self.fail("a new code")
         b.ctrl.sync_orbit_ok = lambda: True
-        b.ctrl.pair = {"code": "ABCDE12345", "shown": False, "img": "x", "turn": 0}
+        b.ctrl.pair = {"code": "ABCDE12345", "shown": True, "img": "x", "turn": 0}
         b.ctrl.pair_left = lambda: 300
         b.ctrl.pair_toggle = b.ctrl.pair_copy = lambda: None
-        press(page(b), qsync.SHOW_CODE)
-        self.assertEqual(shown, [])
+        p = page(b)
+        self.assertNotIn("●●●●● ●●●●●   " + qsync.TAP_SHOW, texts(p, "button"))
+        self.assertIn("Hide", texts(p, "button"))
 
 
 class JoinRequestTest(unittest.TestCase):

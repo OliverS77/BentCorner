@@ -32,32 +32,34 @@ class FullOrbitTest(unittest.TestCase):
         return b, opened
 
     def test_outside_not_coupled(self):
+        # Fassung A (Oliver 30.11.): no detour through the Orbit settings – the Full Orbit line right above the box
+        from unittest import mock
+        from collection import syncrun
+        from ui import onboarding
         b, opened = self.ctrl(full=False, on=False)
-        p = page(b)
-        self.assertIn(qsync.ORBIT_NEED, labels(p))
-        self.assertNotIn("Couple with your phone", groups(p))     # no sphere / code
-        # PLAN-EINFACH: the same layout – „Add a device“ stays, its keys dimmed
-        keys = [x for x in find(p, "button") if x[1][0] in (qsync.SHOW_CODE, qsync.ENTER_CODE)]
-        self.assertEqual(len(keys), 2)
-        self.assertTrue(all(k[2].get("enabled") is False for k in keys))
+        with mock.patch.object(syncrun, "available", return_value=True):   # the join field is built in
+            p = page(b)
+        self.assertIn(onboarding.LINK_LINE, labels(p))
+        self.assertEqual(len(find(p, "consent")), 2)                 # 13+ and „Understood“ (lead/legal 04.12.)
+        self.assertIn(qsync.ADD_TITLE, groups(p))                    # the same layout, the field dimmed
+        code = [x for x in find(p, "edit") if x[2].get("key") == "join_code"]
+        self.assertTrue(code and code[0][2].get("enabled") is False)
         self.assertNotIn(qsync.ORBIT_PAUSED, labels(p))
-        from ui import backupui   # one wording with Backup (lead 07.11.)
-        next(x for x in find(p, "button") if x[1][0] == backupui.ORBIT_SETTINGS)[1][1]()
-        self.assertEqual(opened, ["settings", "privacy"])          # the Orbit slider
+        self.assertEqual(opened, [])
 
     def test_outside_coupled_paused(self):
         b, _ = self.ctrl(full=False, on=True)
         p = page(b)
         self.assertIn(qsync.ORBIT_PAUSED, labels(p))
         self.assertIn("183 days", qsync.ORBIT_PAUSED)              # legal: visible while paused
-        self.assertIn(qsync.ORBIT_NEED, labels(p))
+        self.assertEqual(len(find(p, "consent")), 2)
         self.assertNotIn(qsync.RM_KEY, groups(p))
         self.assertNotIn("Sync now", [x[1][0] for x in find(p, "button")])   # nothing runs
 
     def test_full_orbit_as_before(self):
         b, _ = self.ctrl(full=True, on=True)
         p = page(b)
-        self.assertNotIn(qsync.ORBIT_NEED, labels(p))
+        self.assertEqual(find(p, "consent"), [])
         self.assertIn(qsync.ADD_TITLE, groups(p))
         self.assertNotIn(qsync.RM_KEY, groups(p))   # B5: the ✕ in each row instead of the box
 

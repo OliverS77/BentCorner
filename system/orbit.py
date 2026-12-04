@@ -164,11 +164,17 @@ def price_mode(settings):
 # on this device (settings["orbit_age"] = {"ok": True, "t": seconds}; the web keeps the same in its settings store)
 AGE = "I'm at least 13. If I'm under 18, my parents agree."
 AGE_NOTE = "We can't check your age, so we only ask this once. Your answer stays on your device."   # grey, right under it
+# the one-time window for users from before (legal 04.12., way (a)): its own grey line – the settings keep AGE_NOTE
+AGE_NOTE_ONCE = ("We can't check your age. This window appears only once; afterwards the question is under Settings → "
+                 "Friends & privacy. If you are younger or your parents don't agree, please switch Full Orbit off there. "
+                 "Your answer stays on your device.")
+LEAVE_LINK = "Switch Full Orbit off ›"   # lead 04.12.: voluntary, to the place in Settings → Friends & privacy
 # Orbit-Wahl B (Oliver 30.11.2026 über Gordon, legal 30.11. word for word; web the same – orbitslider.js joinHtml): the way
 # up to Full Orbit has a second framed block with legal's sentence and the switch „Understood“ – never on beforehand, never
 # stored; only both switches together (or „Understood“ with the age already answered on this device) switch Full Orbit on
-SEE = ("Keep in mind: friends see your name, your card back and the names of your lists and binders – and can report "
-       "them to us.")
+# with Deck teilen (legal 04.12.): „lists, binders and decks“ – everywhere at once (settings, setup, both windows; web)
+SEE = ("Keep in mind: friends see your name, your card back and the names of your lists, binders and decks – and can "
+       "report them to us.")
 OK_KEY = "Understood"                             # legal: „Verstanden“, not „Einverstanden“
 JOIN_HINT = "This switches on Full Orbit."        # grey under the block – only where the switch itself switches (Settings)
 TRADE_TIP = ("Tip: Trade only with people you know and check the value first. Don't give your address to people you "
@@ -187,6 +193,14 @@ def confirm_age(settings, now=None):
 
 def asked(settings):
     return bool(settings.get("orbit_asked"))
+
+
+def age_once_due(settings):
+    """lead/legal 04.12.: users from before (the Orbit question already answered) who are in Full Orbit without an age
+    answer on this device are asked ONCE – legal's sentence (no „Understood“, they share already) and the 13+ switch.
+    The mark „orbit_age_asked“ stays on the device like the answer (never synced, never in a backup)."""
+    return asked(settings) and level(settings) == "full" and not age_ok(settings) \
+        and not settings.get("orbit_age_asked") and not settings.get("first_setup")
 
 
 # what leaving Full Orbit does – shown right under the slider while it stands below Full (no extra question sheet)

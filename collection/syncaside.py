@@ -3,7 +3,7 @@ data of the device with the code“, another device chose „keep this device's 
 out of sync – its own data is copied aside, never thrown away.
 
     data/beiseite/<YYYY-MM-DD_HH-MM-SS>/   one folder per time it happened – never replaced, never deleted by itself
-        meta.json                          {"when", "why": "theirs"|"takeover"|"offline"|"restore", "other", "what"}
+        meta.json                          {"when", "why": "theirs"|"takeover"|"offline"|"restore"|"merge", "other", "what"}
         games/<game>/…                     the game's own documents (decks, binders, lists, wishlist, collection,
                                            bookings, sessions/)
         settings.json                      the own settings that travel (profile, price alarms, list alarms)
@@ -26,7 +26,7 @@ OWN_FILES = ("decks.json", "binders.json", "lists.json", "wishlist.json", "colle
 VIEW_ONLY = "pending-trades.json"
 OWN_DIRS = ("sessions",)
 OWN_SETTINGS = ("profile", "price_alarms", "list_alarms")   # alarms are own data (lead/legal 07.11.)
-WHY = ("theirs", "takeover", "offline", "restore")
+WHY = ("theirs", "takeover", "offline", "restore", "merge")   # merge: before joining merges both (Oliver 30.11.)
 
 
 def root():

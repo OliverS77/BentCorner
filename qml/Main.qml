@@ -18,6 +18,8 @@ Window {
 
     property string page: "library"
     property string prev: ""
+    // views that live inside another tab: Logs | Stats, Decks | Playtest (Oliver 04.12.2026) – the nav lights the tab
+    function tabOf(key) { return key === "stats" ? "sessions" : key === "testing" ? "decks" : key }
     property int dir: 1
     property var visited: ({"library": true})
     // lazy pages (shell.lazyPages): built when opened, torn down LAZY_WARM ms after leaving them
@@ -152,8 +154,8 @@ Window {
         visible: win.navPos > 0.01
         z: 10
         items: shell.navItems
-        current: win.page === "stats" ? "sessions" : win.page   // stats = a view of the Sessions tab
-        backKey: shell.backKey === "stats" ? "sessions" : shell.backKey
+        current: win.tabOf(win.page)   // stats = a view of the Sessions tab, testing (Playtest) of the Decks tab
+        backKey: win.tabOf(shell.backKey)
         badges: shell.badges
         onPicked: function (key) { shell.pick(key, navFixed.clickDir) }
         leftPad: gamePick.leftW + 12   // game button
@@ -292,7 +294,7 @@ Window {
             navFixed.setCurrent(key, true)
             win.dir = direction !== 0 ? direction : win.nav.direction
             // list ⇄ stats are two views of one tab ("Sessions"): no page flip between them
-            var oneTab = (key === "stats" && win.prev === "sessions") || (key === "sessions" && win.prev === "stats")
+            var oneTab = win.tabOf(key) === win.tabOf(win.prev)   // also decks ⇄ testing (Playtest)
             win.page = key
             if (shell.animate && !oneTab) flip.restart(); else pages.u = 1
         }

@@ -1,5 +1,13 @@
 """Patch-Historie – erzeugt von version.py (nicht von Hand ändern)."""
 NOTES = [
+    ('0.9.13', '2026-12-04', 'Decks mit Freunden teilen – ein Schalter je Deck unter „Deck-Infos“. Geräte verbinden mit einem Kasten „Gerät hinzufügen“; haben beide Geräte Daten, kannst du sie zusammenführen, der Stand dieses Geräts wird vorher beiseitegelegt. „Deine Geräte“ im Profil-Menü. „Spielen“ heißt jetzt „Playtest“ und ist ein Unter-Tab von Decks. Helles Aussehen besser lesbar; neue Nutzer starten mit dem Kartenrücken „Sternennacht“. Neuer Absatz unter Über Bent°Corner.'),
+    ('0.9.12.107', '2026-12-04', 'Neue Nutzer starten mit dem Kartenrücken Sternennacht.'),
+    ('0.9.12.106', '2026-12-04', 'Decks – „Play“ heißt jetzt „Playtest“ und ist ein Unter-Tab von Decks, wie Logs | Statistik.'),
+    ('0.9.12.105', '2026-12-04', 'Freunde – Vorbereitung für einen besser geschützten Briefkasten.'),
+    ('0.9.12.104', '2026-12-04', 'Helles Aussehen – Texte in der Deck-Info sind wieder gut lesbar.'),
+    ('0.9.12.102', '2026-12-04', 'Decks mit Freunden teilen – ein Schalter je Deck unter Deck-Infos; deine Freunde sehen es wie ein eigenes.'),
+    ('0.9.12.101', '2026-12-04', 'Über Bent°Corner – neuer Spenden-Absatz (kostenlos, ohne Werbung und Abo; wofür Kosten entstehen) mit Textlink „Kaffee ausgeben“ statt gelbem Knopf'),
+    ('0.9.12.100', '2026-12-04', 'Geräte verbinden einfacher – ein Kasten „Gerät hinzufügen“ für beide Richtungen; haben beide Geräte Daten, werden sie zusammengeführt (vorher beiseitegelegt, Rückgängig möglich); „Deine Geräte“ im Profil-Menü'),
     ('0.9.12', '2026-12-04', 'Bent°Corner ist jetzt signiert – Windows zeigt „Open Source Developer Oliver Schunn“ als Herausgeber. Neue Leiste oben und Orbit als eigene Seite, der Tab heißt nur noch „Listen“. In den Ganzen Orbit geht es mit zwei Schaltern (13+ und „Verstanden“). Weniger Text, Einrichtung mit „Neu hier“ oder „Ich habe Bent°Corner schon“. Neue Sets zeigt der Download-Kreis; „Deine Geräte“ nennt System und Art jedes Geräts.'),
     ('0.9.11.167', '2026-12-04', 'Sicherungsdateien enthalten nicht mehr, was Freunde mit dir teilen.'),
     ('0.9.11.166', '2026-12-04', 'Windows-Versionen werden signiert (Certum); Schalter „Karten automatisch aktuell halten“; „Counted – remove the card for the next one“'),

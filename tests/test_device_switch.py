@@ -55,7 +55,7 @@ def setup(plan):
     ctrl = types.SimpleNamespace(sync_engine=eng, sync_status={"busy": False, "text": "", "when": None},
                                  settings={"sync_backup": True}, sync_leave_plan=lambda: plan, sync_leave=leave,
                                  sync_switch=lambda *a, **k: calls.append(("switch",) + a), pair=None,
-                                 pair_left=lambda: 0, pair_show=lambda: None,
+                                 pair_left=lambda: 0, pair_show=lambda **k: None,
                                  sync_devices=lambda: [{"dev": "a", "name": None, "n": 1, "me": True, "os": "windows",
                                                         "ver": "0.9.7.60"}])
     b = types.SimpleNamespace(ctrl=ctrl, form=types.SimpleNamespace(refresh=lambda: None))
@@ -73,9 +73,9 @@ def press(p, label):
 
 
 def sign_out(b):
-    """U4 (lead 11.11.): this device's ✕ (tooltip „Sign out this device“) asks right under its row."""
-    btn = next(x for x in find(page(b), "button") if x[1][0] == "✕" and x[2].get("tip") == qsync.SIGN_OUT)
-    btn[1][1]()
+    """A-9 (Fassung A, Oliver 30.11.): „Sign out this device ›“ folded under its own row (no ✕) – asks right there."""
+    tag = next(x for x in find(page(b), "tag") if x[1][0] == qsync.SIGN_OUT + " ›")
+    tag[1][1]()
 
 
 class SignOutTest(unittest.TestCase):
@@ -187,53 +187,24 @@ class DeviceListTest(unittest.TestCase):
     def test_sign_out_only_in_own_row(self):
         b, _ = setup("leave")
         b.ctrl.sync_devices = lambda: [{"dev": "a", "n": 1, "me": True}, {"dev": "b", "n": 2, "me": False}]
-        self.assertEqual(len([x for x in find(page(b), "button") if x[2].get("tip") == qsync.SIGN_OUT]), 1)
+        p = page(b)
+        self.assertEqual(len([x for x in find(p, "tag") if x[1][0] == qsync.SIGN_OUT + " ›"]), 1)
+        self.assertEqual([x for x in find(p, "button") if x[2].get("tip") == qsync.SIGN_OUT], [])   # never a ✕
 
 
-class JoinNameTest(unittest.TestCase):
-    """Oliver 07.11.: the name is given on the new device when adding – prefilled „Device N“."""
+class NoNameFieldTest(unittest.TestCase):
+    """Fassung A (Oliver 30.11.): no name field after joining – the list names the device (its nickname / „PC N“)."""
 
-    def test_field_after_the_code_then_once(self):
-        b, _ = setup("leave")
-        named = []
-        b.ctrl.sync_join_name = named.append
-        self.assertEqual([x for x in find(page(b), "edit") if x[2].get("key") == "devname_join"], [])
-        b.ctrl.sync_my_nick = lambda: [34, 0, 0]   # Oliver/lead 12.11.: the proposal is this device's nickname
-        b.ctrl.sync_status.update(join="ok", join_n=3)
-        edit = [x for x in find(page(b), "edit") if x[2].get("key") == "devname_join"][0]
-        self.assertEqual(edit[1][0], "Tall Brave Fox")
-        edit[2]["live"]("Laptop")
-        press(page(b), qsync.SAVE)
-        self.assertEqual(named, ["Laptop"])
-        self.assertEqual([x for x in find(page(b), "edit") if x[2].get("key") == "devname_join"], [])
-
-    def test_number_comes_after_the_first_drawing(self):
-        # performance 07.11. guide run: join busy first (no join_n), then join_n – the field follows until typed
+    def test_no_field_while_or_after_joining(self):
         b, _ = setup("leave")
         b.ctrl.sync_join_name = lambda t: None
-        b.ctrl.sync_status.update(join="busy")
-        page(b)
-        b.ctrl.sync_my_nick = lambda: [15, 2, 1]
-        b.ctrl.sync_status.update(join="ok", join_n=2)
-        edit = [x for x in find(page(b), "edit") if x[2].get("key") == "devname_join"][0]
-        self.assertEqual(edit[1][0], "Little Clever Owl")
-        edit[2]["live"]("Laptop")
-        b.ctrl.sync_status.update(join_n=3)
-        edit = [x for x in find(page(b), "edit") if x[2].get("key") == "devname_join"][0]
-        self.assertEqual(edit[1][0], "Laptop")   # typed: it stays
-
-    def test_number_unknown_empty_with_placeholder(self):
-        b, _ = setup("leave")
-        b.ctrl.sync_join_name = lambda t: None
-        b.ctrl.sync_status.update(join="choice", join_n=0)
-        edit = [x for x in find(page(b), "edit") if x[2].get("key") == "devname_join"][0]
-        self.assertEqual(edit[1][0], "")
-        self.assertEqual(edit[2]["placeholder"], "Device")
+        for st in ("busy", "ok", "choice"):
+            b.ctrl.sync_status.update(join=st, join_n=2)
+            self.assertEqual([x for x in find(page(b), "edit") if x[2].get("key") == "devname_join"], [])
 
 
 class NoCodeLeftTest(unittest.TestCase):
-    """lead 08.11. (performance' step 8): after signing out or joining no code is left in any field; a second join of
-    the same PC asks for the name again."""
+    """lead 08.11. (performance' step 8): after signing out or joining no code is left in any field."""
 
     def setUp(self):
         from collection import syncrun
@@ -247,7 +218,6 @@ class NoCodeLeftTest(unittest.TestCase):
         b.ctrl.sync_orbit_ok = lambda: True
         b.ctrl.sync_join_code = lambda code: b.ctrl.sync_status.update(join="busy")
         b.form.forget = lambda k: None
-        press(page(b), qsync.ENTER_CODE)
 
     def codes(self, b):
         return [x[1][0] for x in find(page(b), "edit") if "XXXXX" in str(x[2].get("placeholder"))]
@@ -256,61 +226,110 @@ class NoCodeLeftTest(unittest.TestCase):
         b, _ = setup("leave")
         self._enter(b)
         edit = [x for x in find(page(b), "edit") if "XXXXX" in str(x[2].get("placeholder"))][0]
-        edit[2]["live"]("ABCDE-12345")
-        edit[1][1]("ABCDE-12345")                                     # Enter in the field
+        edit[2]["live"]("ABCDE-1234")
+        edit[1][1]("ABCDE-1234")                                       # Enter with 9: not sent, the field keeps it
+        self.assertEqual(self.codes(b), ["ABCDE-1234"])
+        edit[2]["live"]("ABCDE-12345")                                 # the 10th sign: off by itself
+        self.assertEqual(b.ctrl.sync_status.get("join"), "busy")
         self.assertEqual(self.codes(b), [""])                          # read once – empty at once
         b.ctrl.sync_status.update(join="ok")
-        self.assertEqual(self.codes(b), [])                            # joined: the box closed
+        self.assertFalse(any(self.codes(b)))                           # joined: no code left anywhere
 
     def test_after_signing_out(self):
         b, _ = setup("leave")
         self._enter(b)
-        [x for x in find(page(b), "edit") if "XXXXX" in str(x[2].get("placeholder"))][0][2]["live"]("ABCDE-12345")
+        [x for x in find(page(b), "edit") if "XXXXX" in str(x[2].get("placeholder"))][0][2]["live"]("ABCDE-123")
         sign_out(b)
         press(page(b), qsync.SIGN_OUT)
         b.ctrl.sync_status.update(left=True)
         page(b)
-        self.assertEqual(self.codes(b), [])
         from ui import joinui
         self.assertNotIn("code", joinui._ui_state(b))
 
-    def test_second_join_asks_the_name_again(self):
-        b, _ = setup("leave")
-        b.ctrl.sync_join_name = lambda t: None
-        b.ctrl.sync_status.update(join="ok", join_n=2)
-        press(page(b), qsync.SAVE)
-        b.ctrl.sync_status.update(join="")
-        page(b)
-        b.ctrl.sync_status.update(join="ok", join_n=2)
-        self.assertTrue([x for x in find(page(b), "edit") if x[2].get("key") == "devname_join"])
-
 
 class AddDeviceTest(unittest.TestCase):
-    def test_one_place_show_or_enter(self):
+    """Fassung A (Oliver 30.11.): one box „Add a device“ for both directions, always open."""
+
+    def setUp(self):
+        from collection import syncrun
+        self.p = mock.patch.object(syncrun, "available", return_value=True)
+        self.p.start()
+
+    def tearDown(self):
+        self.p.stop()
+
+    def test_one_box_both_halves(self):
         b, _ = setup("leave")
         b.ctrl.sync_orbit_ok = lambda: True
+        b.ctrl.sync_join_code = lambda code: None
+        shown = []
+        b.ctrl.pair_show = lambda **k: shown.append(k)
         p = page(b)
         groups = [g[1] for g in find(p, "group")]
         self.assertIn(qsync.ADD_TITLE, groups)
-        for old in ("Couple a device", "Couple with your phone"):
-            self.assertNotIn(old, groups)
-        press(p, qsync.SHOW_CODE)
-        self.assertIn("Show a code for a new device", [x[1][0] for x in find(page(b), "button")])
+        labels = [x[1][0] for x in find(p, "label")]
+        self.assertIn(qsync.SHOW_HEAD, labels)
+        self.assertIn(qsync.ENTER_HEAD, labels)
+        for old in (qsync.SHOW_CODE, qsync.ENTER_CODE, "Next"):
+            self.assertNotIn(old, [x[1][0] for x in find(p, "button")])
+        press(p, "●●●●● ●●●●●   " + qsync.TAP_SHOW)
+        self.assertEqual(shown, [{"reveal": True}])                    # made only now, shown at once
 
     def test_without_the_backup_only_show_waits(self):
-        # ports/lead 07.11.: a fresh device joins without setting up its own backup – only „Show a code“ needs it
+        # ports/lead 07.11.: a fresh device joins without setting up its own backup – only showing needs it
         b, _ = setup("leave")
         b.ctrl.sync_engine.on = lambda: False
         b.ctrl.settings["sync_backup"] = False
+        b.ctrl.sync_orbit_ok = lambda: True
         b.ctrl.sync_join_code = lambda code: None
         opened = []
         b.ctrl.show_settings = opened.append
         p = page(b)
-        keys = {x[1][0]: x for x in find(p, "button") if x[1][0] in (qsync.SHOW_CODE, qsync.ENTER_CODE)}
-        self.assertIs(keys[qsync.SHOW_CODE][2].get("enabled"), False)
-        self.assertIsNot(keys[qsync.ENTER_CODE][2].get("enabled"), False)
+        self.assertIn(qsync.NEED_BACKUP, [x[1][0] for x in find(p, "note")])
+        code = [x for x in find(p, "edit") if x[2].get("key") == "join_code"][0]
+        self.assertIsNot(code[2].get("enabled"), False)
         press(p, qsync.TO_BACKUP)
         self.assertEqual(opened, ["backup"])
+
+    def test_outside_full_orbit_the_line_first_nothing_sent(self):
+        # legal 29.11.: not ticked beforehand; without it the field is dimmed and nothing reaches the server
+        from system import orbit
+        b, _ = setup("leave")
+        level = {"v": "near"}
+        b.ctrl.sync_orbit_ok = lambda: level["v"] == "full"
+        sent = []
+        b.ctrl.sync_join_code = sent.append
+        b.ctrl.pair_show = lambda **k: sent.append(("show", k))
+        b.form.forget = lambda k: None
+        p = page(b)
+        consent = find(p, "consent")
+        self.assertEqual(len(consent), 2)                               # 13+ and „Understood“ (lead/legal 04.12.)
+        self.assertEqual([c[1][1] for c in consent], [False, False])    # never ticked beforehand
+        code = [x for x in find(p, "edit") if x[2].get("key") == "join_code"][0]
+        self.assertIs(code[2].get("enabled"), False)
+        code[2]["live"]("ABCDE-12345")
+        tap = [x for x in find(p, "button") if qsync.TAP_SHOW in x[1][0]][0]
+        self.assertIs(tap[2].get("enabled"), False)
+        self.assertEqual(sent, [])
+        with mock.patch.object(orbit, "confirm_age", side_effect=orbit.confirm_age) as age,                 mock.patch.object(orbit, "set_level", side_effect=lambda c, lv: level.update(v=lv)) as setl,                 mock.patch.object(orbit, "level", side_effect=lambda s: level["v"]):
+            consent[0][1][2](True)                                      # 13+ alone: age stored, not yet Full Orbit
+            age.assert_called_once()
+            setl.assert_not_called()
+            code = [x for x in find(page(b), "edit") if x[2].get("key") == "join_code"][0]
+            self.assertIs(code[2].get("enabled"), False)
+            code[2]["live"]("ABCDE-12345")
+            self.assertEqual(sent, [])                                  # still nothing reaches the server
+            consent = find(page(b), "consent")
+            consent[1][1][2](True)                                      # „Understood“ too: Full Orbit
+            setl.assert_called_with(b.ctrl, "full")
+            code = [x for x in find(page(b), "edit") if x[2].get("key") == "join_code"][0]
+            self.assertIsNot(code[2].get("enabled"), False)
+            code[2]["live"]("ABCDE-12345")
+            self.assertEqual(sent, ["ABCDE12345"])
+            consent = find(page(b), "consent")
+            self.assertEqual([c[1][1] for c in consent], [True, True])  # both stay visible and on during this visit
+            consent[1][1][2](False)                                     # „Understood“ off again: the level of before
+            self.assertEqual(level["v"], "near")
 
 
 if __name__ == "__main__":

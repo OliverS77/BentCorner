@@ -193,11 +193,15 @@ class FullOnlyWithConsent(unittest.TestCase):
                 page = ob._join(Ui())
                 self.assertIn(onboarding.LINK_LINE, texts(page))
                 self.assertNotIn("CODE FIELD", texts(page))            # no code before the consent
-                consent = [n for n in walk(page) if n["t"] == "consent"][0]
-                self.assertFalse(consent["checked"])
+                consent = [n for n in walk(page) if n["t"] == "consent"]
+                self.assertEqual([c["texts"][0] for c in consent], [orbit.AGE, orbit.OK_KEY])   # lead/legal 04.12.
+                self.assertEqual([c["checked"] for c in consent], [False, False])
                 self.assertEqual(ob.ctrl.levels, [])
-                consent["fn"](True)                                   # the user switches the line on
+                consent[0]["fn"](True)                                # 13+ alone: stored, no Full Orbit, no code
                 self.assertTrue(orbit.age_ok(ob.s))
+                self.assertEqual(ob.ctrl.levels, [])
+                self.assertNotIn("CODE FIELD", texts(ob._join(Ui())))
+                consent[1]["fn"](True)                                # „Understood“ too
                 self.assertEqual(ob.ctrl.levels, ["full"])
                 self.assertIn("CODE FIELD", texts(ob._join(Ui())))
                 ob.back()                                             # cancel: the old level stays
@@ -205,13 +209,19 @@ class FullOnlyWithConsent(unittest.TestCase):
                 self.assertEqual(ob.s["onboarding"], "have")
                 ob._enter("join")
                 self.assertFalse(ob.st["full_ok"])                    # never on beforehand – also the 2nd time
+                consent = [n for n in walk(ob._join(Ui())) if n["t"] == "consent"]
+                self.assertEqual([c["texts"][0] for c in consent], [orbit.OK_KEY])   # age answered now: „Understood“ alone
+                self.assertFalse(consent[0]["checked"])
 
     def test_no_set_level_full_without_confirmation_in_code(self):
         # every place that switches to Full Orbit: the setup step (Next locked), the link/restore consent
         # (_full_on after confirm_age), the settings (only in confirm), the old users' window (apply blocked)
         ob = _src("ui/onboarding.py")
-        self.assertIn('orbit.confirm_age(self.s)\n            self.st.setdefault("full_prev", orbit.level(self.s))\n'
-                      '            orbit.set_level(self.ctrl, "full")', ob)
+        # link/restore (lead/legal 04.12.): Full Orbit only from join_switches' on_ready – both switches on, the age
+        # stored by its own switch
+        self.assertIn('return bool(st.get("understood")) and (bool(st.get("age_tick")) if with_age else '
+                      'orbit.age_ok(settings))', ob)
+        self.assertIn('self.st.setdefault("full_prev", orbit.level(self.s))\n            orbit.set_level(self.ctrl, "full")', ob)
         self.assertNotIn('want = "near"', ob)
         app = _src("app.py")
         self.assertNotIn('want = "near"', app)
@@ -225,6 +235,42 @@ class FullOnlyWithConsent(unittest.TestCase):
     def test_legal_line(self):
         self.assertEqual(de.TEXTS[onboarding.LINK_LINE], "Verknüpfen schaltet dieses Gerät in den Ganzen Orbit – dazu "
                          "gehören der Abgleich deiner Geräte und die Online-Sicherung.")
+
+
+class HaveOnePage(unittest.TestCase):
+    """Fassung A (Oliver 30.11.2026 via Gordon/lead): „I already have Bent°Corner“ is ONE page – the code field
+    (dimmed until the Full Orbit line is ticked), below it folded „No other device to hand?“ (protection code / file)."""
+
+    def test_code_field_dimmed_until_ticked_rest_folded(self):
+        ob = _ob({"orbit": "near"}, "have")
+        a, b = _levels(ob)
+        seen = []
+
+        def join(ui, bb, r, ready=True, box=False):
+            seen.append(ready)
+            return [ui.label("CODE FIELD")]
+        with a, b, mock.patch("ui.backupui.built", lambda: True), mock.patch("ui.joinui.join_items", join),                 mock.patch.object(ob, "_arrived", lambda: False),                 mock.patch("ui.backupui.restore_items", lambda *x: {"t": "label", "texts": ["ONLINE"], "items": []}):
+            page = ob._have(Ui())
+            t = texts(page)
+            self.assertIn(onboarding.LINK_LINE, t)
+            self.assertIn("CODE FIELD", t)
+            self.assertEqual(seen, [False])                             # no server before the line (legal 29.11.)
+            self.assertNotIn(onboarding.RESTORE_LINE, t)                # folded
+            self.assertFalse([n for n in walk(page) if n["t"] == "consent"][0]["checked"])
+            ob.st["other"] = True
+            t = texts(ob._have(Ui()))
+            self.assertIn(onboarding.RESTORE_LINE, t)                   # legal's sentence at the code field too
+            self.assertIn(onboarding.TICK_FIRST, t)
+            self.assertNotIn("ONLINE", t)
+            ob.st["full_ok"] = True
+            t = texts(ob._have(Ui()))
+            self.assertIn("ONLINE", t)
+            self.assertEqual(seen[-1], True)
+
+    def test_no_protection_code_page_in_the_setup(self):
+        self.assertNotIn("rescue", onboarding.STEPS)
+        src = _src("ui/onboarding.py")
+        self.assertIn('self.ctrl.sync_backup_set(True)\n            self.go("finish")', src)
 
 
 class OnlineRestoreLine(unittest.TestCase):
@@ -306,7 +352,7 @@ class ShortTexts(unittest.TestCase):
         with mock.patch.object(backupui, "built", lambda: True):
             sync = backupui.setup_sync({}, "full", lambda: None)
         self.assertEqual(sync["notes"], ["Backs up your collection, lists and friends encrypted on our server and "
-                                         "syncs them between your devices."])
+                                         "syncs them between your devices.", backupui.SETUP_NOCODE])   # + legal 29.11.
         self.assertEqual(sync["more"], [backupui.SETUP_LINE, backupui.BACKUP_HINT])
         self.assertEqual(de.TEXTS[sync["notes"][0]], "Sichert Sammlung, Listen und Freunde verschlüsselt auf unserem "
                          "Server und gleicht sie zwischen deinen Geräten ab.")

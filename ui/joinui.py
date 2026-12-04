@@ -70,26 +70,6 @@ def line(ui, mem, key, short_text, full, refresh):
     return moretext.more(ui, mem, key, short_text, full, refresh)
 
 
-def _texts(other):
-    if other == "phone":
-        return (tr("Keep the phone's state"),
-                tr("This device takes over the state of the phone. What is here now is set aside on this device – "
-                   "you can restore or delete it."),
-                tr("The phone takes over the state of this device. What is there now is set aside there – you can "
-                   "restore or delete it there."))
-    if other == "pc":
-        return (tr("Keep the PC's state"),
-                tr("This device takes over the state of the PC. What is here now is set aside on this device – "
-                   "you can restore or delete it."),
-                tr("The PC takes over the state of this device. What is there now is set aside there – you can "
-                   "restore or delete it there."))
-    return (tr("Keep the other device's state"),
-            tr("This device takes over the state of the other device. What is here now is set aside on this device – "
-               "you can restore or delete it."),
-            tr("The other device takes over the state of this device. What is there now is set aside there – you "
-               "can restore or delete it there."))
-
-
 def _took_over(other):
     if other == "phone":
         return tr("The phone took over with its state. What was here is set aside on this device only – you can "
@@ -109,10 +89,21 @@ WHERE = ("States set aside stay only on this PC and don't go to our server. You 
          "or everything with “Delete Bent°Corner”.")   # legal 07.11.: no key names but the real one for everything
 
 
-# ---------- the choice ----------
-CONFIRM = "Do it this way?"   # PLAN-EINFACH B: the second step as a line, no pop-up (legal 07.11.)
-THIS_ONE = "{name} (this one)"   # the table's column head for this device
-KEEP_NAMED = "Keep the state of {name}"   # „Stand von Gerät 1 behalten“
+# ---------- both devices have data (Oliver 30.11.2026 via Gordon, Fassung A): one sentence, one key ----------
+# No table, no four keys: [Merge] – merging takes everything of both devices (nothing disappears) and this device's
+# state is set aside first (collection/syncrun.py _merge_aside), so the line afterwards can offer [Undo]. „Keep only
+# one state“ is gone (lead 30.11.); only [Cancel] stays, folded away under „Don't merge ›“.
+# legal 30.11. word for word (no absolute promise – profile and settings keep only one version)
+MERGE_HEAD = "Both devices have data – they are merged. Bent°Corner sets this device's state aside first."
+MERGE_HEAD_NAMED = ("This device and “{name}” both have data – they are merged. Bent°Corner sets this device's state "
+                    "aside first.")   # lead 30.11.: say WHICH
+NO_MERGE = "Don't merge"
+PROFILE_HERE = "Name and card back come from this device."   # lead/legal 30.11.: only when they differ
+COUNTS = "This device: {here} · {name}: {there}"   # Gordon/lead 30.11.: the numbers in one line, no table
+NO_MERGE_LINE = "Then nothing is merged, and this device doesn't sync."
+MERGED = "Merged."
+MERGED_UNDO = ("brings back this device's earlier state – sync then stays off here, and your other devices keep what was "
+               "merged.")   # legal 30.11. word for word
 
 
 def other_name(c):
@@ -129,110 +120,52 @@ def other_name(c):
         from ui import qsync
         return qsync.default_name(c.get("other"), c["other_n"])
     return None
-ROWS = (("cards", "Cards"), ("decks", "Decks"), ("lists", "Lists"), ("binders", "Binders"), ("friends", "Friends"))
-
-
-def _my_name(ctrl):
-    """This device's name as in the list (performance: name None = „Device N“). Joining, it isn't in the list yet:
-    its own name, else „Device {join_n}“; None when not even the number is known (performance 07.11. guide run)."""
-    from ui import qsync
-    try:
-        me = next((d for d in (ctrl.sync_devices() if hasattr(ctrl, "sync_devices") else []) if d.get("me")), None)
-    except Exception:  # noqa: BLE001
-        me = None
-    if me is None:
-        n = int(((getattr(ctrl, "sync_status", None) or {}).get("join_n")) or 0)
-        name = (getattr(ctrl, "settings", None) or {}).get("device_name")
-        nick = ctrl.sync_my_nick() if hasattr(ctrl, "sync_my_nick") else None   # Oliver/lead 12.11.
-        if not name and not n and not nick:
-            return None
-        me = {"name": name, "n": n, "kind": "pc", "nick": nick}
-    return qsync.device_name(me)
-
-
-def compare_table(ui, ctrl, c):
-    """Both devices next to each other (lead 07.11., Oliver: „Inhalt beider Geräte nebeneinander“): one row per kind,
-    the device names as column heads; „–“ for none."""
-    here, there = c.get("here") or {}, c.get("there") or {}
-    other = other_name(c) or tr("Other device")
-    mine = _my_name(ctrl)
-    head = tr(THIS_ONE).format(name=mine) if mine else tr("This device")
-    cells = [ui.label(""), ui.label(f"<b>{head}</b>", rich=True),
-             ui.label(f"<b>{other}</b>", rich=True)]
-    shown = [(k, t) for k, t in ROWS if int(here.get(k) or 0) or int(there.get(k) or 0)] or list(ROWS[:1])
-
-    def n(d, k):
-        v = int(d.get(k) or 0)
-        return str(v) if v else "–"
-    for k, t in shown:
-        cells += [ui.label(tr(t)), ui.label(n(here, k)), ui.label(n(there, k))]
-    return ui.row([ui.col([ui.grid(cells, 3)], w=2), ui.stretch()])
 
 
 def choice_items(ui, ctrl, refresh, mem=None):
-    """The group's rows while ctrl.sync_join_choice is set; [] otherwise. Both sides next to each other, then four equal
-    keys [Merge] [Keep <other>] [Keep this device's] [Cancel]; with mem (the page's memory, PLAN-EINFACH B) a choice
-    first asks once more as a line – what it does + [Yes] [Back] – before anything happens."""
+    """The rows while ctrl.sync_join_choice is set; [] otherwise: the sentence, [Merge] (the one key – nothing else to
+    pick), folded „Don't merge ›“ with [Cancel]. mem: the page's memory (the fold)."""
     if not built():
         return []
     c = getattr(ctrl, "sync_join_choice", None)
     if not c or not hasattr(ctrl, "sync_join_answer"):
         return []
+    mem = mem if mem is not None else ctrl.__dict__.setdefault("join_more", {})
     st = getattr(ctrl, "sync_status", {}) or {}
     state = st.get("join")
-    name = other_name(c)
-    keep_there, line_there, line_mine = _texts(c.get("other") if name else "")   # no name yet: „the other device“
-    if name:
-        keep_there = tr(KEEP_NAMED).format(name=name)
-    out = [compare_table(ui, ctrl, c)]   # lead 07.11.: the table and the keys first – no detour tip
-    if state == "again":
-        out.append(ui.label(tr("Another device chose first – please choose again.")))
-        if mem is not None:
-            mem.pop("pick", None)
     busy = state == "busy"
-    other = c.get("other") if name else ""
-    merge = tr("Logs, decks, lists, binders, alerts, trade offers and friends from both devices are merged. Afterwards "
-               "both have the same state.")
-    kinds = (("merge", tr("Merge"), merge, merge),
-             ("theirs", keep_there, short("here", other), line_there),
-             ("mine", tr(KEEP_NAMED).format(name=_my_name(ctrl)) if _my_name(ctrl) else tr("Keep this device's state"),
-              short("there", other), line_mine))
-    folds = mem if mem is not None else ctrl.__dict__.setdefault("join_more", {})
-
-    def said(kind, s, full):
-        return line(ui, folds, "join:" + kind, s, full, refresh) if s != full else ui.note(s)
 
     def answer(kind):
-        if mem is not None:
-            mem.pop("pick", None)
+        mem.pop("no", None)
         ctrl.sync_join_answer(kind)
         refresh()
 
-    def pick(kind):
-        def f():
-            if mem is None or not kind:   # Cancel never asks
-                answer(kind)
-            else:
-                mem["pick"] = kind
-                refresh()
-        return f
-    chosen = (mem or {}).get("pick")
-    if chosen and not busy:
-        text, s, full = next((t, s, f) for k, t, s, f in kinds if k == chosen)
-        out += [ui.label(f"<b>{text}</b>", rich=True), said(chosen, s, full),
-                ui.note(tr("Anything set aside stays on that device only and doesn't go to our server.")),
-                ui.row([ui.label(tr(CONFIRM), fixed=True), ui.button(tr("Yes"), lambda: answer(chosen)),
-                        ui.button(tr("Back"), lambda: (mem.pop("pick", None), refresh())), ui.stretch()])]
-        return out
-    out.append(ui.row([ui.button(text, pick(kind), enabled=not busy) for kind, text, _s, _f in kinds]
-                      + [ui.button(tr("Cancel"), pick(""), enabled=not busy), ui.stretch()]))
-    if mem is None:   # without the second step: what each key does right below (as before)
-        out += [said(k, s, full) for k, _t, s, full in kinds]
-        out.append(ui.note(tr("Anything set aside stays on that device only and doesn't go to our server.")))
+    def fold():
+        mem["no"] = not mem.get("no")
+        refresh()
+    from ui import textsafe
+    name = other_name(c)
+    head = tr(MERGE_HEAD_NAMED).replace("{name}", textsafe.name(name)) if name else tr(MERGE_HEAD)
+    # „deutlich“ (Oliver 30.11.): bigger than the page's text; the key is the only one – no primary mark needed
+    out = [ui.label(head, bold=True, px=17)]
+    if c.get("here") or c.get("there"):   # the counts of both are known since the fetch (_join_question)
+        out.append(ui.note(tr(COUNTS).replace("{here}", what(c.get("here"))).replace(
+            "{name}", textsafe.name(name) if name else tr("Other device")).replace("{there}", what(c.get("there")))))
+    if c.get("profile_differs"):   # the one part of the other device that isn't set aside anywhere
+        out.append(ui.note(tr(PROFILE_HERE)))
+    out.append(ui.row([ui.button(tr("Merge"), lambda: answer("merge"), enabled=not busy), ui.stretch()]))
     if busy:
         out.append(ui.label(tr("Coupling … (a few seconds)")))
+        return out
+    if state == "again":   # another device answered first: its answer counts, this one asks again
+        out.append(ui.label(tr("Another device chose first – please choose again.")))
     elif state == "error":
         out.append(ui.label(st.get("join_text") or tr("Coupling didn't work – try again.")))
+    # folded away quietly: text with › like the other folds, not a second key (lead 30.11.)
+    out.append(ui.row([ui.tag(tr(NO_MERGE) + (" ‹" if mem.get("no") else " ›"), fold, plain=True), ui.stretch()]))
+    if mem.get("no"):
+        out += [ui.note(tr(NO_MERGE_LINE)),
+                ui.row([ui.button(tr("Cancel"), lambda: answer("")), ui.stretch()])]
     return out
 
 
@@ -324,6 +257,17 @@ def notice_items(ui, b, refresh):
     e = next((e for e in _entries(ctrl) if e.get("id") == aid), None) if aid else None
     if not e:
         return []
+    if e.get("why") == "merge":   # Oliver 30.11.: after merging, one line with [Undo] – no question before
+        def undo():
+            ctrl.aside_restore(e["id"])   # sync off here, this device's earlier state back (the current one aside)
+            refresh()
+
+        def done():
+            if hasattr(ctrl, "aside_seen"):
+                ctrl.aside_seen(e["id"])
+            refresh()
+        return [ui.row([ui.label(tr(MERGED), bold=True, fixed=True), ui.button(tr("Undo"), undo),
+                        ui.label(tr(MERGED_UNDO)), ui.button(tr("Close"), done)])]
     offline = e.get("why") == "offline"
 
     def view():
@@ -543,8 +487,11 @@ def _join_guard_items(ui, b, refresh):
     return out
 
 
-def join_items(ui, b, refresh):
-    """„Couple with your phone“: read the phone's sphere with the webcam or type its code. [] without the sync."""
+def join_items(ui, b, refresh, ready=True, box=False):
+    """„Couple with your phone“: read the phone's sphere with the webcam or type its code. [] without the sync.
+    ready (Fassung A, Oliver 30.11.): False while the Full Orbit line above isn't ticked – the field stays dimmed and
+    nothing starts (legal 29.11.). With ready the code goes off by itself at 10 letters and digits – no [Next].
+    box: inside „Add a device“ (its own heading says what to type) – without the how-to line."""
     ctrl = b.ctrl
     if not built() or not hasattr(ctrl, "sync_join_code"):
         return []
@@ -557,7 +504,7 @@ def join_items(ui, b, refresh):
         return _join_guard_items(ui, b, refresh)
     from net import sync_ctl
     sphere = sync_ctl.sphere_on(getattr(ctrl, "settings", None))   # lead/ports 11.11.: behind its switch, off by default
-    out = [ui.note(tr(JOIN_HOW if sphere else JOIN_HOW_CODE))]
+    out = [] if box and not sphere else [ui.note(tr(JOIN_HOW if sphere else JOIN_HOW_CODE))]
     if state == "ok" and really_coupled(ctrl):
         return out[:0] + [ui.label(f"<b>{tr('Coupled ✓')}</b>", rich=True)]
 
@@ -613,9 +560,13 @@ def join_items(ui, b, refresh):
             form.forget("join_code")
         ctrl.sync_join_code(code)
         refresh()
-    out.append(ui.form([(tr("Code"), ui.edit(st.get("code", ""), go, live=lambda t: st.update(code=t), key="join_code",
-                                                placeholder="XXXXX XXXXX", enabled=not busy, focus=True))]))
-    out.append(ui.row([ui.button(tr("Next"), lambda: go(None), enabled=not busy), ui.stretch()]))
+    def typed(t):
+        st["code"] = t
+        if ready and not busy and sum(ch.isalnum() for ch in str(t)) == 10:   # complete: off it goes (no [Next])
+            go(t)
+    out.append(ui.form([(tr("Code"), ui.edit(st.get("code", ""), go if ready else (lambda _t: None), live=typed,
+                                                key="join_code", placeholder="XXXXX XXXXX", enabled=ready and not busy,
+                                                focus=ready))]))
     if busy:
         out.append(ui.label(tr("Coupling … (a few seconds)")))
     elif st.get("err"):

@@ -29,10 +29,17 @@ Item {
                onActivated: page.dk.view === "editor" ? page.dk.editor.escape() : page.dk.escape() }
 
     // ---------- Overview ----------
+    SessionsHead {   // the Decks tab: Decks | Playtest (Oliver 04.12.2026 – Play left the bar, like Logs | Stats)
+        id: deckHead
+        x: 22; y: 12; width: page.width - 42
+        views: [{ key: "decks", text: shell.text("Decks") }, { key: "testing", text: shell.text("Playtest") }]
+        view: "decks"
+        opacity: over.opacity; visible: over.visible   // only above the overview (fades with it)
+    }
     ViewPane {
         id: over
         anchors.fill: parent
-        anchors.leftMargin: 20; anchors.rightMargin: 20; anchors.topMargin: 14; anchors.bottomMargin: 10
+        anchors.leftMargin: 20; anchors.rightMargin: 20; anchors.topMargin: deckHead.y + deckHead.height + 12; anchors.bottomMargin: 10
         shown: page.dk.view === "overview"
         depth: 0
 

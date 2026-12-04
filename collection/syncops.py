@@ -306,7 +306,7 @@ SCHEMA = {
 }
 # settings that always stay on the device (desktop and web): view state, this device's sync bookkeeping, backups
 LOCAL_SETTINGS = ["friend_folders_closed", "friend_sort", "friend_sort_rev", "setup", "backup_last", "backup_risk_ok",
-                  "sync_dev", "sync_clock", "sync_ops", "pending_trades", "orbit_age"]
+                  "sync_dev", "sync_clock", "sync_ops", "pending_trades", "orbit_age", "orbit_age_asked"]
 SNAP_OPS = 500   # one save producing more ops than this for a kind (a big import): a snap of that kind instead
 GROUPS = {k: tuple((n, tuple(m)) for n, m in v["groups"]) for k, v in SCHEMA.items() if v.get("groups")}
 COUNTED = {k: v["counted"] for k, v in SCHEMA.items() if v.get("counted")}
@@ -617,6 +617,8 @@ def implode(kind, doc, view):
             doc = doc if doc is not None else {}
             for f in changed("me", ("name", "back", "id")):
                 _put(doc, f, want["me"].get(f))
+                if f == "back":   # the account's back arrived: no longer the unpicked one of this device
+                    doc.pop("new_back", None)
     elif kind == "offers":
         doc = doc if doc is not None else {}
         listed = doc.get("offers") or []
@@ -746,6 +748,23 @@ def checksum(view):
     return hashlib.sha256(canonical(view).encode("utf-8")).hexdigest()
 
 
+def _joined_profile(doc, mine, there):
+    """The first sync against an account that has a profile (lead/ports 04.12.2026): a back nobody picked here
+    (userprofile.unchosen_back: Sternennacht of a first install, the Magic placeholder) gives way to the account's, an
+    empty name to the account's name – else seeding them as the newest change would switch every device. What the
+    user picked here still wins, as before. write_back then puts the account's values into this device's profile."""
+    from system import userprofile
+    mine = dict(mine)
+    if userprofile.unchosen_back(doc):   # the account's back – or none, if it has none (web: null = never chosen)
+        if there.get("back"):
+            mine["back"] = there["back"]
+        else:
+            mine.pop("back", None)
+    if there.get("name") and not mine.get("name"):
+        mine["name"] = there["name"]
+    return mine
+
+
 def seed_ops(clock, game, kind, doc, state=None):
     """Switching the sync on: what already stands in a document has no ops – without them the first foreign package
     would implode it away (not in the state = deleted). So once, at switching on, this device's documents are
@@ -764,6 +783,8 @@ def seed_ops(clock, game, kind, doc, state=None):
     sync = set(spec.get("fields", [])) | {m for _n, ms in spec.get("groups", []) for m in ms} | set(spec.get("max", []))
     c = f"{'*' if spec.get('global') else game}/{kind}"
     local = explode(kind, doc)
+    if kind == "profile" and state is not None and "me" in local and state.present(c, "me"):
+        local["me"] = _joined_profile(doc, local["me"], state.value(c, "me") or {})
     vault = {k: state.value(c, k) for k in local if state.present(c, k)} if state is not None else {}
     vault = {k: {f: v for f, v in e.items() if v is not None} for k, e in vault.items()}
     old = {k: vault[k] for k in local if k in vault}

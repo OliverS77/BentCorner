@@ -149,7 +149,8 @@ def _signed(settings, msg):
 def _dev(settings, payload, msg):
     """Once this device is in the identity's device registry: dev_id + sig_dev over the same line (box 01e8440: with a
     registry, board/*, block, pair/put, vault/put and rescue/put need it – a seed alone, e.g. from a backup ZIP, isn't
-    enough; review 08.11.). Before that: the payload as it is."""
+    enough; review 08.11.). Since Weg A (Oliver 04.12.) also send/fetch/ack – the box first only counts a missing
+    sig_dev there, a strict box refuses it (403 dev_required). Before that: the payload as it is."""
     from net import devkeys
     return devkeys.attach(settings, payload, msg)
 
@@ -327,10 +328,11 @@ def send(settings, to, kind, body, game=None, sign_pk=None, slot=""):
     data = pack(settings, to, pk, kind, body, game or games.current().key)
     frm, t = my_code(settings), int(time.time())
     digest = hashlib.sha256(data.encode("ascii")).hexdigest()
-    msg = {"from": frm, "to": to, "t": t, "data": data,
-           "sig": _signed(settings, f"send|{frm}|{to}|{digest}|{t}" + (f"|{slot}" if slot else ""))}
+    line = f"send|{frm}|{to}|{digest}|{t}" + (f"|{slot}" if slot else "")
+    msg = {"from": frm, "to": to, "t": t, "data": data, "sig": _signed(settings, line)}
     if slot:
         msg["slot"] = slot
+    _dev(settings, msg, line)   # Weg A (Oliver 04.12.): a registered device signs the mailbox too
     try:
         return _post(settings, "/v1/send", msg)
     except RelayError as e:
@@ -386,7 +388,8 @@ def fetch(settings):
     from nacl.signing import VerifyKey
     register(settings)
     code, t = my_code(settings), int(time.time())
-    d = _post(settings, "/v1/fetch", {"code": code, "t": t, "sig": _signed(settings, f"fetch|{code}|{t}")})
+    line = f"fetch|{code}|{t}"
+    d = _post(settings, "/v1/fetch", _dev(settings, {"code": code, "t": t, "sig": _signed(settings, line)}, line))
     box = SealedBox(_signing(settings).to_curve25519_private_key())
     out, ids = [], []
     known = state(settings).setdefault("friends", {})
@@ -415,8 +418,8 @@ def ack(settings, ids):
     if not ids:
         return
     code, t = my_code(settings), int(time.time())
-    _post(settings, "/v1/ack", {"code": code, "ids": ids, "t": t,
-                                "sig": _signed(settings, f"ack|{code}|{','.join(ids)}|{t}")})
+    line = f"ack|{code}|{','.join(ids)}|{t}"
+    _post(settings, "/v1/ack", _dev(settings, {"code": code, "ids": ids, "t": t, "sig": _signed(settings, line)}, line))
 
 
 # ---------- Friends ----------
@@ -494,6 +497,8 @@ def answer_friend(settings, code, accept):
 def remove_friend(settings, code):
     friends(settings).pop(norm(code), None)
     _leave_audience(settings, code)
+    from collection import frienddecks
+    frienddecks.drop(norm(code))   # Deck teilen: their decks go with them
 
 
 # ---------- Protection: hide card back, block, report ----------
@@ -561,6 +566,8 @@ def block(settings, code):
     _leave_audience(settings, code)
     f.pop("boards", None)
     _drop_friend_files(f.get("pid"))
+    from collection import frienddecks
+    frienddecks.drop(code)   # Deck teilen: their decks go too
     return f
 
 
@@ -653,8 +660,11 @@ def report_content(settings, code):
     """What is currently visible of a friend – for the report: name, card back (text + image), titles of
     what they posted."""
     f = friends(settings).get(norm(code)) or {}
-    out = {"name": f.get("name") or "", "back": f.get("back") or "",
-           "shared": sorted({str(b.get("title") or k) for k, b in (f.get("boards") or {}).items()})[:40]}
+    from collection import frienddecks
+    titles = {str(b.get("title") or k) for k, b in (f.get("boards") or {}).items()
+              if k.partition("/")[2] != frienddecks.SLOT}   # the deck post has no title: its decks' names instead
+    titles |= set(frienddecks.names(norm(code)))   # Deck teilen (legal 30.11., c): titles of shared decks go along
+    out = {"name": f.get("name") or "", "back": f.get("back") or "", "shared": sorted(titles)[:40]}
     if f.get("back"):
         try:
             from system import userprofile
@@ -802,7 +812,7 @@ def board_put(settings, game, slot, payload, audience=None, title=""):
     import nacl.utils
     from nacl.secret import SecretBox
     if f"{game}/{slot}" not in (state(settings).get("posted") or {}) and slots_used(settings) >= MAX_SLOTS:
-        raise RelayError(tr(f"The mailbox holds at most {MAX_SLOTS} shared things (lists per game and binders) – "
+        raise RelayError(tr(f"The mailbox holds at most {MAX_SLOTS} shared things (lists and decks per game, binders) – "
                             "take something back first."))
     register(settings)
     key = nacl.utils.random(SecretBox.KEY_SIZE)
@@ -1225,6 +1235,11 @@ def apply(settings, env):
         if slot == BOARD_LISTS and f.get("pid") and re.fullmatch(r"[A-Za-z0-9_-]{1,40}", f["pid"]):
             # if they share again later, they land in the same folder (folders exist per game)
             f.setdefault("folders", {})[game], had = _drop_list(game, f["pid"])
+            return {"kind": "board_gone", "code": code, "name": f.get("name"), "game": game, "slot": slot, "had": had}
+        if slot == "decks" and game in {k for k, *_ in __import__("games").GAMES}:   # Deck teilen: the copy goes
+            from collection import frienddecks
+            had = bool(frienddecks.load(code, game))
+            frienddecks.drop(code, game)
             return {"kind": "board_gone", "code": code, "name": f.get("name"), "game": game, "slot": slot, "had": had}
         return {"kind": "board_gone", "code": code, "name": f.get("name"), "game": game, "slot": slot}
     if kind == "list_delta" and f.get("status") == "ok":

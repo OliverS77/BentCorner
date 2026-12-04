@@ -82,54 +82,71 @@ class SwitchOnTest(unittest.TestCase):
     def test_no_choice_no_rows(self):
         self.assertEqual(joinui.choice_items(UI(), ctrl(sync_join_choice=None), lambda: None), [])
 
-    def test_three_equal_keys_and_cancel(self):
-        c = ctrl()
-        items = joinui.choice_items(UI(), c, lambda: None)
-        keys = buttons(items)
-        self.assertEqual([k[1][0] for k in keys],
-                         ["Merge", "Keep the other device's state", "Keep this device's state", "Cancel"])
-        self.assertFalse(any(k[2].get("primary") or k[2].get("active") for k in keys))   # none chosen, none on Enter
-        for text in ("Merge", "Keep the other device's state", "Keep this device's state", "Cancel"):
-            press(items, text)
-        self.assertEqual(c.answers, ["merge", "theirs", "mine", ""])
-        t = " ".join(texts(items))
-        self.assertIn("<b>This device</b>", texts(items))              # the table: names as heads, one row per kind
-        for cell in ("<b>Other device</b>", "Cards", "120", "Decks", "2", "Lists", "1", "–"):
-            self.assertIn(cell, texts(items))
-        self.assertIn("Anything set aside stays on that device only", t)
-
-    def test_second_step_as_a_line(self):
-        # PLAN-EINFACH B: side by side, four keys in one row, then „Do it this way? [Yes] [Back]“ – nothing before Yes
+    def test_one_sentence_one_key(self):
+        # Oliver 30.11. (Fassung A): no table, no four keys – the sentence, [Merge], „Don't merge ›“ folded with [Cancel]
         c, mem = ctrl(), {}
         items = joinui.choice_items(UI(), c, lambda: None, mem)
-        self.assertEqual([k[1][0] for k in buttons(items)],
-                         ["Merge", "Keep the other device's state", "Keep this device's state", "Cancel"])
-        press(items, "Keep the other device's state")
-        self.assertEqual(c.answers, [])
-        items = joinui.choice_items(UI(), c, lambda: None, mem)
-        self.assertIn(joinui.CONFIRM, texts(items))
-        press(items, "Back")
-        self.assertEqual(c.answers, [])
-        press(joinui.choice_items(UI(), c, lambda: None, mem), "Merge")
-        press(joinui.choice_items(UI(), c, lambda: None, mem), "Yes")
-        self.assertEqual(c.answers, ["merge"])
-        press(joinui.choice_items(UI(), c, lambda: None, mem), "Cancel")   # Cancel never asks
-        self.assertEqual(c.answers, ["merge", ""])
+        self.assertEqual([k[1][0] for k in buttons(items)], ["Merge"])
+        self.assertIn(joinui.MERGE_HEAD, texts(items))                 # no name known: the general sentence
+        for gone in ("Keep the other device's state", "Keep this device's state", "Cancel", "Cards", "Yes"):
+            self.assertNotIn(gone, texts(items))
+        press(items, "Merge")
+        self.assertEqual(c.answers, ["merge"])                         # no second step
 
-    def test_joining_device_by_its_number(self):
-        # performance 07.11. guide run: the joining device isn't in the list yet – „Device 2 (this one)“ from join_n,
-        # never „Device 1“ twice; without a number „This device“
-        c = ctrl(sync_join_choice={"other": "pc", "other_n": 1, "here": {"cards": 3}, "there": {"cards": 5}},
-                 sync_devices=lambda: [], settings={})
-        c.sync_status["join_n"] = 2
-        t = texts(joinui.choice_items(UI(), c, lambda: None))
-        self.assertIn("<b>PC 2 (this one)</b>", t)                 # B (lead 12.11.): „<type> <n>“, never „Device n“
-        self.assertIn("Keep the state of PC 2", t)
-        self.assertIn("Keep the state of PC 1", t)
-        c.sync_status["join_n"] = 0
-        t = texts(joinui.choice_items(UI(), c, lambda: None))
-        self.assertIn("<b>This device</b>", t)
-        self.assertIn("Keep this device's state", t)
+    def test_dont_merge_folded_with_cancel(self):
+        c, mem = ctrl(), {}
+        tag = next(x for x in joinui.choice_items(UI(), c, lambda: None, mem)
+                   if x[0] == "row" and x[1] and x[1][0][0] == "tag")[1][0]
+        self.assertEqual(tag[1][0], joinui.NO_MERGE + " ›")
+        self.assertTrue(tag[2].get("plain"))                           # quiet, not a second key (lead 30.11.)
+        tag[1][1]()
+        items = joinui.choice_items(UI(), c, lambda: None, mem)
+        self.assertIn(joinui.NO_MERGE_LINE, texts(items))
+        press(items, "Cancel")
+        self.assertEqual(c.answers, [""])
+
+    def test_names_the_other_device(self):
+        # lead 30.11.: WHICH device – its name, else „PC 2“ from its number
+        c = ctrl(sync_join_choice={"other": "pc", "other_n": 2, "here": {"cards": 1}, "there": {"cards": 2}})
+        self.assertIn(joinui.MERGE_HEAD_NAMED.replace("{name}", "PC 2"), texts(joinui.choice_items(UI(), c, lambda: None)))
+        c.sync_join_choice["other_name"] = "Laptop"
+        self.assertIn(joinui.MERGE_HEAD_NAMED.replace("{name}", "Laptop"),
+                      texts(joinui.choice_items(UI(), c, lambda: None)))
+
+    def test_counts_in_one_line(self):
+        # Gordon/lead 30.11.: both devices' numbers before the key – one line, no table
+        c = ctrl(sync_join_choice={"other": "pc", "other_name": "Laptop", "here": {"decks": 2, "cards": 120},
+                                   "there": {"lists": 1}})
+        self.assertIn("This device: 2 decks and 120 cards · Laptop: 1 list",
+                      texts(joinui.choice_items(UI(), c, lambda: None)))
+
+    def test_profile_line_only_when_different(self):
+        # lead/legal 30.11.: „Name and card back come from this device.“ only when they really differ
+        from net import sync_ctl
+        self.assertFalse(sync_ctl.profile_differs({"name": "Olli", "back": 3}, {"name": "Olli", "back": 3}))
+        self.assertFalse(sync_ctl.profile_differs({"name": ""}, {"name": "Olli"}))       # empty here: theirs stays
+        self.assertFalse(sync_ctl.profile_differs(None, {"name": "Olli"}))
+        self.assertTrue(sync_ctl.profile_differs({"name": "Olli"}, {"name": "Oliver"}))
+        self.assertTrue(sync_ctl.profile_differs({"name": "Olli", "back": 2}, {"name": "Olli", "back": 5}))
+        c = ctrl()
+        self.assertNotIn(joinui.PROFILE_HERE, texts(joinui.choice_items(UI(), c, lambda: None)))
+        c.sync_join_choice["profile_differs"] = True
+        self.assertIn(joinui.PROFILE_HERE, texts(joinui.choice_items(UI(), c, lambda: None)))
+
+    def test_merged_line_with_undo(self):
+        c = ctrl()
+        c.aside_list = lambda: [{"id": "m1", "when": 1794000000, "what": {"decks": 1}, "why": "merge", "other": "pc"}]
+        c.sync_status["aside"] = "m1"
+        b = types.SimpleNamespace(ctrl=c)
+        items = joinui.notice_items(UI(), b, lambda: None)
+        t = texts(items)
+        self.assertIn(joinui.MERGED, t)
+        self.assertIn(joinui.MERGED_UNDO, t)
+        self.assertIn("sync then stays off here", joinui.MERGED_UNDO)   # lead 30.11.: the side effect is said
+        press(items, "Undo")
+        self.assertEqual(c.done, [("back", "m1")])
+        press(joinui.notice_items(UI(), b, lambda: None), "Close")
+        self.assertIn(("seen", "m1"), c.done)
 
     def test_busy_and_again(self):
         c = ctrl(sync_status={"join": "busy"})
@@ -137,17 +154,6 @@ class SwitchOnTest(unittest.TestCase):
         self.assertTrue(all(k[2]["enabled"] is False for k in buttons(items)))
         c.sync_status["join"] = "again"
         self.assertIn("Another device chose first – please choose again.", texts(joinui.choice_items(UI(), c, lambda: None)))
-
-    def test_names_not_kinds(self):
-        # Gordon/lead 07.11.: always the device's name (two PCs are possible); the tip „only part of it?“ is gone
-        c = ctrl(sync_join_choice={"other": "pc", "other_n": 2, "here": {}, "there": {}})
-        items = joinui.choice_items(UI(), c, lambda: None)
-        self.assertIn("<b>PC 2</b>", texts(items))                  # B (lead 12.11.)
-        self.assertIn("Keep the state of PC 2", texts(items))
-        self.assertNotIn("Keep the PC's state", texts(items))
-        self.assertFalse(any("only part of it" in t for t in texts(items) if isinstance(t, str)))
-        c.sync_join_choice["other_name"] = "Laptop"
-        self.assertIn("Keep the state of Laptop", texts(joinui.choice_items(UI(), c, lambda: None)))
 
     def test_aside_asks_once(self):
         c = ctrl()

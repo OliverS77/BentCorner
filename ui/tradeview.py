@@ -543,11 +543,18 @@ class TradePage(QtCore.QObject):
             self.fill_friends()
             self.ctrl.trade_changed()
 
-    def open_friend(self, fid):
-        """Friend clicked on the left: Trade · Wants · Library at the top – the last selected tab stays."""
+    bare = False   # a friend without a list file (shares only decks/binders): only the „Profile“ tab
+
+    def open_friend(self, fid, bare=None):
+        """Friend clicked on the left: Trade · Wants · Library at the top – the last selected tab stays.
+        bare: {id, name, back} of a mailbox friend without a list file who shares decks or binders with me (lead
+        04.12.): their page with only the „Profile“ tab (card back, name, BINDERS, DECKS)."""
         d = trade.friend(fid)
         if d is None:
-            return
+            if not bare:
+                return
+            d = dict(bare, cards=[], wants=[], what="none")
+        self.bare = trade.friend(fid) is None
         self.foreign, self.plain = "", []
         if getattr(self, "friend_id", None) != fid:   # different friend: no offer being edited anymore, no money
             self.offer_ctx, self.trade_money = None, 0.0
@@ -570,7 +577,7 @@ class TradePage(QtCore.QObject):
         self.f_lib.set_source(FriendSource({"cards": lib or []}))
         self.f_wants.set_source(WantsSource(d))
         self._show("friend")
-        self.show_friend_tab(self.ctrl.settings.get("friend_tab") or "trade", save=False)
+        self.show_friend_tab("profile" if self.bare else (self.ctrl.settings.get("friend_tab") or "trade"), save=False)
 
     @staticmethod
     def foreign_file(game, fid):
@@ -582,6 +589,7 @@ class TradePage(QtCore.QObject):
         """Show a friend in another game without switching the app: plain view of their cards (qtrade
         friendForeign). The trade in the open game stays as it is."""
         self.foreign, self.friend_id, self.friend = game, d["id"], d
+        self.bare = False
         if game not in self.toggled_games(d["id"]):   # e.g. "open there": exactly that game
             self.friend_toggles[d["id"]] = [game]
         self.plain = [game]
@@ -685,6 +693,8 @@ class TradePage(QtCore.QObject):
     def show_friend_tab(self, key, save=True):
         keys = [k for k, _ in self.FRIEND_TABS]
         key = key if key in keys else "trade"
+        if self.bare:   # no list file: only the profile (decks, binders)
+            key, save = "profile", False
         self.friend_tab = key
         if save:
             self.ctrl.settings["friend_tab"] = key

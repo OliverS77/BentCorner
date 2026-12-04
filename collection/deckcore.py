@@ -70,6 +70,11 @@ def _price(r):
     return eur(v, currency.estimated(r.get("id"))) if v is not None else ""
 
 
+def _unshared(deck):
+    """A deck as it goes to the trash: without the sharing switch – restored, it starts unshared (legal 30.11.)."""
+    return {k: v for k, v in deck.items() if k != "shared"}
+
+
 class _Text:
     """Text with visibility (instead of QLabel)."""
 
@@ -801,6 +806,7 @@ class StatsPanel:
 class DeckEditor(QtCore.QObject):
     """Edit a deck: header (name, format, save …), search + results, detail (+ comparison) with
     deck buttons, deck list or deck info. Changes are only applied on save."""
+    readonly = False   # a friend's deck: view only (open() sets it)
     changed_sig = QtCore.Signal()   # header row, mode, tab, panels
     list_changed = QtCore.Signal()
     detail_changed = QtCore.Signal()
@@ -849,6 +855,10 @@ class DeckEditor(QtCore.QObject):
 
     def changed(self):
         """Deck changed (as before): mark as unsaved and recompute everything."""
+        if self.readonly:   # a friend's deck (Deck teilen, 04.12.): view only – any change is undone at once
+            self.deck = copy.deepcopy(self.orig)
+            self.refresh()
+            return
         self.deck["updated"] = time.time()
         self.dirty = True
         hist = self.__dict__.setdefault("_hist", [])
@@ -913,6 +923,7 @@ class DeckEditor(QtCore.QObject):
 
     def open(self, deck):
         self.orig, self.deck, self.dirty = deck, copy.deepcopy(deck), False
+        self.readonly = bool(deck.get("_friend"))   # a deck a friend shares with me: view only
         self._hist, self._hpos, self._hsaved = [copy.deepcopy(deck)], 0, 0   # undo in the editor
         self.alt, self.alt_kinds, self.upgrade_mode = None, set(), False  # other deck: alternatives/upgrades off
         self.built = bool(deck.get("built"))
@@ -927,7 +938,10 @@ class DeckEditor(QtCore.QObject):
         self.bar.search.blockSignals(True)
         self.bar.search.clear()
         self.bar.search.blockSignals(False)
-        self.results.run()
+        if self.readonly:   # a friend's deck (view only): the middle shows its cards, no search to add from
+            self.results.show_subset(tr("All cards in this deck"), list(self.rows.values()))
+        else:
+            self.results.run()
         first = next((self.rows[s] for s in deck.get("commanders", []) if s in self.rows), None)
         if first is None:  # no commander: first card of the list – the middle is never empty
             first = next((x["r"] for x in self.list_rows if not x["head"]), None)
@@ -1024,7 +1038,7 @@ class DeckEditor(QtCore.QObject):
                               getattr(self, "_online_status", ""))
         n = len(self.swappable())
         self.swap_text = tr(f"⇄  Switch {n} cards to your own printings")
-        self.swap_shown = n > 0
+        self.swap_shown = n > 0 and not self.readonly   # a friend's deck: nothing to switch
         self.actions.update_state()
         self.cmp_actions.update_state()
         self.changed_sig.emit()
@@ -1164,11 +1178,13 @@ class DeckEditor(QtCore.QObject):
         self.page.open_deck(new)
 
     def save_deck(self):
-        if self.deck is None or not self.dirty:
+        if self.deck is None or not self.dirty or self.readonly:
             return
         self.orig.clear()
         self.orig.update(copy.deepcopy(self.deck))
         self.page.save()
+        if self.orig.get("shared"):   # Deck teilen: friends see the saved state right away (else with the 5-min tick)
+            self.page._share_now()
         self.dirty = False
         self._hsaved = self.__dict__.get("_hpos", 0)
         self.update_dirty()
@@ -2052,6 +2068,28 @@ class DeckPage(QtCore.QObject):
                     break
         return {sid: n for sid, n in free.items() if n > 0}
 
+    def _share_now(self):
+        """Deck teilen: post the open game's shared decks now (or take them back) – in the background."""
+        share = getattr(self.ctrl, "relay_share_decks", None)
+        if share is not None:
+            share()
+
+    def set_shared(self, deck, on):
+        """Share a deck with friends (Deck teilen, lead/legal 04.12.): one switch per deck, off by default – saved
+        without touching the deck changes; the post of the open game is rebuilt right away (relay_share_decks)."""
+        for d in (deck, self.editor.deck, self.editor.orig):
+            if d is not None and d.get("id") == deck.get("id"):
+                if on:
+                    d["shared"] = True
+                else:
+                    d.pop("shared", None)
+        self.save()
+        self._share_now()
+        if self.view == "editor":
+            self.editor.refresh()
+        else:
+            self.fill_overview()
+
     def set_built(self, deck, on):
         """Mark a deck as "actually built" (or not) – saved without touching the deck changes."""
         for d in (deck, self.editor.deck, self.editor.orig):
@@ -2239,6 +2277,7 @@ class DeckPage(QtCore.QObject):
         now = time.time()
         new.update(id=decks.new_deck("")["id"], name=f"{base} v{n}", created=now, updated=now,
                    version_of=deck.get("version_of") or deck["id"])
+        new.pop("shared", None)   # Deck teilen: a new version starts unshared (legal 30.11.)
         self.decks.append(new)
         self.save()
         self.fill_overview()
@@ -2260,10 +2299,12 @@ class DeckPage(QtCore.QObject):
     def ask_delete(self, deck):
         if qdialogs.question(tr("Delete deck"), tr(f"Delete “{deck['name']}” for good?")):
             from system import datastore
-            datastore.trash_put("deck", deck["name"], deck)  # 30 days in the trash
+            datastore.trash_put("deck", deck["name"], _unshared(deck))  # 30 days in the trash (back unshared)
             self.decks = [d for d in self.decks if d["id"] != deck["id"]]
             self.save()
             self.fill_overview()
+            if deck.get("shared"):   # Deck teilen: gone from the friends' copies too
+                self._share_now()
 
     def show_overview(self):
         if self.view == "editor" and not self.editor.maybe_leave():
@@ -2378,11 +2419,13 @@ class DeckPage(QtCore.QObject):
 
     def delete_deck(self, deck):
         from system import datastore
-        datastore.trash_put("deck", deck["name"], deck)  # 30 days in the trash
+        datastore.trash_put("deck", deck["name"], _unshared(deck))  # 30 days in the trash (back unshared)
         self.decks = [d for d in self.decks if d["id"] != deck["id"]]
         self.editor.deck = None
         self.save()
         self.show_overview()
+        if deck.get("shared"):   # Deck teilen: gone from the friends' copies too
+            self._share_now()
 
     def save_later(self):
         self._save.start()

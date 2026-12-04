@@ -767,6 +767,9 @@ class Engine:
                 self.meta.pop(k, None)
             if kind == "merge":
                 self.meta["join_merge"] = True
+                # Oliver 30.11. (Fassung A): merging needs no question any more – this device's state is set aside
+                # first (write_back, before anything is written), so [Undo] can bring it back
+                self.meta["aside_next"] = {"why": "merge", "other": hold.get("other") or ""}
             elif kind == "theirs":
                 self.meta["join_theirs"] = True
                 self.meta["aside_next"] = {"why": "theirs", "other": hold.get("other") or ""}
@@ -832,6 +835,21 @@ class Engine:
                                          "device": device}
             self.meta["snap_next"] = True
             self._save()
+
+    def _merge_aside(self, nxt):
+        """Before a merge on joining writes anything: a copy of this device's own data (why "merge") – only a copy, the
+        merge itself (seeded in fetch) goes on as before. Not copied whole: nothing is written (OSError up, next run
+        again) – never merged without the state to go back to."""
+        try:
+            sid = self.docs.aside(self.docs.games(), "merge", nxt.get("other") or "")
+        except OSError:
+            self.meta["aside_next"] = nxt
+            self._save()
+            raise
+        self.meta["aside_last"] = sid
+        self.meta["aside_last_why"] = "merge"
+        self._save()
+        return sid
 
     def _set_aside(self, nxt):
         """Before the vault's state replaces this device's documents: its own data aside (never lost). Nothing of this
@@ -980,7 +998,9 @@ class Engine:
             if self.meta.get("join_hold"):   # waiting for the user's choice: nothing written
                 return written
             nxt = self.meta.pop("aside_next", None)
-            if nxt:
+            if nxt and nxt.get("why") == "merge":
+                self._merge_aside(nxt)
+            elif nxt:
                 self._set_aside(nxt)
             for game, fname, kinds in self._units():
                 if fname == LOGS:

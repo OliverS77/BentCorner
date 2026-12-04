@@ -1085,7 +1085,7 @@ def page_privacy(ui, b):
     if orbit.level(s) != "core":   # Commander Spellbook + EDHTop16: from Near Orbit on, own switch (legal 16.11.2026)
         orbit_items.append(ui.check(tr("Combos and tournament data (Commander Spellbook, EDHTop16)"), s.get("spellbook", True) is not False,
                                     lambda v: (s.update(spellbook=bool(v)), ctrl.settings_changed()),
-                                    tip=tr("When you open or edit a Commander deck, its card list (names and counts) goes to commanderspellbook.com to find combos and estimate the bracket, and the commander's name to edhtop16.com for tournament numbers. Off: combos only from a small list in the app, no tournament numbers.")))
+                                    tip=tr("When you open or edit a Commander deck, its card list (names and counts) goes to commanderspellbook.com to find combos and estimate the bracket, and the commander's name to edhtop16.com for tournament numbers. Off: combos only from a small list in the app, no tournament numbers. Also for decks your friends share with you.")))   # Deck teilen (legal 04.12.)
     orbit_group = ui.group(tr("Bent°Corner Orbit"), orbit_items)
     friends = ui.group(tr("Friends"), [
         ui.check(tr("Share library with friends – your friends see your whole library (all cards and counts)"),
@@ -1421,39 +1421,11 @@ def page_legal(ui, b):
 COFFEE_URL = "https://buymeacoffee.com/oliverschunn"
 
 
-def coffee_sticker(ui):
-    """The "Buy me a coffee" sticker: yellow area, official cup logo (assets/bmc-logo.svg, provided by Buy Me a Coffee
-    for links to your own page), stuck on slightly tilted – a click opens the page in the browser."""
-    import pathlib
-    import sys
-    from ui import quickimages
-    from PySide6 import QtSvg
-    w, h, k = 236, 64, 2   # Size (points) and sharpness
-    img = QtGui.QImage(w * k, h * k, QtGui.QImage.Format_ARGB32_Premultiplied)
-    img.fill(QtCore.Qt.transparent)
-    p = QtGui.QPainter(img)
-    p.setRenderHints(QtGui.QPainter.Antialiasing | QtGui.QPainter.TextAntialiasing | QtGui.QPainter.SmoothPixmapTransform)
-    p.scale(k, k)
-    p.translate(w / 2, h / 2)
-    p.rotate(-3)   # stuck on crooked
-    r = QtCore.QRectF(-104, -22, 208, 44)
-    p.setPen(QtCore.Qt.NoPen)
-    p.setBrush(QtGui.QColor(0, 0, 0, 70))   # Shadow
-    p.drawRoundedRect(r.translated(2, 3), 12, 12)
-    p.setBrush(QtGui.QColor("#FFDD00"))
-    p.setPen(QtGui.QPen(QtGui.QColor("#ffffff"), 2.5))   # white border like a sticker
-    p.drawRoundedRect(r, 12, 12)
-    base = pathlib.Path(getattr(sys, "_MEIPASS", pathlib.Path(__file__).resolve().parents[1]))   # .exe or development
-    svg = QtSvg.QSvgRenderer(str(base / "assets" / "bmc-logo.svg"))
-    svg.render(p, QtCore.QRectF(r.left() + 14, r.top() + 7, 21, 30))
-    f = look.text_font(17, QtGui.QFont.Weight.Bold)
-    p.setFont(f)
-    p.setPen(QtGui.QColor("#0D0C22"))
-    p.drawText(QtCore.QRectF(r.left() + 44, r.top(), r.width() - 52, r.height()), QtCore.Qt.AlignVCenter,
-               "Buy me a coffee")
-    p.end()
-    url = quickimages.put("coffee_sticker", img)
-    return ui.image(url, w, h, tip=tr("Opens buymeacoffee.com/oliverschunn in the browser"), link=COFFEE_URL)
+def coffee_link(ui):
+    """The donation link: plain text link, no logo, no widget (docs/entscheidungen/spenden.md; marketing 04.12., legal
+    04.12. – the yellow sticker with the cup is gone)."""
+    return ui.label(f"<a href='{COFFEE_URL}'>{tr('Buy me a coffee')}</a>", rich=True, fixed=True,
+                    tip=tr("Opens buymeacoffee.com/oliverschunn in the browser"))
 
 
 def page_game(ui, b):
@@ -1467,7 +1439,7 @@ def page_game(ui, b):
 
 
 def page_about(ui, b):
-    """About Bent°Corner: who is behind it, version, website – and the coffee sticker."""
+    """About Bent°Corner: who is behind it, version, website – and the donation paragraph with its text link."""
     import version
     from ui import iconkit
     from ui import quickimages
@@ -1477,8 +1449,9 @@ def page_about(ui, b):
         ui.group(tr("Bent°Corner"), [
             ui.image(quickimages.put(f"lockup_{on}", img), round(w), round(h)),
             ui.label(tr("Concept &amp; design: Oliver Schunn · Code: Claude (AI by Anthropic)."), rich=True),
-            ui.label(tr("Bent°Corner is free and is not sold. If you like, you can buy me a coffee – thank you!")),
-            coffee_sticker(ui),
+            # Wording: Team\Marketing\BentCorner\SPENDEN-TEXTE-FINAL.md no. 1 (legal 04.12.), word for word
+            ui.label(tr("Bent°Corner is free – no ads, no subscription – and it's meant to stay that way. It still costs money: the server, the signing certificate for the Windows app and the domain. If you like, you can chip in with a coffee – voluntary, nothing in return. Thank you!")),
+            coffee_link(ui),
             ui.note(tr(f"Version {version.VERSION}")),
             ui.row([ui.button(tr("Website"), lambda: _web(SITE + "/")),
                     ui.button(tr("Legal & sources …"), lambda: b.ctrl.stream.show_page("settings", tab="legal")),

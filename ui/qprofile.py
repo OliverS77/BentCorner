@@ -468,13 +468,15 @@ class ProfileBackend(QtCore.QObject):
             return {"kind": "", "text": "", "action": ""}
         n = len(relay.share_codes(s))
         c = self.ctrl.relay_share_contents()
-        if not n or not (c["library"] or c["lists"] or c["binders"]):
+        from collection import frienddecks
+        n_decks = len(frienddecks.all_shared())   # Deck teilen (04.12.): shared decks count too
+        if not n or not (c["library"] or c["lists"] or c["binders"] or n_decks):
             return {"kind": "", "text": "", "action": ""}
         from ui import qshared
         if c["library"]:
             text = qshared.library_line(n)
         else:
-            what = qshared.things(len(c["lists"]), len(c["binders"]))
+            what = qshared.things(len(c["lists"]), len(c["binders"]), n_decks)
             text = tr(f"You share {what} with 1 friend.") if n == 1 else tr(f"You share {what} with {n} friends.")
         return {"kind": "on", "text": text, "action": tr("Change")}
 

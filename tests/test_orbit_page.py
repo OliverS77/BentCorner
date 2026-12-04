@@ -23,10 +23,49 @@ class Bar(unittest.TestCase):
         self.assertIn("orbit", keys)
         self.assertEqual(dict(app.NAV_ITEMS)["trade"], "Lists")
         nav = (ROOT / "qml/components/NavStatic.qml").read_text("utf-8")
-        self.assertIn('[["scan", "sessions"], ["library", "decks", "trade", "testing"], ["import"]]', nav)
+        self.assertIn('[["scan", "sessions"], ["library", "decks", "trade"], ["import"]]', nav)   # Play out 04.12.
         self.assertIn('["orbit", "profile", "settings"]', nav)
         self.assertNotIn("friendsBtn", nav)                       # the friends button is gone, Orbit took its place
         self.assertFalse((ROOT / "qml/components/FriendsMenu.qml").exists())
+
+    def test_playtest_is_a_view_of_decks(self):
+        """Oliver 04.12.2026 (lead): the top tab "Play" is gone – "Decks | Playtest" inside the Decks tab, like
+        Logs | Stats; the page key stays "testing" (settings, page use)."""
+        import app
+        from locales import de
+        self.assertEqual(dict(app.NAV_ITEMS)["decks"], "Decks")      # one line, not stacked
+        self.assertEqual(dict(app.NAV_ITEMS)["testing"], "Playtest")
+        self.assertEqual(de.TEXTS["Playtest"], "Playtest")
+        self.assertEqual(de.TEXTS["Play"], "Spielen")                    # the setup's mini game button keeps its word
+        nav = (ROOT / "qml/components/NavStatic.qml").read_text("utf-8")
+        self.assertIn('if (key === "testing") key = "decks"', nav)
+        main = (ROOT / "qml/Main.qml").read_text("utf-8")
+        self.assertIn('key === "testing" ? "decks"', main)
+        self.assertIn("win.tabOf(key) === win.tabOf(win.prev)", main)
+        for name, view in (("DecksPage.qml", "decks"), ("TestPage.qml", "testing")):
+            qml = (ROOT / "qml/pages" / name).read_text("utf-8")
+            self.assertIn("SessionsHead {", qml, name)
+            self.assertIn(f'view: "{view}"', qml, name)
+            self.assertIn('{ key: "decks", text: shell.text("Decks") }, { key: "testing", text: shell.text("Playtest") }', qml)
+        self.assertNotIn('shell.text("Play")', (ROOT / "qml/pages/TestPage.qml").read_text("utf-8"))
+
+    def test_playtest_shows_the_open_folder(self):
+        """lead 04.12. (like the web): Playtest shows only the decks of the folder open in Decks."""
+        import types
+        from ui import qtesting
+        ds = [{"id": "a", "folder": "Commander"}, {"id": "b"}, {"id": "c", "folder": "Fun"}]
+        page = types.SimpleNamespace(folder=None, folders=lambda: ["Commander", "Fun"])
+        tb = types.SimpleNamespace(ctrl=types.SimpleNamespace(deck_page=page, settings={}))
+        ids = lambda: [d["id"] for d in qtesting.TestBackend._shown(tb, ds)]   # noqa: E731
+        self.assertEqual(ids(), ["a", "b", "c"])          # Alle Decks
+        page.folder = ""
+        self.assertEqual(ids(), ["b"])                    # Ohne Ordner
+        page.folder = "Fun"
+        self.assertEqual(ids(), ["c"])
+        page.folder = "Gone"
+        self.assertEqual(ids(), ["a", "b", "c"])          # a folder that's gone: all, like the Decks page
+        tb.ctrl = types.SimpleNamespace(deck_page=None, settings={"deck_folder": "Commander"})
+        self.assertEqual(ids(), ["a"])                    # Decks not built yet: the saved folder
 
     def test_veil_has_a_colour(self):
         """library 30.11.: T.tile is the scan page's spacing table – as a colour the veil was black in the light look."""

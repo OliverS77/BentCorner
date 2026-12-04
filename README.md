@@ -27,7 +27,7 @@ Get the latest version from **[bentcorner.app](https://bentcorner.app)**.
 Windows 10/11 (64-bit). macOS and Linux are planned.
 
 Updates are checked against a signed manifest; the update check can be turned off.
-Windows releases from 0.9.12 on are code-signed (Certum Open Source Code Signing certificate, ‘Open Source Developer Oliver Schunn’). Windows shows this name as the publisher. If a release from 0.9.12 on shows another publisher or none, don't run it – it isn't from us. Releases up to 0.9.11 are not signed.
+Windows releases from 0.9.12 on are code-signed (Certum Open Source Code Signing certificate, ‘Open Source Developer Oliver Schunn’). Windows shows this name as the publisher when you start the file. If a release from 0.9.12 on shows another publisher or none, don't run it – it isn't from us. Releases up to 0.9.11 are not signed.
 
 ## Uninstall
 

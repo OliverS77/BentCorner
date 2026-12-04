@@ -74,7 +74,7 @@ class StreamWindow(QtCore.QObject):
         if key == "profile" and "profile" not in self.pages:
             self.add_page("profile")   # Profile: name, card back, ID, friends of all games, backup (qprofile)
         if key == "testing" and "testing" not in self.pages:
-            self.add_page("testing")  # Play: being rebuilt, until then "Coming soon" (Qt Quick)
+            self.add_page("testing")  # Playtest: a view of the Decks tab (TestPage.qml)
         if key == "decks" and "decks" not in self.pages:
             from collection.deckcore import DeckPage
             ctrl.deck_page = DeckPage(ctrl)  # logic; drawn by Qt Quick (qdecks)

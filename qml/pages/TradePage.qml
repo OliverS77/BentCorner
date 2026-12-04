@@ -1407,6 +1407,26 @@ Item {
                                       onClicked: tf.openFriendBinder(modelData.slot, modelData.game || "") }
                             }
                         }
+                        // Deck teilen (lead/legal 04.12.): the decks they share with me – open = view only
+                        Text { visible: tf.friendProfile.shared === true
+                               text: shell.text("DECKS"); color: T.dim; font.family: T.font; font.pixelSize: 11; font.bold: true
+                               font.letterSpacing: 1.5 }
+                        Text { visible: tf.friendProfile.shared === true && (tf.friendProfile.decks || []).length === 0
+                               text: shell.text("Isn't sharing a deck with you right now.")   // before and after sharing (lead/legal 04.12.)
+                               color: T.dim; font.family: T.font; font.pixelSize: 13 }
+                        Flow {
+                            width: parent.width; spacing: 12
+                            Repeater {
+                                model: tf.friendProfile.decks || []
+                                Btn { required property var modelData
+                                      height: 40; width: implicitWidth + 30; iconSource: modelData.icon || ""
+                                      text: modelData.title + (modelData.sub ? "  ·  " + modelData.sub : "")
+                                      enabled: modelData.have !== false
+                                      opacity: modelData.have === false ? 0.45 : 1
+                                      tip: modelData.tip || ""
+                                      onClicked: tf.openFriendDeck(modelData.id) }
+                            }
+                        }
                     }
                 }
                 Text {

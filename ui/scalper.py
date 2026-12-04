@@ -65,7 +65,7 @@ def ship_url(back):
     return _png_url(img)
 
 
-def node(ui, settings, on_change=None, done=None, on_go=None):
+def node(ui, settings, on_change=None, done=None, on_go=None, back=None):
     """Game as a form building block (qform): card back from the profile, high score from the settings.
     In the first-run setup (library's onboarding.py): done = the download is finished; on_go = "Let's go" – when done
     turns True WHILE the game is shown, a strip "Done – keep playing or let's go" appears in it (only with on_go;
@@ -80,7 +80,7 @@ def node(ui, settings, on_change=None, done=None, on_go=None):
                 on_change()
         elif v and v[0] == "go" and on_go:
             on_go()
-    return {"t": "game", "id": ui._id(act), "ship": ship_url(prof.get("back") or userprofile.DEFAULT_BACK),
+    return {"t": "game", "id": ui._id(act), "ship": ship_url(back or prof.get("back") or userprofile.DEFAULT_BACK),
             "best": int(settings.get("game_best") or 0), "sprites": sprites(), "title": TITLE,
             "done": bool(done), "go": on_go is not None,
             "doneText": tr("Done – everything is downloaded."), "keepText": tr("Keep playing"), "goText": tr("Let's go")}

@@ -13,15 +13,14 @@ Item {
     onVisibleChanged: tp.setActive(visible)
     Component.onCompleted: tp.setActive(visible)
 
-    Row {
+    SessionsHead {   // the Decks tab: Decks | Playtest (Oliver 04.12.2026 – Play left the bar, like Logs | Stats)
         id: head
-        x: 22; y: 14
-        spacing: 12
-        Text { text: shell.text("Play"); color: T.text; font.family: T.font; font.pixelSize: 21; font.bold: true }
-        Text { anchors.baseline: parent.children[0].baseline
-               text: shell.text("Test your decks – soon against friends too")
-               color: T.dim; font.family: T.font; font.pixelSize: 13 }
+        x: 22; y: 12; width: page.width - 42
+        views: page.deckViews
+        view: "testing"
+        sub: shell.text("Test your decks – soon against friends too")
     }
+    readonly property var deckViews: [{ key: "decks", text: shell.text("Decks") }, { key: "testing", text: shell.text("Playtest") }]
     Flickable {   // deck picker (the chances live in the deck info now)
         id: fl
         ScrollHint {}

@@ -12,12 +12,19 @@ import re
 # „shippen“ sagt, wird daraus die nächste Version mit drei Stellen (release_of: 0.9.9) gebaut und mit
 # tools/publish_release.py veröffentlicht (das verweigert vierstellige). Danach geht es mit <Ship>.100 weiter.
 # Die nächste freie Nummer für PC und Web: docs/VERSIONEN.md.
-VERSION = "0.9.12"
+VERSION = "0.9.13"
 
 
 # „Was ist neu?“ nach einem Update: je geshippter Version höchstens 5 kurze Punkte (mehr liest keiner) – englisch,
 # Deutsch in locales/de.py. Alles Weitere bleibt unter Einstellungen → Updates.
 HIGHLIGHTS = {
+    "0.9.13": [   # legal 04.12. via lead (point 2: "you can merge them" – the app asks first; point 5 in legal's wording)
+        'Share decks with friends: one switch per deck under “Deck info”. Your friends see the deck like one of their own – with combos and tournament data.',
+        "Linking devices is easier: one box “Add device” for both directions. If both devices have data, you can merge them – this device's state is set aside first and can be brought back. “Your devices” is now in the profile menu.",
+        '“Play” is now “Playtest”, a sub-tab of Decks – like Logs | Stats.',
+        'The light look: texts in the deck info are easy to read again. New users start with the card back “Starry night”.',
+        'About Bent°Corner: a new paragraph on why Bent°Corner is free and is meant to stay free, and which costs come up anyway – with “Buy me a coffee”.',
+    ],
     "0.9.12": [   # legal 04.12. via lead (point 3 without its 2nd sentence; coffee line on point 1: marketing/Oliver via Gordon)
         "Bent°Corner is now code-signed: Windows shows “Open Source Developer Oliver Schunn” as the publisher. If you see another publisher or none, don't run the file. The certificate costs money every year. If you'd like to help: coffee button under Settings → About Bent°Corner.",
         'A new bar at the top and Orbit as its own page – friends, trades and sharing are there now; the tab is just called “Lists”.',
@@ -100,7 +107,8 @@ HIGHLIGHTS = {
 HIGHLIGHT_TITLES = {"0.9.7": 'Sync with your devices – and new rules for friends, sharing and prices',
                     "0.9.9": 'Wishlist cards while scanning – and an easier start',
                     "0.9.10": 'Fewer requests, cleaner price sources',
-                    "0.9.12": 'Signed by us – and a new Orbit page'}
+                    "0.9.12": 'Signed by us – and a new Orbit page',
+                    "0.9.13": 'Share decks with friends – and easier device linking'}
 HIGHLIGHT_ONLY = {"0.9.7"}
 
 

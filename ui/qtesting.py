@@ -133,6 +133,20 @@ class TestBackend(QtCore.QObject):
         page = getattr(self.ctrl, "deck_page", None)
         return list(getattr(page, "decks", None) or (decks.load() if carddb.exists() else []))
 
+    def _shown(self, all_decks):
+        """Playtest is a view of the Decks tab (Oliver 04.12.2026, lead; same rule as the web): only the decks of the
+        folder open there – None = all decks, "" (deckcore.LOOSE) = the decks without a folder. The folder stays
+        open while switching Decks ⇄ Playtest (deck_page.folder / settings deck_folder)."""
+        page = getattr(self.ctrl, "deck_page", None)
+        key = page.folder if page is not None else self.ctrl.settings.get("deck_folder")
+        if key is None:
+            return all_decks
+        if key == "":
+            return [d for d in all_decks if not d.get("folder")]
+        if page is not None and key not in page.folders():   # a folder that's gone: all decks, like the Decks page
+            return all_decks
+        return [d for d in all_decks if d.get("folder") == key]
+
     def pick(self, deck_id):
         self.deck_id = deck_id
         self.game = None
@@ -343,7 +357,7 @@ class TestBackend(QtCore.QObject):
 
     # ---------- form ----------
     def _build(self, ui):
-        all_decks = self._decks()
+        all_decks = self._shown(self._decks())
         if not all_decks:
             # 4.3 (STREAMLINE-INVENTUR): no dead end – straight to Decks / Import, with „← back“ to Play
             return ui.col([ui.note(tr("No decks yet – build one under “Decks” or import a list, then test it here.")),

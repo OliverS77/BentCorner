@@ -93,6 +93,11 @@ class RelayControl:
             qbinder.auto_share(self)
         except Exception:  # noqa: BLE001
             log.exception("Sharing binder")
+        try:   # Deck teilen: post the shared decks of every game again if they changed (one slot „decks“ per game)
+            from collection import frienddecks
+            frienddecks.auto_share(self)
+        except Exception:  # noqa: BLE001
+            log.exception("Sharing decks")
         try:   # a friend's lists missing here (a restored backup holds none – legal 04.12.): fetch them afresh
             self.relay_refetch_missing()
         except Exception:  # noqa: BLE001
@@ -236,6 +241,23 @@ class RelayControl:
                 pass
         threading.Thread(target=work, daemon=True).start()
 
+    def relay_share_decks(self, game=None):
+        """Deck teilen: a deck switched on/off, saved or deleted – post that game's shared decks now (or take them back)."""
+        from collection import frienddecks
+        try:
+            frienddecks.auto_share(self, only=game or games.current().key)
+        except Exception:  # noqa: BLE001
+            log.exception("Sharing decks")
+
+    def friend_decks_gone(self, code):
+        """Sharing ended (Deck teilen 04.12.): a deck of this friend that is open goes – the copy is already gone."""
+        dp = getattr(self, "deck_page", None)
+        ed = getattr(dp, "editor", None)
+        f = ((getattr(ed, "orig", None) or {}).get("_friend") or {}) if ed is not None and ed.readonly else {}
+        if f.get("code") == code:
+            dp.show_overview()
+            self.stream.go_back()
+
     def relay_refetch_missing(self):
         """Friends' lists of the open game that are posted for me but not here (never fetched, or their file is gone –
         e.g. after restoring a backup, which never holds friends' content, legal 04.12.): fetch them in the background.
@@ -259,6 +281,13 @@ class RelayControl:
                 continue
             tried[(code, g)] = now
             self._relay_bg("board", lambda c=code: (relay.fetch_board(s, c, g), c)[1])
+            out.append(code)
+        from collection import frienddecks
+        for code in frienddecks.missing(s, g):   # Deck teilen: a friend's decks not here (restored, fetch failed)
+            if now - tried.get((code, g, "decks"), 0) < self.REFETCH_EVERY:
+                continue
+            tried[(code, g, "decks")] = now
+            self._relay_bg("decks", lambda c=code: (frienddecks.fetch(s, c, g), c)[1])
             out.append(code)
         return out
 
@@ -357,6 +386,11 @@ class RelayControl:
             qbinder.auto_share(self, force=True)
         except Exception:  # noqa: BLE001
             log.exception("Sharing binders anew")
+        try:   # Deck teilen: the decks with a new key too
+            from collection import frienddecks
+            frienddecks.auto_share(self, force=True)
+        except Exception:  # noqa: BLE001
+            log.exception("Sharing decks anew")
         if others:
             self._relay_bg("rekey", lambda: relay.retire(s, others))
 
@@ -413,7 +447,7 @@ class RelayControl:
         def build(ui, d):
             return ui.col([
                 ui.label(tr(f"Report {f.get('name') or relay.pretty(code)}"), big=True),
-                ui.note(tr("Bent°Corner can't read along – so you send what you see: name, card back and the titles of their shared lists and binders. Oliver reviews every report and blocks the ID if needed.")),
+                ui.note(tr("Bent°Corner can't read along – so you send what you see: name, card back and the titles of their shared lists, binders and decks. Oliver reviews every report and blocks the ID if needed.")),
                 ui.form([(tr("Reason"), ui.combo([(k, tr(t)) for k, t in relay.REPORT_REASONS], st["reason"],
                                                 lambda v: st.update(reason=v))),
                          (tr("Note"), ui.edit("", lambda t: st.update(note=t), live=lambda t: st.update(note=t),
@@ -626,6 +660,8 @@ class RelayControl:
                 except OSError:
                     pass
                 toast(tr("You're not sharing anything right now – taken off the server; your friends' apps are asked to delete their copy."))
+                from collection import frienddecks
+                frienddecks.drop_all()   # out of Full Orbit: friends' decks can't be fetched any more – gone here too
             self._leaving_job = False
             st = relay.state(self.settings)
             st.pop("leaving", None)
@@ -663,8 +699,14 @@ class RelayControl:
                 if ev["kind"] == "board_key" and str(ev["slot"]).startswith("binder-"):
                     toast(tr(f"{who} posted a binder for you – see Profile"))
                 if ev["kind"] == "board_gone" and ev.get("had", True):   # nothing was visible on my side: quiet
-                    what_ = tr("a binder") if str(ev.get("slot")).startswith("binder-") else tr("their lists")
-                    toast(tr(f"{who} no longer shares {what_} in {games.nick_of(ev.get('game') or '')} with you – that's why it disappeared on your side."))
+                    sl_ = str(ev.get("slot"))
+                    if sl_ == "decks":   # Deck teilen: a deck of theirs open right now closes – no note, the DECKS
+                        self.friend_decks_gone(ev["code"])   # place says „Isn't sharing a deck with you right now.“ (lead 04.12.)
+                        continue
+                    gname = games.nick_of(ev.get("game") or "")   # neutral, two sentences (legal 04.12.)
+                    toast(tr(f"{who} no longer shares a binder in {gname} with you – it's gone on your side.")
+                          if sl_.startswith("binder-") else
+                          tr(f"{who} no longer shares lists in {gname} with you – they're gone on your side."))
                 if ev["kind"] == "ticket" and ev.get("filed"):
                     toast(tr(f"Trade offer from {who} received – Orbit → Friends → Trade offers") if ev["filed"] == "received"
                           else tr(f"{who} accepted – book it under Trade offers"))
@@ -679,7 +721,11 @@ class RelayControl:
             if any(ev["kind"] == "friend_ok" for ev in names):
                 self.relay_send_lists()   # new friends get my lists right away
             for ev in names:   # a friend shared something: fetch it right away (in the background)
-                if ev["kind"] == "board_key" and not str(ev["slot"]).startswith("binder-"):   # binders: when needed
+                if ev["kind"] == "board_key" and ev["slot"] == "decks":   # Deck teilen: their copy right away
+                    from collection import frienddecks
+                    s2, c, g = self.settings, ev["code"], ev["game"]
+                    self._relay_bg("decks", lambda s2=s2, c=c, g=g: (frienddecks.fetch(s2, c, g), c)[1])
+                elif ev["kind"] == "board_key" and not str(ev["slot"]).startswith("binder-"):   # binders: when needed
                     s2, c, g, sl = self.settings, ev["code"], ev["game"], ev["slot"]
                     self._relay_bg("board", lambda s2=s2, c=c, g=g, sl=sl: (relay.fetch_board(s2, c, g, sl), c)[1])
                 elif ev["kind"] == "list_delta" and ev.get("refetch"):   # complete state still missing: fetch it first
@@ -794,4 +840,19 @@ class RelayControl:
                     except Exception:  # noqa: BLE001
                         log.exception("Reloading friends")
                 self.trade_changed()
+        elif what == "decks":   # Deck teilen: a friend's decks fetched – their profile shows them
+            if err:
+                log.info("Fetching shared decks: %s", err)
+            else:
+                self.settings_changed()
+                self.trade_changed()
+        elif what == "decks_put":   # once per change (deck_fp is set before): a full mailbox etc. is said, not retried
+            if err:
+                toast(tr(f"Decks not posted: {err}"))
+            else:
+                self.settings_changed()
+        elif what == "decks_gone":
+            if err:
+                log.info("Taking decks back: %s", err)
+            self.settings_changed()
         self._relay_ui()

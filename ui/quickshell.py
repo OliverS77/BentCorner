@@ -120,9 +120,11 @@ class Shell(QtCore.QObject):
     _notice = None
 
     def refresh_notice(self):
-        from ui import expiryui
+        """The expiry first (legal 07.11.); else, once, the protection code tip (Fassung A, Oliver 30.11.: out of the
+        setup – a notice instead, it stays until a code is set up or the tip is closed)."""
+        from ui import backupui, expiryui
         try:
-            self._notice = expiryui.notice_due(self.ctrl)
+            self._notice = expiryui.notice_due(self.ctrl) or backupui.nocode_notice_due(self.ctrl)
         except Exception:  # noqa: BLE001 – a notice is never worth an error
             log.exception("notice")
             self._notice = None
@@ -139,15 +141,21 @@ class Shell(QtCore.QObject):
 
     @QtCore.Slot()
     def noticeAct(self):
-        from ui import expiryui
-        expiryui.notice_closed(self.ctrl)
-        expiryui.act(self.ctrl)
+        from ui import backupui, expiryui
+        if (self._notice or {}).get("kind") == "nocode":
+            backupui.nocode_notice_act(self.ctrl)
+        else:
+            expiryui.notice_closed(self.ctrl)
+            expiryui.act(self.ctrl)
         self.refresh_notice()
 
     @QtCore.Slot()
     def noticeClose(self):
-        from ui import expiryui
-        expiryui.notice_closed(self.ctrl)   # the frame on „Your devices“ stays
+        from ui import backupui, expiryui
+        if (self._notice or {}).get("kind") == "nocode":
+            backupui.nocode_notice_closed(self.ctrl)
+        else:
+            expiryui.notice_closed(self.ctrl)   # the frame on „Your devices“ stays
         self.refresh_notice()
 
     def _hook_stream(self):

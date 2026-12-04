@@ -15,10 +15,13 @@ from system.i18n import tr
 from ui import textsafe
 
 
-def things(n_lists, n_binders):
-    """"1 list and 2 binders" – singular, plural, nothing for a zero."""
+def things(n_lists, n_binders, n_decks=0):
+    """"1 list, 2 binders and 1 deck" – singular, plural, nothing for a zero."""
     parts = ([tr("1 list") if n_lists == 1 else tr(f"{n_lists} lists")] if n_lists else []) \
-        + ([tr("1 binder") if n_binders == 1 else tr(f"{n_binders} binders")] if n_binders else [])
+        + ([tr("1 binder") if n_binders == 1 else tr(f"{n_binders} binders")] if n_binders else []) \
+        + ([tr("1 deck") if n_decks == 1 else tr(f"{n_decks} decks")] if n_decks else [])
+    if len(parts) > 2:
+        return ", ".join(parts[:-1]) + tr(" and ") + parts[-1]
     return tr(" and ").join(parts)
 
 
@@ -41,8 +44,11 @@ def overview(ctrl):
 
     def list_name(x):
         return tr(x["name"]) if x["id"] in (trade.MAIN_WISH, trade.MAIN_HAVE) else x["name"]
+    from collection import frienddecks
+    my_decks = frienddecks.all_shared()   # Deck teilen (04.12.): each shared deck, all games
     shared = ([tr("Library")] if c["library"] else []) + [list_name(x) for _k, x in c["lists"]] \
-        + [tr("Binder") + f" „{b.get('name') or ''}“" for _g, b in c["binders"]]
+        + [tr("Binder") + f" „{b.get('name') or ''}“" for _g, b in c["binders"]] \
+        + [tr("Deck") + f" „{d.get('name') or ''}“" for _g, d in my_decks]
     friends = []   # who gets something first, the others grey below (their switch as before – lead 30.11.)
     for code, f in sorted(ok.items(), key=lambda kv: (kv[0] not in codes, (kv[1].get("name") or "").lower())):
         on = code in codes
@@ -63,6 +69,9 @@ def overview(ctrl):
     for game, b in qbinder.all_binders(ctrl):
         items.append({"kind": "binder", "key": b["id"], "game": game, "on": bool(b.get("shared")),
                       "name": tr("Binder") + f" „{b.get('name') or ''}“", "sub": games.nick_of(game)})
+    for game, d in my_decks:
+        items.append({"kind": "deck", "key": d.get("id") or "", "game": game, "on": True,
+                      "name": tr("Deck") + f" „{d.get('name') or ''}“", "sub": games.nick_of(game)})
     # Orbit → „Shared by you“ (Oliver 30.11., Gordon/lead): only what is shared today, no switch – each row leads to its
     # switch where it lives (goTo); from here nothing new is shared
     items = [i for i in items if i["on"]]
@@ -81,7 +90,7 @@ def overview(ctrl):
         also = tr(f"In addition you share {what} with this friend – change them one by one below.") if n_on == 1 \
             else tr(f"In addition you share {what} with these {n_on} friends – change them one by one below.")
     used = relay.slots_used(s)
-    slots = tr(f"Almost full: you share {used} of at most {relay.MAX_SLOTS} things (lists per game and binders).") \
+    slots = tr(f"Almost full: you share {used} of at most {relay.MAX_SLOTS} things (lists and decks per game, binders).") \
         if used >= relay.MAX_SLOTS - 2 else ""
     empty = "" if friends else (tr("No friends yet – add a friend by ID under Orbit → Friends.") if full
                                 else tr("Friends only exist in Full Orbit – until then you share nothing."))
@@ -141,6 +150,11 @@ class SharedBackend(QtCore.QObject):
         elif kind == "binder":
             pb = self.ctrl.shell.backends.get("profile")
             pb.setBinderShared(game, key, bool(on))
+        elif kind == "deck":   # only the open game's decks can be opened: the switch lives at the deck
+            dp = self.ctrl.deck_page
+            d = next((x for x in dp.decks if x.get("id") == key), None)
+            if d is not None:
+                dp.set_shared(d, bool(on))
         self._note = ""
         self.changed.emit()
 
@@ -149,6 +163,17 @@ class SharedBackend(QtCore.QObject):
         """„›“ on a row of „Shared by you“: to the switch where the thing lives (with the way back to Orbit) – the
         library under Settings → Friends & privacy, a list on Lists (its folder), a binder on Lists → Binders."""
         st = self.ctrl.stream
+        if kind == "deck":   # the deck's „Deck info“, its switch at the top (one place – lead 04.12.)
+            import games
+            if game and game != games.current().key:
+                return
+            dp = self.ctrl.deck_page
+            d = next((x for x in dp.decks if x.get("id") == key), None)
+            if d is not None:
+                st.show_page("decks", back=True)
+                dp.open_deck(d)
+                dp.editor.show_tab(1)
+            return
         if kind == "library":
             st.show_page("settings", tab="privacy", back=True)
         elif kind in ("wish", "have", "binder"):

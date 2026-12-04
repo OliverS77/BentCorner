@@ -83,6 +83,7 @@ class DeckEditorBackend(QtCore.QObject):
         chances = qtesting.chance_items(ui, self.ed.deck, self.__dict__.setdefault("more", {}),
                                         lambda: self.stats_m.soon()) if self.ed.deck else None
         return ui.col([
+            self._share_block(ui, tile),
             chart(st.kpis), chart(st.kpis2),
             ui.group("", [ui.label(st.bracket_html, rich=True)], flat=True) if st.bracket_html else None,
             tile(tr("Combos (Commander Spellbook)"), [ui.label(st.combo_html, rich=True)]) if st.combo_shown else None,
@@ -95,6 +96,33 @@ class DeckEditorBackend(QtCore.QObject):
             tile(tr("Hinweise"), [ui.label(st.warn_html, rich=True)]),
             tile(tr("Missing from collection"), [ui.label(st.missing_html, rich=True)]) if st.missing_html else None,
         ], spacing=12)
+
+    # Deck teilen (lead/legal 04.12.2026, docs/entscheidungen/deck-teilen.md): ONE switch per deck, here at the top of
+    # „Deck info“ – off by default, no other choice. Legal 5d behind „More about it“.
+    SHARE_LINE = "Only your friends see it – name, format and cards. No prices, no notes."
+    SHARE_MORE = ("Your friends see the deck like one of their own – with combos and tournament data. For that their app "
+                  "looks up the card list, without your name and without the deck's name.")
+
+    def _share_block(self, ui, tile):
+        from net import relay
+        from ui import moretext
+        deck = self.ed.orig or self.ed.deck
+        if not deck:
+            return None
+        friend = deck.get("_friend")
+        if friend:   # a friend's deck: who shares it, view only
+            return tile(tr("Shared with you"), [ui.note(tr(f"From {friend.get('name') or '?'} · view only – values with your prices (≈)."))])
+        full = relay.enabled(self.ctrl.settings)
+        on = deck.get("shared") is True
+
+        def flip(v):
+            self.page.set_shared(self.ed.orig or self.ed.deck, bool(v))
+            self.stats_m.soon()
+        return tile(tr("Friends"), [
+            ui.check(tr("Share with friends"), on and full, flip, enabled=full),
+            moretext.more(ui, self.__dict__.setdefault("more", {}), "deckshare", tr(self.SHARE_LINE),
+                          tr(self.SHARE_MORE), lambda: self.stats_m.soon()),
+        ] + ([] if full else [ui.note(tr("Only in Full Orbit – the exchange with friends runs through the Bent°Corner mailbox."))]))
 
     def later(self, sig):
         """Emit the signal batched at the end of the event loop."""
@@ -114,6 +142,16 @@ class DeckEditorBackend(QtCore.QObject):
         self._tick.start() if on else self._tick.stop()
 
     # ---------- Header ----------
+    @QtCore.Property(bool, notify=changed)
+    def readOnly(self):
+        """A deck a friend shares with me (Deck teilen 04.12.): view only – no save, no editing keys."""
+        return bool(self.ed.readonly)
+
+    @QtCore.Property(str, notify=changed)
+    def owner(self):
+        f = (self.ed.orig or {}).get("_friend") if self.ed.readonly else None
+        return tr(f"Shared by {f.get('name') or '?'} · view only") if f else ""
+
     @QtCore.Property(str, notify=changed)
     def name(self):
         return self.ed.deck["name"] if self.ed.deck else ""
@@ -138,7 +176,8 @@ class DeckEditorBackend(QtCore.QObject):
 
     @QtCore.Property(str, notify=changed)
     def summary(self):
-        return self.ed.summary
+        from ui import look   # the deck's value/count line: colors of the look (light look, library 04.12.)
+        return look.themed_html(self.ed.summary)
 
     @QtCore.Property(str, notify=changed)
     def summaryTip(self):
@@ -287,6 +326,10 @@ class DeckEditorBackend(QtCore.QObject):
 
     @QtCore.Slot()
     def back(self):
+        if self.ed.readonly:   # a friend's deck: back to where it came from (Orbit → the friend)
+            self.page.show_overview()
+            self.ctrl.stream.go_back()
+            return
         self.page.show_overview()
 
     @QtCore.Slot()

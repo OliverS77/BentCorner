@@ -36,39 +36,28 @@ class AddWithoutCodeTest(unittest.TestCase):
     def test_show_code_at_once_without_a_code(self):
         b, _ = setup(guarded=False)
         shown = []
-        b.ctrl.pair_show = lambda: shown.append(1)
+        b.ctrl.pair_show = lambda reveal=False: shown.append(reveal)
         b.ctrl.sync_orbit_ok = lambda: True
         b.ctrl.pair = {}
-        press(page(b), qsync.SHOW_CODE)
-        self.assertEqual(shown, [1])                                        # no setup in between any more
+        press(page(b), "●●●●● ●●●●●   " + qsync.TAP_SHOW)
+        self.assertEqual(shown, [True])                                     # no setup in between any more
         self.assertFalse(hasattr(backupui, "ADD_NEEDS_CODE"))
 
     def test_with_a_code_as_before(self):
         b, _ = setup(guarded=True)
         shown = []
-        b.ctrl.pair_show = lambda: shown.append(1)
+        b.ctrl.pair_show = lambda reveal=False: shown.append(reveal)
         b.ctrl.sync_orbit_ok = lambda: True
         b.ctrl.pair = {}
-        press(page(b), qsync.SHOW_CODE)
-        self.assertEqual(shown, [1])
+        press(page(b), "●●●●● ●●●●●   " + qsync.TAP_SHOW)
+        self.assertEqual(shown, [True])
 
-    def test_hint_under_the_list_only_without_a_code_and_with_others(self):
+    def test_no_hint_under_the_list_any_more(self):
+        # Fassung A (Oliver 30.11.): the protection code tip comes once as a notice at the top, not under the list
         b, _ = setup(guarded=False)
-        self.assertIn(backupui.NO_CODE_HINT, labels(page(with_others(b))))
-        self.assertNotIn(backupui.NO_CODE_HINT, labels(page(with_others(b, False))))   # alone: nothing
-        g, _ = setup(guarded=True)
-        self.assertNotIn(backupui.NO_CODE_HINT, labels(page(with_others(g))))           # a code: nothing
-
-    def test_hint_key_opens_the_offer_without_none(self):
-        b, _ = setup(guarded=False)
-        with_others(b)
-        press(page(b), backupui.ADD_SET_UP)
-        p = page(b)
-        self.assertIn(backupui.OFFER_GEN, keys(p))
-        self.assertIn(backupui.OFFER_OWN, keys(p))
-        self.assertNotIn(backupui.OFFER_NONE, keys(p))                      # „set up“ – not „without“ here
-        press(p, backupui.CODE_BACK)
-        self.assertNotIn(backupui.OFFER_GEN, keys(page(b)))                 # back: the two keys again
+        p = page(with_others(b))
+        self.assertNotIn(backupui.NO_CODE_HINT, labels(p))
+        self.assertNotIn(backupui.ADD_SET_UP, keys(p))
 
     def test_first_alone_still_says_so(self):
         # the old box's answer stays as a fallback until Gordon's box patch (legal 1h: removed together with ports)

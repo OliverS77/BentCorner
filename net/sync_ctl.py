@@ -453,8 +453,9 @@ class SyncControl:
                 self._sync_changed()
                 return
             if (meta.get("aside_last") and meta.get("aside_last") != meta.get("aside_seen")
-                    and meta.get("aside_last_why") in ("takeover", "offline")):
-                st["aside"] = meta["aside_last"]   # set aside without asking (takeover / offline) – the page says so
+                    and meta.get("aside_last_why") in ("takeover", "offline", "merge")):
+                # set aside without asking (takeover / offline) or before a merge (Oliver 30.11.: „Merged. [Undo]“)
+                st["aside"] = meta["aside_last"]
             self._sync_refresh(written)
             self._sync_bg("push", self.sync_engine.push)
             return
@@ -1005,7 +1006,12 @@ class SyncControl:
         from system import nicknames
         oid = e.meta.get("join_other_dev")
         nick = other.get("nick") if nicknames.valid(other.get("nick")) else (nicknames.fallback(oid) if oid else None)
-        return dict(hold, other_name=other.get("name") or None, other_n=int(other.get("n") or 0), other_nick=nick)
+        try:   # the other device's profile as fetched (nothing seeded yet) – this device's wins per field when merged
+            there = e.state.value("*/profile", "me") or {}
+        except Exception:  # noqa: BLE001 – a line is never worth an error
+            there = {}
+        return dict(hold, other_name=other.get("name") or None, other_n=int(other.get("n") or 0), other_nick=nick,
+                    profile_differs=profile_differs(self.settings.get("profile"), there))
 
     def sync_join_answer(self, kind):
         """"merge" | "theirs" | "mine" | "" (cancel) – the next run does it (Engine.join_answer)."""
@@ -1162,8 +1168,9 @@ class SyncControl:
     # ---------- coupling: this PC shows the code, the other device enters it (PAIRING §2) ----------
     PAIR_POLL = 3   # s between two "fetched?" questions – only while the code is valid and the page is open
 
-    def pair_show(self):
-        """A new code (replaces an older one on the server): offer in the background, then poll."""
+    def pair_show(self, reveal=False):
+        """A new code (replaces an older one on the server): offer in the background, then poll. reveal (Fassung A,
+        Oliver 30.11.): the user tapped the blurred field – the code is made only now and shows at once."""
         if not self.sync_on() or getattr(self, "pair", {}).get("busy"):
             return
         if not self.sync_orbit_ok():   # pairing only in Full Orbit – nothing offered
@@ -1183,7 +1190,7 @@ class SyncControl:
                          "error": tr("Sync once first – then show a code for a new device.")}
             self._sync_changed()
             return
-        self.pair = {"busy": True, "code": "", "until": 0, "fetched": False, "shown": False, "error": ""}
+        self.pair = {"busy": True, "code": "", "until": 0, "fetched": False, "shown": bool(reveal), "error": ""}
         self._sync_changed()
         s, engine = self.settings, self.sync_engine
 
@@ -1702,6 +1709,15 @@ def _guard_and_envelope(settings, code, old, set_guard, wait=1.0):
             e.rescue_missing = True
         e.taken = _taken(e)
         raise
+
+
+def profile_differs(here, there):
+    """Merging (Fassung A, lead/legal 30.11.): name or card back set on BOTH devices and different? Then this device's
+    wins (seed_ops: its fields as the newest change) – the page says so. Empty here: the other's stays, nothing to say."""
+    here, there = here or {}, there or {}
+    from system import userprofile
+    keys = ("name",) if userprofile.unchosen_back(here) else ("name", "back")   # an unpicked back gives way (04.12.)
+    return any(here.get(k) and there.get(k) and here.get(k) != there.get(k) for k in keys)
 
 
 def next_number(devices, mine=None):

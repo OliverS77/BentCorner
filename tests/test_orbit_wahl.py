@@ -28,7 +28,7 @@ class Ui(_Ui):
             return n
         return node
 
-SEE_DE = "Bedenke: Freunde sehen deinen Namen, deine Kartenrückseite und die Namen deiner Listen und Binder – und können sie uns melden."
+SEE_DE = "Bedenke: Freunde sehen deinen Namen, deine Kartenrückseite und die Namen deiner Listen, Binder und Decks – und können sie uns melden."
 
 
 def consents(items):
@@ -42,8 +42,8 @@ def kinds(items):
 
 class Texts(unittest.TestCase):
     def test_legal_wording(self):
-        self.assertEqual(orbit.SEE, "Keep in mind: friends see your name, your card back and the names of your lists and "
-                                    "binders – and can report them to us.")
+        self.assertEqual(orbit.SEE, "Keep in mind: friends see your name, your card back and the names of your lists, "
+                                    "binders and decks – and can report them to us.")   # with decks (legal 04.12.)
         self.assertEqual(de.TEXTS[orbit.SEE], SEE_DE)
         self.assertEqual(de.TEXTS[orbit.OK_KEY], "Verstanden")                  # not „Einverstanden“
         self.assertEqual(de.TEXTS[orbit.JOIN_HINT], "Damit schaltest du den Ganzen Orbit ein.")
