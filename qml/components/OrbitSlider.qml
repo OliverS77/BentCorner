@@ -31,6 +31,9 @@ Item {
     property bool syncOn: false
     property bool syncEnabled: true
     property var syncNotes: []
+    property var syncMore: []      // legal 16.11.: the lines of before, behind „More ›“ under the switch
+    property bool syncOpen: false
+    property var footsLong: []     // legal 16.11.: the shared line of before, first in the details
     signal syncToggled(bool on)
     signal picked(int level)
     signal decided(bool leave)
@@ -190,8 +193,23 @@ Item {
             Repeater {
                 model: o.syncNotes
                 Text { required property string modelData
+                       width: parent.width; wrapMode: Text.Wrap; textFormat: Text.StyledText
+                       text: modelData + (o.syncMore.length && index === o.syncNotes.length - 1
+                             ? "  <a href='more'>" + (o.syncOpen ? o.lessText + " ‹" : o.moreText + " ›") + "</a>" : "")
+                       required property int index
+                       color: activeFocus ? T.text : T.text2; linkColor: T.text; font.family: T.font; font.pixelSize: 13
+                       onLinkActivated: o.syncOpen = !o.syncOpen
+                       // legal 16.11.: „More ›“ reachable by keyboard – Tab to the line, Enter/Space folds it open
+                       activeFocusOnTab: o.syncMore.length > 0 && index === o.syncNotes.length - 1
+                       Keys.onReturnPressed: o.syncOpen = !o.syncOpen
+                       Keys.onSpacePressed: o.syncOpen = !o.syncOpen
+                       HoverHandler { cursorShape: parent.hoveredLink ? Qt.PointingHandCursor : Qt.ArrowCursor } }
+            }
+            Repeater {
+                model: o.syncOpen ? o.syncMore : []
+                Text { required property string modelData
                        width: parent.width; wrapMode: Text.Wrap; text: modelData
-                       color: T.text2; font.family: T.font; font.pixelSize: 13 }
+                       color: T.muted; font.family: T.font; font.pixelSize: 12 }
             }
         }
         Item {   // one shared line, small – with "More ›" (the details slide open right here); per level, as high as
@@ -204,12 +222,15 @@ Item {
                 property var heights: []
                 Text {
                     required property int index
-                    width: parent.width; horizontalAlignment: Text.AlignHCenter; wrapMode: Text.Wrap
+                    width: parent.width; horizontalAlignment: Text.AlignLeft; wrapMode: Text.Wrap   // lead 16.11.: left like the backup line
                     textFormat: Text.StyledText
                     visible: index === Math.max(0, Math.min(o.foots.length - 1, o.shownStop))
                     text: o.foots[index] + (o.outs.length ? "  <a href='more'>" + (o.more ? o.lessText + " ‹" : o.moreText + " ›") + "</a>" : "")
-                    color: T.dim; linkColor: T.text2; font.family: T.font; font.pixelSize: 12
+                    color: activeFocus ? T.text : T.text2; linkColor: T.text; font.family: T.font; font.pixelSize: 13
                     onLinkActivated: o.more = !o.more
+                    activeFocusOnTab: visible && o.outs.length > 0   // legal 16.11.: by keyboard too
+                    Keys.onReturnPressed: o.more = !o.more
+                    Keys.onSpacePressed: o.more = !o.more
                     onImplicitHeightChanged: { const h = footRep.heights.slice(); h[index] = implicitHeight; footRep.heights = h }
                     Component.onCompleted: { const h = footRep.heights.slice(); h[index] = implicitHeight; footRep.heights = h }
                     HoverHandler { cursorShape: parent.hoveredLink ? Qt.PointingHandCursor : Qt.ArrowCursor }
@@ -224,6 +245,12 @@ Item {
             Column {
                 id: details
                 width: parent.width; spacing: 6
+                Text {   // legal 16.11.: the shared line of before, word for word
+                    visible: o.footsLong.length > 0
+                    width: details.width; wrapMode: Text.Wrap
+                    text: o.footsLong[Math.max(0, Math.min(o.footsLong.length - 1, o.shownStop))] || ""
+                    color: T.muted; font.family: T.font; font.pixelSize: 12; lineHeight: 1.1
+                }
                 Repeater {
                     model: 3
                     Text {

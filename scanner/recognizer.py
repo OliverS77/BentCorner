@@ -48,7 +48,7 @@ STAGES = {
     "reading_line": "Reading the collector line …",
     "asking": "Which print? – please choose",
     "card_search": "Card search open – pick the card or take it away",
-    "counted": "Counted – take the card away for the next one",
+    "counted": "Counted – remove the card for the next one",
     "studio": "Card from the studio – the next one counts",
     "paused": "Paused",
     "no_engine": "SCAN° Engine missing – reading the card's text instead",

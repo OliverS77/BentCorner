@@ -882,7 +882,7 @@ class LibraryBackend(QtCore.QObject):
                      ui.check(tr("Automatic: all owned cards of the current search"), st["auto"],
                               lambda v: (st.update(auto=bool(v)), d.refresh()), enabled=has_search)]
             if not has_search:
-                items.append(ui.note(tr("For an automatic list, first search or filter in the library (e.g. advanced search → Values → price from €100).")))
+                items.append(ui.note(tr("For an automatic list, search or filter in the library first.")))
             elif st["auto"]:
                 items += [ui.note(tr("Search: ") + (text + " · " if text else "") + (chips or tr("Filters"))),
                           ui.form([(tr("Keep per card"), ui.spin(st["keep"], 0, 99, lambda v: st.update(keep=v),

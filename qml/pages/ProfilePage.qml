@@ -1,6 +1,6 @@
 // Profile: on top the card back and „You“ (name, ID), below your binders of ALL games (freely arrangeable, at most 8,
 // then „+ New binder“), at the very bottom a line saying whether the profile is offline or shared with friends.
-// Friends are in the menu at the profile button (FriendsMenu). Logic: qprofile.py, open binder: qbinder.BinderBackend.
+// Friends are on the Orbit page (TradePage, mode "orbit"; requests: FriendRequests). Logic: qprofile.py, open binder: qbinder.BinderBackend.
 import QtQuick
 import "../components"
 

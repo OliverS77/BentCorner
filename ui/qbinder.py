@@ -110,10 +110,11 @@ class BinderBackend(QtCore.QObject):
 
     def show_in(self, page):
         """Opened from the trade: show it there (Back = straight back, no detour via the profile)."""
-        self.host = "trade" if page == "trade" else "profile"
+        # Lists ("trade") or Orbit (a friend's binder, 30.11.): shown on the page it was opened from
+        self.host = page if page in ("trade", "orbit") else "profile"
         self.back_to = ""
         self.changed.emit()
-        return self.host == "trade"
+        return self.host != "profile"
 
     @QtCore.Property(str, notify=changed)
     def hostPage(self):
@@ -238,7 +239,7 @@ class BinderBackend(QtCore.QObject):
         game, bid = self.game, self.b["id"]
         # editing always happens in the profile (same editor as Profile → Edit binder); opened from the trade:
         # „Back“ leads there again (close() -> back_to)
-        came = "trade" if self.host == "trade" else (self.back_to or "")
+        came = self.host if self.host in ("trade", "orbit") else (self.back_to or "")
 
         def to_editor():
             self.open(bid)

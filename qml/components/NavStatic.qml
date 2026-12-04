@@ -1,14 +1,17 @@
 // Navigation as a fixed bar: every tab stays in its place (the hand learns where „Decks“ is).
-// Three groups – Capture (Scan, Sessions) | Collection (Library, Decks, Play) | Outside (Trade, Import/Export) –
-// centred; Stats and Settings as icons on the right edge. The active tab carries the dot (Btn).
+// Oliver 30.11.2026 (docs/entscheidungen/orbit-listen.md, sketch labs/_library/leiste-0912):
+//   game picker | Scan · Logs | Library · Decks · Lists · Play | Import/Export | Orbit · Profile · Settings (icons)
+// a thin line in every „|“ (also after the game picker and before the icons), all gaps the same width; the tab groups
+// sit between the game picker and the icons. The active tab carries the dot (Btn).
 // (There used to be a carousel next to it – removed, the bar always stays the same.)
 import QtQuick
 
 Item {
     id: nav
     property var items: []            // [{key, text}] – only for the names
-    property var groups: [["scan", "sessions"], ["library", "decks", "testing"], ["trade", "import"]]
-    property var side: ["settings", "profile"]   // stats: a view of the "Sessions" tab (SessionsHead)
+    property var groups: [["scan", "sessions"], ["library", "decks", "trade", "testing"], ["import"]]   // "trade" = Lists
+    property var side: ["orbit", "profile", "settings"]   // stats: a view of the "Sessions" tab (SessionsHead)
+    readonly property int nGaps: groups.length + 1   // gaps with a line: after the game picker, between groups, before the icons
     property string current: "scan"
     property string backKey: ""
     // way back (review .90, Oliver): the tab you came from is lit just like the open one, the other tabs are dimmed a
@@ -30,11 +33,9 @@ Item {
     property int clickDir: 0
     property int direction: 1
     signal picked(string key)
-    signal friendsClicked(real rightX, real bottomY)   // own button right of the profile: friends menu
     signal profileClicked(real rightX, real bottomY)   // the profile button: its small menu (Profile · Edit · Devices)
     property bool profileOpen: false
-    property bool friendsOpen: false
-    property bool friendsBadge: false                    // open requests
+    property bool friendsBadge: false                    // open friend requests: the dot on the Orbit icon
     // full screen: own close button (Windows/Linux far right, macOS left – where the window buttons sit)
     property bool closeBtn: false
     property bool closeLeft: Qt.platform.os === "osx"
@@ -50,25 +51,25 @@ Item {
         return o.concat(side)
     }
     readonly property int nMain: order.length - side.length
-    // gap between the groups (with a grey dot in the middle) – narrower when the window is too narrow for icon tabs
-    // with the full gap (otherwise the tabs ran into the icons on the right, ~900 px)
-    readonly property real gap: Math.max(14, Math.min(44, (room - nMain * 42 - (nMain - groups.length) * sp) / Math.max(1, groups.length - 1)))
+    // gap with a thin line in the middle – narrower when the window is too narrow for icon tabs with the full gap
+    // (otherwise the tabs ran into the icons on the right, ~900 px)
+    readonly property real gap: Math.max(14, Math.min(44, (room - nMain * 42 - (nMain - groups.length) * sp) / nGaps))
     readonly property real sp: room < 900 ? 6 : 10          // gap within a group
-    readonly property real iconW: width < 1000 ? 54 : 76   // icon tabs (Settings, Profile): narrower in a narrow window
-    readonly property real friendsW: iconW + 8   // friends: own button next to the profile
-    readonly property real sideW: side.length * iconW + (side.length - 1) * 8 + friendsW
-    readonly property real room: width - 32 - rightW - leftW - 24
-    readonly property real bw: Math.max(42, Math.min(150, (room - (groups.length - 1) * gap - (nMain - groups.length) * sp) / Math.max(1, nMain)))
+    readonly property real iconW: width < 1000 ? 54 : 76   // icon tabs (Orbit, Profile, Settings): narrower in a narrow window
+    readonly property real sideW: side.length * iconW + (side.length - 1) * 8
+    readonly property real room: width - 32 - rightW - leftW   // from the game picker to the icons
+    readonly property real bw: Math.max(42, Math.min(150, (room - nGaps * gap - (nMain - groups.length) * sp) / Math.max(1, nMain)))
     // too narrow for every name (level 2): only the open tab shows its name, the others their icon (P5, Oliver) –
     // the open tab as wide as its name needs, the others share the rest; changing tabs moves the widths smoothly
     FontMetrics { id: navFm; font.family: T.font; font.pixelSize: 14; font.bold: true }
     // the gaps between the groups give way first, so the tabs never reach the icons on the right
-    readonly property real gapUse: !openOnly ? gap
-        : Math.max(14, Math.min(44, (room - openW - (nMain - 1) * 42 - (nMain - groups.length) * sp) / Math.max(1, groups.length - 1)))
-    readonly property real tabsRoom: room - (groups.length - 1) * gapUse - (nMain - groups.length) * sp
+    // all gaps the same: what the tabs leave free is shared out (up to 72 px each – beyond that the tabs sit centred)
+    readonly property real gapUse: !openOnly ? Math.max(14, Math.min(72, (room - nMain * bw - (nMain - groups.length) * sp) / nGaps))
+        : Math.max(14, Math.min(44, (room - openW - (nMain - 1) * 42 - (nMain - groups.length) * sp) / nGaps))
+    readonly property real tabsRoom: room - nGaps * gapUse - (nMain - groups.length) * sp
     readonly property real openW: Math.min(150, Math.ceil(textW(textOf(current))) + 22 + 9 + (T.gray ? 16 : 0) + 26,
                                            // never more than is left after the others' smallest icon keys and gaps
-                                           Math.max(46, room - (nMain - 1) * 36 - (groups.length - 1) * 14 - (nMain - groups.length) * sp))
+                                           Math.max(46, room - (nMain - 1) * 36 - nGaps * 14 - (nMain - groups.length) * sp))
     readonly property real restW: Math.max(36, Math.min(76, (tabsRoom - openW) / Math.max(1, nMain - 1)))
     readonly property bool openOnly: level === 2 && indexOf(current) >= 0 && indexOf(current) < nMain
     // changing the open tab: the widths move from the old open tab to the new one (glide 0 → 1), nothing jumps
@@ -85,7 +86,7 @@ Item {
     Component.onCompleted: { lastOpen = current; wasOpen = current }
     function openWOf(key) {
         return Math.min(150, Math.ceil(textW(textOf(key))) + 22 + 9 + (T.gray ? 16 : 0) + 26,
-                        Math.max(46, room - (nMain - 1) * 36 - (groups.length - 1) * 14 - (nMain - groups.length) * sp))
+                        Math.max(46, room - (nMain - 1) * 36 - nGaps * 14 - (nMain - groups.length) * sp))
     }
     function tabW(i) {
         if (!openOnly) return bw
@@ -99,8 +100,12 @@ Item {
         for (var i = 0; i < nMain; i++) s += tabW(i)
         return s
     }
-    // centred in the window, as long as it does not run into the icons on the right
-    readonly property real x0: Math.max(16 + leftW, Math.min((width - groupW) / 2, width - 16 - rightW - 24 - groupW))
+    // the free room between the last tab and the icons (Main.qml puts the DEV label there – lead 30.11.: not on a tab)
+    readonly property real freeL: xOf(nMain - 1) + wOf(nMain - 1) + gapUse / 2 + 4   // right of the last line
+    readonly property real freeR: width - 16 - rightW + rightPad   // up to the icons (the circle's room counts: empty
+    //                                                                 most of the time; while loading the label touches its top edge)
+    // between the game picker and the icons: one gap after the picker, the rest of the free room shared out (centred)
+    readonly property real x0: 16 + leftW + gapUse + Math.max(0, room - groupW - 2 * gapUse) / 2
     readonly property int level: {
         var longest = 0
         for (var i = 0; i < nMain; i++) longest = Math.max(longest, lineLen(textOf(order[i])))
@@ -165,7 +170,7 @@ Item {
             width: nav.wOf(index)
             height: nav.height - 18
             text: icon ? "" : nav.textOf(modelData)
-            navIcon: modelData === "trade" ? "orbit" : modelData   // the Trade page is "Orbit" (Oliver, 2026-10-29)
+            navIcon: modelData === "trade" ? "bookmark" : modelData   // "trade" = Lists (30.11.), "orbit" = the Orbit page
             iconMotion: true
             navLevel: nav.openOnly && modelData === nav.current && nav.glide > 0.55 ? 0 : nav.level   // the name once there is room
             led: !icon
@@ -175,10 +180,10 @@ Item {
             opacity: nav.dimmed(modelData) ? 0.5 : 1
             Behavior on opacity { enabled: shell.animate; NumberAnimation { duration: 220 } }
             badge: nav.badges[modelData] === true || nav.badges[modelData] === "pulse"
+                   || (modelData === "orbit" && nav.friendsBadge)   // open friend requests (was the friends button's dot)
             badgeUrgent: nav.badges[modelData] === "pulse"   // a request waiting to be seen (PLAN-EINFACH D)
             badgeCount: typeof nav.badges[modelData] === "number" ? nav.badges[modelData] : 0
             tip: modelData === nav.backKey ? shell.text("Back to") + " " + nav.oneLine(modelData)
-                                           : modelData === "trade" ? nav.oneLine(modelData) + " · " + shell.text("Friends · Trade · Lists · Prices")
                                            : (icon || nav.level >= 2 ? nav.oneLine(modelData) : "")
             onClicked: {
                 if (modelData === "profile") {   // Oliver 06.11.: a small menu – „Profile“ is what the button did before
@@ -196,23 +201,6 @@ Item {
         }
     }
 
-    // friends: own button right of the profile – opens the friends menu
-    Btn {
-        id: friendsBtn
-        readonly property int pi: nav.indexOf("profile")
-        visible: pi >= 0
-        x: nav.xOf(pi) + nav.iconW + 8
-        y: 8; width: nav.iconW; height: nav.height - 18
-        navIcon: "friends"
-        iconMotion: true
-        active: nav.friendsOpen
-        opacity: nav.backOn && !nav.friendsOpen ? 0.5 : 1
-        Behavior on opacity { enabled: shell.animate; NumberAnimation { duration: 220 } }
-        badge: nav.friendsBadge
-        tip: shell.text("Friends")
-        onClicked: { var p = mapToItem(null, width, height + 6); nav.friendsClicked(p.x, p.y) }
-    }
-
     Btn {
         visible: nav.closeBtn
         x: nav.closeLeft ? 16 + nav.leftPad : nav.width - 16 - nav.iconW
@@ -222,20 +210,21 @@ Item {
         onClicked: nav.closeClicked()
     }
 
-    // grey dot in every group gap
+    // a thin line in every gap (Oliver 30.11.: „Teiler an jedem |“ – instead of the grey dot): after the game picker,
+    // between the groups, before the icons
     Repeater {
-        model: nav.groups.length - 1
+        model: nav.nGaps
         Rectangle {
             required property int index
-            readonly property int last: {   // last tab of the group before the gap
+            readonly property int last: {   // last tab of the group before the gap (-1: the gap after the game picker)
                 var k = -1
-                for (var g = 0; g <= index; g++) k += nav.groups[g].length
+                for (var g = 0; g < index; g++) k += nav.groups[g].length
                 return k
             }
-            width: 5; height: 5; radius: 2.5
-            x: nav.xOf(last) + nav.wOf(last) + nav.gapUse / 2 - width / 2
-            y: 8 + (nav.height - 18) / 2 - height / 2
-            color: T.dim
+            width: 1; height: Math.round((nav.height - 18) * 0.62)
+            x: Math.round((last < 0 ? nav.x0 : nav.xOf(last) + nav.wOf(last)) + (last < 0 ? -1 : 1) * nav.gapUse / 2)
+            y: 8 + (nav.height - 18 - height) / 2
+            color: T.line2
         }
     }
 }

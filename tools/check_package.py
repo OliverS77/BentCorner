@@ -11,10 +11,8 @@ tools\\make_dist.py; exit 1 with the list.
 
     .venv\\Scripts\\python tools\\check_package.py dist\\BentCorner.exe [dist\\app-stage] [dist\\…-portable.zip]
 """
-import io
 import pathlib
 import re
-import struct
 import sys
 import zipfile
 
@@ -30,16 +28,9 @@ REQUIRED = ("system/nicknames.json",)
 
 
 def program_zip(path):
-    """The program zip behind the starter (read in place, not copied)."""
-    with open(path, "rb") as f:
-        f.seek(-16, 2)
-        tail = f.read(16)
-        if tail[8:] != b"BCPAYLD1":
-            raise ValueError(f"{path}: no program zip behind the starter")
-        (length,) = struct.unpack("<q", tail[:8])
-        end = f.tell() - 16
-        f.seek(end - length)
-        return zipfile.ZipFile(io.BytesIO(f.read(length)))
+    """The program zip behind the starter – also when signed (tools/starter_payload.py, like Launcher.PayloadRange)."""
+    import starter_payload
+    return starter_payload.program_zip(path)
 
 
 def entries(path):

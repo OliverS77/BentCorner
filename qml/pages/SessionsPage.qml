@@ -242,9 +242,18 @@ Item {
                     visible: page.sp.empty
                     spacing: 16
                     width: Math.min(parent.width - 60, 460)
-                    Text { width: parent.width; wrapMode: Text.Wrap; horizontalAlignment: Text.AlignHCenter
+                    Text {   // Weniger Text Runde 2 (EN.md Nr. 26b): one line, the text of before behind „How it works ›“
+                        id: noLogs
+                        property bool open: false
+                        width: parent.width; wrapMode: Text.Wrap; horizontalAlignment: Text.AlignHCenter
+                        textFormat: Text.StyledText; linkColor: T.text
+                        text: shell.text("No logs yet.") + " <a href='how'>" + shell.text("How it works") + (open ? " ‹" : " ›") + "</a>"
+                        onLinkActivated: open = !open
+                        HoverHandler { cursorShape: parent.hoveredLink ? Qt.PointingHandCursor : Qt.ArrowCursor }
+                        color: T.text2; font.family: T.font; font.pixelSize: 15 }
+                    Text { width: parent.width; wrapMode: Text.Wrap; horizontalAlignment: Text.AlignHCenter; visible: noLogs.open
                            text: shell.text("No logs yet. A log starts by itself with the first card you scan – with value and balance.")
-                           color: T.text2; font.family: T.font; font.pixelSize: 15 }
+                           color: T.muted; font.family: T.font; font.pixelSize: 14 }
                     Btn { anchors.horizontalCenter: parent.horizontalCenter; height: 42; width: 200; primary: true
                           text: shell.text("Scan cards"); onClicked: page.sp.scan() }
                 }

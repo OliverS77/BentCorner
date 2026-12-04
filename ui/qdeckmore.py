@@ -145,6 +145,10 @@ class SuggestBackend(QtCore.QObject):
     def status(self):
         return self.s.status.text()
 
+    @QtCore.Property(str, notify=changed)
+    def statusMore(self):
+        return getattr(self.s, "status_more", "")
+
     # Commander candidates
     @QtCore.Property(bool, notify=changed)
     def picking(self):

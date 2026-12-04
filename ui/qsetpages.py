@@ -77,6 +77,14 @@ def _fold(ui, b, key, title, items, *, note="", start=False):
     return ui.col([head] + (items if on else []), spacing=10)
 
 
+def _more(ui, b, key, short, full, rich=False):
+    """Weniger Text (Oliver 16.11.): one grey line, the full text of before behind „More about it ›“ (ui/moretext.py)."""
+    from ui import moretext
+    # lambda, not b.form.soon: the first build runs inside qform.Form(...) in SettingsBackend.__init__, before
+    # b.form exists (performance 29.11.: „no attribute 'form'“ in the log, page empty until the next refresh)
+    return moretext.more(ui, b.state.setdefault("more", {}), key, short, full, lambda: b.form.soon(), rich=rich)
+
+
 def _open_folder(path):
     path.mkdir(parents=True, exist_ok=True)
     QtGui.QDesktopServices.openUrl(QtCore.QUrl.fromLocalFile(str(path)))
@@ -121,7 +129,6 @@ def page_scan(ui, b):
             ui.stretch()])),
     ])])
     matching = ui.group(tr("Matches & confirmations"), [
-        ui.note(tr("How sure must the recognition be before a card counts?")),
         ui.form([
             (tr("Minimum matches"), _spin(ui, ctrl, "min_inliers", 8, 100,
                                           tip="Höher = strenger (weniger Fehlerkennungen). Niedriger = erkennt auch "
@@ -129,7 +136,8 @@ def page_scan(ui, b):
             (tr("Confirmations"), _spin(ui, ctrl, "stable", 1, 10,
                                         tip="How often in a row the same card must be recognized")),
         ]),
-        ui.note(tr("Minimum matches: how many image features have to match. Confirmations: how many times in a row the same card has to be recognized. Higher = fewer mistakes, but slower.")),
+        _more(ui, b, "matching", tr("Higher = fewer mistakes, but slower."),
+              tr("Minimum matches: how many image features have to match. Confirmations: how many times in a row the same card has to be recognized. Higher = fewer mistakes, but slower.")),
         _check(ui, ctrl, "Scan hints (glare, too dark, blurry)", "scan_hints",
                "Wird eine Karte länger nicht erkannt, steht in der Statuszeile, woran es liegen könnte – "
                "beurteilt über mehrere Kamerabilder."),
@@ -144,8 +152,8 @@ def page_scan(ui, b):
                           primary=True)]),
         ui.camera("preview" if frame else "overlay"),
         ui.label(ctrl.status.text(), px=15, bold=True),
-        ui.note(tr("Drag the scan frame with the mouse · wheel = size · Ctrl+wheel = zoom · right mouse button = move the view") if frame else
-                tr("This is what the stream looks like right now – clicks work like on the Scanning page (e.g. ⚙ on the info blocks).")),
+        ui.note(tr("Drag the scan frame with the mouse · wheel = size · Ctrl+wheel = zoom · right mouse button = move the view"))
+        if frame else None,
     ], spacing=8)
 
     # Orbit's Core: no prices – no "Hit from … €" and no € in the sound tip (lead 03.11., like the web)
@@ -168,7 +176,7 @@ def page_scan(ui, b):
     return ui.col([
         ui.row([ui.col([preview, camera] + ([phone_camera_group(ui, ctrl)] if ctrl.PHONE_CAMERA else []),
                        spacing=14, w=6),
-                ui.col([timing, ui.note(tr("Log name, what you paid and – when opening boosters – the pack type are set right on the scan page (log tile) – they belong to the log."))], spacing=14, w=4)],
+                ui.col([timing], spacing=14, w=4)],
                spacing=14),
         matching,
     ], spacing=14)
@@ -283,7 +291,7 @@ def _prices_group(ui, ctrl):
                               tip=tr("Cardmarket's official daily price guide (one file, ~16 MB) and TCGplayer via TCGCSV (one daily file from the Bent°Corner server). Once a day at most. The price history grows by one point every day.")), ui.stretch()]),
             ui.note(tr("This setting applies to all games.")),
             ui.line(),
-            ui.row([ui.note(tr("You set price alerts under Lists & Orbit – on lists and on single cards.")),
+            ui.row([ui.note(tr("You set price alerts under Lists – on lists and on single cards.")),
                     ui.button(tr("Price alerts …"), ctrl.show_alarms)]),
         ])
     return ui.group(tr("Prices"), [
@@ -294,7 +302,7 @@ def _prices_group(ui, ctrl):
         ui.line(),
     ] + _price_history(ui, ctrl) + [
         ui.line(),
-        ui.row([ui.note(tr("You set price alerts under Lists & Orbit – on lists and on single cards.")),
+        ui.row([ui.note(tr("You set price alerts under Lists – on lists and on single cards.")),
                 ui.button(tr("Price alerts …"), ctrl.show_alarms)]),
     ])
 
@@ -315,6 +323,21 @@ def lang_pack(ctrl):
     return False, tr("comes with the game's data"), "", None
 
 
+def _cards_auto_rows(ui, ctrl):
+    """Karten aktuell halten (Oliver 16./17.11.2026): what's new for the cards + „Load new sets“, the switch below – the
+    same rows in Card data and in Updates (one place for app and cards)."""
+    s = ctrl.settings
+    news = ctrl.card_news_text() if hasattr(ctrl, "card_news_text") else []
+
+    def set_auto(v):
+        ctrl.cards_auto_set(v)
+    head = ui.row([ui.label(f"<b>{html.escape(tr('New cards'))}</b><br><span style='color:gray'>"
+                            + "<br>".join(html.escape(t) for t in news) + "</span>", rich=True), ui.stretch(),
+                   ui.button(tr("Load new sets"), ctrl.card_news_load, active=True)]) if news         else ui.label(tr("Cards up to date"), color="gray")
+    return [head, ui.check(tr("Keep cards up to date automatically"), bool(s.get("cards_auto")), set_auto,
+                           tip=tr("On: new cards and sets load by themselves in the background. Off: Bent°Corner only tells you."))]
+
+
 def _carddata_group(ui, ctrl):
     """Card data of the open game – the same rows for every game: "Card data" (required, update only)
     and "Languages" (always included). The first-run setup (onboarding.py) loads everything along – if something
@@ -330,6 +353,7 @@ def _carddata_group(ui, ctrl):
     rows = [line(tr("Card data"), ctrl.db_info.text() + " · " + tr("required, can't be turned off"),
                  [ui.button(tr("Refresh"), lambda: ctrl.enqueue("carddb", "db"), enabled=not busy,
                             tip=tr("Download all cards again and rebuild the searchable database. Library and search then work without internet."))])]
+    rows += _cards_auto_rows(ui, ctrl)   # Karten aktuell halten (Oliver 16./17.11.2026)
     has, text, _btn, _fn = lang_pack(ctrl)   # all languages belong to the game's data – nothing to choose
     rows.append(line(tr("Languages"), text, [], dim=not has))
     if g.key == "mtg":   # set list for search (Scryfall) – reachable for everyone, not only with old set downloads
@@ -362,7 +386,8 @@ def page_sets(ui, b):
             parts.append(ui.button(tr("Delete"), lambda k=key: store.delete_groups([k])))
         rows.append(ui.row(parts))
     images = ui.group(tr("Card images"), [
-        ui.note(tr("All card images are in data/card-images. They are loaded and saved when you look at a card.")),
+        _more(ui, b, "images", tr("Saved when you look at a card."),
+              tr("All card images are in data/card-images. They are loaded and saved when you look at a card.")),
         ui.col(rows, spacing=6),
         ui.row([ui.note(store.total()),
                 ui.button(tr("Delete everything except sets"),
@@ -420,7 +445,8 @@ def page_sets(ui, b):
         ui.row([ui.button(tr("Update the sets' card lists"), ctrl.update_lists,
                           tip=tr("Asks Scryfall for newly released cards of each loaded set (e.g. during spoiler season) and downloads their images.\nAbout 1.5 s per set. Not needed for prices.")),
                 ui.stretch()]),
-        ui.note(tr("Downloading sets (offline use) is off for now – SCAN° recognizes all cards anyway. Sets you already loaded stay here.")),
+        _more(ui, b, "sets", tr("Downloading sets is off for now."),
+              tr("Downloading sets (offline use) is off for now – SCAN° recognizes all cards anyway. Sets you already loaded stay here.")),
         progress,
         ui.label(ctrl.data_info.text()) if ctrl.data_info.text() else None,
         ui.col(queue, spacing=6) if queue else None,
@@ -434,6 +460,7 @@ def page_sets(ui, b):
     opened = b.state.setdefault("offline_open", set())
     rows = []
     tiles = []
+    short = _tile_short()
     for key, title, ok, state, desc, btn, fn in offline_rows(ctrl):
         def toggle(k=key):
             (opened.discard if k in opened else opened.add)(k)
@@ -441,7 +468,7 @@ def page_sets(ui, b):
         tiles.append((key, ui.group("", [ui.col([
             ui.label(f"<b>{title}</b>", px=14),
             ui.label(("● " if ok else "○ ") + state, color="" if ok else "gray"),
-            ui.note(desc),
+            ui.label(short.get(key, desc), color="gray", tip=desc if key in short else ""),
             ui.row([ui.button(btn, fn) if btn else None,
                     ui.button(("▾  " if key in opened else "▸  ") + tr("Settings"), toggle,
                               active=key in opened) if key in detail else None,
@@ -450,7 +477,10 @@ def page_sets(ui, b):
         pair = tiles[i:i + 2]
         rows.append(ui.row([t for _, t in pair], spacing=14))
         rows += [detail[k] for k, _ in pair if k in opened and k in detail]   # expands right below its box
-    return ui.col([ui.label(tr("Searching and scanning run on your computer once the game's data is loaded. Card images come from the internet when you look at them and stay saved. Everything is in the <b>data</b> folder next to the program."))] + rows, spacing=12)
+    # Weniger Text Runde 2 (legal 29.11., EN.md Nr. 5): the line legal wrote, the full text of before behind it
+    return ui.col([_more(ui, b, "carddata", tr("Searching and scanning run on your computer; card images come from the internet when you look at them."),
+                         tr("Searching and scanning run on your computer once the game's data is loaded. Card images come from the internet when you look at them and stay saved. Everything is in the <b>data</b> folder next to the program."),
+                         rich=True)] + rows, spacing=12)
 
 
 # ============================================================================================================= Display
@@ -530,7 +560,8 @@ def page_display(ui, b):
     return ui.col([ui.row([
         ui.group(tr("Cards"), [
             ui.check(tr("Rarity as the color of the card name"), bool(ctrl.settings.get("rarity_colors")), rarity),
-            ui.note(tr("Off (default): everything in shades of gray. On: card names everywhere – library, deck builder, detail view – appear in the color of their rarity (common, uncommon, rare, mythic). Set the colors themselves in Appearance.")),
+            _more(ui, b, "rarity", tr("Card names in the color of their rarity."),
+                  tr("Off (default): everything in shades of gray. On: card names everywhere – library, deck builder, detail view – appear in the color of their rarity (common, uncommon, rare, mythic). Set the colors themselves in Appearance.")),
         ]),
         ui.group(tr("Tiles in library and trade"), [ui.form([
             (None, ui.check(tr("Group the same printing (other language or foil = chips on the card)"),
@@ -726,6 +757,13 @@ def _cached_count(key, compute, ttl=60):
     return hit[1] if hit else None
 
 
+def _tile_short():
+    """Weniger Text (16.11.): one line per card data tile – the full sentence of before stays its tooltip."""
+    return {"langs": tr("All languages included."),
+            "details": tr("Loaded the first time you view a card."),
+            "rates": tr("Updated daily (rates) and weekly (sets).")}
+
+
 def offline_rows(ctrl):
     """-> [(key, title, ok?, status, description, button text, function)]."""
     from cards import carddb
@@ -818,8 +856,9 @@ def page_general(ui, b):
         return out
     gaps = game_gaps()
     game = ui.group(tr("Game (preview)"), [
-        ui.note(tr("Each game has its own card data, collection and logs – nothing gets mixed. Load card data afterwards under “Card data”. You can also switch with the game button on the left of the bar.")
-                + (" " + tr("Not available yet:") + " " + "; ".join(gaps) + "." if gaps else "")),
+        _more(ui, b, "game", tr("Each game has its own data."),
+              tr("Each game has its own card data, collection and logs – nothing gets mixed. Load card data afterwards under “Card data”. You can also switch with the game button on the left of the bar.")
+              + (" " + tr("Not available yet:") + " " + "; ".join(gaps) + "." if gaps else "")),
         ui.row([_choice(ui, [(c["key"], c["name"]) for c in games.choices() if c["ready"]], games.current().key,
                          set_game), ui.stretch()])])
     language = ui.group(tr("Sprache / Language"), [ui.row([
@@ -867,7 +906,7 @@ def _web(url):
     QtGui.QDesktopServices.openUrl(QtCore.QUrl(url))
 
 
-def _updates_group(ui, ctrl):
+def _updates_group(ui, ctrl, b):
     """Updates via our own server: status, progress, pause/resume, install now."""
     from net import updater
     import version
@@ -898,7 +937,8 @@ def _updates_group(ui, ctrl):
         if u.state == "downloading":
             btns.append(ui.button(tr("Pause"), u.pause))
         if u.manual and u.entry and u.state == "available":   # portable folder: never replaces itself
-            rows.append(ui.note(tr("This is a portable copy: Bent°Corner doesn't replace itself here. Download the new version and unpack it over this folder – your data next to it stays.")))
+            rows.append(_more(ui, b, "portable", tr("Portable copy: download the new version and unpack it over this folder – your data stays."),
+                              tr("This is a portable copy: Bent°Corner doesn't replace itself here. Download the new version and unpack it over this folder – your data next to it stays.")))
             btns.append(ui.button(tr("Download"), lambda: _web(u.download_url()), active=True))
         elif u.state in ("available", "paused", "error") and u.entry:
             btns.append(ui.button(tr("Resume download") if u.state == "paused" else tr("Load"), u.download))
@@ -906,8 +946,9 @@ def _updates_group(ui, ctrl):
             btns.append(ui.button(tr("Update now"), ctrl.update_install, active=True,
                                   enabled=u.can_install()))
         rows.append(ui.row(btns + [ui.stretch()]))
-    rows.append(ui.note(tr("Updates come from {host} and are signed – Bent°Corner only installs what carries the signature. Nothing is installed without your consent.").format(
-        host=urlparse(SITE).hostname)))
+    host = urlparse(SITE).hostname
+    rows.append(_more(ui, b, "signed", tr("Updates come signed from {host} – nothing is installed without your OK.").format(host=host),
+                      tr("Updates come from {host} and are signed – Bent°Corner only installs what carries the signature. Nothing is installed without your consent.").format(host=host)))
     return ui.group(tr("Updates") + f" · {updater.platform_key().title()}", rows)
 
 
@@ -921,7 +962,8 @@ def page_updates(ui, b):
         notes = []
     items = [ui.label(f"<b>Bent°Corner</b>&nbsp;&nbsp;<span style='color:gray'>{version.label()}</span>", px=15,
                       tip=tr("Version number – before 1.0 Bent°Corner is in beta")),
-             _updates_group(ui, b.ctrl)]
+             _updates_group(ui, b.ctrl, b),
+             ui.group(tr("Cards"), _cards_auto_rows(ui, b.ctrl))]   # Karten aktuell halten (Oliver 16./17.11.2026)
     if notes:
         rows = []
         for num, date, text in notes:
@@ -948,11 +990,34 @@ def page_privacy(ui, b):
     if leave and not orbit.leaving(s, leave):   # the exchange went off elsewhere meanwhile
         leave = b.orbit_leave = None
 
+    # Orbit-Wahl B (Oliver 30.11., legal 30.11.; PC = web, orbitslider.js joinHtml / profile.js): this visit's two
+    # switches on the way up – „Understood“ is never stored: a new visit, a saved level and leaving the Full choice
+    # start it off again; the age answer is stored as soon as its switch goes on (it stays on this device)
+    if getattr(b, "orbit_join_visit", None) != getattr(b, "visit", 0):
+        b.orbit_join_visit = getattr(b, "visit", 0)
+        b.orbit_join = b.orbit_age_tick = b.orbit_ok = False
+
+    def reset_join():
+        b.orbit_join = b.orbit_age_tick = b.orbit_ok = False
+
+    def light(*which):   # the waiting block(s) light up for a moment (only the frame – nothing moves)
+        b.orbit_flash = set(which)
+        QtCore.QTimer.singleShot(1200, lambda: (setattr(b, "orbit_flash", set()), b.form.soon()))
+
+    def join():   # both switches on: Full Orbit – never by itself
+        reset_join()
+        orbit.set_level(ctrl, "full")
+        b.form.soon()
+
     def pick(i):
         lv = orbit.LEVELS[i]
         b.orbit_leave = lv if orbit.leaving(s, lv) else None
-        # up to Full Orbit without the age confirmation: the line under the slider first, the level stays
-        b.orbit_join = lv == "full" and not orbit.age_ok(s) and orbit.level(s) != "full"
+        # only the way UP to Full Orbit waits for the switches; the level stays until both are on
+        b.orbit_join = lv == "full" and orbit.level(s) != "full"
+        if b.orbit_join:
+            light("age", "ok")                         # both blocks appear lit (web: „first“)
+        else:
+            b.orbit_age_tick = b.orbit_ok = False      # leaving the Full choice: they start off again
         if lv == "full" and orbit.level(s) != "full":   # every turning on: the terms line until the page is left
             b.orbit_terms_visit = getattr(b, "visit", 0)
         if b.orbit_leave is None and not b.orbit_join:
@@ -960,14 +1025,28 @@ def page_privacy(ui, b):
         b.form.soon()
 
     def confirm(on):
-        if not on:
+        if not (getattr(b, "orbit_join", False) and orbit.level(s) != "full"):
+            # already in Full Orbit without the age answer (legal 03.11.): only the age line, as before
+            if on:
+                orbit.confirm_age(s)
+                ctrl.settings_changed()
+            b.form.soon()
             return
-        orbit.confirm_age(s)
-        if getattr(b, "orbit_join", False):
-            b.orbit_join = False
-            orbit.set_level(ctrl, "full")
-        else:
+        b.orbit_age_tick = bool(on)
+        if on:
+            orbit.confirm_age(s)
             ctrl.settings_changed()
+            if b.orbit_ok:
+                return join()
+            light("ok")                                # the other switch still waits
+        b.form.soon()
+
+    def understood(on):
+        b.orbit_ok = bool(on)
+        if on and (b.orbit_age_tick or orbit.age_ok(s)) and getattr(b, "orbit_join", False):
+            return join()
+        if on:
+            light("age")                               # the 13+ one still waits
         b.form.soon()
 
     def decide(go):
@@ -980,15 +1059,29 @@ def page_privacy(ui, b):
     joining = getattr(b, "orbit_join", False) and orbit.level(s) != "full"
     orbit_items = [ui.orbit(orbit.LEVELS.index(leave) if leave else (2 if joining else orbit.index(s)), pick, compact=True,
                             leave=tr(orbit.LEAVE) if orbit.level(s) == "full" else "", decide=decide)]
-    # the age line (legal 03.11.): when moving up to Full Orbit – and once for those already there
-    ask_age = joining or (orbit.level(s) == "full" and not orbit.age_ok(s))
+    # the age line (legal 03.11.): once for those already in Full Orbit without the answer
+    ask_age = orbit.level(s) == "full" and not orbit.age_ok(s)
     # the terms right above it (legal 04.11., § 305 (2) BGB): at every turning on – also back to Full Orbit with the
     # age confirmed long ago (then without the age line) – and they stay until the page is left; not all the time
     turned_on = orbit.level(s) == "full" and getattr(b, "orbit_terms_visit", None) == getattr(b, "visit", 0)
-    if ask_age or turned_on:
-        orbit_items.append(ui.note(tr(orbit.TERMS_LINE).replace("{url}", SITE + "/nutzung.html")))
-    if ask_age:
-        orbit_items += [ui.check(tr(orbit.AGE), False, confirm), ui.note(tr(orbit.AGE_NOTE))]
+    terms = tr(orbit.TERMS_LINE).replace("{url}", SITE + "/nutzung.html")
+    flash = getattr(b, "orbit_flash", None) or set()
+    if joining:   # Orbit-Wahl B: the 13+ block (answer missing or turned this visit) + the „Understood“ block
+        with_age = not orbit.age_ok(s) or b.orbit_age_tick
+        if with_age:   # Oliver/legal 16.11.: one framed line – the switch never on beforehand
+            orbit_items.append(ui.consent(tr(orbit.AGE), b.orbit_age_tick, confirm, head=terms,
+                                          note=tr(orbit.AGE_NOTE), flash="age" in flash))
+        # the age answered on this device: the „Understood“ block carries the terms line; under it, grey, that the
+        # switch itself switches Full Orbit on (legal 30.11.)
+        orbit_items.append(ui.consent(tr(orbit.OK_KEY), b.orbit_ok, understood, lead=tr(orbit.SEE),
+                                      head="" if with_age else terms, note=tr(orbit.JOIN_HINT), flash="ok" in flash))
+    elif ask_age:   # legal 30.11. (lead; web the same): legal's sentence on top of the 13+ line – no „Understood“, no
+        # terms line (Full Orbit is on already)
+        orbit_items.append(ui.consent(tr(orbit.AGE), False, confirm, note=tr(orbit.AGE_NOTE), lead=tr(orbit.SEE)))
+    elif turned_on:
+        orbit_items.append(ui.note(terms))
+    if orbit.level(s) == "full" and not ask_age:   # legal 30.11.: in Full Orbit the sentence stays, grey, no switch –
+        orbit_items.append(ui.note(tr(orbit.SEE)))   # not twice: where a block with a switch carries it, not here
     if orbit.level(s) != "core":   # Commander Spellbook + EDHTop16: from Near Orbit on, own switch (legal 16.11.2026)
         orbit_items.append(ui.check(tr("Combos and tournament data (Commander Spellbook, EDHTop16)"), s.get("spellbook", True) is not False,
                                     lambda v: (s.update(spellbook=bool(v)), ctrl.settings_changed()),
@@ -1019,8 +1112,21 @@ def page_privacy(ui, b):
                  enabled=full),
     ])
     return ui.col([orbit_group, friends, _scan_data_group(ui, ctrl), numbers,
-                   ui.note(tr("Online lookups (Scryfall …) contain only the cards you look up – no identifier. Commander Spellbook and EDHTop16 only from Near Orbit on and with their switch on: to Spellbook the card list of the Commander deck you open or edit (or the link you load), to EDHTop16 only the commander's name. There is no tracking."))],
+                   # Weniger Text Runde 2 (legal 29.11., EN.md Nr. 3): the line legal wrote, the full text of before behind it
+                   _more(ui, b, "lookups", tr("Online lookups name only the cards or decks you look up – no identifier."),
+                         tr("Online lookups (Scryfall …) contain only the cards you look up – no identifier. Commander Spellbook and EDHTop16 only from Near Orbit on and with their switch on: to Spellbook the card list of the Commander deck you open or edit (or the link you load), to EDHTop16 only the commander's name. There is no tracking."))],
                   spacing=12)
+
+
+# Weniger Text Runde 2 (legal 29.11.: „Netz“, not „WLAN“ – also true by cable): the line on Settings and on the scan page
+PHONE_LINE = "Your phone films, the PC recognizes – everything stays in your network."
+PHONE_FIRST = ("Your phone films, Bent°Corner on the PC recognizes – everything stays in your Wi-Fi, nothing goes through a server. "
+               "On first opening the phone browser warns about the certificate (it is self-made): “Advanced → proceed "
+               "anyway”. Windows asks once about the firewall: allow “Private networks”.")
+PHONE_STUCK = ("Phone not getting through? Some Wi-Fi networks keep devices apart. A cable always works: plug the phone into "
+               "the PC, tap the USB notification → “USB tethering” (iPhone: “Personal Hotspot”, needs the “Apple Devices” "
+               "app). The QR code switches over – scan again. Turn tethering off afterwards, otherwise the PC may use the "
+               "phone for internet. Also: Android browsers need the “Nearby devices” permission; disconnect a VPN on the PC briefly.")
 
 
 def phone_camera_group(ui, ctrl):
@@ -1028,20 +1134,27 @@ def phone_camera_group(ui, ctrl):
     from scanner import phonecam
     on = ctrl.cam_combo.currentData() == "phone"
     url = phonecam.url() or (ctrl.phone_start() if on else "")
-    items = [ui.note(tr("Your phone films, Bent°Corner on the PC recognizes – everything stays in your Wi-Fi, nothing goes through a server. On first opening the phone browser warns about the certificate (it is self-made): “Advanced → proceed anyway”. Windows asks once about the firewall: allow “Private networks”."))]
+    from ui import moretext
+
+    def refresh():
+        sb = getattr(getattr(ctrl, "shell", None), "backends", {}).get("settings")
+        if sb is not None:
+            sb.form.refresh()
+    # Weniger Text Runde 2 (legal 29./30.11., EN.md Nr. 1): one line, the full texts of before behind two keys
+    parts = [(moretext.FIRST, tr(PHONE_FIRST))]
+    if url:
+        parts.append((moretext.STUCK, tr(PHONE_STUCK)))
+    items = [moretext.folds(ui, ctrl.__dict__.setdefault("phone_more", {}), "phone", tr(PHONE_LINE), parts, refresh)]
     if url:   # blurred until you press "Show" (no address in the picture – nobody should read along)
         shown = getattr(ctrl, "_phone_qr_shown", False)
 
         def toggle():
             ctrl._phone_qr_shown = not shown
-            sb = getattr(getattr(ctrl, "shell", None), "backends", {}).get("settings")
-            if sb is not None:
-                sb.form.refresh()
+            refresh()
         items.append(ui.row([ui.image("image://cards/phoneqr" + ("" if shown else "_blur"), 180, 180),
                              ui.col([ui.label(f"<b>{tr("Scan with your phone")}</b>", rich=True),
                                      ui.button(tr("Hide QR code") if shown else tr("Show QR code"), toggle)],
                                     spacing=6), ui.stretch()]))
-        items.append(ui.note(tr("Phone not getting through? Some Wi-Fi networks keep devices apart. A cable always works: plug the phone into the PC, tap the USB notification → “USB tethering” (iPhone: “Personal Hotspot”, needs the “Apple Devices” app). The QR code switches over – scan again. Turn tethering off afterwards, otherwise the PC may use the phone for internet. Also: Android browsers need the “Nearby devices” permission; disconnect a VPN on the PC briefly.")))
     items.append(ui.row([ui.button(tr("Use phone as camera") if not on else tr("✓ Phone is the camera"),
                                    ctrl.use_phone, active=not on, enabled=not on), ui.stretch()]))
     return ui.group(tr("Phone as camera"), items)
@@ -1121,7 +1234,11 @@ def auto_backup_items(ui, ctrl, refresh):
                                    enabled=len(c["targets"]) < autobackup.MAX_TARGETS),
                          ui.button(tr("Back up now"), lambda: ctrl.autobackup_check(force=True),
                                    enabled=bool(c["targets"])), ui.stretch()]))
-    items.append(ui.note(tr("Up to three places – ideally two: e.g. a USB stick and a cloud folder (OneDrive, Google Drive, Dropbox). Everything personal of all games is saved as one ZIP file in the folder “BentCorner backups” – only when something has changed. Bent°Corner keeps your last 5 backups, at most one per hour. If the stick isn't plugged in, Bent°Corner catches up later.")))
+    from ui import moretext
+    items.append(moretext.more(ui, ctrl.__dict__.setdefault("backup_more", {}), "places",
+                               tr("Ideally two places: a USB stick and a cloud folder."),
+                               tr("Up to three places – ideally two: e.g. a USB stick and a cloud folder (OneDrive, Google Drive, Dropbox). Everything personal of all games is saved as one ZIP file in the folder “BentCorner backups” – only when something has changed. Bent°Corner keeps your last 5 backups, at most one per hour. If the stick isn't plugged in, Bent°Corner catches up later."),
+                               refresh))
     if not c["targets"]:
         if s.get("backup_risk_ok"):
             items.append(ui.row([ui.note(tr("You're continuing without a backup – the lamp is off.")), ui.stretch(),
@@ -1190,7 +1307,9 @@ def page_backup(ui, b):
         *auto_backup_items(ui, ctrl, refresh),
         ui.line(),
         ui.label(f"<b>{tr("Back up once, by hand")}</b>", rich=True),
-        ui.note(tr("A backup contains everything personal: collection, logs, decks, friends, lists and settings. Card images and card data are downloaded again when needed – they don't need to come along. Handy before moving to a new PC: just restore it there.")),
+        __import__("ui.moretext", fromlist=["x"]).more(ui, folds, "byhand", tr("Everything personal in one backup – handy before moving to a new PC."),
+                      tr("A backup contains everything personal: collection, logs, decks, friends, lists and settings. Card images and card data are downloaded again when needed – they don't need to come along. Handy before moving to a new PC: just restore it there."),
+                      refresh),
         ui.label(info),
         ui.row([ui.button(tr("Create backup …"), lambda: (ip.make_backup(), ctrl.autobackup_badge(), refresh()),
                           tip=tr("Choose a folder, e.g. a USB stick – a folder “BentCorner backup <date>” is created there")),
@@ -1341,7 +1460,9 @@ def page_game(ui, b):
     """Easter egg: the mini game (scalper.TITLE) – the same game as in the first-run setup (scalper.py, ScalperGame.qml)."""
     from ui import scalper
     ctrl = b.ctrl
-    return ui.col([ui.note(tr("Your card back is the ship. Collect boosters, shoot scalpers – don't let any cross the line. Your best score is saved.")),
+    # Weniger Text Runde 2 (EN.md Nr. 9): the first sentence, the full text of before behind it
+    return ui.col([_more(ui, b, "game", tr("Your card back is the ship."),
+                         tr("Your card back is the ship. Collect boosters, shoot scalpers – don't let any cross the line. Your best score is saved.")),
                    scalper.node(ui, ctrl.settings, ctrl.settings_changed)], spacing=12)
 
 
@@ -1364,7 +1485,8 @@ def page_about(ui, b):
                     ui.stretch()]),
         ]),
         ui.group(tr("Program log"), [
-            ui.note(tr("What the program did since it started – and the log of the start before. Helpful if something went wrong: send both files along with your message. They contain folder paths of your PC, card names and device details (camera, graphics card) – no keys, passwords or names of your friends. Have a look first if you like.")),
+            _more(ui, b, "log", tr("Helps with errors: send both files along. They contain folder paths, card names and device details – feel free to look first."),
+                  tr("What the program did since it started – and the log of the start before. Helpful if something went wrong: send both files along with your message. They contain folder paths of your PC, card names and device details (camera, graphics card) – no keys, passwords or names of your friends. Have a look first if you like.")),
             ui.row([ui.button(tr("Open log folder"), _open_logs, tip=tr("Shows bentcorner.log in Explorer")), ui.stretch()]),
         ]),
     ], spacing=12)

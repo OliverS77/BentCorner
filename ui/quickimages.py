@@ -19,7 +19,10 @@ _lock = threading.Lock()
 _pool = ThreadPoolExecutor(6, thread_name_prefix="qbilder")
 
 
-def register(key, local=None, url=None, cache=None, fallback=None):
+_flat = set()   # keys of images that are not card-shaped (art crops): no rounded corners, no rounded copy on disk
+
+
+def register(key, local=None, url=None, cache=None, fallback=None, flat=False):
     import games
     from games import offswitch
     g = games.current()
@@ -29,6 +32,8 @@ def register(key, local=None, url=None, cache=None, fallback=None):
         local = url = cache = fallback = None
     with _lock:
         _sources[key] = (local, url, cache, fallback)
+        if flat:
+            _flat.add(key)
     return "image://cards/" + key
 
 
@@ -158,7 +163,7 @@ def _save_round(key, img):
 
 def _load(key, width):
     key = key.split("?", 1)[0]   # „…?<n>“: a live picture asking again (ui.live) – the same image key
-    if key in _keep or key in _mem:
+    if key in _keep or key in _mem or key in _flat:
         return _load_raw(key, width)
     big = _rounded(_load_raw(key, max(width, ROUND_W)))
     if not big.isNull() and key in _sources:

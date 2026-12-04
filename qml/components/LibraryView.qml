@@ -258,7 +258,7 @@ Item {
                   onClicked: lib.setShared(listTools.bar.kind, listTools.bar.lid, true) }
             Btn { height: 30; compact: true; navIcon: "bell"; text: shell.text("Price alert")
                   active: !!listTools.bar && listTools.bar.alarm
-                  tip: shell.text("Opens the list's price alert under Lists & Orbit → Price alerts"); onClicked: lib.listAlarm() }
+                  tip: shell.text("Opens the list's price alert under Lists → Price alerts"); onClicked: lib.listAlarm() }
         }
         Row {   // row 2, right: the selected card on this list (the pin sits in the lists column – review .101)
             anchors.right: parent.right; y: 42; height: 30

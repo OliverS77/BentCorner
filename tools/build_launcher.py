@@ -132,14 +132,24 @@ def main():
     with zipfile.ZipFile(payload, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as z:
         for p in files:
             z.write(p, p.relative_to(APP).as_posix())
-    size = payload.stat().st_size
-    with open(OUT, "wb") as out:
-        out.write(stub.read_bytes())
+    assemble(stub, payload, OUT)
+    print(f"Starter: {OUT} ({OUT.stat().st_size / 1e6:.0f} MB, {len(files)} Dateien, Kennung {build_id})")
+
+
+def assemble(stub, payload, out_path):
+    """[Starter][Füllung][payload.zip][8 Byte Länge][8 Byte "BCPAYLD1"] – die Datei endet auf 8 Byte, damit signtool
+    die Zertifikatstabelle direkt hinter den Trailer setzt (0.9.12, Certum; Launcher.PayloadRange sucht den Trailer vor
+    ihr). Die Füllung liegt VOR dem Zip: dessen Anfang ergibt sich weiter aus der Länge im Trailer."""
+    stub_bytes = pathlib.Path(stub).read_bytes()
+    size = pathlib.Path(payload).stat().st_size
+    pad = -(len(stub_bytes) + size + 16) % 8
+    with open(out_path, "wb") as out:
+        out.write(stub_bytes + b"\0" * pad)
         with open(payload, "rb") as f:
             while block := f.read(1 << 22):
                 out.write(block)
         out.write(struct.pack("<q", size) + b"BCPAYLD1")
-    print(f"Starter: {OUT} ({OUT.stat().st_size / 1e6:.0f} MB, {len(files)} Dateien, Kennung {build_id})")
+    return pad
 
 
 if __name__ == "__main__":

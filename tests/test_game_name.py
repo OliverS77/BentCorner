@@ -19,7 +19,8 @@ class GameName(unittest.TestCase):
         self.assertTrue(scalper.TITLE)
         self.assertNotEqual(scalper.TITLE.lower(), OLD.lower())
         import app
-        self.assertIn(("game", "game", scalper.TITLE), [p[:3] for p in app.SETTINGS_PAGES])
+        # since 16.11. (weniger Text, like the web) the tab says „Minigame“ and TITLE is its subtitle
+        self.assertIn(("game", "game", "Minigame", scalper.TITLE), [p[:4] for p in app.SETTINGS_PAGES])
 
     def test_old_name_gone(self):
         hits = []

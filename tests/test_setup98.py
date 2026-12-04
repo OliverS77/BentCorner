@@ -69,9 +69,11 @@ class Storage(unittest.TestCase):
 
     def test_preset_ok(self):
         b = self.backend()
-        self.assertEqual((b.choice, b.customise, b.steps), ("docs", False, 5))
+        self.assertEqual((b.choice, b.customise, b.steps), ("docs", False, 6))   # + „first time?“ (16.11.)
         b.next()
-        self.assertEqual((b.page, b.stepNo), (1, 2))
+        self.assertEqual((b.page, b.stepNo), (3, 2))         # the first-time question after the language
+        b.setHave(False)
+        self.assertEqual((b.page, b.stepNo), (1, 3))
         self.assertTrue(b.canGoOn)                           # [OK] right away
 
     def test_customise_and_back_to_the_preset(self):
@@ -96,10 +98,13 @@ class Storage(unittest.TestCase):
             port = pathlib.Path(tmp) / "stick"
             with mock.patch.object(datahome, "PORTABLE", port):
                 b = self.backend()
-                self.assertEqual((b.choice, b.steps), ("port", 4))
-                b.next()                                     # language → games
-                self.assertEqual((b.page, b.stepNo), (2, 2))
+                self.assertEqual((b.choice, b.steps), ("port", 5))
+                b.next()                                     # language → first time? → games
+                b.setHave(False)
+                self.assertEqual((b.page, b.stepNo), (2, 3))
                 self.assertEqual(b.chosen(), port)
+                b.back()
+                self.assertEqual(b.page, 3)
                 b.back()
                 self.assertEqual(b.page, 0)
 
@@ -116,7 +121,7 @@ class Storage(unittest.TestCase):
 
 class ProgramWindow(unittest.TestCase):
     def test_steps_and_numbers(self):
-        self.assertEqual(onboarding.STEPS, ("profile", "friends", "rescue", "finish"))
+        self.assertEqual(onboarding.STEPS, ("have", "join", "restore", "profile", "friends", "rescue", "finish"))
         for total, want in ((5, (4, 5)), (4, (3, 4))):
             self.assertEqual((total - onboarding.FROM_END["profile"], total - onboarding.FROM_END["friends"]), want)
 

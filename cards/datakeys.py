@@ -397,5 +397,12 @@ def _probe_numpy(name, path):
     if name == "fingerprints-all.npz":
         ids, vecs = arrays.get("ids"), arrays.get("vecs")
         if ids is None or vecs is None or ids.ndim != 1 or ids.dtype.kind != "U" or vecs.ndim != 2 \
-                or vecs.dtype.kind != "f" or vecs.shape[0] != ids.shape[0]:
+                or vecs.dtype.kind != "f" or vecs.shape[0] != ids.shape[0] or vecs.shape[1] != 384:   # 384: lead 30.11.
             raise DataRejected("numpy shape")
+    if name in ("fingerprints-all.npz", "fingerprints-add.npz"):   # strict (lead 30.11.2026, PC = web binCheck): no NaN/Inf
+        vecs = arrays["vecs"]
+        u = vecs.view(np.uint16) if vecs.dtype == np.float16 else None   # float16: exponent bits all 1 = Inf/NaN (fast)
+        for at in range(0, vecs.shape[0], 8192):   # in slices: no full-size helper array
+            part = ((u[at:at + 8192] & 0x7C00) == 0x7C00).any() if u is not None else not np.isfinite(vecs[at:at + 8192]).all()
+            if part:
+                raise DataRejected("numpy values")

@@ -174,7 +174,7 @@ TEXTS = {
     'Base look': 'Grundlook',
     'Base look changed – applies everywhere after a restart.': 'Grundlook geändert – wirkt überall erst nach einem Neustart.',
     'Below the name': 'Unter dem Namen',
-    "Bent°Corner can't read along – so you send what you see: name, card back and the titles of their shared lists and binders. Oliver reviews every report and blocks the ID if needed.": 'Bent°Corner kann nichts mitlesen – deshalb schickst du mit, was du siehst: Name, Kartenrückseite und die Titel seiner ausgelegten Listen und Binder. Oliver schaut sich jede Meldung an und sperrt die ID, wenn nötig.',
+    "Bent°Corner can't read along – so you send what you see: name, card back and the titles of their shared lists and binders. Oliver reviews every report and blocks the ID if needed.": 'Bent°Corner kann nichts mitlesen – deshalb schickst du mit, was du siehst: Name, Kartenrückseite und die Titel der ausgelegten Listen und Binder. Oliver schaut sich jede Meldung an und sperrt die ID, wenn nötig.',
     'Bent°Corner data': 'Bent°Corner-Daten',
     "Bent°Corner doesn't store your data anywhere on the internet – it belongs only to you and lives only on this computer. The app takes good care of it (logs save continuously, there's undo and silent backups). But only a copy in another place protects against a broken or stolen computer – ideally two: e.g. a USB stick and a cloud folder (OneDrive, Google Drive, Dropbox).": 'Bent°Corner speichert deine Daten nirgends im Internet – sie gehören nur dir und liegen nur auf diesem Computer. Die App passt gut auf sie auf (Logs speichern laufend, es gibt Rückgängig und stille Sicherungen). Gegen einen kaputten oder gestohlenen Computer hilft aber nur eine Kopie an einem anderen Ort – am besten zwei: z. B. ein USB-Stick und ein Cloud-Ordner (OneDrive, Google Drive, Dropbox).',
     'Bent°Corner is free and is not sold. If you like, you can buy me a coffee – thank you!': 'Bent°Corner ist kostenlos und wird nicht verkauft. Wer mag, kann mir einen Kaffee ausgeben – danke!',
@@ -201,6 +201,9 @@ TEXTS = {
     'Book trade': 'Tausch buchen',
     'Borderless': 'Randlos',
     'Bracket (estimate)': 'Bracket (Schätzung)',
+    '{name} et al.': '{name} u. a.',
+    'Illus. {name} · © Wizards of the Coast': 'Illus. {name} · © Wizards of the Coast',
+    '© WotC · Ill. {name}': '© WotC · Ill. {name}',
     'Bring back a backup – your current state is saved automatically first': 'Eine Sicherung zurückholen – dein jetziger Stand wird vorher automatisch gesichert',
     'Browse …': 'Durchsuchen …',
     'Build Commander or other formats – with curve, bracket, tokens and ownership': 'Commander oder andere Formate bauen – mit Kurve, Bracket, Tokens und Besitz',
@@ -922,7 +925,6 @@ TEXTS = {
     'Only unpinned ones': 'Nur nicht angepinnte',
     "Only what you share with friends: shared lists, your library (if you share it) and shared binders – encrypted, only your friends can read it. It stays for 6 months after you last shared it (while you use the app, it re-shares regularly); if you take something back, it's gone at once. This is not a backup: logs, decks, private lists and settings are never there.": 'Nur was du mit Freunden teilst: geteilte Listen, deine Bibliothek (wenn du sie teilst) und geteilte Binder – verschlüsselt, lesen können es nur deine Freunde. Es bleibt 6 Monate nach dem letzten Teilen (solange du die App nutzt, teilt sie regelmäßig neu); nimmst du etwas zurück, ist es sofort weg. Das ist kein Backup: Logs, Decks, private Listen und Einstellungen liegen nie dort.',
     "Only what you share with friends: shared lists, your library (if you share it) and shared binders – encrypted, only your friends can read it. It stays for 6 months after you last shared it (while you use the app, it re-shares regularly); if you take something back, it's gone at once.": 'Nur was du mit Freunden teilst: geteilte Listen, deine Bibliothek (wenn du sie teilst) und geteilte Binder – verschlüsselt, lesen können es nur deine Freunde. Es bleibt 6 Monate nach dem letzten Teilen (solange du die App nutzt, teilt sie regelmäßig neu); nimmst du etwas zurück, ist es sofort weg.',
-    'Only your friends can see your name – a nickname is fine. Everything here stays on this computer unless you share it yourself.': 'Dein Name ist nur für deine Freunde sichtbar – ein Spitzname reicht. Alles hier bleibt auf diesem Rechner, außer du teilst es selbst.',
     'Open': 'Öffnen',
     'Open Bent°Corner': 'Bent°Corner öffnen',
     'Open data folder': 'Datenordner öffnen',
@@ -1559,7 +1561,6 @@ TEXTS = {
     "What's in the packs?": 'Was steckt in den Packs?',
     "What's new?": 'Was ist neu?',
     'When you correct a misrecognized card, only the crop of that card is saved (no camera image) plus a line saying what was recognized and what is right. At most 20 MB – stays on this computer until you click “Send”.': 'Korrigierst du eine falsch erkannte Karte, wird nur der Ausschnitt der Karte gespeichert (kein Kamerabild) und eine Zeile, was erkannt wurde und was richtig ist. Höchstens 20 MB – bleibt auf diesem Rechner, bis du auf „Senden“ klickst.',
-    'When you trade collections and wishlists with friends, they see this name and your card back. Others see your name and card back as soon as you send or accept a friend request.': 'Wenn du mit Freunden Sammlungen und Wunschlisten tauschst, sehen sie diesen Namen und deine Kartenrückseite. Andere sehen Namen und Kartenrückseite, sobald du eine Freundschaftsanfrage schickst oder annimmst.',
     'Whenever you draw a card, you gain 2 life. – Normal text in the interface, tables, descriptions.': 'Whenever you draw a card, you gain 2 life. – Normaler Text in der Oberfläche, Tabellen, Beschreibungen.',
     'Where can you get them?': 'Wo bekommst du sie her?',
     'Where is the value?': 'Wo steckt der Wert?',
@@ -2026,7 +2027,7 @@ RULES = [
     ('(.+?):\\ prices\\ and\\ card\\ list\\ updated\\.', '\\1: Preise und Kartenliste aktualisiert.'),
     ('(.+?)\\ cancelled\\.', '\\1 abgebrochen.'),
     ('New\\ lists\\ from\\ (.+?)', 'Neue Listen von \\1'),
-    ('(.+?)\\ is\\ sharing\\ their\\ collection\\ with\\ you\\ –\\ see\\ Trade', '\\1 teilt seine Sammlung mit dir – siehe Tausch'),
+    ('(.+?)\\ is\\ sharing\\ their\\ collection\\ with\\ you\\ –\\ see\\ Trade', '\\1 teilt die eigene Sammlung mit dir – siehe Tausch'),
     ('Update\\ (.+?)\\ is\\ downloaded\\ –\\ install\\ it\\ with\\ the\\ download\\ button\\ at\\ the\\ top\\.', 'Update \\1 ist geladen – oben im Download-Knopf installieren.'),
     ('Update\\ not\\ installed:\\ (.+?)', 'Update nicht installiert: \\1'),
     ("Bent°Corner\\ is\\ now\\ on\\ (.+?)\\.\\ What's\\ new:", 'Bent°Corner ist jetzt auf \\1. Das ist neu:'),
@@ -2359,7 +2360,7 @@ TEXTS.update({  # scanner: what it's doing right now (line under the scan frame,
     "Comparing card images …": "Vergleiche Bilder …",
     "Reading the collector line …": "Lese Kartenzeile …",
     "Which print? – please choose": "Welcher Druck? – bitte auswählen",
-    "Counted – take the card away for the next one": "Gezählt – nimm die Karte weg für die nächste",
+    "Counted – remove the card for the next one": "Gezählt – nimm die Karte weg für die nächste",
     "Card from the studio – the next one counts": "Karte aus dem Studio – die nächste zählt",
     "Paused": "Pausiert",
 })
@@ -2962,8 +2963,8 @@ TEXTS.update({  # app.py LEGAL_TEXT – prices explained, sources by data type, 
         "Bent°Corner macht keine eigenen Preise. Es zeigt die Richtwerte der zwei großen Marktplätze: <b>Cardmarket</b> (Europa, in €, der „Trend“-Preis) und <b>TCGplayer</b> (USA, in $, der „Market Price“); Foils haben einen eigenen Wert. Deshalb hat eine Karte einen oder zwei Werte – führt ein Marktplatz sie nicht, steht nur der andere da.<br><br>Woher: Magic über die täglichen Bulk-Daten von <a href='https://scryfall.com'>Scryfall</a>. Pokémon und Disney Lorcana: die Cardmarket-Preisliste (die App lädt die Datei selbst, höchstens einmal am Tag) und TCGplayer über den Bent°Corner-Preisserver (Daten von <a href='https://tcgcsv.com'>TCGCSV</a>). Yu-Gi-Oh!: beides vom Bent°Corner-Preisserver (Cardmarket über <a href='https://ygoprodeck.com'>YGOPRODeck</a>, TCGplayer über TCGCSV).<br><br>Wie oft: Die Marktplätze aktualisieren ihre Werte einmal am Tag; Bent°Corner holt sie so, wie du es in den Einstellungen festlegst (Standard: beim Start). Andere Währungen werden mit den Tageskursen der Europäischen Zentralbank umgerechnet (<a href='https://frankfurter.dev'>Frankfurter</a>).<br><br>Alle Preise sind Richtwerte und ohne Gewähr. Sie ändern sich ständig, können veraltet sein und sind keine Empfehlung zum Kaufen, Verkaufen oder Tauschen. Werte von Sammlungen, Packs und Sets sind Summen dieser Richtwerte.",
     "<b>Card data:</b> Magic – <a href='https://scryfall.com'>Scryfall</a> · Pokémon – <a href='https://tcgdex.dev'>TCGdex</a> · Yu-Gi-Oh! – <a href='https://ygoprodeck.com'>YGOPRODeck</a>{lorcana_data}{more_data}.<br><b>Card images:</b> Magic – Scryfall (the app loads them itself) · Pokémon – TCGdex, through our image mirror (supplementary images: <a href='https://pokemontcg.io'>pokemontcg.io</a>) · Yu-Gi-Oh! – YGOPRODeck, hosted on our server as YGOPRODeck requires{lorcana_images}{more_images}.<br><b>Prices:</b> Cardmarket and TCGplayer (see Prices) · price history for Magic: <a href='https://mtgjson.com'>MTGJSON</a>.<br><b>Exchange rates:</b> European Central Bank (reference rates, via Frankfurter)<br><b>Symbols:</b> mana symbols are redrawn by Bent°Corner (they remain property of Wizards of the Coast); the game icons are our own pixel art – no publisher logos, no set symbols.<br><b>SCAN°:</b> the fingerprint indexes in the data packs are computed by Bent°Corner from the card images and contain no images.":
         "<b>Kartendaten:</b> Magic – <a href='https://scryfall.com'>Scryfall</a> · Pokémon – <a href='https://tcgdex.dev'>TCGdex</a> · Yu-Gi-Oh! – <a href='https://ygoprodeck.com'>YGOPRODeck</a>{lorcana_data}{more_data}.<br><b>Kartenbilder:</b> Magic – Scryfall (die App lädt sie selbst) · Pokémon – TCGdex, über unseren Bild-Spiegel (ergänzende Bilder: <a href='https://pokemontcg.io'>pokemontcg.io</a>) · Yu-Gi-Oh! – YGOPRODeck, auf unserem Server, wie YGOPRODeck es verlangt{lorcana_images}{more_images}.<br><b>Preise:</b> Cardmarket und TCGplayer (siehe Preise) · Preisverlauf für Magic: <a href='https://mtgjson.com'>MTGJSON</a>.<br><b>Wechselkurse:</b> Europäische Zentralbank (Referenzkurse, über Frankfurter)<br><b>Symbole:</b> Manasymbole zeichnet Bent°Corner selbst nach (sie bleiben Eigentum von Wizards of the Coast); die Spiel-Symbole sind eigene Pixel-Bilder – keine Logos der Verlage, keine Set-Symbole.<br><b>SCAN°:</b> Die Fingerabdruck-Indizes in den Datenpaketen berechnet Bent°Corner aus den Kartenbildern; sie enthalten keine Bilder.",
-    "<b>The camera image never leaves your computer when you scan</b> – SCAN° (our smart card search) runs entirely on your PC: it reads the cards (fingerprinting) to find them again when you scan a card you own – nothing more. <b>No AI that could generate cards is trained with the card images.</b> While scanning, Bent°Corner only downloads images of cards to compare them (the request contains the card, never your camera image). Card pictures leave your computer only if you want them to: uploads from the Scan Studio and the scan data you send yourself.<br><br>At start, Bent°Corner reads which processor, how much memory and which graphics card are installed – only to set up SCAN° and animations. This stays on your computer. Online lookups (Scryfall …) contain only the cards you look up – no identifier. Commander Spellbook and EDHTop16 only from Near Orbit on and with their switch on: to Spellbook the card list of the Commander deck you open or edit (or the link you load), to EDHTop16 only the commander's name. Our own server: the app checks for updates every 6 hours (version file only); images of {mirror_games} come through our image mirror (only if it can't deliver an image because of a fault does the app ask the source directly – not for a game or images we have switched off), Yu-Gi-Oh! data, images and prices from our server. Prices and exchange rates only from Near Orbit on (Bent°Corner Orbit, Settings → Friends & privacy). Only in Full Orbit, which you turn on yourself: the exchange with friends (end-to-end encrypted), anonymous usage numbers if you also turn them on there (once a week, without any ID), and uploads from the Scan Studio. Details: <a href='https://bentcorner.app/datenschutz.html'>privacy policy</a>.":
-        "<b>Das Kamerabild verlässt beim Scannen nie deinen Computer</b> – SCAN° (unsere smarte Kartensuche) läuft komplett auf deinem PC: Es liest die Karten aus (Fingerprinting), um sie beim Scannen wiederzufinden, wenn du sie besitzt – mehr nicht. <b>Mit den Kartenbildern wird keine KI trainiert, die Karten erzeugen könnte.</b> Beim Scannen lädt Bent°Corner nur Bilder von Karten zum Vergleichen (die Anfrage nennt die Karte, nie dein Kamerabild). Kartenbilder verlassen deinen Rechner nur, wenn du es willst: Uploads aus dem Scan-Studio und Scan-Daten, die du selbst sendest.<br><br>Bent°Corner liest beim Start aus, welcher Prozessor, wie viel Arbeitsspeicher und welche Grafikkarte verbaut sind – nur um SCAN° und Animationen passend einzustellen. Diese Angaben bleiben auf deinem Rechner. Online-Abfragen (Scryfall …) enthalten nur die Karten, die du nachschlägst – keine Kennung. Commander Spellbook und EDHTop16 nur ab Nahem Orbit und mit eingeschaltetem Schalter: an Spellbook die Kartenliste des Commander-Decks, das du öffnest oder änderst (oder der Link, den du lädst), an EDHTop16 nur der Name des Commanders. Unser eigener Server: Die App fragt alle 6 Stunden nach Updates (nur die Versionsdatei); Bilder von {mirror_games} kommen über unseren Bild-Spiegel (nur wenn er ein Bild wegen einer Störung nicht liefern kann, lädt die App es direkt von der Quelle – nicht bei einem Spiel oder Bildern, die wir abgeschaltet haben), Yu-Gi-Oh!-Daten, -Bilder und -Preise von unserem Server. Preise und Wechselkurse erst ab „Naher Orbit“ (Bent°Corner Orbit, Einstellungen → Freunde & Privatsphäre). Nur im „Ganzen Orbit“, den du selbst einschaltest: der Austausch mit Freunden (Ende-zu-Ende verschlüsselt), anonyme Nutzungszahlen, wenn du sie dort zusätzlich einschaltest (einmal pro Woche, ohne jede Kennung), und Uploads aus dem Scan-Studio. Mehr dazu: <a href='https://bentcorner.app/datenschutz.html'>Datenschutzerklärung</a>.",
+    "<b>The camera image never leaves your computer when you scan</b> – SCAN° (our smart card search) runs entirely on your PC: it reads the cards (fingerprinting) to find them again when you scan a card you own – nothing more. <b>No AI that could generate cards is trained with the card images.</b> While scanning, Bent°Corner only downloads images of cards to compare them (the request contains the card, never your camera image). Card pictures leave your computer only if you want them to: uploads from the Scan Studio and the scan data you send yourself.<br><br>At start, Bent°Corner reads which processor, how much memory and which graphics card are installed – only to set up SCAN° and animations. This stays on your computer. Online lookups (Scryfall …) contain only the cards you look up – no identifier. Commander Spellbook and EDHTop16 only from Near Orbit on and with their switch on: to Spellbook the card list of the Commander deck you open or edit (or the link you load), to EDHTop16 only the commander's name. Our own server: the app checks for updates every 6 hours (version file only); images of {mirror_games} come through our image mirror (only if it can't deliver an image because of a fault does the app ask the source directly – not for a game or images we have switched off), Yu-Gi-Oh! data, images and prices from our server. Prices and exchange rates only from Near Orbit on (Bent°Corner Orbit, Settings → Friends & privacy). Only in Full Orbit, which you turn on yourself: the exchange with friends (end-to-end encrypted), the online backup and sync of your devices if you also turn them on there (end-to-end encrypted), anonymous usage numbers if you also turn them on there (once a week, without any ID), and uploads from the Scan Studio. Details: <a href='https://bentcorner.app/datenschutz.html'>privacy policy</a>.":
+        "<b>Das Kamerabild verlässt beim Scannen nie deinen Computer</b> – SCAN° (unsere smarte Kartensuche) läuft komplett auf deinem PC: Es liest die Karten aus (Fingerprinting), um sie beim Scannen wiederzufinden, wenn du sie besitzt – mehr nicht. <b>Mit den Kartenbildern wird keine KI trainiert, die Karten erzeugen könnte.</b> Beim Scannen lädt Bent°Corner nur Bilder von Karten zum Vergleichen (die Anfrage nennt die Karte, nie dein Kamerabild). Kartenbilder verlassen deinen Rechner nur, wenn du es willst: Uploads aus dem Scan-Studio und Scan-Daten, die du selbst sendest.<br><br>Bent°Corner liest beim Start aus, welcher Prozessor, wie viel Arbeitsspeicher und welche Grafikkarte verbaut sind – nur um SCAN° und Animationen passend einzustellen. Diese Angaben bleiben auf deinem Rechner. Online-Abfragen (Scryfall …) enthalten nur die Karten, die du nachschlägst – keine Kennung. Commander Spellbook und EDHTop16 nur ab Nahem Orbit und mit eingeschaltetem Schalter: an Spellbook die Kartenliste des Commander-Decks, das du öffnest oder änderst (oder der Link, den du lädst), an EDHTop16 nur der Name des Commanders. Unser eigener Server: Die App fragt alle 6 Stunden nach Updates (nur die Versionsdatei); Bilder von {mirror_games} kommen über unseren Bild-Spiegel (nur wenn er ein Bild wegen einer Störung nicht liefern kann, lädt die App es direkt von der Quelle – nicht bei einem Spiel oder Bildern, die wir abgeschaltet haben), Yu-Gi-Oh!-Daten, -Bilder und -Preise von unserem Server. Preise und Wechselkurse erst ab „Naher Orbit“ (Bent°Corner Orbit, Einstellungen → Freunde & Privatsphäre). Nur im „Ganzen Orbit“, den du selbst einschaltest: der Austausch mit Freunden (Ende-zu-Ende verschlüsselt), die Online-Sicherung und der Abgleich deiner Geräte, wenn du sie dort zusätzlich einschaltest (Ende-zu-Ende verschlüsselt), anonyme Nutzungszahlen, wenn du sie dort zusätzlich einschaltest (einmal pro Woche, ohne jede Kennung), und Uploads aus dem Scan-Studio. Mehr dazu: <a href='https://bentcorner.app/datenschutz.html'>Datenschutzerklärung</a>.",
 })
 
 TEXTS.update({  # scanner: card search offered for a card without a hit (scan_ctl.unknown_card_check)
@@ -3174,8 +3175,8 @@ TEXTS.update({  # Bent°Corner Orbit (Oliver, 2026-10-29): Kern · Naher Orbit �
     "Nothing from your collection leaves the device.": "Aus deiner Sammlung verlässt nichts das Gerät.",
     "Price downloads from our price server and the price sources (MTGJSON, Cardmarket, exchange rates) – they see your IP address like any website, but nothing from your collection. Plus, for Commander decks, Commander Spellbook and EDHTop16: Spellbook gets the card list (names and counts) of the deck you open or edit, to find combos; EDHTop16 gets only the commander's name, for tournament numbers (switch below).":
         "Preisabrufe von unserem Preis-Server und den Preisquellen (MTGJSON, Cardmarket, Wechselkurse) – sie sehen wie jede Webseite deine IP-Adresse, aber nichts aus deiner Sammlung. Dazu bei Commander-Decks Commander Spellbook und EDHTop16: Spellbook bekommt die Kartenliste (Namen und Anzahl) des Decks, das du öffnest oder änderst, und sucht darin Kombos; EDHTop16 bekommt nur den Namen des Commanders, für Turnierzahlen (Schalter unten).",
-    "On top: a random ID at the Bent°Corner mailbox and end-to-end encrypted parcels only to your friends – the server can't read them.":
-        "Dazu: eine Zufalls-ID am Bent°Corner-Briefkasten und Ende-zu-Ende verschlüsselte Päckchen nur an deine Freunde – der Server kann sie nicht lesen.",
+    "On top: a random ID at the Bent°Corner mailbox and end-to-end encrypted parcels only to your friends – the server can't read them. If you also switch on “Online backup and sync” there: your online backup, end-to-end encrypted as well.":
+        "Dazu: eine Zufalls-ID am Bent°Corner-Briefkasten und Ende-zu-Ende verschlüsselte Päckchen nur an deine Freunde – der Server kann sie nicht lesen. Schaltest du dort zusätzlich „Online-Sicherung und Abgleich“ ein: deine Online-Sicherung, ebenfalls Ende-zu-Ende verschlüsselt.",
     "With Full Orbit you accept the <a href='{url}'>terms of use</a> for the exchange (age 13+). Change it any time.":
         "Mit „Ganzer Orbit“ akzeptierst du die <a href='{url}'>Nutzungsbedingungen</a> für den Austausch (ab 13 Jahren). Ändern geht jederzeit.",
     "Bent°Corner Orbit": "Bent°Corner Orbit", "Bent°Corner Orbit …": "Bent°Corner Orbit …",
@@ -3220,6 +3221,59 @@ TEXTS.update({  # Bent°Corner Orbit (Oliver, 2026-10-29): Kern · Naher Orbit �
     '+ Friends & trading': '+ Freunde & Tausch',
     'Share lists & binders end-to-end encrypted': 'Listen & Binder Ende-zu-Ende verschlüsselt teilen',
     'More about it': 'Mehr dazu',
+    'Loading the online backup switches this device to Full Orbit – from then on it syncs with your other devices and backs up online.': 'Das Laden der Online-Sicherung schaltet dieses Gerät in den Ganzen Orbit – ab dann gleicht es sich mit deinen anderen Geräten ab und sichert online.',
+    'Is this your first time with Bent°Corner?': 'Nutzt du Bent°Corner zum ersten Mal?',
+    'New here': 'Neu hier',
+    'I already have Bent°Corner': 'Ich habe Bent°Corner schon',
+    'How do you bring your collection over?': 'Wie holst du deine Sammlung her?',
+    'Link a device': 'Gerät verknüpfen',
+    'With the code your other device shows.': 'Mit dem Code, den dein anderes Gerät zeigt.',
+    'Load a backup': 'Sicherung laden',
+    'Online with your protection code, or from a file.': 'Online mit deinem Schutz-Code oder aus einer Datei.',
+    "I'm new after all": 'Ich bin doch neu',
+    'Linking switches this device to Full Orbit – this includes syncing your devices and the online backup.': 'Verknüpfen schaltet dieses Gerät in den Ganzen Orbit – dazu gehören der Abgleich deiner Geräte und die Online-Sicherung.',
+    'From a file': 'Aus einer Datei',
+    'Only enter a code one of your own devices is showing right now – never one someone sends you. This device then gets access to your whole online backup and your friends, and its data is synced with your other devices.': 'Gib hier nur einen Code ein, den eines deiner eigenen Geräte gerade zeigt – nie einen, den dir jemand schickt. Dieses Gerät bekommt dann Zugang zu deiner ganzen Online-Sicherung und deinen Freunden, und seine Daten werden mit deinen anderen Geräten abgeglichen.',
+    'A nickname is fine. Others see your name and card back as soon as you send or accept a friend request.': 'Ein Spitzname genügt. Andere sehen Namen und Kartenrückseite, sobald du eine Freundschaftsanfrage schickst oder annimmst.',
+    'Until then nobody sees your profile. If syncing your devices or the online backup is switched on, your profile also travels end-to-end encrypted via our server to your own devices. More in the privacy policy.': 'Bis dahin sieht niemand dein Profil. Ist der Abgleich deiner Geräte oder die Online-Sicherung eingeschaltet, geht dein Profil außerdem Ende-zu-Ende verschlüsselt über unseren Server an deine eigenen Geräte. Mehr dazu in der Datenschutzerklärung.',
+    'For Magic, your device loads cards and images straight from Scryfall, otherwise mostly through our server.': 'Karten und Bilder lädt dein Gerät bei Magic direkt von Scryfall, sonst meist über unseren Server.',
+    'What you share with friends is encrypted so that only you and they can read it. For Magic, your device loads cards and images straight from Scryfall, otherwise mostly through our server.': 'Was du mit Freunden teilst, ist so verschlüsselt, dass nur ihr es lesen könnt. Karten und Bilder lädt dein Gerät bei Magic direkt von Scryfall, sonst meist über unseren Server.',
+    'Backs up your collection, lists and friends encrypted on our server and syncs them between your devices.': 'Sichert Sammlung, Listen und Freunde verschlüsselt auf unserem Server und gleicht sie zwischen deinen Geräten ab.',
+    'Add friends by their ID – in the friends menu at the top right.': 'Freunde fügst du über ihre ID hinzu – im Freunde-Menü oben rechts.',
+    'No price alerts yet – click the bell on a card.': 'Noch keine Preisalarme – klick an einer Karte auf die Glocke.',
+    'No trade offers yet – in a trade, tick cards → “Share as ticket”.': 'Noch keine Tauschangebote – im Tausch Karten anhaken → „Als Ticket teilen“.',
+    'The last 90 days, each card from the day you own it.': 'Die letzten 90 Tage, jede Karte ab dem Tag, an dem sie dir gehört.',
+    "Mark cards for trade or put some on your wishlist – then you'll see here what fits.": 'Markiere Karten zum Tauschen oder setz welche auf die Wunschliste – dann siehst du hier, was passt.',
+    'For an automatic list, search or filter in the library first.': 'Für eine automatische Liste erst in der Bibliothek suchen oder filtern.',
+    'Tip: scanner images or sharp phone photos beat the webcam – “Load file …” on the right.': 'Tipp: Scanner-Bilder oder scharfe Handyfotos sind besser als die Webcam – rechts über „Datei laden …“.',
+    "This device takes over the phone's state. You can bring back what was here.": 'Dieses Gerät übernimmt den Stand vom Handy. Was hier war, kannst du zurückholen.',
+    "This device takes over the PC's state. You can bring back what was here.": 'Dieses Gerät übernimmt den Stand vom PC. Was hier war, kannst du zurückholen.',
+    "This device takes over the other device's state. You can bring back what was here.": 'Dieses Gerät übernimmt den Stand vom anderen Gerät. Was hier war, kannst du zurückholen.',
+    "The phone takes over this device's state. What was there can be brought back on the phone.": 'Das Handy übernimmt den Stand dieses Geräts. Was dort war, kannst du am Handy zurückholen.',
+    "The PC takes over this device's state. What was there can be brought back on the PC.": 'Der PC übernimmt den Stand dieses Geräts. Was dort war, kannst du am PC zurückholen.',
+    "The other device takes over this device's state. What was there can be brought back on that device.": 'Das andere Gerät übernimmt den Stand dieses Geräts. Was dort war, kannst du dort zurückholen.',
+    'The phone took over with its state. What was here is set aside – you can bring it back.': 'Das Handy hat seinen Stand übernommen. Was hier war, liegt beiseite – du kannst es zurückholen.',
+    'The PC took over with its state. What was here is set aside – you can bring it back.': 'Der PC hat seinen Stand übernommen. Was hier war, liegt beiseite – du kannst es zurückholen.',
+    'Another device took over with its state. What was here is set aside – you can bring it back.': 'Ein anderes Gerät hat seinen Stand übernommen. Was hier war, liegt beiseite – du kannst es zurückholen.',
+    'One deck or your lineup as an image.': 'Ein Deck oder dein Lineup als Bild.',
+    'Tick decks – as text for Moxfield, Archidekt, Arena & co.': 'Decks anhaken – als Text für Moxfield, Archidekt, Arena & Co.',
+    'CSV or text list – e.g. from ManaBox, Moxfield or Excel.': 'CSV oder Textliste – z. B. aus ManaBox, Moxfield oder Excel.',
+    "Your friend's file or a CSV.": 'Die Datei deines Freundes oder eine CSV.',
+    'Set packages (.zip) – recognizable right away, no download.': 'Set-Pakete (.zip) – sofort erkennbar, ohne Download.',
+    'Minigame': 'Minispiel',
+    'Higher = fewer mistakes, but slower.': 'Höher = weniger Fehler, aber langsamer.',
+    'Saved when you look at a card.': 'Werden beim Anschauen einer Karte gespeichert.',
+    'Downloading sets is off for now.': 'Sets herunterladen ist vorerst aus.',
+    'All languages included.': 'Alle Sprachen enthalten.',
+    'Loaded the first time you view a card.': 'Beim ersten Anschauen einer Karte geladen.',
+    'Updated daily (rates) and weekly (sets).': 'Täglich (Kurse) und wöchentlich (Sets) aktualisiert.',
+    'Card names in the color of their rarity.': 'Kartennamen in der Farbe ihrer Seltenheit.',
+    'Each game has its own data.': 'Jedes Spiel hat eigene Daten.',
+    'Portable copy: download the new version and unpack it over this folder – your data stays.': 'Portable Fassung: neue Version herunterladen und über diesen Ordner entpacken – deine Daten bleiben.',
+    'Updates come signed from {host} – nothing is installed without your OK.': 'Updates kommen unterschrieben von {host} – installiert wird erst nach deinem OK.',
+    'Ideally two places: a USB stick and a cloud folder.': 'Am besten zwei Orte: ein USB-Stick und ein Cloud-Ordner.',
+    'Everything personal in one backup – handy before moving to a new PC.': 'Alles Persönliche in einer Sicherung – praktisch vor einem Umzug auf einen neuen PC.',
+    'Helps with errors: send both files along. They contain folder paths, card names and device details – feel free to look first.': 'Hilft bei Fehlern: beide Dateien mitschicken. Darin stehen Ordnerpfade, Kartennamen und Geräteangaben – schau gern vorher rein.',
     'Less': 'Weniger',
     "<a href='{url}'>Terms of use</a> · age 13+": "<a href='{url}'>Nutzungsbedingungen</a> · ab 13 Jahren",
     "All details: <a href='{url}'>privacy policy</a>": "Alles im Detail: <a href='{url}'>Datenschutzerklärung</a>",
@@ -3916,7 +3970,6 @@ TEXTS.update({  # coupling with data on both devices + set aside (lead 07.11.202
     'Another device took over with its state. What was here is set aside on this device only – you can restore or delete it.': 'Ein anderes Gerät hat seinen Stand übernommen. Was hier war, ist nur auf diesem Gerät beiseitegelegt – du kannst es zurückholen oder löschen.',
     'This device was not synced for over 90 days and has now taken over the current state. Its earlier state is set aside on this device only and is not uploaded.': 'Dieses Gerät war über 90 Tage nicht im Abgleich und hat jetzt den aktuellen Stand übernommen. Sein früherer Stand ist nur auf diesem Gerät beiseitegelegt und wird nicht hochgeladen.',
     'This is the earlier state of this device. It may include entries you have since deleted on another device. It stays on this device only and is not synced. You can delete it if you no longer need it.': 'Hier liegt der frühere Stand dieses Geräts. Er kann auch Einträge enthalten, die du inzwischen auf einem anderen Gerät gelöscht hast. Er bleibt nur auf diesem Gerät und wird nicht abgeglichen. Du kannst ihn löschen, wenn du ihn nicht mehr brauchst.',
-    'What\'s set aside stays only on this PC and doesn\'t go to our server. To delete it: “Delete what\'s set aside” or “Delete Bent°Corner”.': 'Der beiseitegelegte Stand bleibt nur auf diesem PC und geht nicht an unseren Server. Löschen: „Beiseitegelegtes löschen“ oder „Bent°Corner löschen“.',
     'Set aside': 'Beiseitegelegt',
     'From {when}: {what}': 'Vom {when}: {what}',
     'nothing that syncs': 'nichts, was abgeglichen wird',
@@ -3988,7 +4041,6 @@ TEXTS.update({  # the protection code page: offer, own code, strength (ui/backup
 TEXTS.update({  # this PC joins the phone (ui/joinui.py join_items, legal 07.11.2026)
     'Couple with your phone': 'Mit dem Handy koppeln',
     'On your phone: profile symbol at the top right → Devices → “Show a code for a new device”. Hold the turning sphere up to the webcam – or type the code below it.': 'Am Handy: Profil-Symbol oben rechts → Geräte → „Code für ein neues Gerät zeigen“. Halte die drehende Kugel vor die Webcam – oder tipp den Code darunter ein.',
-    'Only enter a code your own phone is showing right now – never one someone sends you. This PC then gets access to your whole online backup and your friends, and its data is synced with the phone.': 'Gib hier nur einen Code ein, den dein eigenes Handy gerade zeigt – nie einen, den dir jemand schickt. Dieser PC bekommt dann Zugang zu deiner ganzen Online-Sicherung und deinen Freunden, und seine Daten werden mit dem Handy abgeglichen.',
     'The camera image is only read on this PC – nothing is stored or sent.': 'Das Kamerabild wird nur auf diesem PC ausgewertet – nichts wird gespeichert oder gesendet.',
     'Read the sphere': 'Kugel lesen',
     'Code': 'Code',
@@ -4452,4 +4504,104 @@ RULES += [(r"(\d+) cards converted from dollars", r"\1 Karten aus Dollar umgerec
 TEXTS.update({  # the tab "Orbit" is now "Listen | Orbit" – two lines like "Logs | Statistik" (Oliver via Gordon/lead 14.11.2026)
     "Lists\nOrbit": "Listen\nOrbit",
     "Lists & Orbit": "Listen & Orbit",
+})
+RULES += [(r"(\d+) new cards", r"\1 neue Karten"), (r"about (\d+) MB", r"ca. \1 MB")]
+TEXTS.update({  # Karten aktuell halten (Oliver 16./17.11.2026 über Gordon/lead)
+    "New cards": "Neue Karten",
+    "new sets": "neue Sets",
+    "Load new sets": "Neue Sets laden",
+    "Keep cards up to date automatically": "Karten automatisch aktuell halten",
+    "Cards up to date": "Karten sind aktuell",
+    "Cards": "Karten",
+    "On: new cards and sets load by themselves in the background. Off: Bent°Corner only tells you.":
+        "An: Neue Karten und Sets laden von selbst im Hintergrund. Aus: Bent°Corner sagt nur Bescheid.",
+})
+TEXTS.update({  # Orbit page + tab "Listen" (Oliver 30.11.2026, docs/entscheidungen/orbit-listen.md): the hints with the old
+    # place „Listen & Orbit → …“ move along (legal 29.11.); „Von dir geteilt“ = the web's wording (legal 29.11. frei)
+    "Shared by you": "Von dir geteilt",
+    "This closing ticket doesn't match your last offer – it's waiting under Orbit → Friends → Trade offers.":
+        "Dieses Abschluss-Ticket passt nicht zu deinem letzten Angebot – es liegt unter Orbit → Freunde → Tauschangebote.",
+    "1 price alert triggered – Lists → Price alerts": "1 Preisalarm ausgelöst – Listen → Preisalarme",
+    "Price alert set – click: change (Lists)": "Preisalarm gesetzt – Klick: ändern (Listen)",
+    "Price alert for this card (Lists)": "Preisalarm für diese Karte (Listen)",
+    "Opens the list's price alert under Lists → Price alerts": "Öffnet den Preisalarm der Liste unter Listen → Preisalarme",
+    "Edit under Lists": "Unter Listen bearbeiten",
+    "Under Orbit, tick cards with a friend and click “Offer as image …” – the image then shows up here.":
+        "Unter Orbit bei einem Freund Karten anhaken und „Angebot als Bild …“ klicken – das Bild erscheint dann hier.",
+    "The file your friend saved under “Lists → Export …” – or a CSV from another app. Bent°Corner recognizes a known collection and updates it; your own stays untouched.":
+        "Die Datei, die dein Freund unter „Listen → Exportieren …“ gespeichert hat – oder eine CSV aus einer anderen App. Bent°Corner erkennt eine schon bekannte Sammlung wieder und aktualisiert sie, deine eigene bleibt unberührt.",
+    "You set price alerts under Lists – on lists and on single cards.":
+        "Preisalarme setzt du unter Listen – an Listen und einzelnen Karten.",
+    "Add cards (Orbit) …": "Karten dazu (Orbit) …",
+    "No friends yet – add a friend by ID under Orbit → Friends.":
+        "Noch keine Freunde – füge unter Orbit → Freunde einen Freund per ID hinzu.",
+})
+RULES += [(r"… and (.+?) more – Lists → Wishlist\.", r"… und \1 weitere – Listen → Wunschliste."),
+          (r"(.+?) price alerts triggered – Lists → Price alerts", r"\1 Preisalarme ausgelöst – Listen → Preisalarme"),
+          (r"Trade offer from (.+?) received – Orbit → Friends → Trade offers",
+           r"Tauschangebot von \1 erhalten – Orbit → Freunde → Tauschangebote")]
+
+# Weniger Text Runde 2 am PC (library 30.11.2026): legals Zeilen (29./30.11.) und scanners EN-Kurzzeilen
+# (labs/_scanner/textliste-en/EN.md) – Web gleich; der volle Text von vorher steht dahinter, Wortlaut unverändert
+TEXTS.update({
+    "The first time": "Beim ersten Mal",
+    "Not working?": "Klappt nicht?",
+    "How it works": "So geht's",
+    "How it's calculated": "So wird gerechnet",
+    "What counts as a pack": "Was als Pack zählt",
+    "Your phone films, the PC recognizes – everything stays in your network.":
+        "Dein Handy filmt, der PC erkennt – alles bleibt in deinem Netz.",
+    "Online lookups name only the cards or decks you look up – no identifier.":
+        "Online-Abfragen nennen nur Karten oder Decks, die du nachschlägst – ohne Kennung.",
+    "Searching and scanning run on your computer; card images come from the internet when you look at them.":
+        "Suchen und Scannen laufen auf deinem Rechner; Kartenbilder kommen beim Anschauen aus dem Internet.",
+    "Your card back is the ship.": "Deine Kartenrückseite ist das Schiff.",
+    "Friends with an ID sync on their own.": "Freunde mit ID gleichen sich von selbst ab.",
+    "Small enough for WhatsApp & co.": "Klein genug für WhatsApp & Co.",
+    "⚠ Trade only with people you know – if you're under 18, talk to your parents first.":
+        "⚠ Tausch nur mit Leuten, die du kennst – unter 18 vorher mit deinen Eltern sprechen.",
+    "No trade offers yet.": "Noch keine Tauschangebote.",
+    "The best candidates from your collection.": "Die besten Kandidaten aus deiner Sammlung.",
+    "Lots of cards or an artist? Write to us.": "Viele Karten oder Künstler? Schreib uns.",
+    "Still to confirm: send us a short note from the address people know you by.":
+        "Noch bestätigen: Schreib uns kurz von der Adresse, unter der man dich kennt.",
+    "Scan or import cards – then you'll see their value here.":
+        "Scanne oder importiere Karten – dann siehst du hier ihren Wert.",
+    "No logs yet.": "Noch keine Logs.",
+    "Cards as before the trade.": "Karten wie vor dem Tausch.",
+    "The trade stays booked.": "Der Tausch bleibt gebucht.",
+})
+
+# Orbit-Wahl B am PC (library 30.11.2026): legals Satz und Schalter wörtlich (30.11.), Web gleich (orbitslider.js)
+TEXTS.update({
+    "Keep in mind: friends see your name, your card back and the names of your lists and binders – and can report them to us.":
+        "Bedenke: Freunde sehen deinen Namen, deine Kartenrückseite und die Namen deiner Listen und Binder – und können sie uns melden.",
+    "Understood": "Verstanden",
+    "This switches on Full Orbit.": "Damit schaltest du den Ganzen Orbit ein.",
+})
+
+# Gerätenamen „Spitzname + Art“ (Oliver 30.11., lead; performance – Wörter über lead an legal)
+TEXTS.update({
+    'Android phone': 'Android-Handy',
+    'PC': 'PC',
+    'Android': 'Android',
+    'iPhone': 'iPhone',
+    'iPad': 'iPad',
+    'ChromeOS': 'ChromeOS',
+})
+
+# „Was ist neu?“ – Highlights von 0.9.12 (version.HIGHLIGHTS; legal 04.12. über lead) – performance
+TEXTS.update({
+    "Bent°Corner is now code-signed: Windows shows “Open Source Developer Oliver Schunn” as the publisher. If you see another publisher or none, don't run the file. The certificate costs money every year. If you'd like to help: coffee button under Settings → About Bent°Corner.":
+        'Bent°Corner ist jetzt signiert: Windows zeigt „Open Source Developer Oliver Schunn“ als Herausgeber. Steht dort ein anderer Herausgeber oder keiner, starte die Datei nicht. Das Zertifikat kostet jedes Jahr Geld. Wer helfen mag: Kaffee-Knopf unter Einstellungen → Über Bent°Corner.',
+    'A new bar at the top and Orbit as its own page – friends, trades and sharing are there now; the tab is just called “Lists”.':
+        'Eine neue Leiste oben und Orbit als eigene Seite – Freunde, Tausch und Teilen sind jetzt dort; der Tab heißt nur noch „Listen“.',
+    "Switching to Full Orbit now takes two switches: “I'm at least 13 …” and “Understood” under the note on what friends see.":
+        'In den Ganzen Orbit geht es jetzt mit zwei Schaltern: „Ich bin mindestens 13 …“ und „Verstanden“ unter dem Hinweis, was Freunde sehen.',
+    'Less text: most explanations are one line now, the rest is behind “More about it ›”. Setup starts with “New here” or “I already have Bent°Corner”.':
+        'Weniger Text: Die meisten Erklärungen sind jetzt eine Zeile, der Rest steht hinter „Mehr dazu ›“. Die Einrichtung beginnt mit „Neu hier“ oder „Ich habe Bent°Corner schon“.',
+    'New sets: the download circle tells you when there are new cards, with their size – load them with “Load new sets”, or switch on “Keep cards up to date automatically”. Under “Your devices” each device shows its system and kind, e.g. “Windows 11 · PC”.':
+        'Neue Sets: Der Download-Kreis zeigt dir, wenn es neue Karten gibt, mit ihrer Größe – lade sie mit „Neue Sets laden“ oder schalte „Karten automatisch aktuell halten“ ein. Unter „Deine Geräte“ zeigt jedes Gerät sein System und seine Art, z. B. „Windows 11 · PC“.',
+    'Signed by us – and a new Orbit page':
+        'Von uns signiert – und eine eigene Orbit-Seite',
 })

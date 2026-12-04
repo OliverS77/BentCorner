@@ -340,53 +340,85 @@ class TradeBackend(QtCore.QObject):
                                                "still missing – friends see what you're missing."),
                ("shared", "Shared with friends", "share", "What your friends get from you. New things always start off "
                                                          "– new friends too."))
-    GAPS = ("offers", "binders", "shared")   # a divider above these in the sidebar (lead 06.11.)
+    GAPS = ("alarms", "binders")   # a divider above these in the Lists sidebar (lead 06.11.; offers/shared: Orbit 30.11.)
+    # Oliver 30.11.2026 (docs/entscheidungen/orbit-listen.md): "Trade offers" and "Shared with friends" moved to the
+    # Orbit page – its two views "Friends" (the friends; nobody picked: the trade offers) and "Shared by you"
+    ORBIT_FOLDERS = ("offers", "shared")
+    ORBIT_VIEWS = ("friends", "shared")
 
     def _lib(self):
         return (getattr(self.ctrl, "shell", None) and self.ctrl.shell.backends.get("library")) or None
 
     @QtCore.Property(str, notify=listsChanged)
     def folder(self):
+        """The open folder on Lists (an old "offers"/"shared" from before 30.11. falls back to the wishlists)."""
         f = self.ctrl.settings.get("trade_folder") or "wish"
-        return f if f in {k for k, *_ in self.FOLDERS} else "wish"
+        return f if f in {k for k, *_ in self.FOLDERS} - set(self.ORBIT_FOLDERS) else "wish"
+
+    @QtCore.Property(str, notify=listsChanged)
+    def orbitView(self):
+        """The open view on Orbit: "friends" (on opening, Oliver 30.11.) or "shared"."""
+        v = getattr(self, "_orbit_view", "friends")
+        return v if v in self.ORBIT_VIEWS else "friends"
 
     @QtCore.Slot(str)
-    def setFolder(self, key):
-        self.ctrl.settings["trade_folder"] = key
+    def setOrbitView(self, key):
+        self._orbit_view = key if key in self.ORBIT_VIEWS else "friends"
         self.listsChanged.emit()
         if key == "shared":
             self.shared_b.refresh()
+
+    @QtCore.Slot(str)
+    def setFolder(self, key):
+        if key in self.ORBIT_FOLDERS:   # the old folders: their Orbit view (callers from before 30.11.)
+            self.setOrbitView("shared" if key == "shared" else "friends")
+            return
+        self.ctrl.settings["trade_folder"] = key
+        self.listsChanged.emit()
         shell = getattr(self.ctrl, "shell", None)
         if shell is not None:   # game button: ∞ in the price alerts folder (all games)
             shell.navChanged.emit()
 
     @QtCore.Property("QVariantList", notify=listsChanged)
     def folders(self):
-        from collection import alarms
-        out = []
-        for key, title, icon, sub in self.FOLDERS:
-            if key == "offers":
-                from collection import offers
-                n = sum(1 for o in offers.load() if o["status"] in offers.OPEN)
-            else:
-                if key == "binders":
-                    pb = self.ctrl.shell.backends.get("profile") if getattr(self.ctrl, "shell", None) else None
-                    n = sum(1 for t in (pb.binderTiles if pb is not None else []) if not t.get("new"))
-                elif key == "shared":   # how many friends get something: "2/3"
-                    from net import relay
-                    st = self.ctrl.settings
-                    n = f"{len(relay.share_codes(st))}/{len(relay.ok_friends(st))}" if relay.ok_friends(st) else 0
-                elif key == "alarms":
-                    st = self.ctrl.settings
-                    ca, la = alarms.all_alarms(st), alarms.list_alarms(st, every=True)
-                    hits = sum(1 for a in ca if a.get("hit")) + sum(1 for a in la if any((a.get("hit") or {}).values()))
-                    n = f"{hits}/{len(ca) + len(la)}"
-                else:
-                    n = len(trade.lists(key))
-            if key == "wish" and not orbit.friends_shown():   # Core/Near: no friends to send it to (lead 06.11.)
-                sub = "Was du suchst."
-            out.append({"key": key, "title": tr(title), "icon": icon, "sub": tr(sub), "count": n, "gap": key in self.GAPS})
-        return out
+        # all, also Orbit's two (counts) – Lists shows listFolders
+        return [self._folder(*f) for f in self.FOLDERS]
+
+    def _folder(self, key, title, icon, sub):
+        """One folder's {key, title, icon, sub, count, gap} – folderInfo asks for one alone (performance 30.11.: Orbit's
+        rail wanted the offers count and got the whole list, binder tiles with card database queries included)."""
+        if key == "offers":
+            from collection import offers
+            n = sum(1 for o in offers.load() if o["status"] in offers.OPEN)
+        elif key == "binders":   # the count only – never the tiles (values, progress: card database per binder)
+            pb = self.ctrl.shell.backends.get("profile") if getattr(self.ctrl, "shell", None) else None
+            n = pb.binder_count() if pb is not None else 0
+        elif key == "shared":   # how many friends get something: "2/3"
+            from net import relay
+            st = self.ctrl.settings
+            n = f"{len(relay.share_codes(st))}/{len(relay.ok_friends(st))}" if relay.ok_friends(st) else 0
+        elif key == "alarms":
+            from collection import alarms
+            st = self.ctrl.settings
+            ca, la = alarms.all_alarms(st), alarms.list_alarms(st, every=True)
+            hits = sum(1 for a in ca if a.get("hit")) + sum(1 for a in la if any((a.get("hit") or {}).values()))
+            n = f"{hits}/{len(ca) + len(la)}"
+        else:
+            n = len(trade.lists(key))
+        if key == "wish" and not orbit.friends_shown():   # Core/Near: no friends to send it to (lead 06.11.)
+            sub = "Was du suchst."
+        return {"key": key, "title": tr(title), "icon": icon, "sub": tr(sub), "count": n, "gap": key in self.GAPS}
+
+    @QtCore.Property("QVariantList", notify=listsChanged)
+    def listFolders(self):
+        """The folders in the Lists sidebar: wish, trade, own lists, price alerts, binders (not Orbit's, 30.11.)."""
+        return [f for f in self.folders if f["key"] not in self.ORBIT_FOLDERS]
+
+    @QtCore.Slot(str, result="QVariantMap")
+    def folderInfo(self, key):
+        """One folder's {title, sub, count, …} – Orbit's views ask for "offers" and "shared"."""
+        f = next((f for f in self.FOLDERS if f[0] == key), None)
+        return self._folder(*f) if f else {}
 
     @QtCore.Property(str, notify=listsChanged)
     def gameName(self):
@@ -762,7 +794,8 @@ class TradeBackend(QtCore.QObject):
     def offers_refresh(self, open_folder=False):
         if getattr(self, "_offers_form", None) is not None:
             self._offers_form.soon()
-        if open_folder and hasattr(self, "setFolder"):
+        if open_folder and hasattr(self, "setFolder"):   # Orbit → Friends, nobody picked: the offers show (30.11.)
+            self.page.open_me()
             self.setFolder("offers")
         self.listsChanged.emit()
 
@@ -773,9 +806,13 @@ class TradeBackend(QtCore.QObject):
         items = offers.sorted_offers()
         if not items:
             from system import orbit
-            return ui.col([ui.note(tr("No trade offers yet. In a trade with a friend: check cards → “Share as ticket”. A ticket from someone else: Import friend … (choose the image) or New log → Trade ticket.")
-                                   if orbit.FILE_FRIENDS else
-                                   tr("No trade offers yet. In a trade with a friend: check cards → “Share as ticket”. A ticket from someone else: New log → Trade ticket (image or camera)."))])
+            from ui import moretext
+            # Weniger Text Runde 2 (EN.md Nr. 17): one line, the full text of before behind „How it works ›“
+            full = (tr("No trade offers yet. In a trade with a friend: check cards → “Share as ticket”. A ticket from someone else: Import friend … (choose the image) or New log → Trade ticket.")
+                    if orbit.FILE_FRIENDS else
+                    tr("No trade offers yet – in a trade, tick cards → “Share as ticket”."))
+            return moretext.more(ui, self.__dict__.setdefault("more", {}), "offers", tr("No trade offers yet."), full,
+                                 lambda: self._offers_form.soon(), label=moretext.HOW)
         rows = []
         priced = self.page.priced()   # Core: no values (legal 03.11.) – an entered amount shows as a proposal
         for o in items:
@@ -902,7 +939,7 @@ class TradeBackend(QtCore.QObject):
                                   decimals=2, suffix=" €"))]),
                 ui.note(tr("Money in the trade: + you pay extra, − you get money")),
             ] if priced else core_money()) + [
-                ui.row([ui.button(tr("Add cards (Lists & Orbit) …"),
+                ui.row([ui.button(tr("Add cards (Orbit) …"),
                                   lambda: (d.close(None), self.page.edit_offer_in_trade(oid))),
                         ui.stretch(), ui.button(tr("Cancel"), lambda: d.close(None)),
                         ui.button(tr("Share as ticket"), lambda: d.close("share"), active=True)]),

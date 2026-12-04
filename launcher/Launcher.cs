@@ -531,13 +531,8 @@ static class Launcher
         try { File.Delete(Path.Combine(target, ".ok")); } catch (Exception) { }
         using (var fs = new FileStream(self, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete))
         {
-            var tail = new byte[16];
-            fs.Seek(-16, SeekOrigin.End);
-            ReadFull(fs, tail, 16);
-            if (Encoding.ASCII.GetString(tail, 8, 8) != MAGIC)
-                throw new InvalidDataException("Programmdaten fehlen in der exe");
-            long len = BitConverter.ToInt64(tail, 0);
-            long start = fs.Length - 16 - len;
+            long[] range = PayloadRange(fs);
+            long start = range[0], len = range[1];
             using (var zip = new ZipArchive(new Slice(fs, start, len), ZipArchiveMode.Read))
             {
                 long total = 0, done = 0;
@@ -565,6 +560,51 @@ static class Launcher
         }
         File.WriteAllText(Path.Combine(target, ".ok"), id);
         splash.Status(starting, -1);
+    }
+
+    // Wo das Zip liegt -> {Anfang, Länge}. Ohne Signatur: Trailer [Länge][BCPAYLD1] am Dateiende (alter Aufbau). Signiert
+    // (Certum, 0.9.12): signtool hängt die Zertifikatstabelle ans Ende und trägt ihren Datei-Offset ins PE-Datenverzeichnis 4
+    // (Security) ein – dann steht der Trailer direkt davor (build_launcher richtet auf 8 Byte aus; bis zu 7 Füllbytes
+    // davor werden trotzdem übersprungen, falls ein Werkzeug selbst auffüllt).
+    internal static long[] PayloadRange(Stream fs)
+    {
+        long end = fs.Length, cert = CertTableOffset(fs);
+        if (cert > 0 && cert <= fs.Length) end = cert;
+        var tail = new byte[16];
+        for (int pad = 0; pad < 8 && end - pad - 16 >= 0; pad++)
+        {
+            fs.Seek(end - pad - 16, SeekOrigin.Begin);
+            ReadFull(fs, tail, 16);
+            if (Encoding.ASCII.GetString(tail, 8, 8) != MAGIC) continue;
+            long len = BitConverter.ToInt64(tail, 0), start = end - pad - 16 - len;
+            if (len <= 0 || start < 0) break;
+            return new[] { start, len };
+        }
+        throw new InvalidDataException("Programmdaten fehlen in der exe");
+    }
+
+    // Datei-Offset der Zertifikatstabelle (PE-Datenverzeichnis 4) oder 0, wenn die exe nicht signiert ist
+    static long CertTableOffset(Stream fs)
+    {
+        try
+        {
+            var b = new byte[4];
+            fs.Seek(0x3C, SeekOrigin.Begin); ReadFull(fs, b, 4);
+            long pe = BitConverter.ToUInt32(b, 0);
+            if (pe <= 0 || pe + 24 + 2 > fs.Length) return 0;
+            fs.Seek(pe, SeekOrigin.Begin); ReadFull(fs, b, 4);
+            if (b[0] != 'P' || b[1] != 'E' || b[2] != 0 || b[3] != 0) return 0;
+            var m = new byte[2];
+            fs.Seek(pe + 24, SeekOrigin.Begin); ReadFull(fs, m, 2);
+            int magic = BitConverter.ToUInt16(m, 0);
+            long dirs = pe + 24 + (magic == 0x20B ? 112 : magic == 0x10B ? 96 : -1000000);   // csc aus Windows: C# 5, ohne _
+            if (dirs < 0 || dirs + 5 * 8 > fs.Length) return 0;
+            var d = new byte[8];
+            fs.Seek(dirs + 4 * 8, SeekOrigin.Begin); ReadFull(fs, d, 8);
+            long off = BitConverter.ToUInt32(d, 0), size = BitConverter.ToUInt32(d, 4);
+            return off > 0 && size > 0 && off + size <= fs.Length ? off : 0;
+        }
+        catch (Exception) { return 0; }
     }
 
     // Datei schreiben – hält sie gerade jemand fest (Virenscanner), kurz warten und nochmal

@@ -82,6 +82,7 @@ def _hero(w):
     number = w._fmt(v) if isinstance(v, (int, float)) else str(v)
     facts = [{"label": str(a).upper(), "value": str(b)} for a, b in w.facts]
     return {"kind": "hero", "kicker": w.kicker, "number": number, "color": _c(w._color), "sentence": w.sentence,
+            "more": getattr(w, "more", ""), "moreKey": tr("More about it") if getattr(w, "more", "") else "",
             "facts": facts, "h": max(w.minimumHeight(), 150 + 36 * max(0, len(facts) - 3))}
 
 

@@ -53,7 +53,7 @@ def _chance_data(deck):
     return _CHANCES[key]
 
 
-def chance_items(ui, deck):
+def chance_items(ui, deck, mem=None, refresh=None):
     """The opening-hand chances of a deck as form parts (Deck info, under the tokens): groups and single cards.
     Singleton decks (Commander: every card once – the chances are all the same) only show the rows that say something:
     the groups, cards with several copies (basic lands) and one row for all the single ones. None: no cards."""
@@ -89,8 +89,20 @@ def chance_items(ui, deck):
             ui.table(head, g_rows, h=min(420, 34 + 30 * len(g_rows))) if g_rows else None,
             ui.label(f"<b>{tr('Single cards')}</b>", rich=True),
             ui.table(c_head, c_rows, h=min(520, 34 + 30 * len(c_rows))),
-            ui.note(tr("× = cards in the deck, Hand = in the opening hand, Turn 2/3 = seen by then. Exact chances "
-                       "(hypergeometric) without mulligans, searching or other effects."))]
+            # Weniger Text Runde 2 (EN.md Nr. 22, lead 30.11.: the word next to the ⓘ like the web): „ⓘ How it's
+            # calculated“ folds the full note of before open, in place
+            _chance_note(ui, mem, refresh)]
+
+
+CHANCE_NOTE = ("× = cards in the deck, Hand = in the opening hand, Turn 2/3 = seen by then. Exact chances "
+               "(hypergeometric) without mulligans, searching or other effects.")
+
+
+def _chance_note(ui, mem, refresh):
+    if mem is None:   # no place to remember the fold: the note as before
+        return ui.note(tr(CHANCE_NOTE))
+    from ui import moretext
+    return moretext.folds(ui, mem, "chances", "", [(moretext.INFO + "How it's calculated", tr(CHANCE_NOTE))], refresh)
 
 
 class TestBackend(QtCore.QObject):

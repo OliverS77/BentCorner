@@ -93,6 +93,10 @@ class RelayControl:
             qbinder.auto_share(self)
         except Exception:  # noqa: BLE001
             log.exception("Sharing binder")
+        try:   # a friend's lists missing here (a restored backup holds none – legal 04.12.): fetch them afresh
+            self.relay_refetch_missing()
+        except Exception:  # noqa: BLE001
+            log.exception("Fetching missing friend lists")
         post = relay.posted(self.settings, games.current().key) or {}
         soon = (post.get("until") or 0) - time.time() < 24 * 3600
         day_old = time.time() - float(post.get("t") or 0) > 22 * 3600
@@ -231,6 +235,34 @@ class RelayControl:
             except RuntimeError:
                 pass
         threading.Thread(target=work, daemon=True).start()
+
+    def relay_refetch_missing(self):
+        """Friends' lists of the open game that are posted for me but not here (never fetched, or their file is gone –
+        e.g. after restoring a backup, which never holds friends' content, legal 04.12.): fetch them in the background.
+        -> the friends' codes fetched"""
+        import json
+        from net import relay
+        from collection import trade
+        s, g = self.settings, games.current().key
+        folder, out, now = trade.friends_folder(g), [], time.time()
+        tried = self.__dict__.setdefault("_refetch_t", {})   # at most once an hour per friend and game (server load)
+        for code, f in relay.ok_friends(s).items():
+            b = (f.get("boards") or {}).get(f"{g}/{relay.BOARD_LISTS}")
+            if not b or (b.get("until") or 0) < now or now - tried.get((code, g), 0) < self.REFETCH_EVERY:
+                continue
+            try:   # there with content – a shell from a restored backup (datastore.friend_shell) counts as missing
+                p = trade.friend_path(folder, f.get("pid"))
+                here = p.exists() and not json.loads(p.read_text("utf-8")).get("shell")
+            except (ValueError, OSError):   # no usable profile id yet / unreadable: fetch
+                here = False
+            if b.get("fetched") and here:
+                continue
+            tried[(code, g)] = now
+            self._relay_bg("board", lambda c=code: (relay.fetch_board(s, c, g), c)[1])
+            out.append(code)
+        return out
+
+    REFETCH_EVERY = 3600
 
     def relay_poll(self, manual=False):
         from net import relay
@@ -634,7 +666,7 @@ class RelayControl:
                     what_ = tr("a binder") if str(ev.get("slot")).startswith("binder-") else tr("their lists")
                     toast(tr(f"{who} no longer shares {what_} in {games.nick_of(ev.get('game') or '')} with you – that's why it disappeared on your side."))
                 if ev["kind"] == "ticket" and ev.get("filed"):
-                    toast(tr(f"Trade offer from {who} received – Lists & Orbit → Trade offers") if ev["filed"] == "received"
+                    toast(tr(f"Trade offer from {who} received – Orbit → Friends → Trade offers") if ev["filed"] == "received"
                           else tr(f"{who} accepted – book it under Trade offers"))
                 if ev["kind"] == "ticket_gone" and ev.get("filed"):
                     toast(tr(f"{who} declined.") if ev.get("why") == "declined" else tr(f"{who} withdrew the offer."))

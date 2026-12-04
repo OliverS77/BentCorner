@@ -11,11 +11,14 @@ from unittest import mock
 from net import relay
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-EN = ("Only in Full Orbit, which you turn on yourself: the exchange with friends (end-to-end encrypted), anonymous usage "
+# legal 16.11. evening: the online backup and sync of your devices joined the list (word for word)
+EN = ("Only in Full Orbit, which you turn on yourself: the exchange with friends (end-to-end encrypted), the online backup "
+      "and sync of your devices if you also turn them on there (end-to-end encrypted), anonymous usage "
       "numbers if you also turn them on there (once a week, without any ID), and uploads from the Scan Studio.")
 DE = ("Nur im „Ganzen Orbit“, den du selbst einschaltest: der Austausch mit Freunden (Ende-zu-Ende verschlüsselt), "
-      "anonyme Nutzungszahlen, wenn du sie dort zusätzlich einschaltest (einmal pro Woche, ohne jede Kennung), und "
-      "Uploads aus dem Scan-Studio.")
+      "die Online-Sicherung und der Abgleich deiner Geräte, wenn du sie dort zusätzlich einschaltest (Ende-zu-Ende "
+      "verschlüsselt), anonyme Nutzungszahlen, wenn du sie dort zusätzlich einschaltest (einmal pro Woche, ohne jede "
+      "Kennung), und Uploads aus dem Scan-Studio.")
 
 
 def settings(full):

@@ -12,12 +12,19 @@ import re
 # „shippen“ sagt, wird daraus die nächste Version mit drei Stellen (release_of: 0.9.9) gebaut und mit
 # tools/publish_release.py veröffentlicht (das verweigert vierstellige). Danach geht es mit <Ship>.100 weiter.
 # Die nächste freie Nummer für PC und Web: docs/VERSIONEN.md.
-VERSION = "0.9.11"
+VERSION = "0.9.12"
 
 
 # „Was ist neu?“ nach einem Update: je geshippter Version höchstens 5 kurze Punkte (mehr liest keiner) – englisch,
 # Deutsch in locales/de.py. Alles Weitere bleibt unter Einstellungen → Updates.
 HIGHLIGHTS = {
+    "0.9.12": [   # legal 04.12. via lead (point 3 without its 2nd sentence; coffee line on point 1: marketing/Oliver via Gordon)
+        "Bent°Corner is now code-signed: Windows shows “Open Source Developer Oliver Schunn” as the publisher. If you see another publisher or none, don't run the file. The certificate costs money every year. If you'd like to help: coffee button under Settings → About Bent°Corner.",
+        'A new bar at the top and Orbit as its own page – friends, trades and sharing are there now; the tab is just called “Lists”.',
+        "Switching to Full Orbit now takes two switches: “I'm at least 13 …” and “Understood” under the note on what friends see.",
+        'Less text: most explanations are one line now, the rest is behind “More about it ›”. Setup starts with “New here” or “I already have Bent°Corner”.',
+        'New sets: the download circle tells you when there are new cards, with their size – load them with “Load new sets”, or switch on “Keep cards up to date automatically”. Under “Your devices” each device shows its system and kind, e.g. “Windows 11 · PC”.',
+    ],
     "0.9.11": [   # hotfix (Oliver 18.11. via Gordon/lead): new lists/binders could not be created
         'New lists and binders can be created and renamed again in the Lists & Orbit tab.',
     ],
@@ -92,7 +99,8 @@ HIGHLIGHTS = {
 # not added below them (the sharing rules of 0.9.7 must not drown in old news)
 HIGHLIGHT_TITLES = {"0.9.7": 'Sync with your devices – and new rules for friends, sharing and prices',
                     "0.9.9": 'Wishlist cards while scanning – and an easier start',
-                    "0.9.10": 'Fewer requests, cleaner price sources'}
+                    "0.9.10": 'Fewer requests, cleaner price sources',
+                    "0.9.12": 'Signed by us – and a new Orbit page'}
 HIGHLIGHT_ONLY = {"0.9.7"}
 
 
@@ -172,6 +180,14 @@ def write_version_info():
 
 # corrections of old lines (committed in English, or wording that changed since) – the history shows these
 NOTE_FIX = {
+    # 0.9.11.167: wording lead/legal 04.12. (the line from 87cf3c76 said „nur …“ – the keys stay in the backup)
+    "0.9.11.167": "Sicherungsdateien enthalten nicht mehr, was Freunde mit dir teilen.",
+    # 0.9.11.155: the commit names a private developer tool (not in the public source – export check 04.12.2026)
+    "0.9.11.155": "Werkzeug für Entwickler: die Web-App wie live gegen eine Box nur auf diesem PC testen",
+    # 0.9.11.162 / 0.9.7.26: the commits name the team („legal“) – users read the patch history (04.12.2026)
+    "0.9.11.162": "Ganzer Orbit – der Hinweis, was Freunde sehen, steht auch dort, wo nur die Altersfrage steht, und "
+                  "grau im Ganzen Orbit",
+    "0.9.7.26": "graue Zeile unter der Alters-Bestätigung (einfache Sprache)",
     # 0.9.7.35: vier Commits – die Zeile soll die neue Einstellungsseite nennen, nicht den letzten Test
     "0.9.7.35": "Einstellungen → „Bent°Corner löschen“: deine Daten auf dem Server und/oder deine Sammlung auf diesem PC "
                 "löschen – alles auf einer Seite, mit klarer Rückmeldung, ob der Server wirklich gelöscht hat",

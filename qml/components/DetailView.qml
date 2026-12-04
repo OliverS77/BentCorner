@@ -77,8 +77,8 @@ Item {
                   onClicked: d.det.showLists() }
             Btn { id: bell; compact: true; width: 30; height: 26; glyph: "bell"; inverted: d.det.alarm
                   visible: d.det.canAlarm
-                  tip: d.det.alarm ? shell.text("Price alert set – click: change (Lists & Orbit)")
-                                   : shell.text("Price alert for this card (Lists & Orbit)")
+                  tip: d.det.alarm ? shell.text("Price alert set – click: change (Lists)")
+                                   : shell.text("Price alert for this card (Lists)")
                   onClicked: d.det.alarmForCard() }
             Btn { id: book; compact: true; width: 30; height: 26; glyph: d.det.rulings ? "book" : "bookEmpty"; opacity: d.det.rulings ? 1 : 0.5
                   tip: d.det.rulings ? shell.text("Additional rulings available – click: go to the rulings")

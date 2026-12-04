@@ -206,20 +206,44 @@ class ScanView(QtCore.QObject):
             p.restore()
         first = getattr(self, "_qr_first", 0.0)   # when the QR code was first shown (time.time)
         stuck = first and time.time() - first > 20 and phonecam.seen() < first
-        text = tr("Scan with your phone (same Wi-Fi). The first time the browser warns – “Advanced → proceed anyway”: the connection stays in your network.")
-        if stuck:   # 20 s after showing not one attempt: the Wi-Fi probably keeps the devices apart
-            p.save()
-            p.setPen(scanlook.INK)
-            p.setFont(font(15, QtGui.QFont.Weight.Bold))
-            p.drawText(QRectF(c.left() + 20, y + side + 10, c.width() - 40, 26), Qt.AlignHCenter,
-                       tr("Phone not getting through?"))
-            p.restore()
-            text = (tr("Some Wi-Fi networks keep devices apart. A cable always works: plug the phone into the PC, tap the USB notification → “USB tethering” (iPhone: “Personal Hotspot”). The QR code switches over – just scan it again.") + "\n" +
+        # Weniger Text Runde 2 (legal 29./30.11., EN.md Nr. 2): the same line as in Settings, the full texts of before
+        # behind „The first time ›“ / „Not working? ›“ – 20 s without one attempt opens „Not working?“ by itself
+        from ui import moretext
+        from ui.qsetpages import PHONE_LINE
+        fold = getattr(self, "_qr_fold", None)
+        if fold is None and stuck:
+            fold = "stuck"
+        p.drawText(QRectF(c.left() + 20, y + side + 14, c.width() - 40, 44), Qt.AlignHCenter | Qt.TextWordWrap,
+                   tr(PHONE_LINE))
+        y += 50
+        keys = [("first", tr(moretext.FIRST) + (" ‹" if fold == "first" else " ›")),
+                ("stuck", tr(moretext.STUCK) + (" ‹" if fold == "stuck" else " ›"))]
+        fm = QtGui.QFontMetrics(p.font())
+        widths = [fm.horizontalAdvance(t) + 24 for _, t in keys]
+        x = c.center().x() - (sum(widths) + 12) / 2
+        self._qr_keys = []
+        p.save()
+        p.setPen(scanlook.INK)
+        for (k, t), w in zip(keys, widths):
+            r = QRectF(x, y + side + 14, w, 26)
+            f = p.font()
+            f.setUnderline(fold == k)
+            p.setFont(f)
+            p.drawText(r, Qt.AlignCenter, t)
+            self._qr_keys.append((r, k))
+            x += w + 12
+        p.restore()
+        y += 34
+        if fold == "first":
+            text = (tr("Scan with your phone (same Wi-Fi). The first time the browser warns – “Advanced → proceed anyway”: the connection stays in your network.")
+                    + "\n" + tr("Or by cable: tap the USB notification → “USB tethering”, then scan again."))
+        elif fold == "stuck":
+            text = (tr("Phone not getting through?") + "\n"
+                    + tr("Some Wi-Fi networks keep devices apart. A cable always works: plug the phone into the PC, tap the USB notification → “USB tethering” (iPhone: “Personal Hotspot”). The QR code switches over – just scan it again.") + "\n" +
                     tr("Android: the browser needs the “Nearby devices” permission. VPN on the PC: disconnect briefly."))
-            y += 26
         else:
-            text += "\n" + tr("Or by cable: tap the USB notification → “USB tethering”, then scan again.")
-        p.drawText(QRectF(c.left() + 20, y + side + 14, c.width() - 40, 110), Qt.AlignHCenter | Qt.TextWordWrap, text)
+            return
+        p.drawText(QRectF(c.left() + 20, y + side + 14, c.width() - 40, 130), Qt.AlignHCenter | Qt.TextWordWrap, text)
 
     def to_view(self, pts, c):
         """Points in the camera image (pixels) -> window points (with zoom)."""
@@ -407,6 +431,11 @@ class ScanView(QtCore.QObject):
     # --- Mouse (from Qt Quick: position in the image, button as Qt.MouseButton) ---
     def press(self, pos, button):
         qr = getattr(self, "_qr_rect", None)
+        for r, k in (getattr(self, "_qr_keys", None) or []) if self.ctrl.frame_rgb is None else []:
+            if button == Qt.LeftButton and r.contains(pos):   # „The first time ›“ / „Not working? ›“ fold in place
+                self._qr_fold = None if getattr(self, "_qr_fold", None) == k else k
+                self.update()
+                return
         if qr is not None and button == Qt.LeftButton and qr.contains(pos) and self.ctrl.frame_rgb is None:
             self._qr_shown = time.monotonic()   # show the QR code sharp for a minute
             if not getattr(self, "_qr_first", 0.0):

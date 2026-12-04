@@ -265,7 +265,7 @@ class FriendsBackend(QtCore.QObject):
             if key == "note":
                 self.page.open_friend(ident)
                 self.page.show_friend_tab("note")
-                self.ctrl.stream.show_page("trade", back=True)
+                self.ctrl.stream.show_page("orbit", back=True)
             elif key in ("report", "block", "hideback"):
                 from net import relay
                 code = self._relay_code(ident)
@@ -298,14 +298,14 @@ class FriendsBackend(QtCore.QObject):
             page, ctrl = self.page, self.ctrl
 
             def there():   # after the switch (the shuffling deck is the loading sign meanwhile)
-                ctrl.stream.show_page("trade", back=True)
+                ctrl.stream.show_page("orbit", back=True)
                 if trade.friend(real) is not None:
                     page.open_friend(real)
                 else:
                     page.open_foreign(key, d)
             if ctrl.switch_game(key, then=there):
                 return
-            ctrl.stream.show_page("trade", back=True)   # game can't be opened (not installed …): their cards here
+            ctrl.stream.show_page("orbit", back=True)   # game can't be opened (not installed …): their cards here
             page.open_foreign(key, d)
             return
         self.page.open_friend(fid)
@@ -663,7 +663,7 @@ class FriendsBackend(QtCore.QObject):
             return
 
         def after():
-            self.ctrl.stream.show_page("trade")
+            self.ctrl.stream.show_page("orbit")
             if self.page.reopen_friend(fid, game):
                 self.page.show_friend_tab(tab)
             self._nav()

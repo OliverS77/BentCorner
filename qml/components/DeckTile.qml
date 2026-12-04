@@ -1,5 +1,6 @@
-// Deck tile of the overview (like deckview.DeckTileDelegate). kind "deck": image of the title card (upper part) with
-// soft fade, chip BUILT/NOT BUILT (click toggles), name, format · cards, price, colours, bracket.
+// Deck tile of the overview (like deckview.DeckTileDelegate). kind "deck": upper part = Magic: Scryfall's art crop of
+// the title card with the artist/© line under it (legal 16.11.), otherwise the whole card; name, format · cards,
+// price, colours, bracket.
 // kind "new": „+ New deck“ (suggestion · build yourself · import), on hover three parts – one way each (two without
 // suggestions: games other than Magic).
 import QtQuick
@@ -99,12 +100,44 @@ Item {
                 clip: true
                 layer.enabled: GraphicsInfo.api !== GraphicsInfo.Software
                 layer.effect: MultiEffect { maskEnabled: true; maskSource: bodyMask }
-                Item {   // upper part: the title card – the WHOLE card, never cut or zoomed (artist/© line, legal 15.11.)
+                Item {   // upper part: the title card
                     id: art
                     width: body.width; height: body.height * 0.62
                     clip: true
+                    // Magic (legal 16.11.): Scryfall's art crop fills the part – ONLY together with the credit line;
+                    // no artist, another game or the crop does not load: the whole card below (legal 15.11.)
+                    readonly property bool cropOk: (t.d.crop || "") !== "" && (t.d.credit || "") !== ""
+                                                   && crop.status !== Image.Error
                     Image {
-                        source: t.d.art || ""
+                        id: crop
+                        visible: art.cropOk
+                        source: (t.d.credit || "") !== "" ? (t.d.crop || "") : ""
+                        anchors.left: parent.left; anchors.right: parent.right
+                        anchors.top: parent.top; anchors.bottom: band.top
+                        fillMode: Image.PreserveAspectCrop; asynchronous: true; smooth: true; mipmap: true
+                        sourceSize.width: 480
+                    }
+                    Rectangle {   // the credit line: its own band under the art, never over it
+                        id: band
+                        objectName: "creditBand"
+                        visible: art.cropOk
+                        anchors.bottom: parent.bottom
+                        width: parent.width; height: visible ? Math.max(22, credit.implicitHeight + 8) : 0
+                        color: Qt.darker(body.color, 1.45)
+                        TextMetrics { id: longM; font: credit.font; text: t.d.credit || "" }
+                        Text {
+                            id: credit
+                            objectName: "creditText"
+                            x: 10; width: parent.width - 20; anchors.verticalCenter: parent.verticalCenter
+                            text: longM.advanceWidth <= width ? (t.d.credit || "") : (t.d.creditShort || "")
+                            wrapMode: Text.Wrap   // never cut the name: rather a second line
+                            color: T.text2; font.family: T.font; font.pixelSize: 11
+                        }
+                    }
+                    // the WHOLE card, never cut or zoomed (artist/© line, legal 15.11.)
+                    Image {
+                        visible: !art.cropOk
+                        source: art.cropOk ? "" : (t.d.art || "")
                         asynchronous: true; smooth: true; mipmap: true
                         sourceSize.width: 480
                         anchors.fill: parent; anchors.topMargin: 10; anchors.bottomMargin: 10

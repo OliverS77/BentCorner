@@ -338,6 +338,28 @@ def os_name():
     return "windows" if sys.platform.startswith("win") else "mac" if sys.platform == "darwin" else "linux"
 
 
+def os_version(plat=None):
+    """What we know for sure about the system, for the device list (Oliver 30.11. „Spitzname + Art“, nothing guessed):
+    Windows "11" / "10" from the build number (11 = build 22000+; platform.release() says "10" on 11), macOS the major
+    version, Linux the NAME from /etc/os-release („Ubuntu“). Unknown: None – the list then shows the platform only."""
+    import sys
+    plat = plat or sys.platform   # the tests pass it – never sys.platform patched for every thread
+    try:
+        if plat.startswith("win"):
+            build = sys.getwindowsversion().build
+            return "11" if build >= 22000 else "10" if build >= 10240 else None
+        if plat == "darwin":
+            import platform
+            major = (platform.mac_ver()[0] or "").split(".")[0]
+            return major if major.isdigit() else None
+        import re
+        text = open("/etc/os-release", encoding="utf-8").read()
+        m = re.search(r'^NAME="?([^"\n]{1,30})"?\s*$', text, re.M)
+        return (m.group(1).strip() or None) if m else None
+    except (OSError, AttributeError, ValueError):
+        return None
+
+
 def _app_version():
     import version
     return str(version.VERSION)
@@ -509,7 +531,8 @@ class Engine:
         with self.lock:
             view = self.state.view("*/devices")
             have = view.get(dev)
-            want = {"kind": "pc", "os": os_name(), "ver": _app_version(), "seen": day, "rid": _rid(self.settings)}
+            want = {"kind": "pc", "os": os_name(), "osv": os_version(), "ver": _app_version(), "seen": day,
+                    "rid": _rid(self.settings)}
             if have is None:   # (again) not in the list: a takeover snap or a new vault dropped it – keep what it was
                 # (ports 07.11.: else the FIRST device jumped to „Device 2“); a joining device: the number it was given
                 want.update(name=(str(self.settings.get("device_name") or "")[:60] or None),
@@ -530,7 +553,7 @@ class Engine:
                 else:
                     self.settings.pop("device_name", None)
             old = {dev: {k: v for k, v in have.items() if v is not None}} if have else {}
-            if have and have.get("seen", 0) >= day and all(have.get(k) == want[k] for k in ("kind", "os", "ver", "n",
+            if have and have.get("seen", 0) >= day and all(have.get(k) == want[k] for k in ("kind", "os", "osv", "ver", "n",
                                                                                           "added", "rid", "nick")):
                 if not remembered:
                     self._save()

@@ -38,9 +38,15 @@ class _MiniShell(QtCore.QObject):
         return 1.0
 
 
+ENTRY = 3                # „Is this your first time with Bent°Corner?“ (Oliver 16.11.2026 via Gordon)
+ORDER = (0, ENTRY, 1, 2)   # the pages in the order shown – page numbers kept as before (QML, tests)
+
+
 class FirstRunBackend(QtCore.QObject):
-    """First-run setup, part 1 (before the program): 0 language · 1 storage location · 2 games. After that it
-    continues in the program window (onboarding.py) – where the card database already loads in the background.
+    """First-run setup, part 1 (before the program): 0 language · 3 first time? · 1 storage location · 2 games. After
+    that it continues in the program window (onboarding.py) – where the card database already loads in the background.
+    „I already have Bent°Corner“ (page 3) leads there to linking a device or loading a backup instead of name/Orbit;
+    a collection found on this PC skips the question (its storage page shows it anyway – lead 16.11.).
 
     Leaner setup 0.9.8 (Oliver/Gordon/lead 13.11.): the storage location is preset (datahome.DEFAULT) – [OK] or
     [Customise] (today's choices behind it). A collection found on this PC opens it customised, nothing preselected.
@@ -62,11 +68,18 @@ class FirstRunBackend(QtCore.QObject):
             self._choice = "port"
         self._lang, self._games = i18n.LANG, []
         self._inst_home, self._skip = None, set()
+        self._have = None   # page 3: None not answered yet, False „New here“, True „I already have Bent°Corner“
+        if self._found:
+            self._skip.add(ENTRY)
         self._take_installer()
-        self._page = min({0, 1, 2} - self._skip)
+        self._page = self._shown()[0]
         self._browser = None
         self.result_home, self.result_lang, self.result_games, self.accepted = None, self._lang, [], False
-        self.result_steps = self.steps
+        self.result_steps, self.result_have = self.steps, False
+
+    def _shown(self):
+        """The pages of this setup in their order (skipped ones left out)."""
+        return [p for p in ORDER if p not in self._skip]
 
     def _take_installer(self):
         """Setup 0.9.9: an installed copy's first start takes the installer's language and folder (installer.json)
@@ -120,29 +133,42 @@ class FirstRunBackend(QtCore.QObject):
         """A portable copy with nothing found: no storage step – the data lives next to the program (lead 13.11.)."""
         return datahome.PORTABLE is not None and not self._found
 
-    @QtCore.Property(int, constant=True)
+    @QtCore.Property(int, notify=changed)
     def steps(self):
-        """Steps of the whole setup (both windows): [language] · [storage] · games · name · Orbit – the installer's
-        copy 3, portable 4, otherwise 5."""
-        return 5 - len(self._skip)
+        """Steps of the whole setup (both windows): [language] · [first time?] · [storage] · games, then name · Orbit
+        („New here“) or one step „link a device / load a backup“ („I already have Bent°Corner“)."""
+        return len(self._shown()) + (1 if self._have else 2)
 
     @QtCore.Property(int, notify=changed)
     def stepNo(self):
         """1-based number of this page in the whole setup („Step n of m“)."""
-        return self._page + 1 - sum(1 for s in self._skip if s < self._page)
+        return self._shown().index(self._page) + 1
 
     @QtCore.Property(bool, notify=changed)
     def canBack(self):
         """[Back] only when there is a page before this one (not on the installer's first page: games)."""
-        return any(p < self._page and p not in self._skip for p in (0, 1))
+        return self._shown().index(self._page) > 0
 
     @QtCore.Slot()
     def back(self):
-        before = [p for p in (0, 1) if p < self._page and p not in self._skip]
-        if not before:
+        shown = self._shown()
+        i = shown.index(self._page)
+        if i == 0:
             return
-        self._page, self._error = before[-1], ""
+        self._page, self._error = shown[i - 1], ""
         self.changed.emit()
+
+    @QtCore.Property(str, notify=changed)
+    def entry(self):
+        """Page 3's answer: "" (not yet) | "new" | "have"."""
+        return "" if self._have is None else ("have" if self._have else "new")
+
+    @QtCore.Slot(bool)
+    def setHave(self, have):
+        """The two big keys of page 3 – the answer, then on to the next page."""
+        self._have = bool(have)
+        self._note("first time? " + ("I already have Bent°Corner" if self._have else "new here"))
+        self.next()
 
     @QtCore.Slot()
     def next(self):
@@ -154,9 +180,10 @@ class FirstRunBackend(QtCore.QObject):
         if self._page == 2:
             self.go()
             return
-        self._page += 1
-        if self._page == 1 and 1 in self._skip:
-            self._page = 2
+        if self._page == ENTRY and self._have is None:   # the two keys answer it (Next isn't shown there)
+            return
+        shown = self._shown()
+        self._page = shown[shown.index(self._page) + 1]
         self.changed.emit()
 
     # ---------- 1: the preset folder, or [Customise] ----------
@@ -374,7 +401,7 @@ class FirstRunBackend(QtCore.QObject):
         order = [g for g in READY if g in self._games]
         self.result_home, self.result_lang, self.result_games = self.chosen(), self._lang, order
         self._note(f"chosen: {self.result_home} ({'existing collection' if self._keeps_collection() else 'new'})")
-        self.result_steps = self.steps
+        self.result_steps, self.result_have = self.steps, bool(self._have)
         self.accepted = True
         self.finished.emit()
 

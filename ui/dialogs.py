@@ -31,7 +31,10 @@ def pack_types_dialog(settings):
         new = ui.edit(st["new"], lambda v: (st.update(new=v), add()), key="new", live=lambda v: st.update(new=v),
                       placeholder=tr("Custom type, e.g. prerelease kit, Secret Lair drop …"))
         return ui.col([
-            ui.note(tr("“counts as pack”: included in Ø value per pack, pack values and pack count – that's what the stats show by default. You can still switch each type on or off in the stats.")),
+            # Weniger Text Runde 2 (EN.md Nr. 25, lead 30.11.: only the ⓘ): the full note of before folds open in place
+            __import__("ui.moretext", fromlist=["x"]).folds(
+                ui, st, "packs", "", [("ⓘ", tr("“counts as pack”: included in Ø value per pack, pack values and pack count – that's what the stats show by default. You can still switch each type on or off in the stats."),
+                                      "What counts as a pack")], lambda: d.form.soon()),
             ui.col(rows, spacing=6),
             ui.row([new, ui.button(tr("+ Add"), lambda: (d.form._drafts.pop("new", None), add()))]),
             ui.row([ui.stretch(), ui.button(tr("Cancel"), lambda: d.close(None)),

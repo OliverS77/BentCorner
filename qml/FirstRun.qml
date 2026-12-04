@@ -1,4 +1,5 @@
-// First start, part 1 – small Qt Quick window before the program: 1 Language (flags) · 2 Storage location (preset,
+// First start, part 1 – small Qt Quick window before the program: 1 Language (flags) · first time? (page 3, 16.11.) ·
+// 2 Storage location (preset,
 // [OK] or [Customise]; not in a portable copy) · 3 Which games? After that it continues in the program window
 // (onboarding.py). Leaner setup 0.9.8 (lead 13.11.): one sentence per step, the rest behind „▸ More“. Folder choice
 // with the file browser in the same window. Logic: setup (setupui.FirstRunBackend). Switching language rebuilds the
@@ -146,6 +147,39 @@ Window {
                 }
             }
 
+            // ---------- „Is this your first time?“ (page 3, after the language – Oliver 16.11. via Gordon): two big keys,
+            // one sentence above, nothing else. Back goes to the language; a found collection skips this page.
+            Column {
+                visible: setup.page === 3
+                x: 32; y: 60; width: parent.width - 64
+                spacing: 24
+                Text { width: parent.width; wrapMode: Text.Wrap; text: shell.text("Is this your first time with Bent°Corner?")
+                       color: T.text; font.family: T.display; font.pixelSize: 28 }
+                Row {
+                    spacing: 18
+                    Repeater {
+                        model: [{"have": false, "text": shell.text("New here")},
+                                {"have": true, "text": shell.text("I already have Bent°Corner")}]
+                        Rectangle {
+                            id: et
+                            required property var modelData
+                            readonly property bool on: setup.entry === (modelData.have ? "have" : "new")
+                            width: Math.min(300, (gcol.width - 18) / 2); height: 120; radius: 14
+                            color: on ? T.surface2 : (eh.hovered || et.activeFocus ? T.surface : "transparent")
+                            border.width: on || et.activeFocus ? 2 : 1; border.color: on || et.activeFocus ? T.hi : T.line2
+                            activeFocusOnTab: true
+                            Keys.onReturnPressed: setup.setHave(modelData.have)
+                            Keys.onSpacePressed: setup.setHave(modelData.have)
+                            Text { anchors.centerIn: parent; width: parent.width - 32; wrapMode: Text.Wrap
+                                   horizontalAlignment: Text.AlignHCenter; text: et.modelData.text
+                                   color: T.text; font.family: T.font; font.pixelSize: 18; font.bold: true }
+                            HoverHandler { id: eh; cursorShape: Qt.PointingHandCursor }
+                            TapHandler { onTapped: setup.setHave(et.modelData.have) }
+                        }
+                    }
+                }
+            }
+
             // ---------- 2: Storage location ----------
             Column {
                 id: main
@@ -264,6 +298,7 @@ Window {
             }
             Btn {
                 id: nextBtn
+                visible: setup.page !== 3   // the first-time question: its two keys go on
                 anchors.right: parent.right; anchors.bottom: parent.bottom; anchors.margins: 28
                 height: 42; width: 170; primary: true
                 enabled: setup.canGoOn && (setup.page !== 2 || setup.games.length > 0)

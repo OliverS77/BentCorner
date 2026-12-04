@@ -80,7 +80,8 @@ class DeckEditorBackend(QtCore.QObject):
                           ui.label(str(st.token_count(name)), bold=True, px=15, fixed=True),
                           ui.button("+", lambda n=name: st.bump_token(n, +1))]) for name, src in st.tokens]
         from ui import qtesting
-        chances = qtesting.chance_items(ui, self.ed.deck) if self.ed.deck else None
+        chances = qtesting.chance_items(ui, self.ed.deck, self.__dict__.setdefault("more", {}),
+                                        lambda: self.stats_m.soon()) if self.ed.deck else None
         return ui.col([
             chart(st.kpis), chart(st.kpis2),
             ui.group("", [ui.label(st.bracket_html, rich=True)], flat=True) if st.bracket_html else None,

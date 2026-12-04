@@ -135,8 +135,10 @@ def setup_sync(st, level, refresh):
     def flip(v):
         st["backup"] = bool(v)
         refresh()
-    notes = ([tr(SETUP_LINE)] + ([tr(BACKUP_HINT)] if on else [])) if full else [tr(ONLY_FULL)]
-    return {"text": tr(SWITCH), "on": on, "enabled": full, "notes": notes, "fn": flip}
+    # legal 16.11. (Oliver: shorter): one line, the lines of before behind „More ›“
+    notes = [tr("Backs up your collection, lists and friends encrypted on our server and syncs them between your devices.")] if full else [tr(ONLY_FULL)]
+    more = ([tr(SETUP_LINE)] + ([tr(BACKUP_HINT)] if on else [])) if full else []
+    return {"text": tr(SWITCH), "on": on, "enabled": full, "notes": notes, "more": more, "fn": flip}
 
 
 # ---------- the rescue code page (setup after the Orbit choice; existing users after „Turn on backup“) ----------

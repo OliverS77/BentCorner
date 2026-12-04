@@ -109,6 +109,94 @@ def migrate_english():
 
 
 # ---------- Silent backups ----------
+# what friends shared with me (their lists and library, their decks): never in a backup – neither the file nor the
+# automatic one nor a safety copy – and never taken from one, not even from an old file or with „keep the ID“
+# (legal 04.12.2026). The device fetches it afresh while they share. Their keys stay in settings.json (relay.friends).
+# Of each friend file only a SHELL goes along (lead/Oliver 04.12., like the web): id, name, card back, folder – so
+# after restoring everything stands as before, the content comes again with the next fetch. Only friends whose content
+# came through the mailbox (source "relay") – a friend imported from a FILE is the user's own copy, nothing a friend
+# can take back, and could never be fetched again: it goes along in full (lead 04.12., like the web).
+# "freunde": the friends folder of old backups with German names.
+FRIEND_DIRS = ("friends", "friend-decks", "freunde")
+SHELL_DIRS = ("friends", "freunde")
+SHELL_KEYS = ("id", "name", "back", "folder", "source", "what")
+
+
+def _friend_rel(rel):
+    """A path inside a my-data root that belongs to a friend's shared content."""
+    return rel.split("/", 1)[0] in FRIEND_DIRS
+
+
+def _shell_rel(rel):
+    """A friend file at the top of the friends folder (friends/<id>.json) – it goes along as a shell."""
+    parts = rel.split("/")
+    return len(parts) == 2 and parts[0] in SHELL_DIRS and parts[1].endswith(".json")
+
+
+def friend_shell(data):
+    """A friend file as a backup holds it: from the mailbox (source "relay") without its content – id, name, card back,
+    folder (+ where it came from), empty lists and the mark "shell" (relay_refetch_missing: a shell counts as not
+    fetched); imported from a file: as it is. -> bytes, or None if it isn't a friend file."""
+    raw = data if isinstance(data, bytes) else str(data).encode("utf-8")
+    try:
+        d = json.loads(raw.decode("utf-8"))
+    except (ValueError, UnicodeDecodeError):
+        return None
+    if not isinstance(d, dict):
+        return None
+    if d.get("source") != "relay":   # the user's own imported copy: in full
+        return raw
+    out = {k: d[k] for k in SHELL_KEYS if k in d}
+    out.update(cards=[], wants=[], shell=True)
+    return json.dumps(out, ensure_ascii=False).encode("utf-8")
+
+
+def backup_data(f, name, rel):
+    """The bytes a backup holds for one of personal_files(): settings.json filtered, a friend file as its shell, every
+    other file as it is. -> bytes, or None (leave it out)."""
+    if f == SETTINGS:
+        return backup_settings_text().encode("utf-8")
+    if name.endswith("my-data") and _shell_rel(rel):
+        return friend_shell(f.read_bytes())
+    return f.read_bytes()
+
+
+def _write_shells(src_root, dst_root):
+    """The friend files at the top of src_root's friends folder as shells into dst_root (never following links)."""
+    for d in SHELL_DIRS:
+        src = pathlib.Path(src_root) / d
+        if not src.is_dir() or _linked(src):
+            continue
+        for f in sorted(src.glob("*.json")):
+            if _linked(f) or not f.is_file():
+                continue
+            try:
+                shell = friend_shell(f.read_bytes())
+            except OSError:
+                continue
+            if shell is not None:
+                (pathlib.Path(dst_root) / d).mkdir(parents=True, exist_ok=True)
+                (pathlib.Path(dst_root) / d / f.name).write_bytes(shell)
+
+
+def _skip_friends(root):
+    """copytree's ignore for a my-data root: the trash anywhere, the friends' folders at its top (their shells are
+    written afterwards – _write_shells)."""
+    root = pathlib.Path(root)
+    return lambda folder, names: [n for n in names if n == "trash" or (pathlib.Path(folder) == root and n in FRIEND_DIRS)]
+
+
+def unfetched(settings):
+    """A friend's posts count as never fetched (relay.friends[…].boards[…].fetched) – their content isn't restored, so
+    the next round fetches it afresh and no list change gets applied to a list that isn't there. -> settings"""
+    friends = ((settings or {}).get("relay") or {}).get("friends") if isinstance(settings, dict) else None
+    for f in (friends or {}).values() if isinstance(friends, dict) else []:
+        for b in ((f or {}).get("boards") or {}).values() if isinstance(f, dict) else []:
+            if isinstance(b, dict):
+                b.pop("fetched", None)
+    return settings
+
+
 def personal_roots():
     """Everything personal of ALL games: [(path, name in the backup)] – Magic data/my-data, the other games
     data/games/<game>/my-data, plus settings.json. (MINE is only the currently open game.)"""
@@ -123,6 +211,21 @@ def personal_roots():
     return [(p, name) for p, name in out if p.exists()]
 
 
+def backup_settings_text():
+    """settings.json as a backup holds it: without what belongs only to this device and never leaves it (NOT_IN_BACKUP –
+    the age answer, legal 30.11.). Unreadable or not a JSON object: the file as it is (restoring filters again)."""
+    text = SETTINGS.read_text("utf-8")
+    try:
+        d = json.loads(text)
+    except ValueError:
+        return text
+    if not isinstance(d, dict) or not any(k in d for k in NOT_IN_BACKUP):
+        return text
+    for k in NOT_IN_BACKUP:
+        d.pop(k, None)
+    return json.dumps(d, indent=1, ensure_ascii=False)
+
+
 def personal_files():
     """Every file a backup holds: (path, name in the backup, path inside its root – "" for a single file like
     settings.json), sorted. Without the trash and half-written files (.tmp/.partial). The ZIP and the checksum of the
@@ -135,16 +238,24 @@ def personal_files():
             rel = f.relative_to(p).as_posix()
             if "trash" in rel.split("/") or f.name.endswith((".tmp", ".partial")):
                 continue
+            if name.endswith("my-data") and _friend_rel(rel) and not _shell_rel(rel):   # friends' content (legal 04.12.)
+                continue
             yield f, name, rel
 
 
 def _copy_personal(dest):
     for p, name in personal_roots():
         if p.is_dir():
-            shutil.copytree(p, dest / name, ignore=shutil.ignore_patterns("trash"), dirs_exist_ok=True)
+            ignore = _skip_friends(p) if name.endswith("my-data") else shutil.ignore_patterns("trash")
+            shutil.copytree(p, dest / name, ignore=ignore, dirs_exist_ok=True)
+            if name.endswith("my-data"):
+                _write_shells(p, dest / name)
         else:
             (dest / name).parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(p, dest / name)
+            if p == SETTINGS:
+                (dest / name).write_text(backup_settings_text(), "utf-8")
+            else:
+                shutil.copy2(p, dest / name)
 
 
 def write_zip(zip_path, manifest=None, level=6):
@@ -156,7 +267,14 @@ def write_zip(zip_path, manifest=None, level=6):
     tmp = zip_path + ".partial"
     with zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED, compresslevel=level) as z:
         for f, name, rel in personal_files():
-            z.write(f, f"{name}/{rel}" if rel else name)
+            if f == SETTINGS:
+                z.writestr(name, backup_settings_text())
+            elif name.endswith("my-data") and _shell_rel(rel):   # a friend: only the shell (lead/Oliver 04.12.)
+                shell = backup_data(f, name, rel)
+                if shell is not None:
+                    z.writestr(f"{name}/{rel}", shell)
+            else:
+                z.write(f, f"{name}/{rel}" if rel else name)
         z.writestr("README.txt", README)
         if manifest:
             z.writestr("manifest.json", json.dumps(manifest, ensure_ascii=False, indent=1))
@@ -371,11 +489,30 @@ def restorable_settings(text, current=None):
             relay.pop("url", None)
     elif "relay" in new:
         new.pop("relay")
-    return new
+    return unfetched(new)   # the friends' content never comes from a backup: fetched afresh (legal 04.12.)
 
 
 # this device's own settings – never taken from a backup (review 08.11. F1)
-DEVICE_SETTINGS = ("autobackup", "last_backup", "last_backup_path", "device_name")
+DEVICE_SETTINGS = ("autobackup", "last_backup", "last_backup_path", "device_name", "orbit_age")
+# …and of those, what never even goes into a backup: the age answer belongs to the device (legal 30.11.)
+NOT_IN_BACKUP = ("orbit_age",)
+
+
+def _keep_device_answers(text):
+    """Our own safety copy back: NOT_IN_BACKUP as this device has it now (a copy holds none; an older one might)."""
+    try:
+        new = json.loads(text)
+        cur = json.loads(SETTINGS.read_text("utf-8")) if SETTINGS.exists() else {}
+    except (OSError, ValueError):
+        return text
+    if not isinstance(new, dict) or not isinstance(cur, dict):
+        return text
+    for k in NOT_IN_BACKUP:
+        if k in cur:
+            new[k] = cur[k]
+        else:
+            new.pop(k, None)
+    return json.dumps(new, indent=1, ensure_ascii=False)
 
 
 def _other_identity(current, new):
@@ -448,11 +585,16 @@ def _skip_links(folder, names):
     return [n for n in names if _linked(pathlib.Path(folder) / n)]
 
 
-def _copy_backup(src, dst):
-    """A folder of a backup to dst – without links/junctions, not even as the folder itself."""
+def _copy_backup(src, dst, friends=False):
+    """A folder of a backup to dst – without links/junctions, not even as the folder itself. friends=False (a my-data
+    folder): the friends' shared content at its top is left out, also from old backups (legal 04.12.)."""
     if _linked(src):
         raise ValueError("a folder in the backup is a link")   # → "couldn't be restored – previous state is back"
-    shutil.copytree(src, dst, ignore=_skip_links)
+    top = pathlib.Path(src)
+    shutil.copytree(src, dst, ignore=lambda folder, names: _skip_links(folder, names) + (
+        [] if friends or pathlib.Path(folder) != top else [n for n in names if n in FRIEND_DIRS]))
+    if not friends:   # the friends themselves come back – as shells, also from an old backup with their content
+        _write_shells(src, dst)
 
 
 def _apply(info, own):
@@ -485,12 +627,19 @@ def _apply(info, own):
     if coll.is_dir():
         tmpc = DATA / "restore-tmp-collectibles"
         shutil.rmtree(tmpc, ignore_errors=True)
-        _copy_backup(coll, tmpc)
+        _copy_backup(coll, tmpc, friends=True)
         shutil.rmtree(DATA / "collectibles", ignore_errors=True)
         os.replace(tmpc, DATA / "collectibles")
     if info["settings"] is not None and (own or not _linked(info["settings"])):   # a linked settings.json: never
         text = info["settings"].read_text("utf-8").replace(*PATH_FIX)
-        if own:
+        if own:   # this device's answers stay as they are now – a safety copy holds none (NOT_IN_BACKUP)
+            text = _keep_device_answers(text)
+            try:   # the safety copy holds no friends' content either: fetch it afresh
+                d = json.loads(text)
+                if isinstance(d, dict):
+                    text = json.dumps(unfetched(d), indent=1, ensure_ascii=False)
+            except ValueError:
+                pass
             SETTINGS.write_text(text, "utf-8")
             return
         try:

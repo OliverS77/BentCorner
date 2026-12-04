@@ -173,6 +173,13 @@ class UI:
         return {"t": "check", "id": self._id(lambda v: fn(bool(v))), "text": text, "checked": bool(checked),
                 "enabled": enabled, "tip": tip}
 
+    def consent(self, text, checked, fn, *, head="", note="", flash=False, lead=""):
+        """Oliver 16.11. (the 13+/terms line was too easy to miss): its own framed line with the app's switch, the
+        terms line (head, rich) above and the note below; flash = the frame lights up (Next was clicked without it).
+        lead: a sentence over the whole frame, above the switch (Orbit-Wahl B, legal 30.11.: „Keep in mind: …“)."""
+        return {"t": "consent", "id": self._id(lambda v: fn(bool(v))), "text": text, "checked": bool(checked),
+                "head": head, "note": note, "flash": bool(flash), "lead": lead}
+
     def combo(self, options, current, fn, *, tip="", enabled=True):
         """options: [(value, text)] or [text]; fn(value)."""
         opts = [o if isinstance(o, (list, tuple)) else (o, o) for o in options]
@@ -325,6 +332,7 @@ class UI:
                 "names": [tr(orbit.NAMES[k]) for k in orbit.LEVELS], "lines": [tr(orbit.SHORT[k]) for k in orbit.LEVELS],
                 "points": [[tr(p) for p in orbit.POINTS[k]] for k in orbit.LEVELS],
                 "outs": [tr(orbit.OUT[k]) for k in orbit.LEVELS], "foots": [tr(orbit.FOOTS[k]) for k in orbit.LEVELS],
+                "footsLong": [tr(orbit.FOOTS_LONG[k]) for k in orbit.LEVELS],
                 "more": tr("More about it"), "less": tr("Less"),
                 # Full Orbit: the terms (exchange) and the age – visible in its column before you choose it
                 "terms": tr("<a href='{url}'>Terms of use</a> · age 13+").replace("{url}", contacts.SITE + "/nutzung.html"),

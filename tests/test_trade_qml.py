@@ -16,7 +16,7 @@ import importlib
 
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-FILES = ["qml/pages/TradePage.qml", "qml/components/FriendRail.qml", "qml/components/FriendsMenu.qml",
+FILES = ["qml/pages/TradePage.qml", "qml/components/FriendRail.qml", "qml/components/FriendRequests.qml",
          "qml/components/ForeignFriend.qml", "qml/components/AlarmEditor.qml"]
 # QML alias in these files -> context name of the backend (the split adds tl/ta/tf)
 ALIASES = {"tp": "tradePage", "tradePage": "tradePage", "tl": "tradeLists", "tradeLists": "tradeLists",

@@ -161,6 +161,12 @@ class ImportBackend(QtCore.QObject):
             out += [line(c["sid"], c["count"], labels.get(b, "")) for c in cs]
         return out
 
+    def _more(self, ui, key, short, full):
+        """Weniger Text (Oliver 16.11.): one line, the full text of before behind „More about it ›“ (ui/moretext.py)."""
+        from ui import moretext
+        # lambda: the first build runs inside qform.Form(...) in __init__, before self.form exists (see qsetpages._more)
+        return moretext.more(ui, self.__dict__.setdefault("more", {}), key, short, full, lambda: self.form.soon())
+
     def _p_share_decks(self, ui):
         p = self.page
         lst = ui.picker(self._deck_items(p.share_ids), lambda i, on: p.toggle_share(i, on),
@@ -192,7 +198,8 @@ class ImportBackend(QtCore.QObject):
         title = ui.form([(tr("Heading"), ui.edit(p.share_title, set_title, key="sharetitle", live=set_title,
                                                      placeholder=tr("My lineup") if n != 1 else tr("Deck name")))])
         return self._card(ui, [
-            ui.note(tr("One deck: a big image with cover card, curve, roles and combos. Several decks: your lineup side by side. You write the message yourself in the chat.")),
+            self._more(ui, "share", tr("One deck or your lineup as an image."),
+                       tr("One deck: a big image with cover card, curve, roles and combos. Several decks: your lineup side by side. You write the message yourself in the chat.")),
             lst, title] + cover + [prev, self._img_actions(ui, p.__dict__, "share_info", lambda: p.share_img,
                                                       lambda: tr("My decks"))])
 
@@ -201,7 +208,8 @@ class ImportBackend(QtCore.QObject):
         ds = p._decks()
         n = len([d for d in ds if d["id"] in p.dexp_ids])
         return self._card(ui, [
-            ui.note(tr("Tick decks – as text that Moxfield, Archidekt, Arena and most other sites can import. Several decks: one file each.")),
+            self._more(ui, "dexp", tr("Tick decks – as text for Moxfield, Archidekt, Arena & co."),
+                       tr("Tick decks – as text that Moxfield, Archidekt, Arena and most other sites can import. Several decks: one file each.")),
             ui.checklist(self._deck_items(p.dexp_ids), lambda i, on: p.toggle_dexp(i, on), self._deck_lines,
                          key="dexp", placeholder=tr("Search decks …"), h=460),
             ui.row([ui.button(tr("Copy to clipboard"), p.dexp_clip, primary=True, enabled=n > 0),
@@ -284,7 +292,9 @@ class ImportBackend(QtCore.QObject):
                                 live=lambda t: st.update(text=t), placeholder="XXXX-XXXX-XXXX-XXXX"),
                         ui.button(tr("Send request"), send, primary=True)]),
                 ui.note(tr("Whoever gets your request sees your name and your card back."))]),   # legal 06.11.
-            ui.note(tr("Friends with an ID sync automatically – shared lists and binders arrive on their own. You only need a file for friends without an ID (“A friend's collection” or “For friends”).")),
+            # Weniger Text Runde 2 (legal 29.11., EN.md Nr. 12): the line legal wrote, the full text of before behind it
+            self._more(ui, "idsync", tr("Friends with an ID sync on their own."),
+                       tr("Friends with an ID sync automatically – shared lists and binders arrive on their own. You only need a file for friends without an ID (“A friend's collection” or “For friends”).")),
         ])
 
     def _p_friend_export(self, ui):
@@ -312,8 +322,10 @@ class ImportBackend(QtCore.QObject):
                         for key, label in trade.columns_for(games.current().key)], 4)
         return self._card(ui, [
             ui.label(tr("Share collection"), bold=True, big=True),
-            ui.note(tr("The file is small enough for WhatsApp & co. Your friend imports it under “Trade” – send a new one later and their copy simply gets updated.")
-                    if orbit.FILE_FRIENDS else tr("Your trade lists – and if you like your library – as CSV or a text list for other apps.")),
+            # Weniger Text Runde 2 (EN.md Nr. 13): one line, the full text of before behind it
+            self._more(ui, "whatsapp", tr("Small enough for WhatsApp & co."),
+                       tr("The file is small enough for WhatsApp & co. Your friend imports it under “Trade” – send a new one later and their copy simply gets updated."))
+            if orbit.FILE_FRIENDS else ui.note(tr("Your trade lists – and if you like your library – as CSV or a text list for other apps.")),
             ui.form([(tr("Format"), ui.combo([(k, tr(lb)) for k, lb in trade.TEXT_FORMATS
                                               if k != "bentcorner" or orbit.FILE_FRIENDS], st["fmt"],
                                             lambda v: st.update(fmt=v)))]),
@@ -360,7 +372,7 @@ class ImportBackend(QtCore.QObject):
         p = self.page
         mail = self._offer_mail(ui)
         return self._card(ui, [
-            ui.note(tr("Under Lists & Orbit, tick cards with a friend and click “Offer as image …” – the image then shows up here.")) if p.offer_img is None else None,
+            ui.note(tr("Under Orbit, tick cards with a friend and click “Offer as image …” – the image then shows up here.")) if p.offer_img is None else None,
             mail,
             self._image(ui, p.offer_img),
             ui.note(tr("The ticket contains your names, profile IDs and the cards. Share it only with your trade partner, "
@@ -452,7 +464,8 @@ class ImportBackend(QtCore.QObject):
         p = self.page
         rows = p.coll_rows()
         return self._card(ui, [
-            ui.note(tr("Choose a file from another app (CSV or text list). Name, set, number, count, language and foil are recognized – the usual exports of ManaBox, Moxfield, Deckbox, Dragon Shield, Archidekt and Excel.")),
+            self._more(ui, "coll", tr("CSV or text list – e.g. from ManaBox, Moxfield or Excel."),
+                       tr("Choose a file from another app (CSV or text list). Name, set, number, count, language and foil are recognized – the usual exports of ManaBox, Moxfield, Deckbox, Dragon Shield, Archidekt and Excel.")),
             ui.row([ui.button(tr("Choose file …"), p.pick_collection), ui.stretch()]),
             ui.label(p.coll_info, rich=True) if p.coll_info else None,
             self._guard(ui, p.coll_guard, "collection", p.do_collection if p._coll else None),
@@ -488,13 +501,15 @@ class ImportBackend(QtCore.QObject):
 
     def _p_friend(self, ui):
         return self._card(ui, [
-            ui.note(tr("The file your friend saved under “Lists & Orbit → Export …” – or a CSV from another app. Bent°Corner recognizes a known collection and updates it; your own stays untouched.")),
+            self._more(ui, "friend", tr("Your friend's file or a CSV."),
+                       tr("The file your friend saved under “Lists → Export …” – or a CSV from another app. Bent°Corner recognizes a known collection and updates it; your own stays untouched.")),
             ui.row([ui.button(tr("Choose file …"), self.page.do_friend), ui.stretch()]),
         ])
 
     def _p_sets(self, ui):
         return self._card(ui, [
-            ui.note(tr("Set packages (.zip) someone saved under Settings → Card data → “Export sets …”. The sets are recognizable right away – no download.")),
+            self._more(ui, "sets", tr("Set packages (.zip) – recognizable right away, no download."),
+                       tr("Set packages (.zip) someone saved under Settings → Card data → “Export sets …”. The sets are recognizable right away – no download.")),
             ui.row([ui.button(tr("Choose set packages …"), self.ctrl.import_sets_dialog), ui.stretch()]),
         ])
 

@@ -43,6 +43,33 @@ def what(counts):
 
 
 # ---------- the device words: German needs the article, so whole sentences per device ----------
+# Weniger Text (Oliver 16.11., legal 16.11.): one short sentence each – who takes over whose state, and that what was
+# there can be brought back (the [Bring back] key is on the same page, „Set aside“). „Delete“ and „on this device
+# only“ go behind „More about it ›“, the full sentence of before word for word.
+SHORT = {
+    ("here", "phone"): "This device takes over the phone's state. You can bring back what was here.",
+    ("here", "pc"): "This device takes over the PC's state. You can bring back what was here.",
+    ("here", ""): "This device takes over the other device's state. You can bring back what was here.",
+    ("there", "phone"): "The phone takes over this device's state. What was there can be brought back on the phone.",
+    ("there", "pc"): "The PC takes over this device's state. What was there can be brought back on the PC.",
+    ("there", ""): "The other device takes over this device's state. What was there can be brought back on that device.",
+    ("took", "phone"): "The phone took over with its state. What was here is set aside – you can bring it back.",
+    ("took", "pc"): "The PC took over with its state. What was here is set aside – you can bring it back.",
+    ("took", ""): "Another device took over with its state. What was here is set aside – you can bring it back.",
+}
+
+
+def short(kind, other):
+    """The one sentence for kind "here" | "there" | "took" and the other device ("phone", "pc", else "")."""
+    return tr(SHORT[(kind, other if other in ("phone", "pc") else "")])
+
+
+def line(ui, mem, key, short_text, full, refresh):
+    """The short sentence, the full one behind „More about it ›“ (ui/moretext.py)."""
+    from ui import moretext
+    return moretext.more(ui, mem, key, short_text, full, refresh)
+
+
 def _texts(other):
     if other == "phone":
         return (tr("Keep the phone's state"),
@@ -163,11 +190,17 @@ def choice_items(ui, ctrl, refresh, mem=None):
         if mem is not None:
             mem.pop("pick", None)
     busy = state == "busy"
-    kinds = (("merge", tr("Merge"), tr("Logs, decks, lists, binders, alerts, trade offers and friends from both devices "
-                                      "are merged. Afterwards both have the same state.")),
-             ("theirs", keep_there, line_there),
+    other = c.get("other") if name else ""
+    merge = tr("Logs, decks, lists, binders, alerts, trade offers and friends from both devices are merged. Afterwards "
+               "both have the same state.")
+    kinds = (("merge", tr("Merge"), merge, merge),
+             ("theirs", keep_there, short("here", other), line_there),
              ("mine", tr(KEEP_NAMED).format(name=_my_name(ctrl)) if _my_name(ctrl) else tr("Keep this device's state"),
-              line_mine))
+              short("there", other), line_mine))
+    folds = mem if mem is not None else ctrl.__dict__.setdefault("join_more", {})
+
+    def said(kind, s, full):
+        return line(ui, folds, "join:" + kind, s, full, refresh) if s != full else ui.note(s)
 
     def answer(kind):
         if mem is not None:
@@ -185,16 +218,16 @@ def choice_items(ui, ctrl, refresh, mem=None):
         return f
     chosen = (mem or {}).get("pick")
     if chosen and not busy:
-        text, line = next((t, ln) for k, t, ln in kinds if k == chosen)
-        out += [ui.label(f"<b>{text}</b>", rich=True), ui.note(line),
+        text, s, full = next((t, s, f) for k, t, s, f in kinds if k == chosen)
+        out += [ui.label(f"<b>{text}</b>", rich=True), said(chosen, s, full),
                 ui.note(tr("Anything set aside stays on that device only and doesn't go to our server.")),
                 ui.row([ui.label(tr(CONFIRM), fixed=True), ui.button(tr("Yes"), lambda: answer(chosen)),
                         ui.button(tr("Back"), lambda: (mem.pop("pick", None), refresh())), ui.stretch()])]
         return out
-    out.append(ui.row([ui.button(text, pick(kind), enabled=not busy) for kind, text, _l in kinds]
+    out.append(ui.row([ui.button(text, pick(kind), enabled=not busy) for kind, text, _s, _f in kinds]
                       + [ui.button(tr("Cancel"), pick(""), enabled=not busy), ui.stretch()]))
     if mem is None:   # without the second step: what each key does right below (as before)
-        out += [ui.note(line) for _k, _t, line in kinds]
+        out += [said(k, s, full) for k, _t, s, full in kinds]
         out.append(ui.note(tr("Anything set aside stays on that device only and doesn't go to our server.")))
     if busy:
         out.append(ui.label(tr("Coupling … (a few seconds)")))
@@ -291,7 +324,7 @@ def notice_items(ui, b, refresh):
     e = next((e for e in _entries(ctrl) if e.get("id") == aid), None) if aid else None
     if not e:
         return []
-    text = tr(OFFLINE) if e.get("why") == "offline" else _took_over(e.get("other"))
+    offline = e.get("why") == "offline"
 
     def view():
         _ui_state(b)["view"] = e["id"]
@@ -305,7 +338,9 @@ def notice_items(ui, b, refresh):
         if hasattr(ctrl, "aside_seen"):
             ctrl.aside_seen(e["id"])
         refresh()
-    return [ui.note(text), ui.row([ui.button(tr("View"), view), ui.button(tr("Close"), close), ui.stretch()])]
+    said = ui.note(tr(OFFLINE)) if offline else line(ui, _ui_state(b), "took", short("took", e.get("other")),
+                                                        _took_over(e.get("other")), refresh)
+    return [said, ui.row([ui.button(tr("View"), view), ui.button(tr("Close"), close), ui.stretch()])]
 
 
 def aside_items(ui, b, refresh):
@@ -447,8 +482,9 @@ def status_items(ui, b, refresh):
 JOIN_HOW = ("On your phone: profile symbol at the top right → Devices → “Show a code for a new device”. Hold the turning "
             "sphere up to the webcam – or type the code below it.")
 JOIN_HOW_CODE = "On your other device: Your devices → “Show a code”. Type that code here."   # SPHERE off (11.11.)
-JOIN_SAFE = ("Only enter a code your own phone is showing right now – never one someone sends you. This PC then gets access "
-             "to your whole online backup and your friends, and its data is synced with the phone.")
+# legal 16.11. evening: device-neutral, the same words in the web
+JOIN_SAFE = ("Only enter a code one of your own devices is showing right now – never one someone sends you. This device then "
+             "gets access to your whole online backup and your friends, and its data is synced with your other devices.")
 CAM_LOCAL = "The camera image is only read on this PC – nothing is stored or sent."
 
 

@@ -7,6 +7,11 @@ Set-Location $PSScriptRoot
 # PyInstaller sucht fehlende DLLs auch im PATH – conda/msys/mingw (z. B. über das PowerShell-Profil) brachten so 43 fremde
 # DLLs in die exe (0.9.7.4). Darum hier raus aus dem PATH; tools\check_binaries.py prüft nach dem Bauen zusätzlich.
 $env:PATH = (($env:PATH -split ';') | Where-Object { $_ -and $_ -notmatch '(?i)conda|msys|mingw' }) -join ';'
+# Ein Ship-Bau wird signiert (tools\sign.py) – fehlt Zertifikat oder signtool, gleich hier stoppen, nicht nach dem Bauen
+if ($Ship -and (Test-Path .venv)) {
+    $why = .\.venv\Scripts\python.exe tools\sign.py --ready
+    if ($LASTEXITCODE -ne 0) { throw "Ship-Bau ohne Signatur – nicht gebaut: $why" }
+}
 
 if (-not (Test-Path .venv)) {
     python -m venv .venv
@@ -202,10 +207,31 @@ if ($LASTEXITCODE -ne 0) { throw "Fremde Bibliotheken in der exe – nicht gebau
 .\.venv\Scripts\python.exe tools\build_launcher.py --prune
 if ($LASTEXITCODE -ne 0) { throw "Schlank machen fehlgeschlagen" }
 
+# Signieren (Certum über SimplySign, Oliver/Gordon 30.11.2026; tools\sign.py, Zertifikat über BC_SIGN_CERT): das Programm
+# selbst VOR dem Starter, dem ZIP und dem Setup – alle drei nehmen dann die signierte Datei, und die Prüfsummen fürs
+# Manifest (tools\publish_release.py) entstehen erst danach. Ship-Bau ohne Zertifikat: Abbruch. Arbeitsbau: unsigniert.
+$Inner = "dist\BentCorner\BentCorner.exe"
+.\.venv\Scripts\python.exe tools\sign.py --ready | Out-Null
+$Signed = $LASTEXITCODE -eq 0
+if ($Signed) {
+    .\.venv\Scripts\python.exe tools\sign.py $Inner
+    if ($LASTEXITCODE -ne 0) { throw "Signieren fehlgeschlagen: $Inner" }
+} elseif ($Ship) {
+    throw "Ship-Bau ohne Signatur – nicht gebaut (BC_SIGN_CERT setzen, SimplySign Desktop angemeldet, signtool vorhanden)"
+} else {
+    Write-Host "Arbeitsbau: unsigniert (kein BC_SIGN_CERT)"
+}
+
 # Eine einzelne exe zum Verteilen: Starter (launcher\Launcher.cs) + das Programm als Zip dahinter. Der Starter legt
 # es einmal je Version in „Bent°Corner Essentials“ neben den Daten ab und startet danach direkt von dort.
 .\.venv\Scripts\python.exe tools\build_launcher.py
 if ($LASTEXITCODE -ne 0) { throw "Starter fehlgeschlagen" }
+# Der Starter selbst (Manifest „windows“): signtool hängt die Signatur ans Ende – Launcher.PayloadRange findet das Zip
+# davor (ab 0.9.12; build_launcher richtet auf 8 Byte aus). Ship ohne Zertifikat ist oben schon gestoppt.
+if ($Signed) {
+    .\.venv\Scripts\python.exe tools\sign.py dist\BentCorner.exe
+    if ($LASTEXITCODE -ne 0) { throw "Signieren fehlgeschlagen: dist\BentCorner.exe" }
+}
 # Dieselbe Prüfung im fertigen Paket (Zip hinter dem Starter)
 .\.venv\Scripts\python.exe tools\check_package.py dist\BentCorner.exe
 if ($LASTEXITCODE -ne 0) { throw "Verbotene oder weggelassene Dateien im fertigen Paket – nicht verteilen" }

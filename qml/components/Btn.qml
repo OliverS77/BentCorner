@@ -106,7 +106,8 @@ Item {
     Rectangle {
         visible: T.gray && b.enabled && ((b.primary && !b.on) || b.backDir !== 0)
         width: Math.max(10, Math.round(b.width * 0.15)); height: 2; radius: 1
-        x: (b.width - width) / 2; y: b.height - 7
+        // low keys (≤ 33 px, e.g. „Accept“ 28 px): lower, otherwise it touched the word like an underline (lead 30.11.)
+        x: (b.width - width) / 2; y: b.height - (b.height < 34 ? 4 : 7)
         scale: key.scale
         color: b.backDir !== 0 ? T.hi : (T.light ? Qt.rgba(0, 0, 0, 0.55 + 0.35 * b.h) : Qt.rgba(1, 1, 1, 0.55 + 0.35 * b.h))
     }

@@ -10,7 +10,7 @@ Rectangle {
     property bool full: true
     property string note: shell.text("Prices are available from Near Orbit on – nothing from your collection goes out.")
     visible: !shell.pricesOn
-    color: full ? T.tile : "transparent"
+    color: full ? T.surface : "transparent"   // T.tile is the scan page's spacing table, not a colour (was black in the light look)
     border.width: full ? 1 : 0; border.color: T.line
     radius: full ? 12 : 0
     implicitHeight: full ? Math.max(120, col.implicitHeight + 40) : 44

@@ -160,20 +160,12 @@ Window {
         rightPad: gamePick.rightW      // download circle while something is loading
         closeBtn: win.visibility === Window.FullScreen
         onCloseClicked: win.close()
-        friendsOpen: friendsMenu.open
         friendsBadge: profilePage.requests.length > 0 && profilePage.requests.some(function (r) { return r.dir === "in" })
-        onFriendsClicked: function (rx, by) { friendsMenu.open ? (friendsMenu.open = false) : friendsMenu.show(rx, by) }
         profileOpen: profileMenu.open
-        onProfileClicked: function (rx, by) { friendsMenu.open = false; profileMenu.open ? (profileMenu.open = false) : profileMenu.show(rx, by) }
+        onProfileClicked: function (rx, by) { profileMenu.open ? (profileMenu.open = false) : profileMenu.show(rx, by) }
     }
     ProfileMenu {   // the profile button's small menu (Oliver 06.11.): Profile · Edit · Devices
         id: profileMenu
-        enabled: !win.covered
-        z: 13
-        anchors.fill: parent
-    }
-    FriendsMenu {   // Friends: menu on the profile button (no page of its own)
-        id: friendsMenu
         enabled: !win.covered
         z: 13
         anchors.fill: parent
@@ -430,7 +422,11 @@ Window {
         visible: typeof brandInfo !== "undefined" && brandInfo.dev
         z: 100000
         enabled: false
-        anchors.top: parent.top; anchors.horizontalCenter: parent.horizontalCenter
+        anchors.top: parent.top
+        // in the free room between the last tab and the icons (lead 30.11.: in the middle it sat on Decks | Lists);
+        // too narrow there: the middle as before
+        readonly property real room: navFixed.freeR - navFixed.freeL
+        x: room >= width + 12 ? Math.round((navFixed.freeL + navFixed.freeR - width) / 2) : Math.round((parent.width - width) / 2)
         width: devText.implicitWidth + 20; height: 18; radius: 4
         color: "#E5484D"   // ui/iconkit.DEV_RED
         Text {

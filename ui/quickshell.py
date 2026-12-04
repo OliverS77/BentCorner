@@ -222,6 +222,9 @@ class Shell(QtCore.QObject):
         self.engine.rootContext().setContextProperty("tradeAlarms", self.backends["trade"].alarms_b)
         self.engine.rootContext().setContextProperty("tradeFriends", self.backends["trade"].friends_b)
         self.engine.rootContext().setContextProperty("tradeShared", self.backends["trade"].shared_b)
+        # Orbit (Oliver 30.11.2026): its own page in the bar – the same TradePage.qml in its "orbit" mode (friends, trade
+        # offers, what you share), the same backend; only the file is registered, so backends stays one per object
+        PAGE_FILES["orbit"] = "TradePage.qml"
         from ui import qsessions
         self.register("sessions", qsessions.SessionsBackend(self.ctrl), "SessionsPage.qml")
         from ui import qstats
@@ -354,7 +357,8 @@ class Shell(QtCore.QObject):
         import games
         name = PAGE_FILES[key]
         feats = games.current().features
-        if feats is not None and key not in feats and key not in ("settings", "stats", "profile"):
+        feat = "trade" if key == "orbit" else key   # Orbit came out of the Trade tab: the same feature
+        if feats is not None and feat not in feats and key not in ("settings", "stats", "profile"):
             name = "ComingSoon.qml"
         path = quickui.qml_dir() / "pages" / name
         return QtCore.QUrl.fromLocalFile(str(path)).toString()
@@ -398,11 +402,11 @@ class Shell(QtCore.QObject):
         there – the game button shows ∞."""
         try:
             tb = self.backends.get("trade")
-            if self.stream.page != "trade" or tb is None:
+            if self.stream.page not in ("trade", "orbit") or tb is None:
                 return False
-            if tb.page.view == "friend":
-                return tb.friends_b.friendMixed
-            return tb.folder == "alarms" and tb.page.view == "me" and len(tb.lists_b.listGames) > 1
+            if self.stream.page == "orbit":   # a friend's page lives on Orbit now (30.11.)
+                return tb.page.view == "friend" and tb.friends_b.friendMixed
+            return tb.folder == "alarms" and tb.page.view != "editor" and len(tb.lists_b.listGames) > 1
         except Exception:  # noqa: BLE001
             return False
 
@@ -553,6 +557,24 @@ class Shell(QtCore.QObject):
                  "paused": bool(r["job"].get("paused")), "pausable": r["job"].get("kind") in self.RING_KINDS,
                  "pct": int(self.ctrl.job_fraction() * 100) if r["job"] is self.ctrl.current else -1}
                 for r in self.ctrl.queue_view()] + ([self._update_row()] if self._update_row() else [])
+
+    # Karten aktuell halten (Oliver 16./17.11.2026): the hint at the top of the download list + the switch
+    @QtCore.Property("QVariantList", notify=jobsChanged)
+    def cardNews(self):
+        return self.ctrl.card_news_text() if hasattr(self.ctrl, "card_news_text") else []
+
+    @QtCore.Property(bool, notify=jobsChanged)
+    def cardsAuto(self):
+        return bool(self.ctrl.settings.get("cards_auto"))
+
+    @QtCore.Slot()
+    def loadCardNews(self):
+        self.ctrl.card_news_load()
+
+    @QtCore.Slot(bool)
+    def setCardsAuto(self, on):
+        self.ctrl.cards_auto_set(on)
+        self.jobsChanged.emit()
 
     @QtCore.Slot(int)
     def pauseJob(self, i):

@@ -167,7 +167,7 @@ class DeviceListTest(unittest.TestCase):
         from system import nicknames   # Oliver/lead 12.11.: a device without a name shows its nickname
         self.assertIn(f"<b>{nicknames.render(nicknames.fallback('a'), 'en')}</b> – this device", lab)
         self.assertIn("<b>Handy</b> – added on", lab)
-        self.assertIn("Windows · 0.9.7.60", lab)
+        self.assertIn("Windows · PC · 0.9.7.60", lab)   # „Spitzname + Art“ (Oliver 30.11.): entry without osv
         self.assertIn("Web app · 0.27", lab)
         self.assertNotIn(qsync.NO_OTHERS, [x[1][0] for x in find(p, "note")])
         renames = [x for x in find(p, "button") if x[1][0] == qsync.RENAME]

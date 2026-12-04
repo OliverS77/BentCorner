@@ -67,7 +67,7 @@ class StreamWindow(QtCore.QObject):
         if key == "library" and "library" not in self.pages:
             ctrl.library_win = LibraryCore(ctrl)  # logic; drawn by Qt Quick (qlibrary)
             self.add_page("library")
-        if key == "trade" and "trade" not in self.pages:
+        if key in ("trade", "orbit") and "trade" not in self.pages:   # Orbit: the same logic (TradePage), 30.11.
             from ui.tradeview import TradePage
             ctrl.trade_page = TradePage(ctrl)
             self.add_page("trade")  # logic in TradePage; drawn by Qt Quick
@@ -103,7 +103,7 @@ class StreamWindow(QtCore.QObject):
         changed = key != self.page
         if key != "scan":   # scanning only counts with a card (the program starts there)
             from net import anonstats
-            anonstats.mark(key)
+            anonstats.mark("trade" if key == "orbit" else key)   # Orbit came out of the Trade tab: counted as before
         if key != "scan":
             self.close_all()
             ctrl.overlay.hover = None
@@ -115,7 +115,7 @@ class StreamWindow(QtCore.QObject):
             ctrl.library_win.enter()
         if key == "decks" and changed:
             ctrl.deck_page.enter()
-        if key == "trade" and changed:
+        if key in ("trade", "orbit") and changed:
             ctrl.trade_page.enter()
         if key in ("stats", "sessions") and changed:
             ctrl.refresh_stats()

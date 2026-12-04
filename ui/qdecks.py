@@ -15,6 +15,17 @@ from ui.librarycore import THUMBS
 ALL, LOOSE_KEY = "*", "~"
 
 
+def art_credit(artist):
+    """The line under an art crop (legal 16.11.): long „Illus. {name} · © Wizards of the Coast“, short „© WotC · Ill.
+    {name}“ – the tile picks the one that fits, the name is never cut; more than two artists: the first + „et al.“."""
+    names = [n.strip() for n in (artist or "").split(" & ") if n.strip()]
+    if not names:
+        return {"credit": "", "creditShort": ""}
+    name = tr("{name} et al.").format(name=names[0]) if len(names) > 2 else " & ".join(names)
+    return {"credit": tr("Illus. {name} · © Wizards of the Coast").format(name=name),
+            "creditShort": tr("© WotC · Ill. {name}").format(name=name)}
+
+
 class DecksBackend(QtCore.QObject):
     changed = QtCore.Signal()
     selChanged = QtCore.Signal()   # Selection – its own signal so the tiles are not recreated
@@ -82,6 +93,20 @@ class DecksBackend(QtCore.QObject):
         url = r.get("img_normal") or library.image_url(r["set_code"], r["number"], "en", "normal")
         return quickimages.register(f"{r['id']}_en_n", local, url, local)
 
+    @staticmethod
+    def _crop(r):
+        """Magic only (legal 16.11.): Scryfall's own art crop of the cover card – never without the artist/© line, so
+        only when the card names its artist; otherwise "" and the tile shows the whole card. One small image per
+        deck, loaded once from Scryfall's image server and kept next to the thumbnails."""
+        import games
+        if r is None or games.current().key != "mtg" or not (r.get("artist") or "").strip():
+            return ""
+        url = r.get("img_normal") or ""
+        if "cards.scryfall.io/normal/" not in url:
+            return ""
+        key = f"{r['id']}_art"
+        return quickimages.register(key, None, url.replace("/normal/", "/art_crop/", 1), THUMBS / f"{key}.jpg", flat=True)
+
     @QtCore.Property("QVariantList", notify=changed)
     def tiles(self):
         out = []
@@ -97,6 +122,7 @@ class DecksBackend(QtCore.QObject):
                         "price": eur(info.get("price") or 0, info.get("price_est")), "identity": info.get("identity") or "",
                         "bracket": info.get("bracket") or 0, "art": self._art(info.get("art_row")),
                         "artist": (info.get("art_row") or {}).get("artist") or "",
+                        "crop": self._crop(info.get("art_row")), **art_credit((info.get("art_row") or {}).get("artist")),
                         "folder": deck.get("folder") or ""})
         return out
 

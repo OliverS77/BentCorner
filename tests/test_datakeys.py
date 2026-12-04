@@ -389,11 +389,13 @@ class DeliveredFilesAreForeign(unittest.TestCase):
         return b.getvalue()
 
     def test_numpy_probe(self):
-        good = self.npz(ids=np.array(["a", "b"]), vecs=np.zeros((2, 4), np.float16), meta=np.array("m"))
+        # 384 columns (lead 30.11.2026, strict check PC = web): the good file has them, (2, 4) is now a bad one
+        good = self.npz(ids=np.array(["a", "b"]), vecs=np.zeros((2, 384), np.float16), meta=np.array("m"))
         self.run_dl({"name": "fingerprints-all.npz", "size": len(good), "sha256": sha(good)}, good, src="data")
-        for bad in (self.npz(ids=np.array([{"x": 1}, 2], dtype=object), vecs=np.zeros((2, 4), np.float16)),
-                    self.npz(ids=np.array(["a"]), vecs=np.zeros((2, 4), np.float16)),
-                    self.npz(ids=np.array(["a", "b"]), vecs=np.zeros(8, np.float16)),
+        for bad in (self.npz(ids=np.array([{"x": 1}, 2], dtype=object), vecs=np.zeros((2, 384), np.float16)),
+                    self.npz(ids=np.array(["a"]), vecs=np.zeros((2, 384), np.float16)),
+                    self.npz(ids=np.array(["a", "b"]), vecs=np.zeros(768, np.float16)),
+                    self.npz(ids=np.array(["a", "b"]), vecs=np.zeros((2, 4), np.float16)),
                     self.npz(ids=np.array(["a", "b"]))):
             with self.subTest(n=len(bad)):
                 with self.assertRaises(packs.PackError):

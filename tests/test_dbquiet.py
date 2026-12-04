@@ -156,6 +156,7 @@ class Refresh(unittest.TestCase):
 
     def test_planned_within_the_hour_then_once(self):
         q = self.queue()
+        q.settings["cards_auto"] = True   # since 17.11. only with „Karten automatisch aktuell halten“ (test_cardnews)
         q.mtg_db_schedule(244)
         due = q.settings["mtg_db_due"]
         self.assertTrue(time.time() + 50 < due <= time.time() + jobqueue.MTG_REFRESH_SPREAD + 1)

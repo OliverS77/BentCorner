@@ -340,6 +340,29 @@ def build_set(code, cards, progress=lambda done, total: None):
     return len(ids)
 
 
+FP_DIM = 384
+
+
+def check_vecs(ids, vecs, what="index"):
+    """Strict check of a fingerprint file's matrix (lead 30.11.2026, PC = web binCheck): 2-D, exactly 384 columns, one row
+    per id, every value finite (no NaN/Inf – checked in slices, no full-size helper array). Raises ValueError with a short
+    reason; the caller leaves that file out (one log line) and never uses it half."""
+    if getattr(vecs, "ndim", 0) != 2:
+        raise ValueError(f"{what}: shape")
+    if vecs.shape[1] != FP_DIM:
+        raise ValueError(f"{what}: dim {vecs.shape[1]}")
+    if vecs.shape[0] != len(ids):
+        raise ValueError(f"{what}: {vecs.shape[0]} rows for {len(ids)} ids")
+    if vecs.dtype == np.float16:   # NaN/Inf = exponent bits all 1 – the same answer as isfinite, Magic 22 instead of 54 ms
+        u = vecs.view(np.uint16)
+        bad = lambda s: ((u[s] & 0x7C00) == 0x7C00).any()
+    else:
+        bad = lambda s: not np.isfinite(vecs[s]).all()
+    for at in range(0, vecs.shape[0], 8192):
+        if bad(slice(at, at + 8192)):
+            raise ValueError(f"{what}: values not finite")
+
+
 def up_to_date(code, cards):
     """Fingerprints of the set present and for exactly these cards (with image)? Price updates rewrite the
     set file but change no images – so all that counts is whether cards were added or removed."""
@@ -367,7 +390,13 @@ class Index:
             if not f.exists():
                 continue
             with np.load(f, allow_pickle=False) as z:
-                ids, vecs = list(z["ids"]), z["vecs"].astype(np.float32)
+                ids, vecs = list(z["ids"]), z["vecs"]
+            try:   # strict check (lead 30.11.2026): a malformed set file is left out, the other sets stay
+                check_vecs(ids, vecs, f"set {code}")
+            except ValueError as e:
+                log.warning("AI fingerprints left out: %s", e)
+                continue
+            vecs = vecs.astype(np.float32)
             keep = [i for i, cid in enumerate(ids) if cid in cards_by_id]
             self.ids += [ids[i] for i in keep]
             seen.update(ids[i] for i in keep)
@@ -379,6 +408,12 @@ class Index:
             with np.load(global_file, allow_pickle=False) as z:
                 gids, gvecs = z["ids"].tolist(), z["vecs"]
                 gmeta = json.loads(str(z["meta"])) if "meta" in z.files else {}
+            try:   # strict check (lead 30.11.2026, PC = web): a malformed bundled index is left out, never half used
+                check_vecs(gids, gvecs, "bundled index")
+            except ValueError as e:
+                log.warning("AI index left out: %s – the loaded sets' fingerprints alone", e)
+                global_file = None
+        if global_file is not None:
             tag = _index_tag(global_file)
             add = load_add(pathlib.Path(global_file).with_name(ADD_NAME), tag.split(":")[1] if ":" in tag else "",
                            gmeta)
@@ -524,8 +559,9 @@ def load_add(path, base_sha, base_meta):
         for k in ("model", "batch", "versions"):
             if meta.get(k) != base_meta.get(k):
                 raise ValueError(f"{k} differs")
-        if vecs.ndim != 2 or vecs.shape != (len(ids), 384) or meta.get("count") != len(ids):
-            raise ValueError("shape")
+        check_vecs(ids, vecs, "add-on")   # strict (lead 30.11.2026): 384 columns, one row per id, no NaN/Inf
+        if meta.get("count") != len(ids):
+            raise ValueError("count")
         h = hashlib.sha256()
         with open(path, "rb") as f:
             for block in iter(lambda: f.read(1 << 20), b""):

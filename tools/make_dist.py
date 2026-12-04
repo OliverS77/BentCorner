@@ -9,11 +9,11 @@
 3. dist\\BentCorner-Setup-<version>.exe – Inno Setup (installer\\bentcorner.iss), if ISCC.exe is installed; without it
    (a fork, a PC without Inno) only the ZIP, with a note.
 
-Signing (Certum, cloud signing – the key never lies on this PC or in the repo): BC_SIGN = the command that signs one
-file, with $f for the file, e.g.
-    signtool sign /sha1 <certificate thumbprint> /fd sha256 /tr http://time.certum.pl /td sha256 $f
-Set: BentCorner.exe is signed before the ZIP and the setup take it, ISCC signs the setup and unins000.exe with the
-same command, and all of them are checked (signtool verify /pa). Unset: unsigned, with a note.
+Signing (Certum, cloud signing via SimplySign – the key never lies on this PC or in the repo): tools/sign.py, the
+certificate named by BC_SIGN_CERT (thumbprint). build.ps1 signs dist\\BentCorner\\BentCorner.exe right after PyInstaller,
+so the stage, the ZIP and the setup all take the signed file; here it is only checked, and ISCC signs the setup and
+unins000.exe with the same command (installer\\bentcorner.iss SignTool=bcsign). A Ship build (build\\ship-sync.flag)
+without a certificate stops; a work build stays unsigned with a note (and the red DEV mark).
 """
 import os
 import pathlib
@@ -70,35 +70,26 @@ def stage():
     return n
 
 
-SIGN = os.environ.get("BC_SIGN", "").strip()
+import sign as signing  # noqa: E402  (tools/sign.py)
+
+SHIP = (ROOT / "build" / "ship-sync.flag").exists()
 
 
-def signtool():
-    """signtool.exe for verifying: on the PATH or the newest Windows SDK."""
-    found = shutil.which("signtool")
-    if found:
-        return found
-    kits = sorted(pathlib.Path(os.environ.get("ProgramFiles(x86)", "")).glob("Windows Kits/10/bin/*/x64/signtool.exe"))
-    return str(kits[-1]) if kits else None
-
-
-def sign(path):
-    """Sign one file with BC_SIGN and check it – a release is never half signed."""
-    r = subprocess.run(SIGN.replace("$f", f'"{path}"'), shell=True, capture_output=True, text=True, errors="replace")
-    if r.returncode != 0:
-        print(r.stdout[-2000:], r.stderr[-2000:])
-        sys.exit(f"signing failed: {path}")
-    verify(path)
+def want_signed():
+    """True: sign/check everything. A Ship build without a certificate never gets here unsigned (sys.exit)."""
+    why = signing.ready()
+    if why is None:
+        return True
+    if SHIP:
+        sys.exit(f"Ship build without signing – stopped: {why}")
+    return False
 
 
 def verify(path):
-    tool = signtool()
-    if tool is None:
-        sys.exit("signtool.exe not found (Windows SDK) – cannot check the signature")
-    r = subprocess.run([tool, "verify", "/pa", str(path)], capture_output=True, text=True, errors="replace")
-    if r.returncode != 0:
-        print(r.stdout[-2000:], r.stderr[-2000:])
-        sys.exit(f"signature not valid: {path}")
+    try:
+        signing.check(path)
+    except signing.SignError as e:
+        sys.exit(str(e))
 
 
 def portable_zip():
@@ -117,7 +108,7 @@ def setup():
         print("Inno Setup (ISCC.exe) not found – no installer built, only the portable ZIP")
         return None
     icon = ROOT / "brand" / "icon.ico" if (ROOT / "brand" / "icon.ico").exists() else ROOT / "build" / "icon.ico"
-    signing = ["/DSign", "/Sbcsign=" + SIGN] if SIGN else []
+    inno_sign = ["/DSign", "/Sbcsign=" + signing.inno_line()] if SIGNED else []
     # wizard images from the brand (0.9.9): a Ship build (build.ps1 wrote build\ship-sync.flag) always the normal brand,
     # a work build the red DEV copy if build.ps1 made one – a stale brand-dev never reaches a Ship build
     ship = (ROOT / "build" / "ship-sync.flag").exists()
@@ -128,23 +119,28 @@ def setup():
     pics = ([f"/DSmallImage={images / 'setup-small.png'}", f"/DBigImage={images / 'setup-big.png'}"]
             if (images / "setup-small.png").exists() else [])
     r = subprocess.run([str(iscc), "/Q", f"/DAppVersion={version.VERSION}", f"/DSrcDir={STAGE}", f"/DIconFile={icon}",
-                        f"/DOutDir={DIST}", *signing, *pics, str(ROOT / "installer" / "bentcorner.iss")],
+                        f"/DOutDir={DIST}", *inno_sign, *pics, str(ROOT / "installer" / "bentcorner.iss")],
                        capture_output=True, text=True, encoding="oem", errors="replace")
     if r.returncode != 0:
         print(r.stdout[-3000:], r.stderr[-3000:])
         sys.exit("Inno Setup failed")
     out = DIST / f"BentCorner-Setup-{version.VERSION}.exe"
-    if SIGN:
+    if SIGNED:
         verify(out)   # unins000.exe is signed by ISCC inside the setup (SignedUninstaller) – checked after installing
     return out
 
 
+SIGNED = False
+
+
 def main():
+    global SIGNED
+    SIGNED = want_signed()
     n = stage()
-    if SIGN:
-        sign(STAGE / "BentCorner.exe")
+    if SIGNED:
+        verify(STAGE / "BentCorner.exe")   # signed by build.ps1 before the starter, the ZIP and the setup took it
     else:
-        print("BC_SIGN not set – BentCorner.exe, the setup and unins000.exe stay unsigned")
+        print("no certificate (BC_SIGN_CERT) – BentCorner.exe, the setup and unins000.exe stay unsigned (work build)")
     z = portable_zip()
     print(f"portable: {z} ({z.stat().st_size / 1e6:.0f} MB, {n} files)")
     s = setup()

@@ -43,8 +43,8 @@ def overview(ctrl):
         return tr(x["name"]) if x["id"] in (trade.MAIN_WISH, trade.MAIN_HAVE) else x["name"]
     shared = ([tr("Library")] if c["library"] else []) + [list_name(x) for _k, x in c["lists"]] \
         + [tr("Binder") + f" „{b.get('name') or ''}“" for _g, b in c["binders"]]
-    friends = []
-    for code, f in sorted(ok.items(), key=lambda kv: (kv[1].get("name") or "").lower()):
+    friends = []   # who gets something first, the others grey below (their switch as before – lead 30.11.)
+    for code, f in sorted(ok.items(), key=lambda kv: (kv[0] not in codes, (kv[1].get("name") or "").lower())):
         on = code in codes
         friends.append({"code": code, "name": textsafe.name(f.get("name") or relay.pretty(code)), "on": on,
                         "chips": [{"text": tr("Name + card back"), "on": True}]
@@ -63,6 +63,9 @@ def overview(ctrl):
     for game, b in qbinder.all_binders(ctrl):
         items.append({"kind": "binder", "key": b["id"], "game": game, "on": bool(b.get("shared")),
                       "name": tr("Binder") + f" „{b.get('name') or ''}“", "sub": games.nick_of(game)})
+    # Orbit → „Shared by you“ (Oliver 30.11., Gordon/lead): only what is shared today, no switch – each row leads to its
+    # switch where it lives (goTo); from here nothing new is shared
+    items = [i for i in items if i["on"]]
     card = None
     if s.get("share_library_paused") and not s.get("share_library_confirmed"):   # orbit.hold_sharing: asked first
         card = {"text": tr("Before this update you had chosen to share your whole library with your friends. It is paused now – do you want to share it again?"),
@@ -80,7 +83,7 @@ def overview(ctrl):
     used = relay.slots_used(s)
     slots = tr(f"Almost full: you share {used} of at most {relay.MAX_SLOTS} things (lists per game and binders).") \
         if used >= relay.MAX_SLOTS - 2 else ""
-    empty = "" if friends else (tr("No friends yet – add a friend by ID in the friends menu.") if full
+    empty = "" if friends else (tr("No friends yet – add a friend by ID under Orbit → Friends.") if full
                                 else tr("Friends only exist in Full Orbit – until then you share nothing."))
     return {"full": full, "friends": friends, "items": items, "card": card or {}, "also": also, "slots": slots,
             "empty": empty, "profile": tr("Name and card back – part of the friendship, every friend sees them"),
@@ -140,6 +143,18 @@ class SharedBackend(QtCore.QObject):
             pb.setBinderShared(game, key, bool(on))
         self._note = ""
         self.changed.emit()
+
+    @QtCore.Slot(str, str, str)
+    def goTo(self, kind, key, game):
+        """„›“ on a row of „Shared by you“: to the switch where the thing lives (with the way back to Orbit) – the
+        library under Settings → Friends & privacy, a list on Lists (its folder), a binder on Lists → Binders."""
+        st = self.ctrl.stream
+        if kind == "library":
+            st.show_page("settings", tab="privacy", back=True)
+        elif kind in ("wish", "have", "binder"):
+            st.show_page("trade", back=True)
+            self.host.page.open_me()
+            self.host.setFolder("binders" if kind == "binder" else kind)
 
     @QtCore.Slot(bool)
     def answer(self, keep):

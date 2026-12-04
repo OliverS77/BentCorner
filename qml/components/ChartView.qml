@@ -105,6 +105,17 @@ Item {
                        opacity: root.t; transform: Translate { y: (1 - root.t) * 10 } }
                 Text { width: parent.width; wrapMode: Text.Wrap; textFormat: Text.RichText; text: root.s.sentence || ""
                        color: T.text2; font.family: T.font; font.pixelSize: 15 }
+                Text {   // Weniger Text Runde 2: the sentence of before behind „More about it ›“, in place
+                    id: heroMore
+                    property bool open: false
+                    visible: (root.s.more || "") !== ""
+                    text: "<a href='more'>" + (root.s.moreKey || "") + (open ? " ‹" : " ›") + "</a>"
+                    textFormat: Text.StyledText; linkColor: T.text2; font.family: T.font; font.pixelSize: 13
+                    onLinkActivated: open = !open
+                    HoverHandler { cursorShape: parent.hoveredLink ? Qt.PointingHandCursor : Qt.ArrowCursor }
+                }
+                Text { width: parent.width; wrapMode: Text.Wrap; visible: heroMore.visible && heroMore.open
+                       text: root.s.more || ""; color: T.muted; font.family: T.font; font.pixelSize: 13 }
             }
             Rectangle { x: hl.x + hl.width + 30; y: 20; width: 1; height: parent.height - 40; color: T.line }
             Column {

@@ -135,8 +135,10 @@ def menu(title, items, on_pick, *, parent=None, multi=False, on_text=None, on_cl
 
 
 # ---------- Questions ----------
-def ask(title, text, buttons=None, *, informative="", side=False, wait=True, on_close=None):
-    """buttons: [(key, text, style)] – style "active" (highlighted), "danger" or "". -> key or None."""
+def ask(title, text, buttons=None, *, informative="", side=False, wait=True, on_close=None, more=""):
+    """buttons: [(key, text, style)] or [(key, text, style, sub)] – style "active" (highlighted), "danger" or "";
+    sub = a short grey line right under that button. more: a full text behind „More about it ›“. -> key or None."""
+    folds = {}
     buttons = buttons or [("ok", tr("OK"), "active")]
 
     # a decision between alternatives (Oliver 2026-10-30): no main-action underline on any of them – it stays only
@@ -147,10 +149,14 @@ def ask(title, text, buttons=None, *, informative="", side=False, wait=True, on_
         items = [ui.label(text, big=True)]
         if informative:
             items.append(ui.label(informative, color="gray"))
+        if more:   # Weniger Text Runde 2: the full text of before, folded in place
+            from ui import moretext
+            items.append(moretext.more(ui, folds, "ask", "", more, lambda: d.form.soon()))
         row = [ui.stretch()]
-        for key, label, style in buttons:
-            row.append(ui.button(label, lambda k=key: d.close(k), primary=style == "active" and not decision,
-                                 danger=style == "danger"))
+        for key, label, style, *sub in buttons:
+            b = ui.button(label, lambda k=key: d.close(k), primary=style == "active" and not decision,
+                          danger=style == "danger")
+            row.append(ui.col([b, ui.note(sub[0])], spacing=2) if sub and sub[0] else b)
         items.append(ui.space(4))
         items.append(ui.row(row))
         return ui.col(items, spacing=14)

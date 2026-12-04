@@ -91,7 +91,7 @@ Item {
                        : n.t === "image" ? cImage : n.t === "frames" ? cFrames : n.t === "tabs" ? cTabs : n.t === "chart" ? cChart
                        : n.t === "camera" ? cCamera : n.t === "live" ? cLive : n.t === "table" ? cTable : n.t === "pixel" ? cPixel
                        : n.t === "datetime" ? cDateTime : n.t === "tags" ? cTags : n.t === "space" ? cSpace : n.t === "cards" ? cCards
-                       : n.t === "swatch" ? cSwatch : n.t === "scroll" ? cScroll : n.t === "picker" ? cPicker : n.t === "checklist" ? cCheckList : n.t === "game" ? cGame : n.t === "fortune" ? cFortune : n.t === "tag" ? cTag : n.t === "orbit" ? cOrbit : null
+                       : n.t === "swatch" ? cSwatch : n.t === "scroll" ? cScroll : n.t === "picker" ? cPicker : n.t === "checklist" ? cCheckList : n.t === "game" ? cGame : n.t === "fortune" ? cFortune : n.t === "tag" ? cTag : n.t === "orbit" ? cOrbit : n.t === "consent" ? cConsent : null
     }
 
     Component {
@@ -148,6 +148,51 @@ Item {
                            onHoveredChanged: if (hovered && n.nv.tip) { var p = parent.mapToItem(null, parent.width / 2, parent.height + 2); shell.tip(n.nv.tip, p.x, p.y) }
                                              else shell.tip("", 0, 0) }
             TapHandler { enabled: n.nv.click === true; onTapped: n.mirror.act(n.nv.id, null) }
+        }
+    }
+    Component {   // Oliver/legal 16.11.: the 13+/terms consent as its own framed line (Oliver 16.11.)
+        id: cConsent
+        Rectangle {
+            id: cs
+            width: n.width
+            readonly property bool on: n.nv.checked === true
+            readonly property bool flash: n.nv.flash === true
+            implicitHeight: cw.implicitHeight + 36
+            radius: 12
+            color: Qt.darker(T.surface, cs.flash ? 0.82 : 1.12)
+            border.width: cs.flash || cs.activeFocus ? 2 : 1; border.color: cs.flash ? T.hi : (cs.activeFocus ? T.text2 : T.line2)
+            Column {
+                id: cw
+                x: 18; y: 18; spacing: 14; width: parent.width - 36
+                Text {   // Orbit-Wahl B (legal 30.11.): the sentence the switch answers, over the whole frame
+                    visible: !!n.nv.lead; width: parent.width; wrapMode: Text.Wrap; text: n.nv.lead || ""
+                    color: T.text; font.family: T.font; font.pixelSize: 15
+                }
+            Row {
+                id: cc
+                spacing: 16; width: parent.width
+                CheckBox {   // the app's own switch, as everywhere (Oliver 16.11.: not bigger, not redrawn)
+                    id: slot
+                    text: ""; checked: cs.on; interactive: false   // the whole line is the click area
+                    y: 2
+                }
+                Column {
+                    width: cc.width - slot.width - cc.spacing; spacing: 6
+                    Text { width: parent.width; wrapMode: Text.Wrap; text: n.nv.text || ""; color: T.text
+                           font.family: T.font; font.pixelSize: 16; font.bold: true }
+                    Text { visible: !!n.nv.head; width: parent.width; wrapMode: Text.Wrap; textFormat: Text.RichText
+                           text: (n.nv.head || "").replace(/<a /g, "<a style='color:" + T.text + "' ")
+                           color: T.text2; font.family: T.font; font.pixelSize: 13 }
+                    Text { visible: !!n.nv.note; width: parent.width; wrapMode: Text.Wrap; text: n.nv.note || ""
+                           color: T.muted; font.family: T.font; font.pixelSize: 12 }
+                }
+            }
+            }
+            TapHandler { onTapped: n.mirror.act(n.nv.id, !cs.on) }
+            HoverHandler { cursorShape: Qt.PointingHandCursor }
+            activeFocusOnTab: true   // by keyboard too: Tab to the line, Space/Enter switches it
+            Keys.onSpacePressed: n.mirror.act(n.nv.id, !cs.on)
+            Keys.onReturnPressed: n.mirror.act(n.nv.id, !cs.on)
         }
     }
     Component {
@@ -577,14 +622,14 @@ Item {
             level: n.nv.level === undefined ? 1 : n.nv.level
             compact: n.nv.compact || false
             names: n.nv.names || []; lines: n.nv.lines || []; outs: n.nv.outs || []; points: n.nv.points || [[], [], []]
-            terms: n.nv.terms || ""; foots: n.nv.foots || []; privacy: n.nv.privacy || ""
+            terms: n.nv.terms || ""; foots: n.nv.foots || []; footsLong: n.nv.footsLong || []; privacy: n.nv.privacy || ""
             moreText: n.nv.more || "More"; lessText: n.nv.less || "Less"
             leaveNote: n.nv.leave || ""
             confirm: n.nv.confirm === true; leaveAsk: n.nv.leaveAsk || ""; stayText: n.nv.stay || ""; leaveText: n.nv.leaveBtn || ""
             onDecided: function (leave) { n.mirror.act(n.nv.id, [leave ? "leave" : "stay"]) }
             onPicked: function (lv) { n.mirror.act(n.nv.id, [lv]) }
             syncText: (n.nv.sync || {}).text || ""; syncOn: (n.nv.sync || {}).on === true
-            syncEnabled: (n.nv.sync || {}).enabled !== false; syncNotes: (n.nv.sync || {}).notes || []
+            syncEnabled: (n.nv.sync || {}).enabled !== false; syncNotes: (n.nv.sync || {}).notes || []; syncMore: (n.nv.sync || {}).more || []
             onSyncToggled: function (on) { n.mirror.act(n.nv.id, ["sync", on]) }
         }
     }

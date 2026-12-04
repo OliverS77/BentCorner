@@ -10,6 +10,7 @@ import games
 from cards import carddb, currency, library, pricehist
 from scanner import ocrscan
 from scanner.common import BASE
+from system import cardnews
 from system.i18n import tr
 from ui.scanlook import mix
 
@@ -95,14 +96,130 @@ class JobQueue:
             return False
         self.settings.pop("mtg_db_due", None)
         self.settings_changed()
+        if not self._cards_auto():   # planned before the switch existed (0.9.10) or switched off since: only the hint
+            self.card_news_mtg(int((self.settings.get("mtg_checked_idx") or {}).get("missing") or MTG_REFRESH_MIN))
+            return False
         log.info("Magic card database: planned refresh from Scryfall starts")
         self.enqueue("carddb", "db-mtg", name=tr("Magic card data (Scryfall)"), label="DB", **{"for": "mtg"})
         return True
 
+    # ---------- Karten aktuell halten (Oliver 16./17.11.2026, docs/entscheidungen/karten-aktuell.md) ----------
+    def card_news(self):
+        """{"pack:<game>" | "db:mtg": {"name", "size", "cards", "job": (kind, code, kw)}} – what's new for the cards
+        (our pack manifest; Magic: index vs. card database); shown in the download list and in Settings until loaded.
+        Not saved: every start finds it again (packs_check, mtg_catchup)."""
+        return self.__dict__.setdefault("_card_news", {})
+
+    def _cards_auto(self):
+        """Loads by itself: the switch is on – or „Load new sets“ was clicked in this session (what comes out of that
+        loading, e.g. the Magic cards a new index knows, follows without a second click)."""
+        return bool(self.settings.get("cards_auto")) or bool(getattr(self, "_card_news_go", False))
+
+    def card_news_offer(self, key, name, size, job, cards=0):
+        """Something new for a game's cards: loads by itself only with the switch on (Magic's Scryfall refresh then at a
+        random moment within the hour, as since 0.9.10) – otherwise only the hint, nothing loads (Oliver 16.11.)."""
+        kind, code, kw = job
+        if self._cards_auto():
+            self.card_news().pop(key, None)
+            if key == "db:mtg" and not getattr(self, "_card_news_go", False):
+                self.mtg_db_schedule(cards)
+            else:
+                self.enqueue(kind, code, **kw)
+            self.jobs_changed()
+            return
+        log.info("New card data for %s (%s): %s MB – waits for „Load new sets“", name, key, round(size / 1e6))
+        self.card_news()[key] = {"name": name, "size": size, "cards": cards, "job": job}
+        self.jobs_changed()
+
+    def card_news_mtg(self, missing):
+        """The Magic index knows this many cards the card database doesn't: from MTG_REFRESH_MIN on the database is
+        new (hint or, switch on, the planned refresh); fewer: nothing (and an old hint goes)."""
+        if missing < MTG_REFRESH_MIN:
+            if self.card_news().pop("db:mtg", None):
+                self.jobs_changed()
+            return
+        if self._carddb_pending():
+            return
+        self.card_news_offer("db:mtg", games.name_of("mtg"), cardnews.MTG_SIZE,
+                             ("carddb", "db-mtg", {"name": tr("Magic card data (Scryfall)"), "label": "DB",
+                                                   "for": "mtg"}), cards=missing)
+
+    def card_news_load(self):
+        """„Load new sets“ (or the switch turned on): everything new into the queue, the hint goes."""
+        self._card_news_go = True
+        news = self.card_news()
+        for key in list(news):
+            kind, code, kw = news.pop(key)["job"]
+            self.enqueue(kind, code, **kw)
+        self.settings.pop("mtg_db_due", None)   # the Magic refresh is in the queue now – not a second time later
+        self.settings_changed()
+        self.jobs_changed()
+
+    def cards_auto_set(self, on):
+        """The switch (download list, Card data, Updates): on loads what is waiting right away; off stops the
+        „loads by itself“ of this session too (a „Load new sets“ before it)."""
+        self.settings["cards_auto"] = bool(on)
+        self.settings_changed()
+        if on:
+            self.card_news_load()
+        else:
+            self._card_news_go = False
+            if self.settings.pop("mtg_db_due", None):   # a planned silent Magic refresh: becomes the hint
+                self.settings_changed()
+                self.card_news_mtg(int((self.settings.get("mtg_checked_idx") or {}).get("missing")
+                                       or MTG_REFRESH_MIN))
+        self.jobs_changed()
+
+    def mtg_catchup(self, tries=0):
+        """Once per start (after_start): compare the installed Magic index with the card database – catches what the
+        moment after a pack missed (pack loaded under 0.9.9, app closed, crash; Oliver's trk 86 16.11.). Counted only
+        when the index or the database changed (settings "mtg_checked_idx", remembered after counting). Never blocks the
+        start; waits while a card database or pack job runs. Asks nobody online."""
+        from cards import packs
+        from scanner.common import DATA
+        npz = packs.file_of("mtg", cardnews.MTG_INDEX)
+        mdb = games.folders("mtg", DATA)["ref"] / "cards.sqlite"
+        if npz is None or not mdb.exists():
+            return
+        if any(j.get("kind") in ("carddb", "pack") for j in self.jobs + ([self.current] if self.current else [])):
+            if tries < 30:
+                QtCore.QTimer.singleShot(60_000, lambda: self.mtg_catchup(tries + 1))
+            return
+        rec = self.settings.get("mtg_checked_idx")
+        known = packs._known("mtg").get(cardnews.MTG_INDEX)
+
+        def work():
+            stamp = cardnews.index_stamp(npz, known)
+            bulk = carddb._built_from(mdb).get("bulk") or ""
+            return cardnews.mtg_missing(rec, stamp, bulk, lambda: carddb.index_missing(npz, mdb))
+
+        def done(res, err):
+            if err is not None or not res:
+                log.warning("Comparing the Magic index with the card database: %s", err)
+                return
+            n, new = res
+            if new != rec:
+                self.settings["mtg_checked_idx"] = new
+                self.settings_changed()
+            log.info("Magic index vs. card database: %d cards missing", n)
+            self.card_news_mtg(n)
+        from ui.librarycore import run_async
+        run_async(self, work, done)
+
+    def card_news_text(self):
+        """One short line per game: „Magic: 998 neue Karten · ca. 110 MB“."""
+        out = []
+        for n in self.card_news().values():
+            what = tr(f"{n['cards']} new cards") if n["cards"] else tr("new sets")
+            mb = max(1, round(n["size"] / 1e6))
+            out.append(f"{n['name']}: {what} · " + tr(f"about {mb} MB"))
+        return out
+
     def _mtg_after_pack(self, mdb, progress):
         """Background (pack job): new languages via a copy (carddb.rebuild_langs – a write in between, e.g. prices,
         makes the copy stale: build again, at most 3 times; the database busy: try the swap for ~1 minute, otherwise
-        at the next start). -> how many cards of the new index the database doesn't know (auto refresh, app side)"""
+        at the next start). -> (how many cards of the new index the database doesn't know, record for
+        settings["mtg_checked_idx"] – remembered in the main thread when the job is done; None: nothing counted)"""
         from cards import packs
         res = None
         for _ in range(3):
@@ -115,12 +232,16 @@ class JobQueue:
             time.sleep(5)
             res = carddb.swap_langs(mdb)
         log.info("Magic languages from the new pack: %s", res)
-        npz = packs.file_of("mtg", "fingerprints-all.npz")
+        npz = packs.file_of("mtg", cardnews.MTG_INDEX)
         try:
-            return carddb.index_missing(npz, mdb) if npz else 0
+            if not npz:
+                return 0, None
+            stamp = cardnews.index_stamp(npz, packs._known("mtg").get(cardnews.MTG_INDEX))
+            bulk = carddb._built_from(mdb).get("bulk") or ""
+            return cardnews.mtg_missing(None, stamp, bulk, lambda: carddb.index_missing(npz, mdb))
         except Exception:  # noqa: BLE001 – only a hint for the refresh
             log.exception("Comparing the Magic index with the card database")
-            return 0
+            return 0, None
 
     def _carddb_pending(self):
         return any(j["kind"] == "carddb" for j in self.jobs + ([self.current] if self.current else []))
@@ -158,8 +279,18 @@ class JobQueue:
         if kind == "prices" and not error and not job.get("cancelled"):
             self.settings[f"price_ok_{job.get('game') or 'mtg'}"] = time.time()
             self.settings_changed()
-        if kind == "pack" and not error and job.get("mtg_missing", 0) >= MTG_REFRESH_MIN:
-            self.mtg_db_schedule(job["mtg_missing"])
+        if kind == "pack" and not error and not job.get("cancelled"):
+            if self.card_news().pop(f"pack:{job.get('code')}", None):
+                self.jobs_changed()
+            if job.get("mtg_rec"):   # the new Magic index was compared with the card database: remember it
+                self.settings["mtg_checked_idx"] = job["mtg_rec"]
+                self.settings_changed()
+            if "mtg_missing" in job:
+                self.card_news_mtg(int(job["mtg_missing"] or 0))   # hint – or, switch on, the planned refresh
+        if kind == "carddb" and not error and not job.get("cancelled") \
+                and (job.get("for") == "mtg" or (not job.get("for") and job.get("game") == "mtg")):
+            if self.card_news().pop("db:mtg", None):   # Magic's card database is new: its hint goes
+                self.jobs_changed()
         pending = getattr(self, "_pending_switch", None)
         if pending is not None:   # game switch was waiting for this job to end (cancel)
             self._pending_switch = None
@@ -378,7 +509,7 @@ class JobQueue:
                         from scanner.common import DATA
                         mdb = games.folders("mtg", DATA)["ref"] / "cards.sqlite"
                         if mdb.exists():
-                            job["mtg_missing"] = self._mtg_after_pack(mdb, progress)
+                            job["mtg_missing"], job["mtg_rec"] = self._mtg_after_pack(mdb, progress)
                     elif code != games.current().key:   # another game's new database: take it over now, here in
                         carddb.prepare_game(code)       # the background – not later at the switch (UI thread)
                     msg = tr(f"{job.get('name') or code}: downloaded.")

@@ -1643,6 +1643,7 @@ class SuggestPage(QtCore.QObject):
         super().__init__(page)
         self.page = page
         self.status = _Text()
+        self.status_more = ""   # Weniger Text Runde 2: the full text of before behind „More about it ›“ ("" = none)
         self.picking = False
         self.picks = []      # [[on?, row, tooltip]]
         self.ideas = []      # [(idea, kind)]
@@ -1650,7 +1651,8 @@ class SuggestPage(QtCore.QObject):
         self.token, self._prog = 0, None
         self._poll = QtCore.QTimer(self, interval=250, timeout=self._progress)
 
-    def _set_status(self, t):
+    def _set_status(self, t, more=""):
+        self.status_more = more
         self.status.setText(t)
         self.changed.emit()
 
@@ -1757,7 +1759,9 @@ class SuggestPage(QtCore.QObject):
                              + ("<br>" + why if why else ""))
             return
         self.ideas = [(idea, "commander" if kind == "commander" else "sixty") for idea in ideas]
-        self._set_status(tr("The best candidates from your collection – “Create deck” builds a rough draft from your cards only (plus basic lands) that you then refine in the deck builder."))
+        # Weniger Text Runde 2 (EN.md Nr. 21): one line, the full text of before behind „More about it ›“
+        self._set_status(tr("The best candidates from your collection."),
+                         more=tr("The best candidates from your collection – “Create deck” builds a rough draft from your cards only (plus basic lands) that you then refine in the deck builder."))
 
     @staticmethod
     def idea_view(idea, kind):

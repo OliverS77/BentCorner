@@ -42,7 +42,7 @@ from system.i18n import tr
 log = logging.getLogger(__name__)
 
 TABS = [("deck", "◆", "Deckliste", "Link von Moxfield, Archidekt … oder eine Textliste – wird ein neues Deck"),
-        ("collection", "▦", "Sammlung", "CSV oder Textliste aus ManaBox, Moxfield, Deckbox, Dragon Shield … – "
+        ("collection", "▦", "Sammlung importieren", "CSV oder Textliste aus ManaBox, Moxfield, Deckbox, Dragon Shield … – "
                                          "kommt in deine Sammlung"),
         ("wishlist", "☆", "Wunschliste", "Kartennamen einfügen oder eine Datei laden – kommt auf die Wunschliste"),
         ("friend_code", "#", "Deine ID", "Deine ID weitergeben, die ID eines Freundes eintragen – dann gleicht "
@@ -945,4 +945,4 @@ class ImportPage(QtCore.QObject):
         stream.ensure_page("trade")
         page = self.ctrl.trade_page
         if page.import_dialog() is not None:  # created/updated: continue there
-            stream.show_page("trade", back=True)
+            stream.show_page("orbit", back=True)

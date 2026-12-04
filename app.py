@@ -100,6 +100,7 @@ DEFAULTS = {
     "hit": 0.5, "scan_sounds": True, "hold": 10, "hold_forever": True,
     "scan_tiles": {}, "scan_view": "normal",   # scan page: tiles (scantiles.py)
     "price_update": "start", "catalog_update": "weekly", "last_price_day": "",
+    "cards_auto": False,   # „Karten automatisch aktuell halten“ – PC: off at first (Oliver 17.11., Web: on)
     "disabled_sets": [], "expanded_groups": [], "language": "de", "price_history": False, "scan_mode": "ai", "image_cache_mb": 1000, "cam_controls": {}, "preview_zoom": 1.0, "preview_center": [0.5, 0.5],
     "cond_scale": "auto", "cond_default": "near_mint", "cond_chip": True, "main_shop": "auto",
     "card_lang": "en", "printed_names": True, "collection_auto": True, "scan_data": True, "export_format": "manabox", "start_fullscreen": False,
@@ -119,7 +120,7 @@ SETTINGS_PAGES = [("general", "settings", "General", "Game, language, program wi
                   ("updates", "update", "Updates", "New versions and patch history"),
                   ("legal", "legal", "Legal", "Legal notice, privacy policy, terms, sources and licenses"),
                   ("about", "heart", "About Bent°Corner", "Who is behind it, version and a coffee"),
-                  ("game", "game", _scalper.TITLE, "Psst – a little easter egg"),   # the name: ui/scalper.py TITLE only
+                  ("game", "game", "Minigame", _scalper.TITLE),   # „Minispiel“ like the web (Oliver 16.11.); the game's name: scalper.TITLE
                   # the last one (PLAN.md § 5.1): the server part and this PC, inline (ui/qforget.py)
                   ("delete", "trash", "Delete Bent°Corner", "Your data on the server and on this PC")]
 from collection import syncrun as _syncrun   # noqa: E402
@@ -211,6 +212,7 @@ LEGAL_TEXT = [
                     "switched off), Yu-Gi-Oh! data, images and prices from our "
                     "server. Prices and exchange rates only from Near Orbit on (Bent°Corner Orbit, Settings → Friends & "
                     "privacy). Only in Full Orbit, which you turn on yourself: the exchange with friends (end-to-end "
+                    "encrypted), the online backup and sync of your devices if you also turn them on there (end-to-end "
                     "encrypted), anonymous usage numbers if you also turn them on there (once a week, without any ID), and "
                     "uploads from the Scan Studio. Details: <a "
                     "href='https://bentcorner.app/datenschutz.html'>privacy policy</a>."),
@@ -332,10 +334,13 @@ from ui.scanview import ScanView  # noqa: E402
 # (review .93, Oliver) – the width counts only the longer line
 NAV_ITEMS = (("stats", "Statistik"), ("sessions", "Logs\nStats"), ("scan", "Scannen"),
              ("library", "Bibliothek"), ("decks", "Decks"), ("testing", "Spielen"), ("import", "Import\nExport"),
-             ("trade", "Lists\nOrbit"), ("settings", "Einstellungen"), ("profile", "Profil"))   # Oliver 14.11.: "Listen | Orbit"
-# Start page at program start (Settings → General → Program window)
+             ("trade", "Lists"), ("orbit", "Orbit"), ("settings", "Einstellungen"), ("profile", "Profil"))
+# Oliver 30.11. (docs/entscheidungen/orbit-listen.md): the tab "trade" is only "Lists" now (key kept: start page, way
+# back, settings); friends, trade offers and what you share live on the page "orbit" (icon top right, where the
+# friends button was) – drawn by the same TradePage.qml in its "orbit" mode
+# Start page at program start (Settings → General → Program window) – "trade" was "Lists & Orbit": it lands on Lists
 START_PAGES = {"library": "Bibliothek", "scan": "Scannen", "sessions": "Logs & stats", "decks": "Decks",
-               "trade": "Lists & Orbit", "import": "Import/Export", "stats": "Statistik"}
+               "trade": "Lists", "import": "Import/Export", "stats": "Statistik"}
 # Page transition (appearance; Qt Quick plays it)
 PAGE_ANIMS = [("flip", "Blättern – die neue Seite kommt von hinten (zurück: legt sich von vorn darüber)"),
               ("slide", "Rutschen – wie Wischen in der Fotos-App: Seite gleitet seitlich raus, die neue rein")]
@@ -576,7 +581,7 @@ class MainWindow(ScanControl, JobQueue, UpkeepControl, RelayControl, SyncControl
             # first time in Full Orbit since the update (orbit.hold_sharing): "Shared with friends" asks first – no window
             self.settings_changed()
             tb = getattr(getattr(self, "shell", None), "backends", {}).get("trade")
-            self.stream.show_page("trade")
+            self.stream.show_page("orbit")
             if tb is not None:
                 tb.showFolder("shared")
 
@@ -781,7 +786,12 @@ class MainWindow(ScanControl, JobQueue, UpkeepControl, RelayControl, SyncControl
             self.refresh_stats()
 
     def stream_toast(self, text):
-        """Short message at the bottom of the program window (Qt Quick)."""
+        """Short message at the bottom of the program window (Qt Quick) – not while the setup is open (it would lie
+        over its keys; lead 16.11.)."""
+        from ui import onboarding
+        if onboarding.active(self.settings):
+            log.info("Toast held back during the setup: %s", text)
+            return
         shell = getattr(self, "shell", None)
         if shell is not None:
             shell.show_toast(text)
@@ -1108,7 +1118,7 @@ class MainWindow(ScanControl, JobQueue, UpkeepControl, RelayControl, SyncControl
         for title, text in hits[:5]:
             self.tray.notify(title, text)
         if len(hits) > 5:
-            self.tray.notify(tr("Price alert"), tr(f"… and {len(hits) - 5} more – Lists & Orbit → Wishlist."))
+            self.tray.notify(tr("Price alert"), tr(f"… and {len(hits) - 5} more – Lists → Wishlist."))
 
     def alarms_at_start(self):
         """At start: check alerts (report newly triggered ones) and say once how many are currently triggered –
@@ -1121,8 +1131,8 @@ class MainWindow(ScanControl, JobQueue, UpkeepControl, RelayControl, SyncControl
         except Exception:  # noqa: BLE001
             return
         if n:
-            self.stream_toast(tr("1 price alert triggered – Lists & Orbit → Price alerts") if n == 1 else
-                              tr(f"{n} price alerts triggered – Lists & Orbit → Price alerts"))
+            self.stream_toast(tr("1 price alert triggered – Lists → Price alerts") if n == 1 else
+                              tr(f"{n} price alerts triggered – Lists → Price alerts"))
             self.stream.set_badge("trade", True)
 
     def show_import(self, key="deck", back=True, **ctx):
@@ -1467,7 +1477,7 @@ class MainWindow(ScanControl, JobQueue, UpkeepControl, RelayControl, SyncControl
         if tb is not None and hasattr(tb, "offers_refresh"):
             tb.offers_refresh(open_folder)
         if open_folder:
-            self.stream.show_page("trade", back=True)
+            self.stream.show_page("orbit", back=True)
 
     def book_in_game(self, key, t, give, get, partner, foreign, opts):
         """Book the part of a mixed trade in ANOTHER game without switching: briefly switch to its folders,
@@ -1617,6 +1627,7 @@ class MainWindow(ScanControl, JobQueue, UpkeepControl, RelayControl, SyncControl
         threading.Thread(target=scansound.prepare, args=(scansound.level_of(self.settings),), daemon=True,
                          name="scansound").start()
         self.packs_check()   # data bundles of the chosen games (not in the .exe) – missing ones get downloaded
+        QtCore.QTimer.singleShot(20000, self.mtg_catchup)   # Magic index vs. card database, once (karten-aktuell)
         if self.settings.get("first_setup"):
             waits = any(j["kind"] == "pack" for j in self.jobs + ([self.current] if self.current else []))
             if not carddb.exists() and games.current().lang_pack != "bundled":
@@ -1715,7 +1726,7 @@ class MainWindow(ScanControl, JobQueue, UpkeepControl, RelayControl, SyncControl
         if not relay.enabled(s) or not relay.ok_friends(s):
             return
         tb = getattr(getattr(self, "shell", None), "backends", {}).get("trade")
-        self.stream.show_page("trade")
+        self.stream.show_page("orbit")
         if tb is not None:
             tb.showFolder("shared")
 
@@ -1736,12 +1747,21 @@ class MainWindow(ScanControl, JobQueue, UpkeepControl, RelayControl, SyncControl
                 self.settings_changed()
 
         pending = {"lv": orbit.level(s)}   # the slider only moves – the level applies with "Done"
+        # legal 30.11. (Orbit-Wahl B, lead; web the same in the profile): who has no age answer on this device yet gets
+        # legal's sentence on top of the 13+ block when Full Orbit is chosen here – also those already in Full Orbit –
+        # without the „Understood“ switch (they share already and never saw it); the block stays for the whole window
+        see = not orbit.age_ok(s)
 
-        def apply(d):   # Full Orbit only with the age line on (legal 03.11.) – otherwise Near Orbit
-            want = pending["lv"]
-            if want == "full" and not orbit.age_ok(s) and orbit.level(s) != "full":
-                want = "near"
-            orbit.set_level(self, want)
+        def blocked():
+            return pending["lv"] == "full" and not orbit.age_ok(s) and orbit.level(s) != "full"
+
+        def apply(d):   # Full Orbit only with the age line on (legal 03.11.) – no silent „Near“ any more (16.11.):
+            if blocked():   # [Done] stays locked, the line lights up for a moment
+                pending["flash"] = True
+                d.form.soon()
+                QtCore.QTimer.singleShot(1200, lambda: (pending.update(flash=False), d.form.soon()))
+                return
+            orbit.set_level(self, pending["lv"])
             d.close("ok")
 
         def build(ui, d):
@@ -1754,7 +1774,15 @@ class MainWindow(ScanControl, JobQueue, UpkeepControl, RelayControl, SyncControl
                 ui.space(4),
                 ui.orbit(orbit.LEVELS.index(pending["lv"]), pick,
                          leave=tr(orbit.LEAVE) if orbit.level(s) == "full" else ""),
-                ui.row([ui.stretch(), ui.button(tr("Done"), lambda: apply(d), primary=True)]),
+                # the same consent line as in the setup and the settings (Oliver/legal 16.11.); only the yes is stored,
+                # never on beforehand; already in Full Orbit it doesn't lock "Done" (it keeps running, legal 03.11.)
+                ui.consent(tr(orbit.AGE), orbit.age_ok(s), lambda on: (orbit.confirm_age(s), d.form.soon()) if on else None,
+                           # the terms line only when this turns Full Orbit on – already there, the switch was before (lead)
+                           head="" if orbit.level(s) == "full" else
+                           tr(orbit.TERMS_LINE).replace("{url}", __import__("system.contacts", fromlist=["SITE"]).SITE + "/nutzung.html"),
+                           note=tr(orbit.AGE_NOTE), flash=pending.get("flash", False), lead=tr(orbit.SEE))
+                if see and pending["lv"] == "full" else None,
+                ui.row([ui.stretch(), ui.button(tr("Done"), lambda: apply(d), primary=not blocked(), dim=blocked())]),
             ], spacing=12)
         qdialogs.show(tr("Bent°Corner Orbit"), build, wait=False, on_close=done)
 
@@ -1831,13 +1859,21 @@ class MainWindow(ScanControl, JobQueue, UpkeepControl, RelayControl, SyncControl
             return
 
         def check():
+            from system import cardnews
             entries = packs.manifest()
-            return [k for k in keys if packs.outdated(k, entries.get(k))]
+            out = []
+            for k in keys:
+                names = packs.outdated(k, entries.get(k))
+                if names:
+                    out.append((k, cardnews.pack_size(entries.get(k), names)))
+            return out
 
         def done(res, err):
-            for key in res or []:
+            for key, size in res or []:
                 log.info("Data pack %s: newer version on the server", key)
-                self.enqueue("pack", key, name=tr(packs.PACKS[key]["name"]), label="PKG")
+                # Karten aktuell halten (Oliver 16./17.11.): loads only with the switch on – otherwise the hint
+                self.card_news_offer(f"pack:{key}", games.name_of(key), size,
+                                     ("pack", key, {"name": tr(packs.PACKS[key]["name"]), "label": "PKG"}))
         from ui.librarycore import run_async
         run_async(self, check, done)
 
@@ -2673,14 +2709,19 @@ class MainWindow(ScanControl, JobQueue, UpkeepControl, RelayControl, SyncControl
         booked = next((b for b in bookings.load() if b.get("session") == sid), None)   # session of a trade
         btns = [("cancel", tr("Cancel"), "")]
         if booked is not None:   # trade: undo it (all as before) or just put the entry away (the trade stays valid)
-            btns += [("undo_trade", tr("Undo trade"), "active"), ("keep", tr("To the trash, trade stays"), "")]
-            info = tr("“Undo trade”: the cards you gave come back, the ones you got leave – as before the trade.\n“To the trash, trade stays”: the trade stays valid, all cards stay as they are.")
+            # Weniger Text Runde 2 (EN.md Nr. 27, legal/lead 30.11.): a line right under each key, the paragraph of
+            # before behind „More about it ›“
+            btns += [("undo_trade", tr("Undo trade"), "active", tr("Cards as before the trade.")),
+                     ("keep", tr("To the trash, trade stays"), "", tr("The trade stays booked."))]
+            info = ""
+            more = tr("“Undo trade”: the cards you gave come back, the ones you got leave – as before the trade.\n“To the trash, trade stays”: the trade stays valid, all cards stay as they are.")
         else:
             btns += [("keep", tr("To the trash, keep cards"), "active"),
                      ("drop", tr("To the trash incl. cards"), "danger")] if n else [("keep", tr("To the trash"), "danger")]
             info = tr(f"{n} cards from it are in your collection.") if n else ""
+            more = ""
         clicked = qdialogs.ask(tr("Log to the trash"), tr("Put this log into the trash? It stays there for 60 days."),
-                               btns, informative=info)
+                               btns, informative=info, more=more)
         if clicked == "undo_trade":
             bookings.cancel(self.collection, booked["id"])
             self.after_booking()

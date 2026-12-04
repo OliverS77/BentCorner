@@ -122,7 +122,7 @@ class Signed(Base):
         import io
         import numpy as np
         npz = io.BytesIO()   # real file kinds: every pack file is probed before it is put in place (cards/datakeys)
-        np.savez(npz, ids=np.array(["a", "b"]), vecs=np.zeros((2, 4), np.float16))
+        np.savez(npz, ids=np.array(["a", "b"]), vecs=np.zeros((2, 384), np.float16))   # 384 columns: the strict check (lead 30.11.)
         kinds = {".npz": npz.getvalue(), ".json": b'{"fingerprints": 1}'}
         self.content = {f: kinds.get(pathlib.Path(f).suffix, b"fingerprints" * 100) for f in packs.PACKS["mtg"]["files"]}
         self.data = self.content[packs.PACKS["mtg"]["files"][0]]

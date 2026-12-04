@@ -89,22 +89,25 @@ class FirstStart(Base):
         home = self.root / "Local" / "BentCorner"
         self.write(lang="de", home=home)
         b = self.backend()
-        self.assertEqual((b.page, b.stepNo, b.steps, b.canBack), (2, 1, 3, False))
+        # since 16.11.: the first-time question comes first (page 3), then the games
+        self.assertEqual((b.page, b.stepNo, b.steps, b.canBack), (3, 1, 4, False))
         self.assertEqual((b.lang, i18n.LANG), ("de", "de"))
         self.assertTrue(home.is_dir())                              # checked by writing (the test file is gone again)
         self.assertEqual(list(home.iterdir()), [])
         self.assertTrue(self.file.exists())                         # only read – deleted once the setup is done
         b.back()
-        self.assertEqual(b.page, 2)                                 # nothing before the games
+        self.assertEqual(b.page, 3)                                 # nothing before the question
+        b.setHave(False)
+        self.assertEqual((b.page, b.stepNo), (2, 2))
         b.toggleGame("pokemon")
         b.go()
         self.assertTrue(b.accepted)
-        self.assertEqual((b.result_home, b.result_lang, b.result_games, b.result_steps), (home, "de", ["pokemon"], 3))
+        self.assertEqual((b.result_home, b.result_lang, b.result_games, b.result_steps), (home, "de", ["pokemon"], 4))
 
     def test_english(self):
         self.write(lang="en")
         b = self.backend()
-        self.assertEqual((b.page, b.lang, i18n.LANG), (2, "en", "en"))
+        self.assertEqual((b.page, b.lang, i18n.LANG), (3, "en", "en"))
 
     def test_folder_not_usable_storage_step(self):
         blocker = self.root / "a-file"
@@ -113,10 +116,12 @@ class FirstStart(Base):
             with self.subTest(home=home):
                 self.write(lang="de", home=home)
                 b = self.backend()
-                self.assertEqual((b.page, b.stepNo, b.steps, b.canBack), (1, 1, 4, False))
+                self.assertEqual((b.page, b.stepNo, b.steps, b.canBack), (3, 1, 5, False))
                 self.assertEqual((b.lang, b.choice), ("de", "docs"))   # the preset, as without the file
+                b.setHave(False)
+                self.assertEqual((b.page, b.stepNo), (1, 2))
                 b.next()
-                self.assertEqual((b.page, b.stepNo), (2, 2))
+                self.assertEqual((b.page, b.stepNo), (2, 3))
                 b.back()
                 self.assertEqual(b.page, 1)
 
@@ -132,19 +137,20 @@ class FirstStart(Base):
     def test_no_language_asks_it(self):
         self.write(lang=None)
         b = self.backend()
-        self.assertEqual((b.page, b.steps), (0, 4))
+        self.assertEqual((b.page, b.steps), (0, 5))
         b.next()
+        b.setHave(False)
         self.assertEqual(b.page, 2)                                 # the storage step stays skipped
 
     def test_without_file_as_before(self):
         b = self.backend()
-        self.assertEqual((b.page, b.steps, b.choice), (0, 5, "docs"))
+        self.assertEqual((b.page, b.steps, b.choice), (0, 6, "docs"))
 
     def test_portable_never_reads_it(self):
         self.write(lang="en")
         with mock.patch.object(datahome, "PORTABLE", self.root / "stick"):
             b = self.backend()
-        self.assertEqual((b.page, b.steps), (0, 4))
+        self.assertEqual((b.page, b.steps), (0, 5))
         self.assertTrue(self.file.exists())
 
 

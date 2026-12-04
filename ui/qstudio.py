@@ -836,11 +836,15 @@ class StudioBackend(QtCore.QObject):
         cam, cams = ctrl.camera, ctrl.cam_combo
         size = f"{cam.size[0]}×{cam.size[1]}" if cam.size and ctrl.frame_rgb is not None else "–"
         mail = f'<a href="mailto:{contacts.MAIL}" style="color:#e0e0e0">{contacts.MAIL}</a>'
-        many = [ui.label(tr("Are you an artist or do you have lots of cards (e.g. finished scans)? Write to {mail} who you are and what you have – artists please from their known address or profile. No real name needed. You'll get a personal upload link: then you upload whole folders right on the website, no app needed.").format(mail=mail), color="gray", rich=True)]
+        from ui import moretext
+        # Weniger Text Runde 2 (legal 29.11., EN.md Nr. 23a): the line legal wrote, the full text with the address behind it
+        many = [moretext.more(ui, self.__dict__.setdefault("more", {}), "many", tr("Lots of cards or an artist? Write to us."),
+                              tr("Are you an artist or do you have lots of cards (e.g. finished scans)? Write to {mail} who you are and what you have – artists please from their known address or profile. No real name needed. You'll get a personal upload link: then you upload whole folders right on the website, no app needed.").format(mail=mail),
+                              lambda: self.left.soon(), rich=True)]
         return ui.col([
             ui.label(tr("Studio"), px=22, bold=True),
             # Highlighted: finished scans/photos are often much better than the webcam
-            ui.label(tr("Tip: scanner images or sharp phone photos are usually much better than the webcam – just upload them on the right via “Load file …”, they get cropped the same way."),
+            ui.label(tr("Tip: scanner images or sharp phone photos beat the webcam – “Load file …” on the right."),
                      color="#ffb36b", bold=True),
             ui.group(tr("Camera"), [
                 ui.combo(list(enumerate(cams.items())) or [(0, tr("no camera"))],
@@ -934,8 +938,11 @@ class StudioBackend(QtCore.QObject):
                 (tr("Link"), ui.edit(c["link"], setf("link"), key=f"slink{c['cid']}", enabled=not ro,
                                      placeholder=tr("your profile (Instagram, shop …)") if own
                                      else tr("The artist's shop, Instagram …"))),
-            ]), ui.label(tr("How to confirm it: send us a short mail to {mail} – ideally from the address or profile people know you by, with the card's name. Uploaded several cards? One mail covers them all. Then we'll approve them.").format(mail=mail),
-                         color="gray", rich=True) if own else
+            ]), __import__("ui.moretext", fromlist=["x"]).more(   # Weniger Text Runde 2 (legal 30.11., EN.md Nr. 23b)
+                ui, self.__dict__.setdefault("more", {}), "confirm",
+                tr("Still to confirm: send us a short note from the address people know you by."),
+                tr("How to confirm it: send us a short mail to {mail} – ideally from the address or profile people know you by, with the card's name. Uploaded several cards? One mail covers them all. Then we'll approve them.").format(mail=mail),
+                lambda: self.right.soon(), rich=True) if own else
                 ui.note(tr("We ask the artist – the card only becomes scannable once they say yes."))]
         rows.append(ui.group(tr("What for"), purpose, flat=True))
         if ro:

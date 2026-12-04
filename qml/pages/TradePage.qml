@@ -1,31 +1,56 @@
-// Orbit (the Trade page – Oliver, 2026-10-29): at the top the Orbit line, on the left the friends bar, on the right depending on the selection
-//   you     your wish and trade lists (tiles)
-//   list    on the left the entries, on the right the library view – drag cards in and back out
-//   friend  Trade · Wants · Has · Library of …
-// Data and logic: tradePage (qtrade.py) via tradeview.TradePage.
+// One file, two pages (Oliver 30.11.2026, docs/entscheidungen/orbit-listen.md – like the web's pages/trade.js):
+//   key "trade" = Lists   on the left the box „you“ with the list folders, on the right depending on the selection
+//       you     your wish, trade and own lists (tiles), price alerts, binders
+//       list    on the left the entries, on the right the library view – drag cards in and back out
+//   key "orbit" = Orbit   at the top the views „Friends | Shared by you“ and the Orbit line (level · „Change ›“)
+//       Friends         on the left trade offers, requests, sync, the friends; on the right the friend picked
+//                       (Trade · Wants · Has · Library of …) – nobody picked: the trade offers
+//       Shared by you   what goes to friends today (ui/qshared.py → relay_share_contents), the switches as before
+// Both share the logic and its state: tradePage (qtrade.py) via tradeview.TradePage.
 import QtQuick
 import "../components"
 
 Item {
     id: page
     property string key
+    readonly property bool orbitMode: key === "orbit"
+    readonly property bool sharedView: orbitMode && tp.orbitView === "shared"
+    readonly property real topY: orbitMode ? 52 : 12   // Orbit: its head line above the content
     readonly property var tp: tradePage
     readonly property var tf: tradeFriends   // TRADE-SPLIT: FriendsBackend
     readonly property var ta: tradeAlarms   // TRADE-SPLIT: AlarmsBackend
     readonly property var tl: tradeLists   // TRADE-SPLIT: ListsBackend
     property string renameLid: ""   // menu „Rename“: this tile turns into an input field
+    onVisibleChanged: if (visible && orbitMode) profilePage.refresh()   // requests (was: opening the friends menu)
 
-    // Bent°Corner Orbit: what this page is and how far your data travels right now – "Change ›" leads to the slider
+    // Orbit: the two views as words in the heading (like Logs | Stats), on the right how far your data travels right
+    // now – "Change ›" leads to the slider under Settings → Friends & privacy (it never changes the level by itself)
     Item {
         id: orbitLine
-        readonly property var info: page.visible ? page.tp.orbitLine() : ({})
-        x: 22; y: 10; width: page.width - 44; height: 26
+        visible: page.orbitMode
+        readonly property var info: page.visible && page.orbitMode ? page.tp.orbitLine() : ({})
+        x: 22; y: 10; width: page.width - 44; height: 34
         Row {
             anchors.verticalCenter: parent.verticalCenter
             spacing: 10
-            Text { text: "Orbit"; color: T.text; font.family: T.font; font.pixelSize: 15; font.bold: true }
-            Text { anchors.baseline: parent.children[0].baseline; text: shell.text("Friends · Trade · Lists · Prices")
-                   color: T.dim; font.family: T.font; font.pixelSize: 13 }
+            Repeater {
+                model: [{ key: "friends", text: shell.text("Friends") }, { key: "shared", text: shell.text("Shared by you") }]
+                Row {
+                    required property var modelData
+                    required property int index
+                    spacing: 10
+                    Text { visible: index > 0; text: "|"; color: T.line2; font.family: T.font; font.pixelSize: 21 }
+                    Text {
+                        readonly property bool on: page.tp.orbitView === modelData.key
+                        text: modelData.text
+                        color: on ? T.text : vh.hovered ? T.text2 : T.dim
+                        font.family: T.font; font.pixelSize: 21; font.bold: on
+                        Behavior on color { ColorAnimation { duration: 120 } }
+                        HoverHandler { id: vh; cursorShape: Qt.PointingHandCursor }
+                        TapHandler { onTapped: if (!parent.on) page.tp.setOrbitView(modelData.key) }
+                    }
+                }
+            }
         }
         Row {
             anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter
@@ -43,8 +68,10 @@ Item {
     FriendRail {
         id: rail
         tp: page.tp
-        x: 18; y: 44
-        height: page.height - 58
+        mode: page.orbitMode ? "orbit" : "lists"
+        visible: !page.sharedView   // „Shared by you“: the whole width for what goes out
+        x: 18; y: page.topY
+        height: page.height - page.topY - 14
         onMenu: function (kind, ident, x, y) {
             var r = page.mapFromItem(null, x, y)
             rmenu.kind = kind; rmenu.ident = ident
@@ -55,19 +82,22 @@ Item {
 
     Item {
         id: right
-        x: rail.x + rail.width + 16; y: 44
-        width: page.width - x - 18; height: page.height - 58
+        x: rail.visible ? rail.x + rail.width + 16 : 22; y: page.topY
+        width: page.width - x - 18; height: page.height - page.topY - 14
         // binder opened from here: shown in its place – underneath stays as it was (Back = exactly back there)
         opacity: binderLd.open ? 0 : 1
         enabled: !binderLd.open
 
         // ================= your lists: tiles of the chosen folder (folders: on the left in your box) =================
+        // (Orbit: the same pane shows its views – "offers" with nobody picked, "shared")
         ViewPane {
             id: me
             anchors.fill: parent
-            shown: tp.view === "me"
+            // the two pages share one state: a friend picked on Orbit leaves Lists on its folder, a list opened on
+            // Lists leaves Orbit on its view
+            shown: page.orbitMode ? tp.view !== "friend" : tp.view !== "editor"
             depth: 0
-            readonly property string fold: tp.folder
+            readonly property string fold: page.orbitMode ? (page.sharedView ? "shared" : "offers") : tp.folder
             readonly property var cur: {
                 var fs = tp.folders
                 for (var i = 0; i < fs.length; i++) if (fs[i].key === fold) return fs[i]
@@ -79,7 +109,8 @@ Item {
                 width: parent.width; height: parent.height
                 Loader {   // no friends yet: explain briefly (no frame – content next to the rail)
                     id: noFriends
-                    active: shell.friendsOn && !tf.hasFriends && me.fold !== "alarms" && me.fold !== "shared" && me.fold !== "offers"
+                    // only friends by file (off since 06.11.) – by ID the friends box on the left says it (Orbit, 30.11.)
+                    active: shell.fileFriends && shell.friendsOn && !tf.hasFriends && page.orbitMode && me.fold === "offers"
                     visible: active
                     width: parent.width; height: visible ? 120 : 0
                     sourceComponent: Item {
@@ -88,7 +119,7 @@ Item {
                         anchors.centerIn: parent; spacing: 12; width: Math.min(parent.width - 60, 680)
                         Text { width: parent.width; wrapMode: Text.Wrap; horizontalAlignment: Text.AlignHCenter
                                text: shell.fileFriends ? shell.text("Trading works with small files: send your friend your trade file and load theirs here – then you see right away who wants and has what.")
-                                     : shell.text("Add friends by their ID – in the friends menu at the top right. What they share with you then arrives on its own; what you share, you choose per friend.")
+                                     : shell.text("No friends yet – tap + above and enter a friend's ID.")
                                color: T.text2; font.family: T.font; font.pixelSize: 14 }
                         Row {   // friends by file (orbit.FILE_FRIENDS) – off since 06.11., kept for a comeback
                             visible: shell.fileFriends
@@ -104,7 +135,9 @@ Item {
                 }
                 Row {
                     id: fhead2
+                    visible: me.fold !== "shared" || !page.orbitMode   // „Shared by you“ is named in the heading above
                     y: noFriends.height + (noFriends.visible ? 14 : 0)
+                    height: visible ? implicitHeight : 0
                     spacing: 12
                     Text { text: me.cur.title; color: T.text; font.family: T.font; font.pixelSize: 21; font.bold: true }
                     Text { anchors.baseline: parent.children[0].baseline; text: me.cur.sub; color: T.dim
@@ -455,7 +488,6 @@ Item {
                                     id: irow
                                     required property var modelData
                                     width: shcol.width; height: 46
-                                    opacity: modelData.on ? 1 : 0.55
                                     Rectangle { width: parent.width; height: 1; color: T.line }
                                     Row {
                                         x: 4; anchors.verticalCenter: parent.verticalCenter; spacing: 10
@@ -463,9 +495,13 @@ Item {
                                         Text { anchors.baseline: parent.children[0].baseline; text: irow.modelData.sub
                                                color: T.muted; font.family: T.font; font.pixelSize: 12 }
                                     }
-                                    CheckBox { anchors.right: parent.right; anchors.rightMargin: 8; anchors.verticalCenter: parent.verticalCenter
-                                               checked: irow.modelData.on
-                                               onToggled: function (on) { tradeShared.setItem(irow.modelData.kind, irow.modelData.key, irow.modelData.game, on) } }
+                                    // only what is shared (Orbit 30.11.): no switch here – „›“ leads to it where it lives
+                                    Btn { anchors.right: parent.right; anchors.rightMargin: 8; anchors.verticalCenter: parent.verticalCenter
+                                          width: 34; height: 30; compact: true; text: "›"
+                                          tip: irow.modelData.kind === "library" ? shell.text("Settings") + " › " + shell.text("Friends & privacy")
+                                               : irow.modelData.kind === "binder" ? shell.text("Lists") + " › " + shell.text("Binders")
+                                               : shell.text("Lists")
+                                          onClicked: tradeShared.goTo(irow.modelData.kind, irow.modelData.key, irow.modelData.game) }
                                 }
                             }
                             Item {
@@ -625,7 +661,7 @@ Item {
                     Text {
                         visible: ta.alarmSections.length === 0
                         y: thead.y + 6; width: av.mainW; wrapMode: Text.Wrap
-                        text: shell.text("No price alerts yet. Tip: click the bell in a card's detail view – or on any card in a list.")
+                        text: shell.text("No price alerts yet – click the bell on a card.")
                         color: T.dim; font.family: T.font; font.pixelSize: 14
                     }
                     Flickable {
@@ -853,7 +889,7 @@ Item {
         ViewPane {
             id: editor
             anchors.fill: parent
-            shown: tp.view === "editor"
+            shown: !page.orbitMode && tp.view === "editor"   // lists open on Lists only
             lazy: Component { Item {   // content only when shown (see ViewPane.lazy)
             Component.onCompleted: { ghost.dropList = listPanel; ghost.dropEdit = edView }   // target for dragging
             Btn { id: backBtn; height: 34; width: 170; compact: true; backDir: -1; text: shell.text("Your lists")
@@ -1027,7 +1063,7 @@ Item {
                 id: edView
                 x: listPanel.width + 10; y: listPanel.y - 14
                 width: editor.width - x; height: editor.height - y
-                active: tp.view === "editor"
+                active: !page.orbitMode && tp.view === "editor"
                 sourceComponent: Component {
                     LibraryView {
                         lib: tp.edLib
@@ -1053,13 +1089,14 @@ Item {
         ViewPane {
             id: friend
             anchors.fill: parent
-            shown: tp.view === "friend"
+            shown: page.orbitMode && tp.view === "friend"   // a friend's page lives on Orbit (30.11.)
             lazy: Component { Item {   // content only when shown (see ViewPane.lazy)
             Item {   // header: who + tabs (beside, or below if too narrow) – below that THEIR games as toggles
                 id: fhead
-                readonly property bool fits: fwho.width + 20 + ftabs.width <= friend.width
+                readonly property bool fits: fwho.width + 20 + ftabsNat.width <= friend.width
                 readonly property bool cardTab: tf.friendTab === "has" || tf.friendTab === "wants" || tf.friendTab === "library"
-                readonly property real top2: fits ? 44 : 44 + 8 + 36
+                // too narrow even below the name (1000 px, lead 30.11.): the tabs wrap into a second line – none cut off
+                readonly property real top2: fits ? 44 : 44 + 8 + ftabs.height
                 // their games in the order of the game button at the top (+ installed / loading from there)
                 readonly property var gameRow: {
                     var fg = tf.friendGames, ch = shell.gameChoices, out = []
@@ -1082,10 +1119,17 @@ Item {
                 Text { anchors.verticalCenter: parent.verticalCenter; text: tf.foreign === "" ? tf.friendInfo : ""
                        color: T.muted; font.family: T.font; font.pixelSize: 13 }
             }
-            Row {
+            Row {   // the tabs' natural width (one line) – only measured, never shown
+                id: ftabsNat
+                visible: false; spacing: 10
+                Repeater { model: tf.friendTabs
+                           Btn { required property var modelData; height: 36; width: Math.max(84, implicitWidth + 18); text: modelData.text } }
+            }
+            Flow {
                 id: ftabs
                 spacing: 10
                 x: fhead.fits ? fwho.width + 20 : 0; y: fhead.fits ? 4 : 44 + 8
+                width: fhead.fits ? ftabsNat.width : friend.width
                 Repeater {
                     model: tf.friendTabs
                     Btn { required property var modelData
@@ -1161,9 +1205,12 @@ Item {
                     Behavior on detW { enabled: shell.animate; NumberAnimation { duration: 320 * shell.speed; easing.type: Easing.InOutCubic } }
                     Behavior on cmpW { enabled: shell.animate; NumberAnimation { duration: 320 * shell.speed; easing.type: Easing.InOutCubic } }
                     readonly property real mainW: width - detW - cmpW - (detW > 1 ? 14 : 0) - (cmpW > 1 ? 14 : 0)
+                    // narrow (lead 30.11., 1000 px): the sum gets its own line above the three keys – nothing cut off
+                    readonly property bool tight: mainW < 900
+                    readonly property real footH: tight ? 46 + 8 + 46 : 46
                     TradeBrowser {
                         id: getBox
-                        width: (tradeTab.mainW - 14) / 2; height: tradeTab.height - sumBox.height - tradeTip.height - 18
+                        width: (tradeTab.mainW - 14) / 2; height: tradeTab.height - tradeTab.footH - tradeTip.height - 18
                         br: tp.getSide
                         cols: width > 700 ? 4 : (width > 420 ? 3 : 2)
                         onCardClicked: function (i) { tp.getSide.click(i) }
@@ -1176,16 +1223,31 @@ Item {
                         cols: getBox.cols
                         onCardClicked: function (i) { tp.giveSide.click(i) }
                     }
-                    Text {   // legal 03.11.2026 (minors): always there, grey, no start hint
+                    Column {   // legal 03.11.2026 (minors): always there, grey, no start hint
+                        // Weniger Text Runde 2 (legal 29.11., EN.md Nr. 16): ⚠ + the line with „under 18“ always
+                        // visible, the full tip of before behind „More about it ›“ – grows upward, in place
                         id: tradeTip
-                        x: 14; width: tradeTab.mainW - 28; y: sumBox.y - height - 6
-                        wrapMode: Text.Wrap; color: T.muted; font.family: T.font; font.pixelSize: 12
-                        text: shell.text("Tip: Trade only with people you know and check the value first. Don't give your address to people you only know online. If you're under 18, talk to your parents first.")
+                        objectName: "tradeTip"   // the pictures open it (labs)
+                        property bool open: false
+                        x: 14; width: tradeTab.mainW - 28; y: sumBox.y - height - 6; spacing: 2
+                        Text {
+                            width: parent.width; wrapMode: Text.Wrap; color: T.muted; font.family: T.font; font.pixelSize: 12
+                            textFormat: Text.StyledText; linkColor: T.text
+                            text: shell.text("⚠ Trade only with people you know – if you're under 18, talk to your parents first.")
+                                  + " <a href='more'>" + shell.text("More about it") + (tradeTip.open ? " ‹" : " ›") + "</a>"
+                            onLinkActivated: tradeTip.open = !tradeTip.open
+                            HoverHandler { cursorShape: parent.hoveredLink ? Qt.PointingHandCursor : Qt.ArrowCursor }
+                        }
+                        Text {
+                            visible: tradeTip.open; width: parent.width
+                            wrapMode: Text.Wrap; color: T.muted; font.family: T.font; font.pixelSize: 12
+                            text: shell.text("Tip: Trade only with people you know and check the value first. Don't give your address to people you only know online. If you're under 18, talk to your parents first.")
+                        }
                     }
                     Rectangle {
                         id: sumBox
-                        y: tradeTab.height - height
-                        width: tradeTab.mainW - offer.width - book.width - cash.width - 36; height: 46
+                        y: tradeTab.height - tradeTab.footH
+                        width: tradeTab.tight ? tradeTab.mainW : tradeTab.mainW - offer.width - book.width - cash.width - 36; height: 46
                         color: "transparent"
                         Rectangle { width: parent.width; height: 1; color: T.line }   // divider instead of a frame
                         Text { x: 14; anchors.verticalCenter: parent.verticalCenter; width: parent.width - 28
@@ -1202,7 +1264,8 @@ Item {
                     }
                     Btn {
                         id: cash
-                        x: sumBox.width + 12; y: sumBox.y; height: 46; width: tp.priced ? 120 : -12   // Orbit's Core: no money
+                        x: tradeTab.tight ? tradeTab.mainW - (offer.width + book.width + width + 24) : sumBox.width + 12
+                        y: tradeTab.height - 46; height: 46; width: tp.priced ? 120 : -12   // Orbit's Core: no money
                         visible: tp.priced
                         text: tp.money > 0.004 ? "+ " + tp.money.toFixed(2).replace(".", ",") + " €"
                             : tp.money < -0.004 ? "− " + (-tp.money).toFixed(2).replace(".", ",") + " €" : shell.text("Add € …")
@@ -1211,7 +1274,7 @@ Item {
                     }
                     Btn {
                         id: book
-                        x: cash.x + cash.width + 12; y: sumBox.y; height: 46; width: 170
+                        x: cash.x + cash.width + 12; y: cash.y; height: 46; width: 170
                         text: shell.text("Book directly …")
                         enabled: tp.canOffer
                         tip: shell.text("Book right away without a ticket (e.g. when you sit together): given cards leave your collection, the new ones arrive as a log “Trade with …”. The usual way is “Share as ticket”.")
@@ -1219,7 +1282,7 @@ Item {
                     }
                     Btn {
                         id: offer
-                        x: book.x + book.width + 12; y: sumBox.y; height: 46; width: 200
+                        x: book.x + book.width + 12; y: cash.y; height: 46; width: 200
                         text: tp.offerCtx !== "" ? shell.text("Share counteroffer …") : shell.text("Share as ticket …")
                         enabled: tp.canOffer
                         tip: shell.text("The checked cards of both sides as a trade ticket – to copy into WhatsApp/Discord or as PNG. Your partner opens it with “Import friend …” and gets it as a trade offer")
@@ -1249,19 +1312,19 @@ Item {
                 // were always there – more memory, and with many cards the background build sometimes crashed
                 Loader {
                     width: parent.width; y: -14; height: parent.height + 14
-                    active: tp.view === "friend" && tf.foreign === "" && tf.friendTab === "wants"
+                    active: page.orbitMode && tp.view === "friend" && tf.foreign === "" && tf.friendTab === "wants"
                     visible: active
                     sourceComponent: Component { LibraryView { lib: tl.wantsLib; pad: 0; gridMinimum: 400 } }
                 }
                 Loader {
                     width: parent.width; y: -14; height: parent.height + 14
-                    active: tp.view === "friend" && tf.foreign === "" && tf.friendTab === "has" && tf.hasNote === ""
+                    active: page.orbitMode && tp.view === "friend" && tf.foreign === "" && tf.friendTab === "has" && tf.hasNote === ""
                     visible: active
                     sourceComponent: Component { LibraryView { lib: tp.hasLib; pad: 0; gridMinimum: 400 } }
                 }
                 Loader {
                     anchors.fill: parent; anchors.topMargin: -14
-                    active: tp.view === "friend" && tf.foreign === "" && tf.friendTab === "library" && tf.libNote === ""
+                    active: page.orbitMode && tp.view === "friend" && tf.foreign === "" && tf.friendTab === "library" && tf.libNote === ""
                     visible: active
                     sourceComponent: Component { LibraryView { lib: tf.friendLib; pad: 0; gridMinimum: 400 } }
                 }
@@ -1407,7 +1470,7 @@ Item {
     Loader {
         id: binderLd
         readonly property var bv: profilePage.binderView
-        readonly property bool open: bv.isOpen && bv.hostPage === "trade"
+        readonly property bool open: bv.isOpen && bv.hostPage === page.key   // "trade" (Lists) or "orbit"
         property bool warm: false
         onOpenChanged: if (open) { binderCool.stop(); warm = true } else binderCool.restart()
         active: open || warm

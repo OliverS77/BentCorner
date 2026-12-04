@@ -25,10 +25,18 @@ from PySide6 import QtCore, QtGui
 from system import contacts
 from system.i18n import tr
 
-STEPS = ("profile", "friends", "rescue", "finish")
+STEPS = ("have", "join", "restore", "profile", "friends", "rescue", "finish")
+# „I already have Bent°Corner“ (Oliver 16.11.2026 via Gordon; part 1 page 3): have → link a device (join) or load a
+# backup (restore) → finish – one counted step instead of name + Orbit. Back from join/restore: the „have“ page.
+BACK = {"join": "have", "restore": "have", "friends": "profile", "rescue": "friends"}
+# legal 16.11. (web and PC): above the code, visible – the Full Orbit consent comes with it (same line as the Orbit step)
+LINK_LINE = "Linking switches this device to Full Orbit – this includes syncing your devices and the online backup."
+# legal 16.11. late: the same place for loading the online backup (sync_backup stays on afterwards: _rescue_done)
+RESTORE_LINE = ("Loading the online backup switches this device to Full Orbit – from then on it syncs with your other "
+                "devices and backs up online.")
 # the rescue code is a page of the Orbit step (only with the online backup on) – it doesn't count as a step of its own.
 # The numbers count from the end: „Step n of m“ with m = settings["setup_steps"] (5; 4 without the storage step; 3 for the installer's copy)
-FROM_END = {"profile": 1, "friends": 0, "rescue": 0}
+FROM_END = {"have": 0, "join": 0, "restore": 0, "profile": 1, "friends": 0, "rescue": 0}
 OLD = ("stats", "background", "wait", "done")   # older setups closed in between: they land on the finish page
 LOADING = ("carddb", "pack")   # jobs the setup waits for: card database (Scryfall) and data packs
 # Card database (Magic): share of each section in the total duration – for bar and time left
@@ -65,8 +73,9 @@ class Onboarding:
         self.had_download, self.sig = False, None
         self.timer = QtCore.QTimer(ctrl, interval=1500, timeout=self._tick)
         bridge = getattr(ctrl, "bridge", None)   # the rescue code's upload reports through the sync row's signal
-        if bridge is not None and hasattr(bridge, "sync_state"):
-            bridge.sync_state.connect(lambda: self.dlg.refresh() if self.dlg is not None and self.step == "rescue" else None)
+        if bridge is not None and hasattr(bridge, "sync_state"):   # rescue code upload, linking, online restore
+            bridge.sync_state.connect(lambda: self.dlg.refresh() if self.dlg is not None
+                                      and self.step in ("rescue", "join", "restore") else None)
 
     # ---------- Flow ----------
     @property
@@ -76,15 +85,20 @@ class Onboarding:
 
     def go(self, step):
         self.st["more"] = False
+        # Orbit-Wahl B (legal 30.11.): this visit's switches on the way up – „Understood“ is never kept, every visit of
+        # a step starts them off again (web setup.js: show())
+        self.st["age_tick"] = self.st["understood"] = False
         self.s["onboarding"] = step
         self.ctrl.settings_changed()
         if self.dlg is not None:
             self.dlg.refresh()
 
     def back(self):
-        i = STEPS.index(self.step)
-        if 0 < i < STEPS.index("finish"):
-            self.go("friends" if STEPS[i - 1] == "rescue" else STEPS[i - 1])   # back past the code page: the Orbit step
+        step = self.step
+        if step in ("join", "restore"):   # leaving without linking/restoring: the Orbit level of before (legal)
+            self._full_off()
+        if step in BACK:
+            self.go(BACK[step])
 
     def finish(self):
         self.timer.stop()
@@ -245,24 +259,56 @@ class Onboarding:
 
         lv = self.st.setdefault("orbit", orbit.level(self.s))   # the slider only moves – the level applies with "Next"
 
+        def light(*which):   # the waiting block(s) light up for a moment (only the frame – nothing moves)
+            self.st["flash"] = set(which)
+            self.dlg.refresh()
+            QtCore.QTimer.singleShot(1200, lambda: (self.st.update(flash=set()), self.dlg is not None and self.dlg.refresh()))
+
         def pick(i):
+            was = self.st["orbit"]
             self.st["orbit"] = orbit.LEVELS[i]
+            if self.st["orbit"] != "full":   # leaving the Full choice: the switches start off again (legal 30.11.)
+                self.st["age_tick"] = self.st["understood"] = False
+            if self.st["orbit"] == "full" and was != "full" and orbit.level(self.s) != "full":
+                return light("age", "ok")    # both blocks appear lit (web: „first“)
             self.dlg.refresh()
 
-        def next_():   # Full Orbit only with the age line on (legal 03.11.) – otherwise Near Orbit
+        # Orbit-Wahl B (Oliver 30.11., legal 30.11.; PC = web setup.js): the way UP to Full Orbit waits for both
+        # switches – 13+ (unless answered on this device) and „Understood“; "Next" does the switching
+        joining = lv == "full" and orbit.level(self.s) != "full"
+
+        def ready():
+            return orbit.age_ok(self.s) and self.st.get("understood")
+        # already in Full Orbit without the age answer (back here, legal 03.11.): the age line alone, as before
+        old_age = lv == "full" and not joining and not orbit.age_ok(self.s)
+        blocked = (joining and not ready()) or old_age
+
+        def next_():   # Full Orbit only with both switches on (legal 03.11. / 30.11.) – Next stays, the missing ones light up
+            if self.st["orbit"] == "full" and orbit.level(self.s) != "full" and not ready():
+                return light(*([] if orbit.age_ok(self.s) else ["age"]) + ([] if self.st.get("understood") else ["ok"]))
+            if self.st["orbit"] == "full" and not orbit.age_ok(self.s):
+                return light("age")
             want = self.st["orbit"]
-            if want == "full" and not orbit.age_ok(self.s):
-                want = "near"
             orbit.set_level(self.ctrl, want)
             from ui import backupui   # online backup chosen: the rescue code first – nothing goes up before (legal)
             on = want == "full" and self.st.get("backup", True) and backupui.available(self.ctrl) \
                 and self.s.get("sync_backup") is not True
             self.go("rescue" if on else "finish")
 
-        def confirm(on):
+        def confirm(on):   # the age answer is stored as soon as its switch goes on (it stays on this device – web the same)
+            self.st["age_tick"] = bool(on)
             if on:
                 orbit.confirm_age(self.s)
-                self.dlg.refresh()
+                self.ctrl.settings_changed()
+                if not self.st.get("understood"):
+                    return light("ok")
+            self.dlg.refresh()
+
+        def understood(on):
+            self.st["understood"] = bool(on)
+            if on and not orbit.age_ok(self.s):
+                return light("age")
+            self.dlg.refresh()
         # one sentence (lead 13.11.; the consent texts go via Gordon to legal) – the rest behind „▸ More“
         items = [ui.label(tr("How far should your data travel?"), px=22, bold=True),
                  ui.space(6),
@@ -272,16 +318,167 @@ class Onboarding:
                           sync=__import__("ui.backupui", fromlist=["x"]).setup_sync(self.st, lv, self.dlg.refresh))]
         # the terms (legal 04.11., § 305 (2) BGB): whenever "Next" would turn Full Orbit on – also with the age
         # confirmed earlier (then without the age line); right above the age line when that is asked
-        if lv == "full" and (orbit.level(self.s) != "full" or not orbit.age_ok(self.s)):
-            items.append(ui.note(tr(orbit.TERMS_LINE).replace("{url}", contacts.SITE + "/nutzung.html")))
-        if lv == "full" and not orbit.age_ok(self.s):
-            items += [ui.check(tr(orbit.AGE), False, confirm), ui.note(tr(orbit.AGE_NOTE))]
+        terms = tr(orbit.TERMS_LINE).replace("{url}", contacts.SITE + "/nutzung.html")
+        flash = self.st.get("flash") or set()
+        if joining:   # the 13+ block (answer missing or turned on this visit) and the „Understood“ block – no grey line
+            with_age = not orbit.age_ok(self.s) or self.st.get("age_tick")
+            if with_age:   # Oliver/legal 16.11.: one framed line – switch, age, terms, note
+                items += [ui.space(4), ui.consent(tr(orbit.AGE), bool(self.st.get("age_tick")), confirm, head=terms,
+                                                  note=tr(orbit.AGE_NOTE), flash="age" in flash)]
+            items += [ui.space(4), ui.consent(tr(orbit.OK_KEY), bool(self.st.get("understood")), understood,
+                                              lead=tr(orbit.SEE), head="" if with_age else terms, flash="ok" in flash)]
+        elif old_age:   # the same as the settings and the old users' window (legal 30.11., lead): sentence on top, no terms
+            items += [ui.space(4), ui.consent(tr(orbit.AGE), False, confirm, note=tr(orbit.AGE_NOTE),
+                                              flash="age" in flash, lead=tr(orbit.SEE))]
+        elif lv == "full" and orbit.level(self.s) != "full":
+            items.append(ui.note(terms))
         items += [ui.space(6)] + self._more(ui, [
             ui.label(tr("Orbit is everything around your collection: prices, marketplaces, friends and trading. The rings show how far your data travels.")),
             ui.row([ui.button(tr("Read privacy policy"), lambda: web("datenschutz.html")),
                     ui.button(tr("Terms of use"), lambda: web("nutzung.html")), ui.stretch()])])
-        items.append(self._nav(ui, ui.button(tr("Next"), next_, primary=True)))
+        items.append(self._nav(ui, ui.button(tr("Next"), next_, primary=not blocked, dim=blocked)))
         return items
+
+    # ---------- „I already have Bent°Corner“ ----------
+    def _have(self, ui):
+        """Two big keys, one sentence above (Gordon 16.11.): link a device (only with the sync built in) or load a
+        backup. „I'm new after all“ goes to the normal steps (name, Orbit)."""
+        from ui import backupui
+
+        def new_after_all():
+            self.s["setup_steps"] = int(self.s.get("setup_steps") or 5) + 1   # name + Orbit instead of this one step
+            self.go("profile")
+        keys = []
+        if backupui.built():
+            keys.append(ui.col([ui.button(tr("Link a device"), lambda: self._enter("join"), primary=True),
+                                ui.note(tr("With the code your other device shows."))], spacing=6))
+        keys.append(ui.col([ui.button(tr("Load a backup"), lambda: self._enter("restore"), primary=True),
+                            ui.note(tr("Online with your protection code, or from a file."))], spacing=6))
+        return [ui.label(tr("How do you bring your collection over?"), px=22, bold=True), ui.space(6),
+                ui.row(keys + [ui.stretch()], spacing=24), ui.space(10),
+                ui.row([ui.button(tr("I'm new after all"), new_after_all), ui.stretch()])]
+
+    def _enter(self, step):
+        self.st["full_ok"] = False   # the consent line is never on beforehand (legal 16.11.)
+        self.st.pop("file", None)
+        self.st.pop("file_err", None)
+        self.go(step)
+
+    def _full_on(self, on):
+        """The consent line on the link/online-restore pages (legal 16.11.: the same as the Orbit step, never
+        silent): on = age confirmed and Full Orbit now – the level of before is kept to go back to; off = back."""
+        from system import orbit
+        if on:
+            orbit.confirm_age(self.s)
+            self.st.setdefault("full_prev", orbit.level(self.s))
+            orbit.set_level(self.ctrl, "full")
+            self.st["full_ok"] = True
+        else:
+            self._full_off()
+        self.dlg.refresh()
+
+    def _full_off(self):
+        """Back without linking/restoring: the level of before stays (legal 16.11.: cancel = the old level)."""
+        from system import orbit
+        prev = self.st.pop("full_prev", None)
+        if prev and prev != "full" and orbit.level(self.s) == "full" and not self._arrived():
+            orbit.set_level(self.ctrl, prev)
+        self.st["full_ok"] = False
+
+    def _arrived(self):
+        """Linked or restored: the sync took over this device."""
+        st = getattr(self.ctrl, "sync_status", None) or {}
+        if st.get("rescue") == "ok":
+            return True
+        from ui import joinui
+        return st.get("join") == "ok" and joinui.really_coupled(self.ctrl)
+
+    def _consent(self, ui):
+        from system import orbit
+        terms = tr(orbit.TERMS_LINE).replace("{url}", contacts.SITE + "/nutzung.html")
+        return ui.consent(tr(orbit.AGE), bool(self.st.get("full_ok")), self._full_on, head=terms,
+                          note=tr(orbit.AGE_NOTE), flash=bool(self.st.get("flash")))
+
+    def _join(self, ui):
+        """Link a device: legal's line, the Full Orbit consent – only then the code field (joinui, the same as under
+        Settings → Your devices, incl. the protection code step)."""
+        from ui import joinui
+        if self._arrived():
+            QtCore.QTimer.singleShot(0, lambda: self.go("finish"))
+        items = [ui.label(tr("Link a device"), px=22, bold=True), ui.label(tr(LINK_LINE)), self._consent(ui)]
+        if self.st.get("full_ok"):
+            items += joinui.join_items(ui, self, self.dlg.refresh)
+        return items + [self._nav(ui)]
+
+    def _restore(self, ui):
+        """Load a backup: from a file (works in every Orbit level) – asked in place, no pop-up; online with the
+        protection code (Full Orbit: the consent line first, as on the link page)."""
+        from ui import backupui
+        if self._arrived():
+            QtCore.QTimer.singleShot(0, lambda: self.go("finish"))
+        items = [ui.label(tr("Load a backup"), px=22, bold=True), ui.label(f"<b>{tr('From a file')}</b>", rich=True)]
+        items += self._file_items(ui)
+        if backupui.built():
+            items += [ui.space(8), ui.label(f"<b>{tr('Online backup')}</b>", rich=True), ui.label(tr(RESTORE_LINE)),
+                      self._consent(ui)]
+            if self.st.get("full_ok"):
+                items.append(backupui.restore_items(ui, self.ctrl, self.st.setdefault("restore", {}), self.dlg.refresh))
+        return items + [self._nav(ui)]
+
+    def _file_items(self, ui):
+        """A backup file (ZIP of the automatic backup, or a folder): pick it, see what is in it, [Restore] – the same
+        logic as Settings → Backup (datastore.restore_backup: the current state is saved first), then a restart."""
+        import pathlib
+        from system import datastore
+        from ui import qdialogs
+
+        def pick(kind):
+            def f():
+                path = (qdialogs.open_file(tr("Choose backup (ZIP file)"), "", "*.zip") if kind == "zip"
+                        else qdialogs.get_dir(tr("Choose backup"), ""))
+                if not path:
+                    return
+                info = datastore.backup_info(pathlib.Path(path))
+                if info is None:
+                    datastore.drop_unpacked()
+                    self.st["file_err"] = tr("This is not a Bent°Corner backup (the my-data folder is missing).")
+                    self.st.pop("file", None)
+                else:
+                    self.st["file"], self.st["file_err"] = (str(path), info), ""
+                self.dlg.refresh()
+            return f
+
+        def cancel():
+            datastore.drop_unpacked()
+            self.st.pop("file", None)
+            self.dlg.refresh()
+
+        def restore():
+            path, _info = self.st.pop("file")
+            try:
+                ok = datastore.restore_backup(pathlib.Path(path))
+            except datastore.RestoreError:
+                self.st["file_err"] = tr("Your current state couldn't be saved first – nothing was restored.")
+                ok = False
+            except (OSError, ValueError):
+                self.st["file_err"] = tr("The backup couldn't be restored – your previous state is back.")
+                ok = False
+            if ok:
+                self.ctrl.restart_after_restore()
+            else:
+                self.dlg.refresh()
+        chosen = self.st.get("file")
+        if chosen:
+            info = chosen[1]
+            out = [ui.label(tr(f"Restore the backup with {info['cards']} cards and {info['sessions']} logs?\n\nYour current state is saved automatically first (data/backups/auto). Bent°Corner restarts afterwards.")),
+                   ui.row([ui.button(tr("Restore backup"), restore, primary=True), ui.button(tr("Cancel"), cancel),
+                           ui.stretch()])]
+        else:
+            out = [ui.row([ui.button(tr("ZIP file (automatic backup)"), pick("zip")), ui.button(tr("Folder"), pick("dir")),
+                           ui.stretch()])]
+        if self.st.get("file_err"):
+            out.append(ui.label(self.st["file_err"]))
+        return out
 
     def _rescue(self, ui):
         from ui import backupui

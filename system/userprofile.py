@@ -1,6 +1,6 @@
 """Your profile: name, unique ID and your own card back (pixel art).
 
-Everything stays on this computer (settings["profile"]). The ID (128 random bits) is embedded invisibly in every
+Kept in the settings (settings["profile"]). The ID (128 random bits) is embedded invisibly in every
 export – that way Bent°Corner recognizes on import whose collection it is, even if two people have the same name.
 
 Card back (pixel art in a card's aspect ratio), stored as text, one character per pixel:
@@ -544,20 +544,37 @@ def welcome(settings, done_cb):
         d.close(True)
 
     def build(ui, d):
-        return ui.col(profile_items(ui, st) + [
+        return ui.col(profile_items(ui, st, d.refresh) + [
             ui.row([ui.button(tr("Later"), lambda: finish(d, skip=True)), ui.stretch(),
                     ui.button(tr("Let's go"), lambda: finish(d), primary=True)])], spacing=12)
     return qdialogs.show(tr("Who's scanning?"), build, wait=False, wide=760)
 
 
-def profile_items(ui, st):
-    """Name + draw a card back (st: {"name", "back"}) – for "Who's scanning?" and the first-run setup."""
+# Who sees the profile (legal 16.11.2026, word for word) – the SAME text on „Who's scanning?“ and in the profile
+# (ui/qprofile.py): the short line visible, the rest behind „More about it ›“ – never drop WHO_MORE, never add
+# „we can't read it“ here (legal).
+WHO_SHORT = "A nickname is fine. Others see your name and card back as soon as you send or accept a friend request."
+WHO_MORE = ("Until then nobody sees your profile. If syncing your devices or the online backup is switched on, your "
+            "profile also travels end-to-end encrypted via our server to your own devices. More in the privacy policy.")
+
+
+def who_note(ui, mem, refresh):
+    """Name note of both places: WHO_SHORT, WHO_MORE behind „More about it ›“ (ui/moretext.py)."""
+    from ui import moretext
+    return moretext.more(ui, mem, "who", tr(WHO_SHORT), tr(WHO_MORE), refresh)
+
+
+def profile_items(ui, st, refresh=None):
+    """Name + draw a card back (st: {"name", "back"}) – for "Who's scanning?" and the first-run setup.
+    Weniger Text (Oliver 16.11., legal's conditions in docs/entscheidungen/web-entschlacken.md): a shorter first
+    sentence, legal's second sentence word for word and visible – since legal 16.11. evening who_note (WHO_SHORT /
+    WHO_MORE), the same as in the profile."""
     name = ui.edit(st["name"], lambda t: st.update(name=t[:40]), key="name",
                    live=lambda t: st.update(name=t[:40]), placeholder=tr("Your name or nickname"))
     name["focus"] = True
     return [
         ui.label(tr("Hey! Who's scanning? 👋"), px=22, bold=True),
-        ui.label(tr("When you trade collections and wishlists with friends, they see this name and your card back. Others see your name and card back as soon as you send or accept a friend request.")),
+        who_note(ui, st, refresh or (lambda: None)),
         name,
         ui.label(tr("Your own card back ✦ – pick one or draw your own:")),
         ui.pixel(st["back"], lambda b: st.update(back=b)),

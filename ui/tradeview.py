@@ -69,7 +69,7 @@ def pinned_rows(rows, pinned, have_any=()):
                 out.append(dict(r, count=n, pinned_name=True, pinned_match=exact))
     return out
 
-CLOSING_DIFFERS = "This closing ticket doesn't match your last offer – it's waiting under Lists & Orbit → Trade offers."
+CLOSING_DIFFERS = "This closing ticket doesn't match your last offer – it's waiting under Orbit → Friends → Trade offers."
 
 
 def _price(r, foil):
@@ -963,7 +963,7 @@ class TradePage(QtCore.QObject):
             return None
         if ticket.kind(t) == "o" and sd[2] == (t.get("f") or ["", ""]):   # offer from the other party
             o = offers.record_received(t, sd[2])
-            self.toast(tr(f"Trade offer from {sd[2][1] or '?'} received – Lists & Orbit → Trade offers"))
+            self.toast(tr(f"Trade offer from {sd[2][1] or '?'} received – Orbit → Friends → Trade offers"))
             self.ctrl.trade_offers_changed(open_folder=True)
             return o
         if ticket.kind(t) == "o":   # own offer scanned again: just remember it

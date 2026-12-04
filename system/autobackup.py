@@ -118,8 +118,10 @@ def content_sum():
         if name == "settings.json":
             continue
         try:
-            data = f.read_bytes()
+            data = datastore.backup_data(f, name, rel)   # a friend file counts as its shell (legal 04.12.)
         except OSError:
+            continue
+        if data is None:
             continue
         h.update(f"{name}/{rel}|{len(data)}|".encode())
         h.update(data)

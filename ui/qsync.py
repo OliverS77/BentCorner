@@ -92,6 +92,33 @@ SHOW_CODE, ENTER_CODE = "Show a code", "Enter a code"
 NEED_BACKUP = "Your devices sync through the online backup – turn on “Online backup and sync” under Backup."
 TO_BACKUP = "Go to Backup"
 OS_NAMES = {"windows": "Windows", "linux": "Linux", "mac": "macOS", "web": "Web app"}
+# „Spitzname + Art“ (Oliver 30.11., lead): under the name what we know for sure – the system (with its version) and the
+# kind of device; nothing guessed. The PC writes os + osv (syncrun.os_version), the web its os "web" + dos (the
+# device's system, only when the browser says it clearly; an iPad posing as a Mac: none). Unknown parts drop out.
+PC_KIND, WEB_APP = "PC", "Web app"
+DOS_NAMES = {"android-phone": "Android phone", "android": "Android", "iphone": "iPhone", "ipad": "iPad",
+             "windows": "Windows", "mac": "macOS", "linux": "Linux", "chromeos": "ChromeOS"}
+
+
+def kind_line(d):
+    """The grey line under a device's name: „Windows 11 · PC · 0.9.11.154“, „Android phone · Web app · 0.9.11.152“,
+    „iPhone · Web app“; entries from before (no osv/dos) „Windows · PC · …“ / „Web app · …“. Plain text."""
+    os_ = str(d.get("os") or "")
+    ver = str(d.get("ver") or "")
+    if os_ == "web":
+        dos = DOS_NAMES.get(str(d.get("dos") or ""))
+        parts = [tr(dos) if dos else "", tr(WEB_APP)]
+    elif os_ in OS_NAMES:
+        osv = str(d.get("osv") or "").strip()[:30]
+        name = tr(OS_NAMES[os_])
+        if os_ == "linux" and osv:
+            name = osv            # the distribution's own name („Ubuntu“) says more than „Linux“
+        elif osv:
+            name = f"{name} {osv}"
+        parts = [name, tr(PC_KIND)]
+    else:
+        parts = [os_]
+    return " · ".join(x for x in (*parts, ver) if x)
 # B5 – removing one device (Oliver 07.11.: ✕ on hover; with a protection code the field, without it „Remove? [Yes] [No]“;
 # performance' sync_remove_plan / sync_remove) – legal 07.11. (plan-einfach.md: A8 and the B5 lines)
 RM_ASK1 = ('Remove {name}? It no longer syncs afterwards; your other devices automatically get a new key. Your '
@@ -185,7 +212,7 @@ def list_items(ui, b, refresh, on):
         name = html.escape(device_name(d))
         line = (tr(ME_LINE).format(name=f"<b>{name}</b>") if d.get("me") else
                 tr(ADDED_LINE).format(name=f"<b>{name}</b>", date=_day(d["added"])) if d.get("added") else f"<b>{name}</b>")
-        sub = " · ".join(x for x in (tr(OS_NAMES.get(d.get("os") or "", d.get("os") or "")), d.get("ver") or "") if x)
+        sub = kind_line(d)
         key = d.get("dev") or "me"
         if mem.get("edit") == key:
             typed = mem.setdefault("typed", d.get("name") or "")

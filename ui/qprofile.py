@@ -1,6 +1,6 @@
 """Profile (tab at the top right): who you are (card back, name, ID) and your binders of all games – freely
 arranged, at most 8 – plus a line saying whether the profile is offline or shared with friends.
-Shown by qml/pages/ProfilePage.qml. Friends are in the menu on the profile button (qml/components/FriendsMenu.qml):
+Shown by qml/pages/ProfilePage.qml. Friends are on the Orbit page (qml/pages/TradePage.qml, mode "orbit"; requests: qml/components/FriendRequests.qml):
 own name + ID, requests, friends list as in the trade tab, "+" = add a friend by ID.
 
 Friends: one person for all games – the friendship (ID, name, key) is stored in the settings (relay.py),
@@ -217,10 +217,20 @@ class ProfileBackend(QtCore.QObject):
                 f = games.mine(key) / "binders.json"
                 try:
                     items = json.loads(f.read_text("utf-8")).get("binders") or [] if f.exists() else []
-                except (OSError, ValueError):
+                except (OSError, ValueError, AttributeError):   # AttributeError: the file holds no object
+                    items = []
+                if not isinstance(items, list):
                     items = []
             out += [(key, b) for b in items]
         return out
+
+    def binder_count(self):
+        """How many binder tiles binderTiles shows (without „+ New binder“) – without building them: no card database,
+        no values (performance 30.11.: the Lists/Orbit count asked for all tiles, up to 8 queries in the main thread).
+        The same rule: every binder of every game, at most MAX_BINDERS. A binder without an id or not an object made
+        binderTiles fail – it is not counted here (tests/test_orbit_fast.py)."""
+        n = sum(1 for _g, b in self._binder_files() if isinstance(b, dict) and "id" in b)
+        return min(n, self.MAX_BINDERS)
 
     @QtCore.Property("QVariantList", notify=changed)
     def binderTiles(self):
@@ -471,7 +481,7 @@ class ProfileBackend(QtCore.QObject):
     @QtCore.Slot()
     def libShareAction(self):
         """"Change": the page "Shared with friends" in Orbit."""
-        self.ctrl.stream.show_page("trade", back=True)
+        self.ctrl.stream.show_page("orbit", back=True)
         tb = self.ctrl.shell.backends.get("trade")
         if tb is not None:
             tb.showFolder("shared")
@@ -589,7 +599,7 @@ class ProfileBackend(QtCore.QObject):
         return (
             ui.group(tr("You"), [
                 ui.form([(tr("Name"), name)] + ids),
-                ui.note(tr("Only your friends can see your name – a nickname is fine. Everything here stays on this computer unless you share it yourself.")),
+                userprofile.who_note(ui, self.__dict__.setdefault("more", {}), self.refresh),   # legal 16.11.
             ], flat=True),
             ui.group(tr("Your card back"), [
                 ui.note(tr("This is how your friends see you.")),

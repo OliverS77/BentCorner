@@ -64,12 +64,13 @@ class Hero(_Sized):
 
     def __init__(self):
         self.kicker, self.sentence, self.facts = "", "", []
+        self.more = ""   # Weniger Text Runde 2: a full sentence behind „More about it ›“ under the sentence
         self._value, self._fmt, self._color = 0.0, str, INK
         self.h = 170
 
-    def set_content(self, kicker, value, fmt, color, sentence, facts):
+    def set_content(self, kicker, value, fmt, color, sentence, facts, more=""):
         """facts: [(label, value text)]"""
-        self.kicker = kicker.upper()
+        self.kicker, self.more = kicker.upper(), more
         self._value, self._fmt, self._color = value, fmt, color
         self.sentence, self.facts = sentence, list(facts)
 
@@ -172,7 +173,7 @@ class StatsPage:
                     ("pair", self.t_top, self.t_rarity)]
         if tab == "collection":
             value = [("section", 1, tr("How is the value developing?"),
-                      tr("The last 90 days: each card from the day you own it (log date). Dashed: your oldest cards without additions – pure price development.")),
+                      tr("The last 90 days, each card from the day you own it.")),
                      ("raw", self.c_value)] if self.c_value else []
             o = 1 if value else 0   # section numbers move up
             return [("hero", self.c_hero), ("kpis", self.c_kpis)] + value + [
@@ -595,7 +596,7 @@ class StatsPage:
         # key statement
         if not t_count and not missing and not friends:
             self.t_hero.set_content(tr("Trade"), tr("Nothing to trade yet"), str, MUTED,
-                                    tr("Mark cards for trade in the “Lists & Orbit” tab, put cards on your wishlist or import a friend's list – then you'll see here what fits together."), [])
+                                    tr("Mark cards for trade or put some on your wishlist – then you'll see here what fits."), [])
         else:
             sent = tr(f"You marked <b>{t_count}</b> cards for trade. ")
             if missing:
@@ -688,8 +689,10 @@ class StatsPage:
             if pr and (best is None or pr > best[0]):
                 best = (pr, it.get("name"), code, it.get("foil"), est(it))
         if not n_cards:
+            # Weniger Text Runde 2 (EN.md Nr. 26a): one sentence, the one of before behind „More about it ›“
             self.c_hero.set_content(tr("Collection"), tr("Still empty"), str, MUTED,
-                                    tr("Scan packs or import your collection – then you'll see here what it's worth and what it's made of."), [])
+                                    tr("Scan or import cards – then you'll see their value here."), [],
+                                    more=tr("Scan packs or import your collection – then you'll see here what it's worth and what it's made of."))
         else:
             top10 = sum(sorted(values, reverse=True)[:10])
             est_all = bool(days)

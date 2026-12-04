@@ -58,9 +58,11 @@ Rectangle {
     }
     Item {
         id: infoRow
-        x: 12; width: box.width - 24; height: 32
+        x: 12; width: box.width - 24; height: twoLines ? 32 + 34 : 32
         anchors.top: chips.bottom; anchors.topMargin: 8
-        Text { id: infoText; anchors.verticalCenter: parent.verticalCenter; width: parent.width - (box.br.checkable ? 190 : 0)
+        // narrow (lead 30.11., 1000 px): the count gets its own line, „All on/off“ below it – nothing cut off
+        readonly property bool twoLines: box.br.checkable && infoText.implicitWidth > width - 190
+        Text { id: infoText; y: (32 - height) / 2; width: parent.width - (box.br.checkable && !infoRow.twoLines ? 190 : 0)
                text: box.br.info; elide: Text.ElideRight; color: T.muted; font.family: T.font; font.pixelSize: 13
                HoverHandler {   // „≈": the legal text (legal 14.11.2026)
                    onHoveredChanged: {
@@ -72,7 +74,7 @@ Rectangle {
                } }
         Row {
             visible: box.br.checkable
-            anchors.right: parent.right; spacing: 6
+            anchors.right: parent.right; y: infoRow.twoLines ? 34 : 1; spacing: 6
             Btn { width: 88; height: 30; compact: true; text: shell.text("Alle an"); onClicked: box.br.checkAll(true) }
             Btn { width: 88; height: 30; compact: true; text: shell.text("Alle ab"); onClicked: box.br.checkAll(false) }
         }

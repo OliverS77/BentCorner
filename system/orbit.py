@@ -35,7 +35,10 @@ POINTS = {"core": ["No prices", "No friends", "Your collection stays with you"],
 # Only Full Orbit shares something – the encryption sentence only there
 _FOOT = ("Card data and images come straight from Scryfall for Magic, otherwise mostly through our server and only if "
          "needed straight from the source – whoever delivers them sees your IP address.")
-FOOTS = {"core": _FOOT, "near": _FOOT, "full": "What you share through the mailbox is end-to-end encrypted. " + _FOOT}
+# Oliver 16.11., legal's wording: two short plain sentences at most – the text of before behind „More ›“
+FOOTS_LONG = {"core": _FOOT, "near": _FOOT, "full": "What you share through the mailbox is end-to-end encrypted. " + _FOOT}
+_SHORT = "For Magic, your device loads cards and images straight from Scryfall, otherwise mostly through our server."
+FOOTS = {"core": _SHORT, "near": _SHORT, "full": "What you share with friends is encrypted so that only you and they can read it. " + _SHORT}
 # directly above the age line, only at the step to Full Orbit (legal 04.11., § 305 (2) BGB – as in the web app)
 TERMS_LINE = "By turning it on, you agree to the <a href='{url}'>terms of use ›</a>"
 # the small print: exactly what leaves the device (privacy policy §4/§5) – honest about the IP address
@@ -46,7 +49,8 @@ OUT = {"core": "Nothing from your collection leaves the device.",
                "you open or edit, to find combos; EDHTop16 gets only the commander's name, for tournament numbers "
                "(switch below).",
        "full": "On top: a random ID at the Bent°Corner mailbox and end-to-end encrypted parcels only to your friends – "
-               "the server can't read them."}
+               "the server can't read them. If you also switch on “Online backup and sync” there: your online backup, "
+               "end-to-end encrypted as well."}   # legal 16.11. evening
 
 
 def level(settings):
@@ -160,6 +164,13 @@ def price_mode(settings):
 # on this device (settings["orbit_age"] = {"ok": True, "t": seconds}; the web keeps the same in its settings store)
 AGE = "I'm at least 13. If I'm under 18, my parents agree."
 AGE_NOTE = "We can't check your age, so we only ask this once. Your answer stays on your device."   # grey, right under it
+# Orbit-Wahl B (Oliver 30.11.2026 über Gordon, legal 30.11. word for word; web the same – orbitslider.js joinHtml): the way
+# up to Full Orbit has a second framed block with legal's sentence and the switch „Understood“ – never on beforehand, never
+# stored; only both switches together (or „Understood“ with the age already answered on this device) switch Full Orbit on
+SEE = ("Keep in mind: friends see your name, your card back and the names of your lists and binders – and can report "
+       "them to us.")
+OK_KEY = "Understood"                             # legal: „Verstanden“, not „Einverstanden“
+JOIN_HINT = "This switches on Full Orbit."        # grey under the block – only where the switch itself switches (Settings)
 TRADE_TIP = ("Tip: Trade only with people you know and check the value first. Don't give your address to people you "
              "only know online. If you're under 18, talk to your parents first.")
 

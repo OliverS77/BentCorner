@@ -3,7 +3,7 @@
 // loaded. Clicking a loaded game opens it and closes the row. Clicking a not-loaded one: next to it
 // a framed field „Download? approx. … MB · Yes · No“ slides open (like the advanced search chips);
 // „Yes“ shows the progress in the same place. It does not switch automatically.
-// Top right before the icons: the download circle (button like the icons next to it) – slides in while loading
+// Top right before the icons: the download circle (button like the icons next to it) – fades in and grows while loading
 // (only real downloads, never on game switch); click expands the list.
 import QtQuick
 
@@ -20,12 +20,13 @@ Item {
     readonly property real leftW: btnW                    // space on the left of the bar
     property real ringRight: width - 16                   // right edge of the circle (Main.qml)
     readonly property real ringW: 76   // like the icons on the right (statistics, settings …)
-    // 0 … 1: circle slides in – the bar makes room on the right accordingly
+    // 0 … 1: circle fades in and grows / shrinks and fades out in its own place (Oliver 17.11.: no slide, nothing
+    // covers or moves the other icons) – its room in the bar stays reserved, so the tabs never shift
     // circle: while something is loading, while a finished download hasn't been looked at yet (check + lamp), while
     // the list is open – and with a downloaded update, until restart
-    property real ringK: gp.shown && (shell.jobsActive || gp.unseen || gp.listOpen || shell.updateReady) ? 1 : 0
+    property real ringK: gp.shown && (shell.jobsActive || gp.unseen || gp.listOpen || shell.updateReady || shell.cardNews.length > 0) ? 1 : 0
     Behavior on ringK { NumberAnimation { duration: 260 * Math.max(0.01, shell.speed); easing.type: Easing.OutCubic } }
-    readonly property real rightW: ringK * (ringW + 8)
+    readonly property real rightW: ringW + 8
     onRingKChanged: if (ringK === 0) listOpen = false   // otherwise the list would keep the scan bar open
 
     // clicking beside it closes (only while open – otherwise the area takes no clicks)
@@ -67,11 +68,12 @@ Item {
         property bool wasActive: false
         visible: gp.ringK > 0.01
         width: gp.ringW; height: gp.navH - 18
-        x: gp.ringRight - width * gp.ringK
+        x: gp.ringRight - width
         y: gp.navY + 8
         opacity: gp.ringK
+        scale: 0.6 + 0.4 * gp.ringK   // grows from the middle while it fades in
         active: gp.listOpen
-        badge: gp.unseen || (shell.updateReady && gp.updSeen !== shell.updateVersion)
+        badge: gp.unseen || shell.cardNews.length > 0 || (shell.updateReady && gp.updSeen !== shell.updateVersion)
         tip: shell.updateReady ? shell.text("Update downloaded – click shows “Restart”")
              : gp.doneFlash ? shell.text("All downloaded – click to look")
              : shell.jobsPaused ? shell.text("Downloads paused – click to see the list")
@@ -123,7 +125,23 @@ Item {
             id: listCol
             x: 14; y: 12; width: parent.width - 28
             spacing: 10
-            Text { visible: shell.jobsList.length === 0; text: shell.text("All done ✓"); color: T.text2
+            Column {   // Karten aktuell halten (Oliver 16./17.11.2026): neue Karten/Sets – Taste + Haken, nichts lädt von selbst
+                visible: shell.cardNews.length > 0
+                width: listCol.width; spacing: 8
+                Text { text: shell.text("New cards"); color: T.text; font.family: T.font; font.pixelSize: 13; font.bold: true }
+                Repeater {
+                    model: shell.cardNews
+                    Text { required property var modelData
+                           width: listCol.width; elide: Text.ElideRight; text: modelData
+                           color: T.text2; font.family: T.font; font.pixelSize: 13 }   // Oliver 17.11.: größer
+                }
+                Btn { height: 28; compact: true; primary: true; width: implicitWidth
+                      text: shell.text("Load new sets"); onClicked: shell.loadCardNews() }
+                CheckBox { text: shell.text("Keep cards up to date automatically"); checked: shell.cardsAuto
+                           onToggled: function (on) { shell.setCardsAuto(on) } }
+                Rectangle { visible: shell.jobsList.length > 0; width: listCol.width; height: 1; color: T.line2 }
+            }
+            Text { visible: shell.jobsList.length === 0 && shell.cardNews.length === 0; text: shell.text("All done ✓"); color: T.text2
                    font.family: T.font; font.pixelSize: 13 }
             Repeater {
                 model: shell.jobsList
