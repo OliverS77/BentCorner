@@ -41,10 +41,20 @@ Item {
         Item {
             id: left
             width: area.leftW; height: area.height
-            // top (review .101): only "New log" and "Import/Export", next to them the advanced log search (expands: jump
-            // into a part – cards, boosters, trades …, the trash); on the right ☰ for the columns
+            // top (DEV round 2, D2): on the left the filter as a dropdown (all · cards · boosters · trades · imports · by
+            // hand, each with its number); on the right „New log“, „Import/Export“, the trash and ☰ for the columns
+            DropList {
+                id: filtDrop
+                objectName: "logFilter"
+                height: 32
+                arrow: true
+                items: page.sp.filters.filter(function (f) { return f.key !== "trash" })
+                current: page.sp.filter === "trash" ? "all" : page.sp.filter
+                onPicked: function (key) { page.sp.setFilter(key) }
+            }
             Row {
                 id: topRow
+                anchors.right: trashBtn.left; anchors.rightMargin: 8
                 spacing: 8
                 Btn { height: 32; compact: true; primary: !page.sp.sessionActive
                       text: page.sp.sessionActive ? shell.text("End log") : shell.text("New log …")
@@ -54,12 +64,12 @@ Item {
                 Btn { height: 32; compact: true; navIcon: "import"; text: shell.text("Import/Export")
                       tip: shell.text("Import a collection (CSV from ManaBox, Moxfield & co.) – shows up here as an import")
                       onClicked: page.sp.importCards() }
-                Btn { id: searchBtn; height: 32; compact: true; active: filtRow.open
-                      readonly property var curF: page.sp.filters.find(function (f) { return f.key === page.sp.filter })
-                      text: shell.text("Advanced log search") + (page.sp.filter !== "all" && curF ? "  ·  " + curF.text : "")
-                            + (filtRow.open ? "  ▴" : "  ▾")
-                      onClicked: filtRow.open = !filtRow.open }
             }
+            // the trash: a key of its own next to ☰ (DEV round 08.12. B2) – click again = back to all logs
+            Btn { id: trashBtn; anchors.right: colBtn.left; anchors.rightMargin: 8; height: 32; width: 40; compact: true
+                  glyph: "trash"; active: page.sp.filter === "trash"
+                  tip: shell.text("Trash: everything deleted (logs, packs, cards, decks, lists, friends) – restorable for 60 days")
+                  onClicked: page.sp.setFilter(page.sp.filter === "trash" ? "all" : "trash") }
             Btn { id: colBtn; anchors.right: parent.right; height: 32; width: 40; compact: true; glyph: "menu"
                   active: colMenu.open; tip: shell.text("Choose and sort columns"); onClicked: colMenu.openAt(colBtn) }
             SortMenu {
@@ -69,25 +79,10 @@ Item {
                 onToggled: function (i) { page.sp.toggleColumn(page.sp.allColumns[i].i) }
                 onMoved: function (from, to) { page.sp.moveColumn(from, to) }
             }
-            Flow {   // the advanced log search: all · cards · boosters · trades · imports · by hand · trash
+            Item {   // the line under the top keys (the filters went into the dropdown – D2); the parts below hang on it
                 id: filtRow
-                property bool open: false
-                y: topRow.height + (open ? 8 : 0)
-                width: left.width
-                height: open ? implicitHeight : 0
-                Behavior on height { enabled: shell.animate; NumberAnimation { duration: 200 * shell.speed; easing.type: Easing.OutCubic } }
-                opacity: open ? 1 : 0
-                Behavior on opacity { NumberAnimation { duration: 160 } }
-                visible: height > 0.5
-                clip: true
-                spacing: 6
-                Repeater {
-                    model: page.sp.filters
-                    Btn { required property var modelData
-                          height: 32; compact: true; text: modelData.text; navIcon: modelData.icon || ""; led: true
-                          tip: modelData.key === "trash" ? shell.text("Trash: everything deleted (logs, packs, cards, decks, lists, friends) – restorable for 60 days") : ""
-                          active: page.sp.filter === modelData.key; onClicked: page.sp.setFilter(modelData.key) }
-                }
+                y: topRow.height
+                width: left.width; height: 0
             }
             // trash: own tab (instead of the table)
             Rectangle {
@@ -149,11 +144,11 @@ Item {
                 FontMetrics { id: cellFm; font.family: T.font; font.pixelSize: 13 }
                 FontMetrics { id: headFm; font.family: T.font; font.pixelSize: 12; font.bold: true }
                 readonly property var fitW: {
-                    var cs = table.cols, rs = page.sp.rows, out = []
+                    var cs = table.cols, ft = page.sp.fitTexts, out = []   // the few longest texts per column (Python)
                     for (var i = 0; i < cs.length; i++) {
                         if (!cs[i].fit) { out.push(-1); continue }
-                        var w = headFm.advanceWidth(cs[i].text)
-                        for (var r = 0; r < rs.length; r++) w = Math.max(w, cellFm.advanceWidth(rs[r].cells[i].text || ""))
+                        var w = headFm.advanceWidth(cs[i].text), xs = ft[i] || []
+                        for (var r = 0; r < xs.length; r++) w = Math.max(w, cellFm.advanceWidth(xs[r]))
                         out.push(Math.ceil(w) + 16)
                     }
                     // very narrow (table next to an open log and the card editor): the title keeps ~90 px – the date
@@ -242,18 +237,16 @@ Item {
                     visible: page.sp.empty
                     spacing: 16
                     width: Math.min(parent.width - 60, 460)
-                    Text {   // Weniger Text Runde 2 (EN.md Nr. 26b): one line, the text of before behind „How it works ›“
-                        id: noLogs
-                        property bool open: false
+                    Text {   // Weniger Text Runde 2 (EN.md Nr. 26b): one line, the text of before behind „How it works ▾“
                         width: parent.width; wrapMode: Text.Wrap; horizontalAlignment: Text.AlignHCenter
-                        textFormat: Text.StyledText; linkColor: T.text
-                        text: shell.text("No logs yet.") + " <a href='how'>" + shell.text("How it works") + (open ? " ‹" : " ›") + "</a>"
-                        onLinkActivated: open = !open
-                        HoverHandler { cursorShape: parent.hoveredLink ? Qt.PointingHandCursor : Qt.ArrowCursor }
+                        text: shell.text("No logs yet.")
                         color: T.text2; font.family: T.font; font.pixelSize: 15 }
-                    Text { width: parent.width; wrapMode: Text.Wrap; horizontalAlignment: Text.AlignHCenter; visible: noLogs.open
-                           text: shell.text("No logs yet. A log starts by itself with the first card you scan – with value and balance.")
-                           color: T.muted; font.family: T.font; font.pixelSize: 14 }
+                    MoreFold {   // one fold everywhere (lead 05.12.)
+                        id: noLogs
+                        width: parent.width; center: true; px: 14
+                        label: shell.text("How it works")
+                        body: shell.text("No logs yet. A log starts by itself with the first card you scan – with value and balance.")
+                    }
                     Btn { anchors.horizontalCenter: parent.horizontalCenter; height: 42; width: 200; primary: true
                           text: shell.text("Scan cards"); onClicked: page.sp.scan() }
                 }
@@ -311,6 +304,7 @@ Item {
                               tip: shell.text("Share: log recap as an image – packs, value, balance and the best hits; to copy for WhatsApp/Discord or as PNG")
                               onClicked: page.sp.share() }
                         Btn { width: parent.width; height: 32; compact: true; led: true; active: page.sp.libOn
+                              visible: page.sp.libShown   // not for „By hand“ (B5: no grey key)
                               text: shell.text("in the library"); enabled: page.sp.libEnabled; tip: page.sp.libTip
                               onClicked: page.sp.toggleLibrary() }
                         Btn { width: parent.width; height: 32; compact: true; text: shell.text("Create deck …")

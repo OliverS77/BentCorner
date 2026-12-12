@@ -88,6 +88,10 @@ class SwitchOnTest(unittest.TestCase):
         self.assertTrue(on["on"] and on["enabled"])
         near = backupui.setup_sync({}, "near", lambda: None)
         self.assertFalse(near["on"] or near["enabled"])
+        # legal/lead 08.12. (A2): in the first start „on“ creates the account – the switch says so
+        from locales import de
+        self.assertIn(on["text"], (backupui.SETUP_SWITCH, de.TEXTS[backupui.SETUP_SWITCH]))
+        self.assertEqual(de.TEXTS[backupui.SETUP_SWITCH], "Konto anlegen")
 
     def test_new_code_only_without_a_protection_code(self):
         # performance 07.11.: with a code set a new one needs the old one (need_old) – the key waits for A4
@@ -107,12 +111,12 @@ class SwitchOnTest(unittest.TestCase):
         c.settings_changed = lambda: None
         t = texts(backupui.settings_items(UI(), c, types.SimpleNamespace(), lambda: None))
         self.assertEqual(t.count(backupui.ADD_SET_UP), 1)
-        self.assertIn(backupui.NOCODE_HINT, t)
+        self.assertIn(__import__('ui.accountui', fromlist=['x']).tr(backupui.NOCODE_HINT), t)
         self.assertFalse(any("old code no longer works" in x for x in t))
         c.settings["sync_nocode_hint"] = 1                                  # after „Later“
         t = texts(backupui.settings_items(UI(), c, types.SimpleNamespace(), lambda: None))
         self.assertEqual(t.count(backupui.ADD_SET_UP), 1)
-        self.assertNotIn(backupui.NOCODE_HINT, t)
+        self.assertNotIn(__import__('ui.accountui', fromlist=['x']).tr(backupui.NOCODE_HINT), t)
 
     def test_delete_asks_for_the_protection_code(self):
         # legal A4 / performance' delete_guard: the field instead of an error line, only the key sends, nothing stays
@@ -125,7 +129,7 @@ class SwitchOnTest(unittest.TestCase):
         forgot = []
         b = types.SimpleNamespace(form=types.SimpleNamespace(forget=forgot.append))
         page = backupui.settings_items(UI(), c, b, lambda: None)
-        self.assertIn(backupui.GUARD_NEED, texts(page))
+        self.assertIn(backupui.tr(backupui.GUARD_NEED), texts(page))
         self.assertNotIn(backupui.DELETE_FAILED, texts(page))
         flat = []
 

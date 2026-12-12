@@ -146,6 +146,8 @@ class Card(unittest.TestCase):
         """relay_auto_lists: no post for the open game → share (without the library, the switch is off)."""
         c = Ctrl({"share_library": False, "relay": {"on": True, "friends": dict(FRIEND), "posted": {}}})
         c.relay_changes = lambda: 0
+        c.relay_recut = lambda: None   # nothing marked
+        c.relay_gone_check = lambda: None   # desk-gone: no friend to heal here
         sent = []
         c.relay_send_lists = lambda quiet=False: sent.append(quiet)
         from ui import qbinder  # noqa: F401  (imported with the real game; patched below)

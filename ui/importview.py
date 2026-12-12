@@ -863,16 +863,21 @@ class ImportPage(QtCore.QObject):
                 e["price"] = core.price_of(e)
                 entries.append(e)
         title = tr("Import: ") + (getattr(self, "coll_name", "") or tr("Collection"))
+        info = {"title": title, "import": True, "kind": "import", "pack_type": "import"}
+        # booked as Booster (Oliver 05.12.): counts in the stats like scanning cards; with a number also Ø per pack
+        sessions.set_import_origin(info, getattr(self, "coll_origin", "import"), getattr(self, "coll_boosters", ""),
+                                   getattr(self, "coll_btype", ""))
         sess = core.Session(getattr(self.ctrl, "cards", None) or (),
                             {"id": sid, "started": now, "ended": now, "collection": True,
-                             "info": {"title": title, "import": True, "kind": "import", "pack_type": "import"},
-                             "packs": [{"opened": now, "cards": entries, "type": "import"}]})
+                             "info": info, "packs": [{"opened": now, "cards": entries, "type": "import"}]})
         d = sess.to_dict()
         sessions.save(d)
         coll.sync_session(d)
         coll.save()
+        self.last_import_sid = sid   # „Import and edit“ opens this log (B3)
         n = len(entries)
         self._coll, self.coll_missing, self._coll_rows, self.coll_guard = [], [], None, None
+        self.coll_origin, self.coll_boosters, self.coll_btype = "import", "", ""
         self.coll_info = (f"<span style='color:#46d17a'>✓ {tr(f"{n} cards are now in your collection.")}</span> "
                           + tr("The import is listed under Logs & stats – you can remove it there."))
         refresh = getattr(self.ctrl, "refresh_stats", None)
@@ -881,6 +886,14 @@ class ImportPage(QtCore.QObject):
         lib = getattr(self.ctrl, "library_win", None)
         if lib is not None:
             lib.refresh(keep=True)
+
+    def do_collection_edit(self):
+        """„Import and edit“ (DEV round 08.12. B3): the same import, then the new log in Logs, already in „Edit log“ –
+        origin, title, costs and the rest are set there."""
+        self.last_import_sid = None
+        self.do_collection()
+        if self.last_import_sid:
+            self.ctrl.show_log_edit(self.last_import_sid)
 
     # --- Wishlist ---
     def pick_wishlist(self):

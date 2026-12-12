@@ -27,7 +27,7 @@ LINES = {"core": "Your collection stays with you.",
 SHORT = {"core": "Your collection stays with you.", "near": "You only fetch.", "full": "You share – encrypted."}
 POINTS = {"core": ["No prices", "No friends", "Your collection stays with you"],
           "near": ["Prices & marketplaces", "Price alerts", "Your collection stays with you"],
-          "full": ["+ Friends & trading", "Share lists, binders and trade tickets end-to-end encrypted"]}
+          "full": ["+ Friends & trading", "Share lists, binders, decks and trade tickets end-to-end encrypted"]}
 # E2E only where true (legal 06.11.): trade tickets go through the mailbox since the ticket sending (ports, big 0.9.7) –
 # before that the point was "Share lists & binders end-to-end encrypted"
 # the shared line under the columns, per level (legal 04.11.): card data and images – Magic straight from Scryfall,
@@ -49,8 +49,8 @@ OUT = {"core": "Nothing from your collection leaves the device.",
                "you open or edit, to find combos; EDHTop16 gets only the commander's name, for tournament numbers "
                "(switch below).",
        "full": "On top: a random ID at the Bent°Corner mailbox and end-to-end encrypted parcels only to your friends – "
-               "the server can't read them. If you also switch on “Online backup and sync” there: your online backup, "
-               "end-to-end encrypted as well."}   # legal 16.11. evening
+               "the server can't read them. With an account on top: your online backup and the sync between your devices, "
+               "end-to-end encrypted as well."}   # legal 16.11. evening; last sentence legal 08.12. (Koppeln neu)
 
 
 def level(settings):
@@ -162,8 +162,8 @@ def price_mode(settings):
 
 # Full Orbit and age (legal 03.11.2026, Oliver's OK): confirmed once, inline under the level – only "confirmed" is stored,
 # on this device (settings["orbit_age"] = {"ok": True, "t": seconds}; the web keeps the same in its settings store)
-AGE = "I'm at least 13. If I'm under 18, my parents agree."
-AGE_NOTE = "We can't check your age, so we only ask this once. Your answer stays on your device."   # grey, right under it
+AGE = "I'm at least 13. If under 18: my parents agree."   # legal 05.12. word for word (shorter, Oliver's guideline)
+AGE_NOTE = "We can't check your age, so we ask only once. Your answer stays on your device."   # grey, right under it
 # the one-time window for users from before (legal 04.12., way (a)): its own grey line – the settings keep AGE_NOTE
 AGE_NOTE_ONCE = ("We can't check your age. This window appears only once; afterwards the question is under Settings → "
                  "Friends & privacy. If you are younger or your parents don't agree, please switch Full Orbit off there. "
@@ -173,8 +173,8 @@ LEAVE_LINK = "Switch Full Orbit off ›"   # lead 04.12.: voluntary, to the plac
 # up to Full Orbit has a second framed block with legal's sentence and the switch „Understood“ – never on beforehand, never
 # stored; only both switches together (or „Understood“ with the age already answered on this device) switch Full Orbit on
 # with Deck teilen (legal 04.12.): „lists, binders and decks“ – everywhere at once (settings, setup, both windows; web)
-SEE = ("Keep in mind: friends see your name, your card back and the names of your lists, binders and decks – and can "
-       "report them to us.")
+# legal 05.12.: without the „Keep in mind:“ in front (Oliver's guideline: short), the rest word for word
+SEE = "Friends see your name, your card back and the names of your lists, binders and decks – and can report them to us."
 OK_KEY = "Understood"                             # legal: „Verstanden“, not „Einverstanden“
 JOIN_HINT = "This switches on Full Orbit."        # grey under the block – only where the switch itself switches (Settings)
 TRADE_TIP = ("Tip: Trade only with people you know and check the value first. Don't give your address to people you "
@@ -204,7 +204,7 @@ def age_once_due(settings):
 
 
 # what leaving Full Orbit does – shown right under the slider while it stands below Full (no extra question sheet)
-LEAVE = ("Leaving Full Orbit deletes your shared lists and binders from the server, and your friends delete their "
+LEAVE = ("Leaving Full Orbit deletes your shared lists, binders and decks from the server, and your friends delete their "
          "copy. Your friends and your ID stay – switch back any time.")
 
 

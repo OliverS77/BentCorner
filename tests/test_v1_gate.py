@@ -268,6 +268,21 @@ class LeavingFull(Net):
         with self.assertRaises(boxbase.Blocked):
             boxbase.check(BOX + "/v1/board/del")
 
+    def test_shared_decks_go_too(self):
+        """Deck teilen (legal 05.12., condition of the chip in the overview): leaving Full Orbit by the Orbit level
+        (orbit.set_level, as the settings' „Leave“ does) runs withdraw_all – and that takes the shared decks of every
+        game off the server too, not only the lists."""
+        c, jobs = self.ctl()
+        relay.state(c.settings)["posted"] = {"mtg/lists": {"to": []}, "mtg/decks": {"to": []},
+                                             "pokemon/decks": {"to": []}}
+        orbit.set_level(c, "near")
+        self.assertEqual([w for w, _ in jobs], ["leave_full"])
+        jobs[0][1]()
+        gone = sorted((j or {}).get("game", "") + "/" + (j or {}).get("slot", "") for p, j in self.calls
+                      if p == "/v1/board/del")
+        self.assertEqual(gone, ["mtg/decks", "mtg/lists", "pokemon/decks"])
+        self.assertEqual(relay.state(c.settings)["posted"], {})
+
     def test_offline_still_drops_the_level(self):
         c, jobs = self.ctl()
         relay_ctl.RelayControl.relay_toggle(c, False)

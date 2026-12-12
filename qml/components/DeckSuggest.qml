@@ -201,17 +201,12 @@ Item {
             Text { width: parent.width; wrapMode: Text.Wrap; text: root.br.warning; visible: text !== ""
                    textFormat: Text.StyledText; color: "#d9b46a"; font.family: T.font; font.pixelSize: 14 }
             Text { id: sgStatus; width: parent.width; wrapMode: Text.Wrap; visible: root.sg.status !== ""
-                   // Weniger Text Runde 2: the full text of before behind „More about it ›“, in place
-                   property bool open: false
-                   text: root.sg.status + (root.sg.statusMore !== "" ? " <a href='more'>" + shell.text("More about it")
-                                                                       + (open ? " ‹" : " ›") + "</a>" : "")
-                   onLinkActivated: open = !open
-                   linkColor: T.text
-                   HoverHandler { cursorShape: parent.hoveredLink ? Qt.PointingHandCursor : Qt.ArrowCursor }
+                   text: root.sg.status
                    textFormat: Text.StyledText; color: T.muted; font.family: T.font; font.pixelSize: 14 }
-            Text { width: parent.width; wrapMode: Text.Wrap; text: root.sg.statusMore
-                   visible: sgStatus.open && text !== "" && sgStatus.visible
-                   textFormat: Text.StyledText; color: T.muted; font.family: T.font; font.pixelSize: 14 }
+            MoreFold {   // Weniger Text Runde 2: the full text of before behind „More about it ▾“, in place (one fold, lead 05.12.)
+                width: parent.width; visible: root.sg.statusMore !== "" && sgStatus.visible
+                body: root.sg.statusMore; rich: true; px: 14
+            }
 
             // ---- „Surprise me“ for Commander: candidates + own commander ----
             Column {

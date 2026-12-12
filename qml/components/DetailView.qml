@@ -107,7 +107,7 @@ Item {
 
     // ---------- Section menu ☰: the light menu (same look as every menu – MenuCard), with sorting ----------
     // A narrow card over the page, no veil (a click beside it or Esc closes). Shown sections are lit, hidden ones dimmed
-    // (no ticks) – a click switches. Sorting: drag the grip, or with the keyboard ↑↓ choose, Space/Enter switches,
+    // and ticked – a click on the tick switches (Oliver 08.12.2026). Sorting: drag the grip, or with the keyboard ↑↓ choose, Space/Enter switches,
     // Ctrl+↑↓ moves the section. The card image stays at the top.
     Item {
         id: menu
@@ -180,7 +180,7 @@ Item {
                 Keys.onEscapePressed: menu.open = false
                 // how it works (Oliver: switching off wasn't recognizable): lit = shown, dimmed = hidden
                 Text { id: mfoot; x: 14; anchors.bottom: parent.bottom; anchors.bottomMargin: 10; width: parent.width - 28
-                       wrapMode: Text.Wrap; text: shell.text("Click = show/hide · drag the grip = sort")
+                       wrapMode: Text.Wrap; text: shell.text("Tick = show · drag the dots = sort")
                        color: T.dim; font.family: T.font; font.pixelSize: 12 }
                 Text {
                     id: mtitle
@@ -215,23 +215,23 @@ Item {
                                        : menu.cur === mrow.index || rh.hovered ? Qt.rgba(ink.r, ink.g, ink.b, 0.08) : "transparent"
                             }
                             HoverHandler { id: rh; onHoveredChanged: if (hovered) menu.cur = mrow.index }
+                            TickBox {   // tick = shown (Oliver 08.12.2026: tick instead of a click on the row)
+                                x: 22; anchors.verticalCenter: parent.verticalCenter
+                                checked: mrow.modelData.shown; fixed: mrow.modelData.key === "image"
+                                onTapped: { menu.cur = mrow.index; mcard.toggle(mrow.index) }
+                            }
                             Text {   // shown = lit, hidden = dimmed (selection = brightness)
-                                x: 34; anchors.verticalCenter: parent.verticalCenter
-                                width: parent.width - 44; elide: Text.ElideRight
+                                x: 54; anchors.verticalCenter: parent.verticalCenter
+                                width: parent.width - 64; elide: Text.ElideRight
                                 text: mrow.modelData.title
                                 color: T.text; font.family: T.font; font.pixelSize: 14
                                 opacity: mrow.modelData.shown ? 1 : (rh.hovered || menu.cur === mrow.index ? 0.8 : 0.5)
                             }
-                            TapHandler { gesturePolicy: TapHandler.ReleaseWithinBounds; grabPermissions: PointerHandler.TakeOverForbidden   // the first click counts
-                                         onTapped: { menu.cur = mrow.index; mcard.toggle(mrow.index) } }
-                            Item {   // grip (far left, two fine lines like on the sections) – card image stays at the top
+                            Item {   // grip (far left, dotted, quieter than „=“) – card image stays at the top
                                 visible: mrow.modelData.key !== "image"
-                                x: 4; anchors.verticalCenter: parent.verticalCenter
-                                width: 24; height: 28
-                                Column {
-                                    anchors.centerIn: parent; spacing: 3
-                                    Repeater { model: 2; Rectangle { width: 12; height: 1.6; radius: 0.8; color: mg.active || mh.hovered ? T.text : T.text2 } }
-                                }
+                                x: 2; anchors.verticalCenter: parent.verticalCenter
+                                width: 20; height: 28
+                                GripDots { anchors.centerIn: parent; lit: mg.active || mh.hovered }
                                 HoverHandler { id: mh; cursorShape: mg.active ? Qt.ClosedHandCursor : Qt.OpenHandCursor }
                                 DragHandler {
                                     id: mg

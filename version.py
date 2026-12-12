@@ -12,14 +12,23 @@ import re
 # „shippen“ sagt, wird daraus die nächste Version mit drei Stellen (release_of: 0.9.9) gebaut und mit
 # tools/publish_release.py veröffentlicht (das verweigert vierstellige). Danach geht es mit <Ship>.100 weiter.
 # Die nächste freie Nummer für PC und Web: docs/VERSIONEN.md.
-VERSION = "0.9.13"
+VERSION = "0.9.14"
 
 
 # „Was ist neu?“ nach einem Update: je geshippter Version höchstens 5 kurze Punkte (mehr liest keiner) – englisch,
 # Deutsch in locales/de.py. Alles Weitere bleibt unter Einstellungen → Updates.
 HIGHLIGHTS = {
+    "0.9.14": [   # legal 08.12. via lead (the two long Fixed lines verbatim); order and the points on decks and the ⋯ menu legal 10.12. via lead; point 3 legal 12.12. – 7 points
+        "New: your account. Create it under Settings → Account and devices and you get an account key. The page with your account key stays until you click “I've noted it”. On a new device, pick “I have an account” in the setup and enter your account key.",
+        'The code is now called account key. One account key for everything: it adds devices and brings your online backup back. The pairing code is gone. If you already had a code, you get a new account key once after the update. The old one then stops working. A note shows you the new one.',
+        'New: switch to another account – in Settings → Account and devices. A copy stays on the device for 30 days.',   # legal 12.12. via lead (the account switch ships with 0.9.14)
+        'Decks: delete several at once – select them, then “Delete”. Account and devices: “Show” and “Copy” for your account key, “Rename” for each device.',
+        'Fixed: when you remove or block friends, their app now deletes your shared lists, binders and decks – and, once it is up to date, your name and card back too. On PC these used to stay with them. This does not apply retroactively to earlier removals.',
+        'Fixed: “Delete everything, online too” removed your data from the server at once – but your friends kept your name, your card back and their copy of shared lists, binders and decks (since November, PC and web). Their app now deletes these as soon as it is up to date and opened online again – also for earlier deletions.',
+        'Fixed: deleting a deck from the ⋯ menu could close the app.',
+    ],
     "0.9.13": [   # legal 04.12. via lead (point 2: "you can merge them" – the app asks first; point 5 in legal's wording)
-        'Share decks with friends: one switch per deck under “Deck info”. Your friends see the deck like one of their own – with combos and tournament data.',
+        'Share decks with friends: tap the chip next to the deck name.',   # legal 05.12. (was: one switch under Deck info)
         "Linking devices is easier: one box “Add device” for both directions. If both devices have data, you can merge them – this device's state is set aside first and can be brought back. “Your devices” is now in the profile menu.",
         '“Play” is now “Playtest”, a sub-tab of Decks – like Logs | Stats.',
         'The light look: texts in the deck info are easy to read again. New users start with the card back “Starry night”.',
@@ -136,14 +145,16 @@ def _vkey(v):
 
 def highlights_since(seen, current=None):
     """„What's new?“ after an update: (title, points) of the shipped versions after `seen` up to `current` – the
-    newest first, at most 5 points. A version in HIGHLIGHT_ONLY stands alone (with its title); without one the title is
+    newest first, at most 5 points (the newest version whole, even with more). A version in HIGHLIGHT_ONLY stands alone (with its title); without one the title is
     "". Work-in-progress builds never show a shipped version's points (0.9.7 > 0.9.7.45)."""
     cur = _vkey(current or VERSION)
     rel = [r for r in sorted(HIGHLIGHTS, key=_vkey, reverse=True) if (not seen or _vkey(seen) < _vkey(r)) and _vkey(r) <= cur]
     only = [r for r in rel if r in HIGHLIGHT_ONLY]
     if only:
         return HIGHLIGHT_TITLES.get(only[0], ""), list(HIGHLIGHTS[only[0]])[:5]
-    return (HIGHLIGHT_TITLES.get(rel[0], "") if len(rel) == 1 else ""), [t for r in rel for t in HIGHLIGHTS[r]][:5]
+    # 5 points, but the newest version always whole (0.9.14 has 7, legal 10.12. + 12.12. via lead)
+    cap = max([5] + [len(HIGHLIGHTS[r]) for r in rel[:1]])
+    return (HIGHLIGHT_TITLES.get(rel[0], "") if len(rel) == 1 else ""), [t for r in rel for t in HIGHLIGHTS[r]][:cap]
 
 
 def is_release(v=None):
@@ -188,6 +199,14 @@ def write_version_info():
 
 # corrections of old lines (committed in English, or wording that changed since) – the history shows these
 NOTE_FIX = {
+    # 0.9.13.115: never shipped as its own number (0.9.13.116 was merged first) – the work came as 0.9.13.117 (lead 08.12.)
+    "0.9.13.115": "Arbeitsstand ohne eigene Neuerungen – die Änderungen kamen mit 0.9.13.117.",
+    # 0.9.13.100: the commit line said "named" only – wording legal 05.12. (via lead)
+    "0.9.13.100": "Die Texte zu Verlassen und Löschen nennen jetzt auch geteilte Decks.",
+    # 0.9.12.100: merging is the user's choice, not automatic – same wording as the 0.9.13 release line (lead 04.12.)
+    "0.9.12.100": "Geräte verbinden einfacher – ein Kasten „Gerät hinzufügen“ für beide Richtungen; haben beide Geräte "
+                  "Daten, kannst du sie zusammenführen, der Stand dieses Geräts wird vorher beiseitegelegt (Rückgängig "
+                  "möglich); „Deine Geräte“ im Profil-Menü",
     # 0.9.11.167: wording lead/legal 04.12. (the line from 87cf3c76 said „nur …“ – the keys stay in the backup)
     "0.9.11.167": "Sicherungsdateien enthalten nicht mehr, was Freunde mit dir teilen.",
     # 0.9.11.155: the commit names a private developer tool (not in the public source – export check 04.12.2026)

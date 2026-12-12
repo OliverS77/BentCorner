@@ -11,6 +11,7 @@ from collection import decks
 from system import contacts
 from system.i18n import tr
 from ui import qdialogs
+from ui import textsafe
 
 log = logging.getLogger("booster")   # the same logger as app.py
 
@@ -20,6 +21,7 @@ class RelayControl:
 
     # ---------- Friends online (mailbox, relay.py) ----------
     RELAY_EVERY = 180   # s between two fetches (only when switched on)
+    RECUT_AFTER = 60    # s after a rekey: what still has the old key comes off the server
     LISTS_EVERY = 300   # s: sync own lists – only changes (small parcels), complete at most once a day
     RELAY_IDLE_EVERY = 15 * 60   # SERVER-REGELN 6: nobody at the PC for 30 min (activity.idle) -> both every 15 min
 
@@ -81,6 +83,7 @@ class RelayControl:
         or with very many changes) – that also brings a shared Library up to date. It happens immediately
         via "Share with friends" on the Trade page (share_now)."""
         from net import relay
+        self.relay_recut()   # a removal not through yet: every round again
         if not relay.enabled(self.settings) or not relay.ok_friends(self.settings) or relay.state(self.settings).get("leaving"):
             return
         try:
@@ -102,6 +105,7 @@ class RelayControl:
             self.relay_refetch_missing()
         except Exception:  # noqa: BLE001
             log.exception("Fetching missing friend lists")
+        self.relay_gone_check()
         post = relay.posted(self.settings, games.current().key) or {}
         soon = (post.get("until") or 0) - time.time() < 24 * 3600
         day_old = time.time() - float(post.get("t") or 0) > 22 * 3600
@@ -182,7 +186,8 @@ class RelayControl:
             tr("Full Orbit – share with friends"),
             tr("This lets you add friends by their ID and share lists and binders with them.\n\nEverything is end-to-end encrypted: the server only sees a random ID and encrypted parcels – no names, no cards. Parcels are deleted once fetched, IP addresses are not stored.\n\nBack to Near Orbit any time under Settings → Friends & privacy.") + "\n\n" +
             tr("By turning it on you accept the terms of use: share nothing illegal, offensive or insulting – you can block and report friends."),
-            [("privacy", tr("Read privacy policy"), ""), ("terms", tr("Terms of use"), ""), ("no", tr("Not now"), ""),
+            [("privacy", tr("Read privacy policy") + textsafe.WEB_ARROW, ""), ("terms", tr("Terms of use") + textsafe.WEB_ARROW, ""),
+             ("no", tr("Not now"), ""),
              ("yes", tr("Switch to Full Orbit"), "active")])
         if answer in ("privacy", "terms"):
             page = "datenschutz.html" if answer == "privacy" else "nutzung.html"
@@ -293,13 +298,29 @@ class RelayControl:
 
     REFETCH_EVERY = 3600
 
+    def relay_gone_check(self):
+        """Friends whose address is gone at the server (lead/legal 05.12.): at start, then at most every 22 h; only in
+        Full Orbit with the mailbox on. The asking runs in the background, removing in the main thread (relay_done)."""
+        import time
+        from net import boxbase, relay
+        s = self.settings
+        if not boxbase.full() or not relay.enabled(s) or not relay.ok_friends(s):
+            return
+        if time.time() - float(relay.state(s).get("gone_check") or 0) < relay.GONE_EVERY:
+            return
+        self._relay_bg("gone", lambda: relay.gone_probe(s))
+
     def relay_poll(self, manual=False):
         from net import relay
         if not relay.enabled(self.settings) or getattr(self, "_relay_busy", False):
             return
         self._relay_busy = True
         s = self.settings
-        self._relay_bg("poll_manual" if manual else "poll", lambda: relay.fetch(s))
+        def work():   # what is still owed goes first (gone_out: a removal/block without a connection)
+            if relay.state(s).get("gone_out"):
+                relay.gone_retry(s)
+            return relay.fetch(s)
+        self._relay_bg("poll_manual" if manual else "poll", work)
 
     def relay_add(self, code):
         from net import relay
@@ -348,13 +369,29 @@ class RelayControl:
         f = relay.friends(self.settings).get(relay.norm(code)) or {}
         if not qdialogs.question(tr("Block"), tr(f"Block {f.get('name') or relay.pretty(code)}? You won't get anything from this ID any more – not even new requests – and their lists disappear. You can undo this in your profile.")):
             return
+        self._relay_cut_off(code)
         relay.block(self.settings, code)
         self._relay_blocked(code)
+
+    def _relay_cut_off(self, code):
+        """Before a removal or block (lead/legal 07.12.2026): what they hold of mine must go at theirs – board_gone for
+        each post they had, then friend_gone (entry, name, card back). Kept in the settings (gone_out) until delivered:
+        without a connection now, the next mailbox round sends it."""
+        from net import relay
+        plan = relay.cut_off_plan(self.settings, code)
+        if not plan:
+            return
+        relay.owe(self.settings, plan)
+        self.settings_changed()
+        if relay.enabled(self.settings):
+            s = self.settings
+            self._relay_bg("gone_out", lambda: relay.gone_retry(s))
 
     def _relay_blocked(self, code):
         """After a block: refresh the views, tell the server (per-recipient block) and give everything I share a new
         key – the blocked ID still holds the old one."""
         from net import relay
+        relay.mark_cut(self.settings)   # before anything is sent: what they could read
         self.settings_changed()
         tp = getattr(self, "trade_page", None)
         if tp is not None and hasattr(tp, "reload_friends"):
@@ -393,6 +430,39 @@ class RelayControl:
             log.exception("Sharing decks anew")
         if others:
             self._relay_bg("rekey", lambda: relay.retire(s, others))
+        if s.get(relay.RECUT):   # what couldn't be posted anew comes off once the posts above are through
+            QtCore.QTimer.singleShot(self.RECUT_AFTER * 1000, self.relay_recut)
+
+    def relay_recut(self):
+        """A friend removed or blocked: what still stands online with the old key comes off the server (relay.recut).
+        The mark (relay.RECUT, device only) shrinks to what is left and goes when nothing is left."""
+        from net import relay
+        s = self.settings
+        before = s.get(relay.RECUT)
+        if not before or getattr(self, "_recut_busy", False):
+            return
+        if not relay.still_old(s, before):   # all posted anew – or below Full Orbit everything was taken off
+            s.pop(relay.RECUT, None)
+            self.settings_changed()
+            return
+        if not relay.enabled(s):   # leaving Full Orbit takes it all off (withdraw_all) – the mark waits for that
+            return
+        self._recut_busy = True
+        self._relay_bg("recut", lambda: relay.recut(s))
+
+    def _recut_done(self):
+        from net import relay
+        self._recut_busy = False
+        s = self.settings
+        before = s.get(relay.RECUT) or {}
+        left = relay.still_old(s, before)
+        if left:
+            s[relay.RECUT] = {k: before[k] for k in left}
+            log.info("Mailbox: recut – %d still with the old key, next round again", len(left))
+        else:
+            s.pop(relay.RECUT, None)
+            QtCore.QTimer.singleShot(1500, self.relay_auto_lists)   # what came off goes up again with a new key
+        self.settings_changed()
 
     def relay_unblock(self, code):
         """Unblock – server first (lead 08.11., the web the same): /v1/block on:0, and only when the server took it the
@@ -462,12 +532,16 @@ class RelayControl:
         reason, note = st["reason"], st["note"]
         self._relay_bg("report", lambda: relay.report(s, code, reason, note, content))
         if st["block"]:
+            self._relay_cut_off(code)
             relay.block(self.settings, code)
             self._relay_blocked(code)
 
     def relay_remove(self, code):
         from net import relay
         was_ok = (relay.friends(self.settings).get(relay.norm(code)) or {}).get("status") == "ok"
+        if was_ok:
+            relay.mark_cut(self.settings)   # before anything is sent: what they could read
+        self._relay_cut_off(code)
         relay.remove_friend(self.settings, code)
         self.settings_changed()
         self._relay_ui()
@@ -731,7 +805,12 @@ class RelayControl:
                 elif ev["kind"] == "list_delta" and ev.get("refetch"):   # complete state still missing: fetch it first
                     s2, c, g = self.settings, ev["code"], ev["game"]
                     self._relay_bg("board", lambda s2=s2, c=c, g=g: (relay.fetch_board(s2, c, g), c)[1])
-            if any(ev["kind"] in ("list", "list_delta", "board_gone") for ev in names):
+            for ev in names:   # they removed or blocked me: all of theirs is gone here – no note (legal 07.12.)
+                if ev["kind"] == relay.FRIEND_GONE:
+                    self.friend_decks_gone(ev["code"])
+            if any(ev["kind"] == relay.FRIEND_GONE for ev in names):
+                self._relay_ui()
+            if any(ev["kind"] in ("list", "list_delta", "board_gone", relay.FRIEND_GONE) for ev in names):
                 tp = getattr(self, "trade_page", None)
                 if tp is not None and hasattr(tp, "fill_friends"):
                     try:
@@ -741,6 +820,8 @@ class RelayControl:
                 self.trade_changed()
             if what == "poll_manual" and not names:
                 toast(tr("Mailbox: nothing new"))
+        elif what == "gone_out":   # owed board_gone/friend_gone sent (or still owed): keep the state
+            self.settings_changed()
         elif what == "ticket_send":
             from collection import offers
             if res:
@@ -806,6 +887,8 @@ class RelayControl:
         elif what == "binder_put":
             toast(tr(f"Binder not posted: {err}") if err else tr(f"Binder shared – with {res[0]} friends"))
             self.settings_changed()
+        elif what == "recut":
+            self._recut_done()
         elif what in ("block", "rekey"):   # server block / retiring other games' lists: quiet (logged in relay)
             self.settings_changed()
         elif what in ("binder_put_quiet", "binder_gone"):   # tick or set to private: quiet, just remember
@@ -851,6 +934,23 @@ class RelayControl:
                 toast(tr(f"Decks not posted: {err}"))
             else:
                 self.settings_changed()
+        elif what == "gone":   # friends whose address is gone: everything of theirs goes, quietly (legal 05.12.)
+            if err:
+                log.info("Checking friends: %s", err)
+            gone = [c for c in res or [] if relay.drop_gone(self.settings, c)]
+            if gone:
+                for c in gone:
+                    self.friend_decks_gone(c)
+                self.settings_changed()
+                tp = getattr(self, "trade_page", None)
+                if tp is not None and hasattr(tp, "fill_friends"):
+                    try:
+                        tp.fill_friends()
+                    except Exception:  # noqa: BLE001
+                        log.exception("Reloading friends")
+                self.trade_changed()
+            else:
+                self.settings_changed()   # the time of the round
         elif what == "decks_gone":
             if err:
                 log.info("Taking decks back: %s", err)

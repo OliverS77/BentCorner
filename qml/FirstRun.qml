@@ -158,8 +158,8 @@ Window {
                 Row {
                     spacing: 18
                     Repeater {
-                        model: [{"have": false, "text": shell.text("New here")},
-                                {"have": true, "text": shell.text("I already have Bent°Corner")}]
+                        model: [{"have": false, "text": shell.text("First time with Bent°Corner")},
+                                {"have": true, "text": shell.text("I have an account")}]
                         Rectangle {
                             id: et
                             required property var modelData

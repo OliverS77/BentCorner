@@ -392,32 +392,6 @@ if __name__ == "__main__":
     unittest.main()
 
 
-class JoinTaken(unittest.TestCase):
-    """Teil-A run 07.11.: a PC joining names the other device right (the offer says "pc"/"phone"; old web: phone) and
-    is in the online backup afterwards (Settings → Backup shows it on)."""
-
-    def run_join(self, extra):
-        from net import sync_ctl
-        c = sync_ctl.SyncControl.__new__(sync_ctl.SyncControl)
-        c.settings, c.sync_status = {"relay": {}}, {}
-        c._sync_changed, c.settings_changed, c.sync_setup, c.sync_now = (mock.Mock() for _ in range(4))
-        c.sync_engine = mock.Mock()
-        c.sync_engine.meta = {}
-        c.sync_engine.lock = mock.MagicMock()
-        sync_ctl.SyncControl._join_apply(c, {"seed": SEED, "extra": extra})   # A2: after the code was taken
-        return c
-
-    def test_the_other_device_and_the_backup(self):
-        c = self.run_join({"device": "pc"})
-        self.assertEqual(c.sync_engine.meta["join_other"], "pc")
-        self.assertTrue(c.settings["sync_backup"])
-        self.assertTrue(c.settings["sync_asked"])
-        self.assertEqual(self.run_join({}).sync_engine.meta["join_other"], "phone", "old web: no field")
-        self.assertEqual(self.run_join({"device": "toaster"}).sync_engine.meta["join_other"], "phone")
-
-    def test_the_offer_says_pc(self):
-        self.assertEqual(vault.pair_extra({})["device"], "pc")
-
 
 class OnlyFullOrbit(unittest.TestCase):
     """Oliver/lead 07.11.: pairing and syncing only in Full Orbit. Core/Near: not one network call from the sync – the
@@ -442,14 +416,10 @@ class OnlyFullOrbit(unittest.TestCase):
                 mock.patch.object(sync_ctl.QtCore.QTimer, "singleShot") as later:
             sync_ctl.SyncControl.sync_setup(c)
             sync_ctl.SyncControl.sync_now(c, manual=True)
-            sync_ctl.SyncControl.pair_show(c)
-            sync_ctl.SyncControl.sync_join_code(c, "ABCDE-23456")
         c._sync_bg.assert_not_called()
         c._sync_t.start.assert_not_called()
         later.assert_not_called()
         self.assertEqual(c.sync_status["paused"], "orbit")
-        self.assertEqual(c.sync_status["join"], "orbit")
-        self.assertTrue(c.pair["orbit"])
         c.sync_engine.switch_off.assert_not_called()   # the pairing stays
 
     def test_back_in_full_orbit_it_goes_on(self):

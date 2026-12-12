@@ -10,7 +10,7 @@ import unittest
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
-from PySide6 import QtCore, QtGui, QtQml  # noqa: E402
+from PySide6 import QtCore, QtGui, QtQml, QtWidgets  # noqa: E402
 
 from ui import quickui  # noqa: E402
 
@@ -18,7 +18,7 @@ QML = quickui.qml_dir()
 
 
 def _app():
-    return QtGui.QGuiApplication.instance() or QtGui.QGuiApplication([])
+    return QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
 
 
 class QmlCompiles(unittest.TestCase):

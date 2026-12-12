@@ -145,13 +145,13 @@ class Texts(unittest.TestCase):
         tr = i18n.tr
         self.assertEqual(tr(qforget.BUTTON), "Bent°Corner löschen")
         self.assertEqual(tr(qforget.B_CHECK), "Meine Daten auf dem Bent°Corner-Server löschen – deine ID (die Adresse, "
-                                              "unter der dich Freunde finden) mit Schlüssel, geteilte Listen und Binder, "
+                                              "unter der dich Freunde finden) mit Schlüssel, geteilte Listen, Binder und Decks, "
                                               "Päckchen und Blockaden. Sofort.")   # legal 07.11.: ID explained
         self.assertEqual(tr(qforget.NO_ID), "Auf dem Bent°Corner-Server liegt nichts von dir.")
         self.assertEqual(tr(qforget.FAILED).format(mail="hello@bentcorner.app"),
                          "Deine Daten auf dem Server sind NICHT gelöscht. Ohne Nutzung löscht der Server sie automatisch: "
-                         "geteilte Listen und Binder 6 Monate nach dem letzten Teilen, deine ID und dein Schlüssel nach "
-                         "365 Tagen, Päckchen nach dem Abholen, spätestens nach 14 Tagen. Sofort geht es per Mail an "
+                         "geteilte Listen, Binder und Decks 6 Monate nach dem letzten Teilen, deine ID und dein Schlüssel nach "
+                         "einem Jahr (365 Tagen), Päckchen nach dem Abholen, spätestens nach 14 Tagen. Sofort geht es per Mail an "
                          "hello@bentcorner.app.")
         self.assertEqual(tr(qforget.SKIP), "Ohne Serverlöschung fortfahren")
         self.assertEqual(tr(qforget.DONE), "Gelöscht.")

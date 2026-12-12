@@ -18,6 +18,7 @@ Item {
     property bool directional: false
     property string dir: "asc"
     property bool reversed: false   // directional: reversed (↑) instead of normal (↓)
+    property bool arrow: true       // „▾“ on the key – off where it is plain that it is a choice (log details, 05.12.)
     signal picked(string key)
     signal pickedDir(string key, string dir)
     signal reverse()
@@ -69,7 +70,7 @@ Item {
     Btn {
         id: btn
         anchors.fill: parent
-        text: d.label + (d.directional ? "      " : "   ▾")
+        text: d.label + (d.directional ? "      " : d.arrow ? "   ▾" : "")
         active: d.open
         marquee: true
         onClicked: d.show()

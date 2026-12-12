@@ -16,6 +16,19 @@ Window {
     height: 900
     visible: false
 
+    // DEV round 2, D4: a click beside a number field ends its input – passive, so the click still does its own action
+    // (a tab, „Save changes“) at once; the field took its value while typing (SpinField)
+    TapHandler {
+        grabPermissions: PointerHandler.ApprovesTakeOverByAnything
+        onPressedChanged: {
+            if (!pressed) return
+            var f = win.activeFocusItem
+            if (!f || f.objectName !== "spinInput") return
+            var box = f.parent, p = box.mapFromItem(null, point.scenePressPosition.x, point.scenePressPosition.y)
+            if (!box.contains(p)) f.focus = false   // editingFinished: the value formatted
+        }
+    }
+
     property string page: "library"
     property string prev: ""
     // views that live inside another tab: Logs | Stats, Decks | Playtest (Oliver 04.12.2026) – the nav lights the tab
@@ -66,7 +79,9 @@ Window {
         Loading {   // a page that wasn't there yet is being built: the central loading sign in its place
             anchors.horizontalCenter: parent.horizontalCenter
             y: win.nav.height + (pages.height - win.nav.height - height) / 2
-            visible: win.pageBuilding && buildShow.done
+            z: 10   // D1: its round ends over the new page
+            want: win.pageBuilding && buildShow.done
+            visible: shown
             Timer { id: buildShow; property bool done: false; interval: 150
                     running: win.pageBuilding; onRunningChanged: if (running) done = false; onTriggered: done = true }
         }
@@ -190,6 +205,7 @@ Window {
     // Loading screen only until the visible page is ready – preloading builds the rest in the background
     // (previously it waited for all ten pages: several seconds more, with no benefit)
     property bool startReady: false
+    onStartReadyChanged: if (startReady) shell.ownIncubation()
     property bool pageBuilding: false   // the shown page is still being built (Loading in its place)
     readonly property int pageCount: shell.pageKeys.length
     // Order per user (pageuse.py): after the start page the most used pages, rarely used ones right after, leisurely
@@ -216,16 +232,36 @@ Window {
     Timer { id: lateLoad; interval: 1500
             onTriggered: { preload.i = 0; preload.keys = shell.preloadLate; preload.interval = 500; preload.start() } }
     Timer { id: bootLimit; interval: 20000; running: win.visible }   // by then at the latest the start screen is gone
+    Rectangle {   // Koppeln neu (Oliver/lead 08.12.): „removed“ / „deleted on …“ – the whole window, nothing else to click
+        anchors.fill: parent
+        z: 190
+        color: T.bg
+        visible: typeof accountLock !== "undefined" && accountLock.shown
+        MouseArea { anchors.fill: parent; hoverEnabled: true; acceptedButtons: Qt.AllButtons }
+        Lockup { x: 40; y: 32; size: 28; color: T.text }
+        Mirror {
+            x: Math.max(40, (parent.width - width) / 2); y: Math.max(120, parent.height * 0.22)
+            width: Math.min(560, parent.width - 80)
+            mirror: visible ? accountLock.mirror : null
+        }
+    }
     Item {   // ui/busy.py: Python works on the GUI thread for a moment – the loading sign with what it does
         anchors.fill: parent
         z: 205
-        visible: shell.busyText !== ""
-        MouseArea { anchors.fill: parent; hoverEnabled: true; acceptedButtons: Qt.AllButtons }   // nothing meanwhile
+        // D1: the card's first round runs fully – clicks go through again once the work is done. Never over the start
+        // screen: its card is THE loading sign there (Oliver 10.12., DEV .136: two cards at the start)
+        visible: busyDeck.shown && !startScreen.visible
+        property string busy: shell.busyText
+        property string said: ""   // the last text, kept while the round ends
+        onBusyChanged: if (busy !== "") said = busy.trim()
+        MouseArea { anchors.fill: parent; hoverEnabled: true; acceptedButtons: Qt.AllButtons
+                    enabled: shell.busyText !== "" }   // nothing meanwhile
         Rectangle {
             anchors.centerIn: parent
             width: Math.max(220, busyDeck.implicitWidth + 48); height: busyDeck.implicitHeight + 36
             radius: 16; color: T.surface; border.width: 1; border.color: T.line2
-            Loading { id: busyDeck; anchors.centerIn: parent; small: true; text: shell.busyText.trim() }
+            Loading { id: busyDeck; anchors.centerIn: parent; small: true; text: parent.parent.said
+                      want: shell.busyText !== "" }
         }
     }
     BootShuffle {   // game switch: shuffle the deck with the game's name, then reveal softly
@@ -242,6 +278,7 @@ Window {
     Timer { interval: 900; repeat: true; running: !win.startReady
              onTriggered: win.bootWord = (win.bootWord + 1 + Math.floor(Math.random() * 3)) % win.bootWords.length }
     BootShuffle {
+        id: startScreen
         anchors.fill: parent
         z: 200
         done: win.loadedCount; total: win.pageCount

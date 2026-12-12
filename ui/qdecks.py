@@ -107,6 +107,38 @@ class DecksBackend(QtCore.QObject):
         key = f"{r['id']}_art"
         return quickimages.register(key, None, url.replace("/normal/", "/art_crop/", 1), THUMBS / f"{key}.jpg", flat=True)
 
+    def _share_full(self):
+        from net import relay
+        return relay.enabled(self.page.ctrl.settings)
+
+    # overview search + Built / Not built (Oliver 05.12.)
+    @QtCore.Property(str, notify=changed)
+    def query(self):
+        return self.page.query
+
+    @QtCore.Property(str, notify=changed)
+    def builtFilter(self):
+        return self.page.built_filter
+
+    @QtCore.Slot(str)
+    def setQuery(self, q):
+        if q != self.page.query:
+            self.page.set_overview_filter(query=q)
+
+    @QtCore.Slot(str)
+    def setBuiltFilter(self, k):
+        # two switches (Oliver 08.12.2026): "built" / "not" each on or off, both on = all, both off = none
+        f = self.page.built_filter
+        on = {"built": f in ("", "built"), "not": f in ("", "not")}
+        if k in on:
+            on[k] = not on[k]
+        self.page.set_overview_filter(built={(True, True): "", (True, False): "built", (False, True): "not",
+                                             (False, False): "none"}[(on["built"], on["not"])])
+
+    @QtCore.Property(bool, notify=changed)
+    def filtering(self):
+        return bool(self.page.query.strip() or self.page.built_filter)
+
     @QtCore.Property("QVariantList", notify=changed)
     def tiles(self):
         out = []
@@ -123,7 +155,9 @@ class DecksBackend(QtCore.QObject):
                         "bracket": info.get("bracket") or 0, "art": self._art(info.get("art_row")),
                         "artist": (info.get("art_row") or {}).get("artist") or "",
                         "crop": self._crop(info.get("art_row")), **art_credit((info.get("art_row") or {}).get("artist")),
-                        "folder": deck.get("folder") or ""})
+                        "folder": deck.get("folder") or "",
+                        "shareable": self._share_full(),   # the chip only in Full Orbit (Oliver 05.12.)
+                        "shared": deck.get("shared") is True and self._share_full()})
         return out
 
     def _deck(self, i):
@@ -153,6 +187,13 @@ class DecksBackend(QtCore.QObject):
         d = self._deck(i)
         if d is not None:
             self.page.set_built(d, not d.get("built"))
+
+    @QtCore.Slot(int)
+    def toggleShared(self, i):
+        """The share chip on a tile (Oliver 05.12.): switches at once, the deck stays closed."""
+        d = self._deck(i)
+        if d is not None and self._share_full():
+            self.page.set_shared(d, d.get("shared") is not True)
 
     @QtCore.Slot(int, str)
     def moveDeck(self, i, key):
@@ -382,6 +423,13 @@ class DecksBackend(QtCore.QObject):
     def clearSelect(self):
         self._sel, self._selecting = [], False
         self.selChanged.emit()
+
+    @QtCore.Slot()
+    def deleteSelected(self):
+        """The "Delete (n)" button: one question, then the selected decks go to the trash; selection mode ends."""
+        ids = self._sel_ids()
+        if ids and self.page.delete_decks(ids):
+            self.clearSelect()
 
     @QtCore.Slot(str)
     def exportTo(self, key):

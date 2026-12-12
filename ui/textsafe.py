@@ -7,6 +7,8 @@ they came (sync, matching and comparisons stay the same) – only what is SHOWN 
 - rich(html): the safety net of every rich-text label and toast – only our own tags pass, never a remote image (it
   would load on display), no event attributes; anything else shows as text.
 - looks_rich(s): whether a label is rich text by itself – only our own tags or an entity count ("x <3 y" stays text).
+- web_arrows(html): every link out of the app (http/https, mailto) ends in " ↗" (Oliver 10.12.2026: a link that leaves
+  the app says so; never › or →). Links inside the app (approx:, bc-…:, value …) stay as they are.
 """
 import html as _html
 import re
@@ -34,6 +36,21 @@ def name(s, n=60):
 
 def looks_rich(s):
     return bool(_OWN_TAG.search(s) or _ENTITY.search(s))
+
+
+_WEB_LINK = re.compile(r"""(<a\b[^<>]*\bhref\s*=\s*["']?(?:https?://|mailto:)[^<>]*>)(.*?)(</a\s*>)""", re.I | re.S)
+_TAIL = re.compile(r"(?:\s|&nbsp;|\u00a0|›|→|&rsaquo;|&rarr;)+$")
+WEB_ARROW = "\u00a0\u2197"   # " ↗", the space never breaks
+
+
+def web_arrows(h):
+    """Every http(s) or mailto link ends in ↗ (a › or → at its end is replaced); one that has its ↗ already stays."""
+    def one(m):
+        inner = m.group(2)
+        if "\u2197" in inner or "&#8599;" in inner:
+            return m.group(0)
+        return m.group(1) + _TAIL.sub("", inner) + WEB_ARROW + m.group(3)
+    return _WEB_LINK.sub(one, str(h or ""))
 
 
 def rich(h):

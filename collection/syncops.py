@@ -303,10 +303,16 @@ SCHEMA = {
     # the delete page asks only if there are others; after „Gerät entfernen“ only the removing device is left
     "devices": {"file": "sync meta (each device its own entry)", "explode": "{dev: {name, kind, seen}}",
                 "key": "dev", "fields": ["name", "kind"], "max": ["seen"], "global": True},
+    # D „account key goes along“ (Oliver/legal 09.12.2026, PC = web with ports): the account key for every enrolled
+    # device, each copy sealed for that device's box key (devkey.json never leaves it) – never in plain, never in a
+    # backup (sync state only, not a document). t = the box's guard.t, by = the writing device's registry id;
+    # written whole in one op (the newer clock wins)
+    "codeshared": {"file": "sync state (not a document)", "explode": "the one entry", "key": "me",
+                   "fields": ["t", "by", "for"], "global": True},
 }
 # settings that always stay on the device (desktop and web): view state, this device's sync bookkeeping, backups
 LOCAL_SETTINGS = ["friend_folders_closed", "friend_sort", "friend_sort_rev", "setup", "backup_last", "backup_risk_ok",
-                  "sync_dev", "sync_clock", "sync_ops", "pending_trades", "orbit_age", "orbit_age_asked"]
+                  "sync_dev", "sync_clock", "sync_ops", "pending_trades", "orbit_age", "orbit_age_asked", "relay_recut"]
 SNAP_OPS = 500   # one save producing more ops than this for a kind (a big import): a snap of that kind instead
 GROUPS = {k: tuple((n, tuple(m)) for n, m in v["groups"]) for k, v in SCHEMA.items() if v.get("groups")}
 COUNTED = {k: v["counted"] for k, v in SCHEMA.items() if v.get("counted")}
@@ -419,6 +425,11 @@ def explode(kind, doc):
                 out[_list_alarm_key(a)] = _clean({"drop": _cents(a.get("drop")), "rise": _cents(a.get("rise")),
                                                   "src": a.get("src"), "basis": a.get("basis"),
                                                   "finish": a.get("finish")})
+    elif kind == "codeshared":   # {"me": {"t", "by", "for"}} – one entry, written whole
+        e = (doc or {}).get("me")
+        if isinstance(e, dict) and e.get("t"):
+            out["me"] = _clean({"t": int(e["t"]), "by": str(e.get("by") or ""),
+                                "for": {str(k): str(v) for k, v in (e.get("for") or {}).items()}})
     elif kind == "devices":
         for dev, e in (doc or {}).items():
             out[str(dev)] = _clean({"name": str(e.get("name") or "")[:60], "kind": e.get("kind") or "pc",
@@ -692,7 +703,7 @@ def implode(kind, doc, view):
                     _put(a, f, v / 100 if isinstance(v, int) and f in ("below", "above", "drop", "rise") else v)
                 out.append(_clean(a))
         doc = out
-    elif kind == "devices":
+    elif kind in ("devices", "codeshared"):
         doc = {k: dict(want[k]) for k in sorted(want)}
     elif kind == "inbox":
         old = list(doc or [])

@@ -37,10 +37,48 @@ def salt_of(settings, ask=True):
 
 
 def learn(settings, info):
-    """guard = {"set", "salt"} from vault/get, board/get or poll -> remembered for this ID."""
+    """guard = {"set", "salt", "t", "by"} from vault/get, board/get or poll -> remembered for this ID.
+    Koppeln neu (ports 08.12., box koppel-neu: t + by = when and on which registered device the code was set): a code
+    newer than the one stored here, set on ANOTHER device -> the stored copy goes (it opens nothing any more) and
+    relay state "code_new_by" names that device until a code is stored here again."""
     salt = (info or {}).get("salt") if isinstance(info, dict) else None
     if salt and relay.state(settings).get("guard_salt") != salt:
         relay.state(settings)["guard_salt"] = str(salt)
+    if isinstance(info, dict):
+        st = relay.state(settings)
+        if info.get("set"):
+            st["guard_t"], st["guard_by"] = int(info.get("t") or 0), str(info.get("by") or "")
+        elif "set" in info or not info:
+            st.pop("guard_t", None)
+            st.pop("guard_by", None)
+    if isinstance(info, dict) and info.get("t") and info.get("by"):
+        _newer_elsewhere(settings, int(info["t"]), str(info["by"]))
+
+
+def _newer_elsewhere(settings, t, by):
+    from net import codestore, devkeys
+    rec = codestore.load()
+    me = (devkeys.mine(create=False) or {}).get("dev_id")
+    if by == me:
+        return
+    if rec is None:   # nothing here: a code made on another device since the new pairing names that device
+        if t >= KOPPEL_SINCE:
+            relay.state(settings)["code_new_by"] = by
+        return
+    if t <= int(rec.get("t") or 0):
+        return
+    codestore.drop()
+    relay.state(settings)["code_new_by"] = by
+
+
+# Koppeln neu (Oliver 08.12.2026): a code set before this moment is from the old way (own codes possible, nothing
+# stored on any device) – the first registered device after the update makes a new one (account_ctl). A code made at
+# or after it is never renewed by itself, so two devices can't take turns. Server times are UTC seconds.
+# Fixed in the past on purpose (lead 12.12., ship 0.9.14): a future value lets devices without a key renew in turn –
+# a code made before it never sets code_new_by (_newer_elsewhere), so each such device makes a new key once more
+# (measured 12.12. against the local box). A code of the old way set at or after it is not renewed by itself; the
+# other devices get the hint instead. PC and web (ports' CODE_CUTOFF) take the same value.
+KOPPEL_SINCE = 1797033600   # 2026-12-12 00:00 UTC
 
 
 def _signing(code, keys=None, salt=None):
@@ -74,7 +112,7 @@ def _post(settings, path, payload):
     return vault._post(settings, path, payload)
 
 
-def set_code(settings, code, old=None, keys=None):
+def set_code(settings, code, old=None, keys=None, if_t=None):
     """keys: pairing.code_keys(code, salt) already made (sync_ctl: one run per stage for the code and its envelope).
     The salt is the ID's (keys["salt"]): a first code brings a new one (setup_salt), a change keeps it.
     409 {guard_first_only_alone}: a first code only while at most one device is registered (Gordon 8597915)."""
@@ -85,6 +123,8 @@ def set_code(settings, code, old=None, keys=None):
     payload = {"code": me, "main_pk": pk, "t": t, "salt": salt, "sig": relay._signed(settings, msg)}
     if old:
         payload["sig_main"] = sign(old, msg, salt=salt)
+    if if_t is not None:   # Koppeln neu (box koppel-neu fcb433d): only if the code is still the one read before
+        payload["if_t"] = int(if_t)   # (0 = none) – else 409 {guard_changed, guard}, nothing written; not signed
     from net import devkeys
     res = _post(settings, "/v1/guard/set", devkeys.attach(settings, payload, msg))
     relay.state(settings)["guard_salt"] = salt

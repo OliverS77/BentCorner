@@ -78,23 +78,8 @@ Item {
             id: mcol
             x: 8; y: 8; width: parent.width - 16
             spacing: 4
-            // no title any more – the Orbit line above the page names it (2026-10-29); the box starts with "You",
-            // collapse « sits in that row; collapsed, this row holds only »
-            Item {
-                width: mcol.width; height: rail.open ? 0 : 28
-                visible: !rail.open
-                Text {
-                    anchors.right: parent.right; width: parent.width; height: parent.height
-                    horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter
-                    text: rail.open ? "«" : "»"
-                    color: th.hovered ? T.text : T.muted; font.pixelSize: 16; font.bold: true
-                    HoverHandler { id: th; cursorShape: Qt.PointingHandCursor
-                        onHoveredChanged: if (hovered) { var p = parent.mapToItem(null, parent.width / 2, parent.height)
-                            shell.tip(rail.open ? shell.text("Collapse sidebar") : shell.text("Expand sidebar"), p.x, p.y) }
-                            else shell.tip("", 0, 0) }
-                    TapHandler { gesturePolicy: TapHandler.ReleaseWithinBounds; onTapped: tf.toggleRail() }
-                }
-            }
+            // folding in: its own header row, the whole row clickable (Oliver 08.12.2026) – « open, » folded
+            CollapseHead { width: mcol.width; open: rail.open; onToggled: tf.toggleRail() }
             Entry {
                 id: meEntry
                 width: mcol.width; height: 58
@@ -103,26 +88,16 @@ Item {
                 Image { x: 6; y: 6; height: 44; width: 44 * 63 / 88; source: tp.meBack; sourceSize.height: 88; smooth: true }
                 Text {
                     visible: rail.open
-                    x: 52; y: 6; height: 44; width: parent.width - 52 - 82
+                    x: 52; y: 6; height: 44; width: parent.width - 52 - 50
                     verticalAlignment: Text.AlignVCenter; elide: Text.ElideRight
                     text: tp.meName; color: T.text; font.family: T.font; font.pixelSize: 15; font.bold: true
                 }
                 Btn {
                     id: profBtn
                     visible: rail.open
-                    x: parent.width - width - 36; y: 12; width: 38; height: 34; compact: true; glyph: "sliders"
+                    x: parent.width - width - 6; y: 12; width: 38; height: 34; compact: true; glyph: "sliders"
                     tip: shell.text("Edit profile: name and card back")
                     onClicked: tp.editProfile()
-                }
-                Text {   // collapse the rail
-                    visible: rail.open
-                    x: parent.width - 32; y: 12; width: 28; height: 34
-                    horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter
-                    text: "«"; color: ch.hovered ? T.text : T.muted; font.pixelSize: 16; font.bold: true
-                    HoverHandler { id: ch; cursorShape: Qt.PointingHandCursor
-                        onHoveredChanged: if (hovered) { var p = parent.mapToItem(null, parent.width / 2, parent.height)
-                            shell.tip(shell.text("Collapse sidebar"), p.x, p.y) } else shell.tip("", 0, 0) }
-                    TapHandler { gesturePolicy: TapHandler.ReleaseWithinBounds; onTapped: tf.toggleRail() }
                 }
             }
             Head { visible: rail.open; x: 10; topPadding: 6; bottomPadding: 2
@@ -186,17 +161,8 @@ Item {
             id: rcol
             x: 8; y: 8; width: parent.width - 16
             spacing: 4
-            Item {   // collapsed: » (the box „you“ with its « is on Lists)
-                width: rcol.width; height: rail.open ? 0 : 28
-                visible: !rail.open
-                Text {
-                    width: parent.width; height: parent.height
-                    horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter
-                    text: "»"; color: rth.hovered ? T.text : T.muted; font.pixelSize: 16; font.bold: true
-                    HoverHandler { id: rth; cursorShape: Qt.PointingHandCursor }
-                    TapHandler { gesturePolicy: TapHandler.ReleaseWithinBounds; onTapped: tf.toggleRail() }
-                }
-            }
+            // folding in: its own header row, „Trade offers“ is its own entry below (Oliver 08.12.2026)
+            CollapseHead { width: rcol.width; open: rail.open; onToggled: tf.toggleRail() }
             // Trade offers: nobody picked = the offers on the right (Oliver 29.11.: trade offers + tickets → Orbit)
             Entry {
                 id: offEntry
@@ -207,22 +173,12 @@ Item {
                 NavIcon { id: offIcon; x: rail.open ? 12 : (offEntry.width - width) / 2; anchors.verticalCenter: parent.verticalCenter
                           s: 0.7; key: "ticket"; color: offEntry.sel ? T.text : T.muted; play: offEntry.hovered }
                 Text { visible: rail.open; x: 42; anchors.verticalCenter: parent.verticalCenter
-                       width: parent.width - 84 - 32; elide: Text.ElideRight
+                       width: parent.width - 84; elide: Text.ElideRight
                        text: offEntry.info.title || ""; color: offEntry.sel ? T.top : T.text2
                        font.family: T.font; font.pixelSize: 14; font.bold: offEntry.sel }
-                Text { visible: rail.open; anchors.right: parent.right; anchors.rightMargin: 36
+                Text { visible: rail.open; anchors.right: parent.right; anchors.rightMargin: 12
                        anchors.verticalCenter: parent.verticalCenter
                        text: offEntry.info.count || ""; color: T.dim; font.family: T.font; font.pixelSize: 12 }
-                Text {   // collapse the rail
-                    visible: rail.open
-                    anchors.right: parent.right; width: 28; height: parent.height
-                    horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter
-                    text: "«"; color: rch.hovered ? T.text : T.muted; font.pixelSize: 16; font.bold: true
-                    HoverHandler { id: rch; cursorShape: Qt.PointingHandCursor
-                        onHoveredChanged: if (hovered) { var p = parent.mapToItem(null, parent.width / 2, parent.height)
-                            shell.tip(shell.text("Collapse sidebar"), p.x, p.y) } else shell.tip("", 0, 0) }
-                    TapHandler { gesturePolicy: TapHandler.ReleaseWithinBounds; onTapped: tf.toggleRail() }
-                }
             }
             FriendRequests {   // requests, moves, „you share …“, your ID – word for word as in the friends menu
                 visible: rail.open && shell.friendsOn

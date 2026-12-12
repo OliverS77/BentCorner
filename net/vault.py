@@ -18,6 +18,7 @@ bentcorner.app/testapp/box – never into a file, a log, a crash report or the s
 """
 import email.utils
 import secrets
+import threading
 import time
 from urllib.parse import urlparse
 
@@ -133,14 +134,46 @@ def server_ms():
     return _server_ms
 
 
+# legal 09.12.: „Nothing changed“ only when sure. These requests change the account on the server; an account step
+# (account_ctl) starts with step_start() and asks step_maybe() when it fails: did one of them take effect, or may it?
+ACCOUNT_WRITES = frozenset({"/v1/guard/set", "/v1/rescue/put", "/v1/rescue/del", "/v1/vault/del"})
+_step = threading.local()
+
+
+def step_start():
+    _step.maybe = False
+
+
+def step_mark():
+    _step.maybe = True
+
+
+def step_maybe():
+    return getattr(_step, "maybe", False)
+
+
+def maybe_done(e):
+    """One failed request: may it have been carried out all the same? (answer lost, server error) – legal 09.12."""
+    st = getattr(e, "status", None)
+    return bool((st == 0 and getattr(e, "sent", False)) or (isinstance(st, int) and st >= 500))
+
+
 def _post(settings, path, payload, again=True):
     global _server_ms
+    from net import netpolite
+    write = path in ACCOUNT_WRITES
     try:
         r = _send(_base(settings) + path, payload)
     except VaultError:
-        raise
+        raise   # gate missing / blocked here: nothing sent
     except Exception as e:  # noqa: BLE001   (only the class name: the message could carry the request)
-        raise VaultError(0, tr(f"Server unreachable ({e.__class__.__name__})")) from None
+        err = VaultError(0, tr(f"Server unreachable ({e.__class__.__name__})"))
+        err.sent = not netpolite.not_sent(e)
+        if write and err.sent:
+            _step.maybe = True
+        raise err from None
+    if write and (200 <= r.status_code < 300 or r.status_code >= 500):
+        _step.maybe = True   # done, or a server error that may have come after writing
     try:
         when = email.utils.parsedate_to_datetime(r.headers.get("Date") or "")
         _server_ms = int(when.timestamp() * 1000)
@@ -219,70 +252,8 @@ def put(settings, kind, base, data):
     return d
 
 
-# ---------- Coupling, the old device (PAIRING.md §2): this PC shows the code, the other device enters it ----------
-def pair_extra(settings, next_n=None, dev=None, invite=None, dev_nick=None):
-    """What the new device needs at once (PAIRING §2 payload "extra"): the friends with their board keys, the name, and
-    what kind of device offers the code ("pc" here, "phone" on the web) – the joining one names it right in its
-    question („Stand vom PC behalten“; performance' Teil-A run 07.11.: a PC joining a PC said „Handy“)."""
-    out = {"device": "pc"}
-    from net import guard
-    salt = guard.salt_of(settings, ask=False)
-    if salt:   # A2: the joining device signs its entry with the code – and needs the ID's salt for it (S5 = b)
-        out["guard_salt"] = salt
-    if invite:   # B5: the joining device enters the registry with it (signed by this device, 15 min, once)
-        out["invite"] = invite
-    if dev:   # this device's id in the device list: the joining one names it („keep Device 2's state“)
-        out["dev"] = str(dev)
-    if dev_nick:   # C (lead 12.11.): this device's nickname – the joining one names it in its pairing step
-        out["dev_nick"] = [int(x) for x in dev_nick]
-    if settings.get("device_name"):   # … or its own name, if it has one
-        out["dev_name"] = str(settings["device_name"])[:60]
-    if next_n:   # the joining device's number in the device list – it prefills „Device N“ (lead/Oliver 07.11.)
-        out["next_n"] = int(next_n)
-    friends = (settings.get("relay") or {}).get("friends")
-    if friends:
-        out["friends"] = friends
-    name = (settings.get("profile") or {}).get("name")
-    if name:
-        out["name"] = name
-    return out
-
-
-def pair_offer(settings, next_n=None, dev=None, invite=None, dev_nick=None):
-    """A new code; the sealed identity waits under its slot (10 min, once). -> (code, pid, until unix s).
-    The code itself never goes to the server – only the pid derived from it (Argon2id)."""
-    import hashlib
-    from net import pairing
-    seed = (settings.get("relay") or {}).get("seed")
-    if not seed:   # no identity yet – the first sync makes it (sync_ctl.pair_show waits for that)
-        raise VaultError(0, tr("Sync once first – then show a code for a new device."))
-    code = pairing.new_code()
-    pid, key = pairing.slot(code)   # one Argon2id run for the slot and the seal
-    data = pairing.seal(code, pairing.payload_of(seed, pair_extra(settings, next_n, dev, invite, dev_nick)), key=key)
-    me, t = _me(settings)
-    digest = hashlib.sha256(data.encode("ascii")).hexdigest()
-    msg = f"pair_put|{me}|{pid}|{digest}|{t}"
-    d = _post(settings, "/v1/pair/put", relay._dev(settings, {"code": me, "pid": pid, "data": data, "t": t,
-                                                              "sig": relay._signed(settings, msg)}, msg))
-    return code, pid, int(d.get("until") or (t + 600))
-
-
-def pair_fetched(settings, pid):
-    """Has the other device fetched it? True / False; VaultError 404 = expired (or replaced by a newer code)."""
-    me, t = _me(settings)
-    d = _post(settings, "/v1/pair/state", {"code": me, "pid": pid, "t": t,
-                                           "sig": relay._signed(settings, f"pair_state|{me}|{pid}|{t}")})
-    return bool(d.get("fetched"))
-
-
-def pair_take(settings, code):
-    """The NEW device (this PC joins, PAIRING §2): fetch the sealed identity under the code's slot – once, the server
-    deletes it then. -> the payload {"v", "code", "seed", "extra"}; PairError: the code doesn't open it; VaultError
-    404: no such code (expired, already fetched, mistyped). settings only for the server address."""
-    from net import pairing
-    pid, key = pairing.slot(code)
-    d = _post(settings, "/v1/pair/get", {"pid": pid})
-    return pairing.open_sealed(code, d.get("data") or "", key=key)
+# Coupling with a pairing code (/v1/pair/*) is gone from the app (D, Oliver/lead 09.12.2026): a new device signs in
+# with the account key. The box keeps the routes for 0.9.13 until 0.9.15.
 
 
 def _main(payload, guard_code, msg, settings=None):
@@ -307,7 +278,7 @@ def clear(settings, guard_code=None):
 
 
 # ---------- Rescue envelope (SYNC-PLAN §2): the seed sealed with the rescue code, one per address ----------
-def rescue_put(settings, rescue_code, keys=None):
+def rescue_put(settings, rescue_code, keys=None, main=True, if_t=None):
     """Seal this identity's seed with the rescue code and store it (replaces the address's old envelope at once – the
     old code finds nothing any more). The rescue code itself never leaves the device, only rid (derived)."""
     import hashlib
@@ -322,9 +293,12 @@ def rescue_put(settings, rescue_code, keys=None):
     msg = f"rescue_put|{me}|{rid}|{digest}|{t}"
     # one code (lead 07.11.): the envelope's code IS the protection code – with one set the server wants sig_main
     # (Gordon 07.11.: else a sneaked-in device could overwrite the envelope); before it is set it is ignored
-    res = _post(settings, "/v1/rescue/put", relay._dev(settings, {"code": me, "rid": rid, "data": data, "t": t,
-                                                                   "sig": relay._signed(settings, msg),
-                                                                   "sig_main": guard.sign(rescue_code, msg, keys)}, msg))
+    payload = {"code": me, "rid": rid, "data": data, "t": t, "sig": relay._signed(settings, msg)}
+    if main:   # Koppeln neu (Gordon S7, box koppel-neu): new paths leave sig_main out – the server no longer looks
+        payload["sig_main"] = guard.sign(rescue_code, msg, keys)
+    if if_t is not None:   # the guard.t this device's own guard/set answered (box koppel-neu fcb433d)
+        payload["if_t"] = int(if_t)
+    res = _post(settings, "/v1/rescue/put", relay._dev(settings, payload, msg))
     relay.state(settings)["guard_salt"] = salt   # the ID's salt from now on (the first code brought it)
     return res
 

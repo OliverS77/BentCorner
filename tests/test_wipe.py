@@ -61,7 +61,7 @@ class Wipe(unittest.TestCase):
     def test_backup_on_a_target_stays(self):
         self.backup(self.base / "data" / "backups" / "auto", "BentCorner backup 1.zip", age=3600)
         autobackup.add_target(self.settings, self.target)
-        f = self.backup(self.target / autobackup.FOLDER, "BentCorner backup 2.zip")
+        f = self.backup(self.target / autobackup.FOLDER, autobackup.backup_name())   # this PC's (10.12.)
         p = wipe.plan(self.settings)
         self.assertEqual(p.backup, str(f))
         self.assertFalse(p.backup_goes)

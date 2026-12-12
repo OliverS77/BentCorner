@@ -4,16 +4,18 @@ ctrl.sync_rescue_confirm(code, last5), ctrl.sync_rescue_restore(code), ctrl.vaul
 results in ctrl.sync_status via the sync_state signal).
 
 Rules (lead/legal): the switch only in Full Orbit (Core/Near: off and dimmed); preselected ON in the setup, but nothing
-goes up before the protection code is confirmed by TYPING its last 5 characters (no paste); [Back] = no backup, nothing
+goes up before the code is confirmed by TYPING its last 5 characters (no paste); [Back] = no backup, nothing
 uploaded; switching off DELETES the online backup and the rescue envelope (asked inline, equal keys); an upload error is
-a grey line with [Try again]; „passt nicht“ never says why. One word everywhere: Schutz-Code / protection code (lead 07.11.).
+a grey line with [Try again]; „passt nicht“ never says why. One word everywhere: Schutz-Code / code (lead 07.11.).
 """
 import time
 
-from system.i18n import tr
+from ui.accountui import tr   # i18n's tr, with the account key's name put in ({key}, lead 09.12.)
 
 # legal's wording (Legal\\bentcorner\\2026-11-06-ganzer-orbit-sync.md + messages 06.11.)
 SWITCH = "Online backup and sync"   # legal 07.11. (W3): the one switch must name both
+# the same switch in the first start (legal/lead 08.12., A2): „on“ creates the account, its code page comes next
+SETUP_SWITCH = "Create an account"
 SCOPE = ("When the switch is on, your collection, decks, lists, binders, friends and your profile are stored on our "
          "server, end-to-end encrypted – we can't read them. Details under “What is on the server”.")
 # legal 07.11.: ONE line in every state (replaces SYNC_WHAT, ON_LINE and the first scope line)
@@ -21,39 +23,38 @@ SETUP_LINE = ("+ Back up and sync your collection, decks, lists, binders, alerts
               "devices, end-to-end encrypted")
 ONLY_FULL = "Online backup is available in Full Orbit."
 BACKUP_HINT = "On top, an encrypted backup is kept on our server; your own backup file still makes sense."
-# legal 29.11. (Fassung A: no protection code page in the setup) – where the online backup goes on, visible
-SETUP_NOCODE = "Without a protection code you need another of your devices or a backup file to restore."
 ON_LINE = "Your data is also kept end-to-end encrypted on our server – we can't read it."
 CARD = ("New in Full Orbit: your collection, decks, lists, binders, alerts, trade offers and friends can now be backed "
         "up end-to-end encrypted on our server and synced between your devices – we can't read them. Nothing is "
         "uploaded until you decide.")
-CARD_ON, CARD_OFF = "Turn on backup", "Continue without backup"
-CODE_TITLE = "Your protection code"
-CODE_WHY = ("With this code you get your backup back if all your devices are gone – up to 183 days after the last sync. "
+CARD_ON, CARD_OFF = "Create {acc}", "Continue without {acc}"   # lead 10.12. (DEV .136): the account is the way in, like the web
+CODE_TITLE = "Your code"
+CODE_WHY = ("With this code you get your backup back if all your devices are gone – up to 6 months (183 days) after the last sync. "
             "Every device also needs it to remove "
             "other devices, delete the online backup or delete everything. We don't store it and can't send it to you – write it "
             "down or keep it in a password manager. If you lose it, you can request a new one on one of your devices; "
-            "it applies after 14 days.")   # legal 07.11. (protection code model)
+            "it applies after 14 days.")   # legal 07.11. (code model)
 # the offer (legal A2 + the setup line, Oliver/lead 07.11.: generated is the default, an own code may be chosen)
-OFFER_TITLE = "Protection code"
-OFFER = ("Set up a protection code? Then no device can remove other devices, delete the online backup or "
+OFFER_TITLE = "Code"
+OFFER = ("Set up a code? Then no device can remove other devices, delete the online backup or "
          "delete everything without it. Write it down – if you lose it, a replacement takes 14 days.")   # legal 07.11.
-OFFER_GEN, OFFER_OWN, OFFER_NONE = "Let Bent°Corner make a code", "Choose your own code", "Without protection code"
-WITHOUT_LINE = ("Without a protection code you can only get back to your online backup through this device or your backup "
+OFFER_GEN, OFFER_OWN, OFFER_NONE = "Let Bent°Corner make a code", "Choose your own code", "Without code"
+WITHOUT_LINE = ("Without a code you can only get back to your online backup through this device or your backup "
                 "file – with the file only after 14 days.")   # legal 08.11. (the code is required from the second device)
 # without a code (Oliver 13.11., A2 taken back; legal 13.11. 1f/1g, word for word): the quiet line under the device
 # list, and the bold line before the FIRST code while more than one device is connected
-ADD_SET_UP = "Set up protection code"
-NO_CODE_HINT = ("Without a protection code, any of your devices can remove the others or set a code for all of them. If "
+ADD_SET_UP = "Set up code"
+NO_CODE_HINT = ("Without a code, any of your devices can remove the others or set a code for all of them. If "
                 "all your devices are gone, only your backup file gets you back to your online backup.")
 # Oliver 13.11. (via Gordon): once under the switch when the backup is on without a code – legal 13.11. (183 days =
 # the box's VAULT_TTL); once, „Later“ really hides it, no badge, no nagging
-NOCODE_HINT = ("With a protection code you get your online backup back even if all your devices are broken or gone – up "
-               "to 183 days after the last sync.")
+NOTICE_KEY = "Set up {key}"   # the notice's key – legal 10.12., like the web (dl_nocode_setup); was „Set up code“
+NOCODE_HINT = ("With an {key} you get your online backup back even if all your devices are broken or gone – up "
+               "to 6 months (183 days) after the last sync.")   # lead/legal 10.12.: the code is the account key now
 ALL_DEVICES = ("This code applies to all your linked devices – from then on you need it on each of them to add or remove "
                "devices.")
 OWN_LINE = ("Your own code must be hard to guess – don't use one you already use elsewhere. A generated code is safer.")
-OWN_FIELD, OWN_AGAIN, OWN_DIFF = "Your protection code", "Enter the code again", "The two entries don't match."
+OWN_FIELD, OWN_AGAIN, OWN_DIFF = "Your code", "Enter the code again", "The two entries don't match."
 WEAK = "This code is too easy to guess. Use a longer one or have it generated."
 CHECKING = "Checking the code …"
 CODE_NEXT_OWN = "Next"
@@ -62,25 +63,25 @@ CODE_COPY, CODE_NEXT, CODE_BACK = "Copy", "Code noted – continue", "Back"
 CODE_BACK_NOTE = "Back: no backup, nothing is uploaded."
 CODE_FAILED = "The backup couldn't be set up – nothing was uploaded."
 # performance 08.11. (Gordon's box: guard/set 409 guard_first_only_alone): a first code only while one device is in
-FIRST_ALONE = ('A first protection code can only be set while just this one device is linked. Sign out your other '
+FIRST_ALONE = ('A first code can only be set while just this one device is linked. Sign out your other '
                'devices there (“Sign out this device”), set up the code here and add them again afterwards – they '
                'then get your data back from the online backup.')   # legal 08.11.
 CODE_BUSY = "Setting up the backup …"
-SAME_CODE = "Protection code not changed – that is already your code."   # Oliver 12.11.: no error for the same code
+SAME_CODE = "Code not changed – that is already your code."   # Oliver 12.11.: no error for the same code
 DELETE_ASK = ("Delete the online backup? The backup on our server is deleted, your data on this device stays. Your "
               "other devices stop syncing afterwards.")
 DELETE, CANCEL = "Delete", "Cancel"
 DELETED = "Online backup deleted."
 DELETE_FAILED = "No connection – nothing was deleted, sync is still on. Try again in a moment."   # the web's line
 GROUP = "Online backup"   # the group's title in Settings → Backup (legal's word „Online-Sicherung“)
-RESTORE, RESTORE_FIELD = "Restore with protection code", "Protection code"
+RESTORE, RESTORE_FIELD = "Restore with code", "Code"
 WRONG, NO_NET = "The code doesn't match.", "No connection – try again later."
 AGAIN = "Try again"
 TAKEN = "You can't use this code – please choose another one."   # bug 1 (lead 12.11.): never why
 OTHER_CODE = "Choose a different code"
-SHARE_LINE = ("Anyone who knows your protection code can restore your online backup. Don't share it, and don't use one "
+SHARE_LINE = ("Anyone who knows your code can restore your online backup. Don't share it, and don't use one "
               "you already use elsewhere.")   # legal 12.11., word for word – on both setup pages
-HALF = ("Your protection code is set but isn't on our server yet – until then it won't help if all your devices are "
+HALF = ("Your code is set but isn't on our server yet – until then it won't help if all your devices are "
         "gone. Try again.")   # bug 1; wording legal 12.11. (PC = web)
 
 
@@ -139,19 +140,19 @@ def setup_sync(st, level, refresh):
         refresh()
     # legal 16.11. (Oliver: shorter): one line, the lines of before behind „More ›“
     notes = [tr("Backs up your collection, lists and friends encrypted on our server and syncs them between your devices.")] if full else [tr(ONLY_FULL)]
-    if on:   # legal 29.11.: the protection code isn't offered here any more – say what that means, in sight
-        notes.append(tr(SETUP_NOCODE))
+    # SETUP_NOCODE („Without a code you need …“) is gone (lead 08.12.): with Koppeln neu the setup makes the code
+    # right after this page (step „code“) – the „without a code“ way is cut (Oliver)
     more = ([tr(SETUP_LINE)] + ([tr(BACKUP_HINT)] if on else [])) if full else []
-    return {"text": tr(SWITCH), "on": on, "enabled": full, "notes": notes, "more": more, "fn": flip}
+    return {"text": tr(SETUP_SWITCH), "on": on, "enabled": full, "notes": notes, "more": more, "fn": flip}
 
 
 # ---------- the rescue code page (setup after the Orbit choice; existing users after „Turn on backup“) ----------
 def rescue_items(ui, ctrl, st, refresh, on_back, on_done, form=None):
-    """The protection code page (setup after the Orbit choice with the backup on; Settings → Backup when turning on).
+    """The code page (setup after the Orbit choice with the backup on; Settings → Backup when turning on).
     st: this page's memory (RAM only) – "mode": None (the offer) | "gen" (a generated code) | "own" (the user's own).
     The offer (legal A2, Oliver 07.11.): three equal keys – „Code erzeugen lassen“ first with the focus, „Eigenen Code
     wählen“, „Ohne Schutz-Code“ – and legal's line what having none means."""
-    if st.get("change") == "old":   # „Change protection code“: the current one first (performance: need_old)
+    if st.get("change") == "old":   # „Change code“: the current one first (performance: need_old)
         return _old_items(ui, st, refresh, on_back, form)
     mode = st.get("mode")
     if mode == "gen":
@@ -163,7 +164,7 @@ def rescue_items(ui, ctrl, st, refresh, on_back, on_done, form=None):
         on_done()
         return []
 
-    # „without code“ also with several devices (Oliver 13.11.) – not when changing, not from „Set up protection code“
+    # „without code“ also with several devices (Oliver 13.11.) – not when changing, not from „Set up code“
     none_ok = not st.get("change") and not st.get("second")
     # legal 1g: before the FIRST code while more than one device is connected (performance' guard_note_all)
     all_line = not st.get("change") and getattr(ctrl, "guard_note_all", lambda: False)()
@@ -461,7 +462,7 @@ def _own_items(ui, ctrl, st, refresh, on_done, form=None):
 
 
 # ---------- D (Oliver/lead 12.11.): the 30-day copy of a device that left the sync – back under Settings → Backup ----------
-REMOVED_BACK = "Restore data from before removing (until {date})"
+REMOVED_BACK = "Restore data (until {date})"   # legal 10.12.: one text for „removed“ and „account deleted“
 REMOVED_ASK = ("Bring back the data this device had before it left the sync? Your current state is saved first. "
                "Bent°Corner restarts afterwards.")
 REMOVED_BACK_KEY = "Restore"
@@ -469,14 +470,14 @@ REMOVED_FAILED = "The data couldn't be restored – your current state is back."
 
 
 def removed_items(ui, ctrl, mem, refresh):
-    """The newest copy still within its 30 days: one line [Restore data from before removing (until …)] – asked in
+    """The newest copy still within its 30 days: one line [Restore data (until …)] – asked in
     place (no pop-up), then datastore.restore_backup (the current state is saved first) and a restart."""
     from system import datastore
     rows = datastore.removed_copies()
     if not rows:
         return []
     r = rows[0]
-    date = time.strftime("%d.%m.%Y", time.localtime(r["until"]))
+    date = fmt_day(r["until"])
     if not mem.get("ask"):
         out = [ui.row([ui.button(tr(REMOVED_BACK).format(date=date), lambda: (mem.update(ask=True), refresh())),
                        ui.stretch()])]
@@ -500,47 +501,47 @@ def removed_items(ui, ctrl, mem, refresh):
                     ui.button(tr(CANCEL), lambda: (mem.clear(), refresh())), ui.stretch()])]
 
 
-# ---------- A4: the protection code asked for an action (legal 07.11.) – the web's pages/guardfield.js alike ----------
-GUARD_NEED = "You need your protection code for this."
-GUARD_WRONG = "That protection code isn't right."
-GUARD_WAIT = "Too many wrong codes – try again in {n} min."
-GUARD_WAIT_SEC = "Too many wrong codes – try again in {n} sec."   # the pause grows from 1 s (legal 07.11.)
+# ---------- A4: the code asked for an action (legal 07.11.) – the web's pages/guardfield.js alike ----------
+GUARD_NEED = "You need your {key} for this."
+GUARD_WRONG = "That {key} isn't right."
+GUARD_WAIT = "Too many wrong tries – try again in {n} min."
+GUARD_WAIT_SEC = "Too many wrong tries – try again in {n} sec."   # the pause grows from 1 s (legal 07.11.)
 
 
 def wait_line(wait):
     """The server's pause (1, 2, 4 … s, at most 1 h): seconds under a minute, else whole minutes rounded up."""
     s = max(1, int(wait or 1))
     return tr(GUARD_WAIT_SEC).format(n=s) if s < 60 else tr(GUARD_WAIT).format(n=-(-s // 60))
-GUARD_FIELD = "Protection code"
+GUARD_FIELD = "{Key}"
 GUARD_KEY = "guard_code"   # the field's key in the form – its draft is dropped after sending
 
 
-# ---------- „Code verloren?“ – a new protection code requested (legal A4/A5 07.11., the web's pages/guardreq.js) ----------
-GUARD_SET = "A protection code is set."   # the status line above „Lost your code?“ (lead 07.11., T2/T3)
+# ---------- „Code verloren?“ – a new code requested (legal A4/A5 07.11., the web's pages/guardreq.js) ----------
+GUARD_SET = "An {key} is set."   # the status line above „Lost your code?“ (lead 07.11., T2/T3)
 # Einfach für Endnutzer (lead/Oliver 07.11., PLAN-EINFACH C/D; legal 07.11.)
-CODE_ONLINE_ONLY = ("The protection code protects your online backup and your devices (removing, deleting). It doesn't "
-                    "apply to backup files – treat every backup file like a key.")   # legal 07.11. (W2)
-CODE_TROUBLE = "Problems with the code?"
+CODE_ONLINE_ONLY = ("The {key} protects your online backup and your devices (removing, deleting). It doesn't apply to "
+                    "backup files – treat every backup file like a key.")   # legal 07.11. (W2)
+CODE_TROUBLE = "Problems with the {key}?"
 ORBIT_SETTINGS = "Change Orbit settings"
 RESTORE_NEW = "Restore on a new device"
-CHANGE_CODE = "Change protection code"   # legal 07.11. (PLAN-EINFACH D: under „Problems with the code?“)
-CHANGE_OLD = "First your current protection code:"   # legal 07.11.
-CODE_CHANGED = ("From now on only the new protection code works – also for restoring your online backup. You can throw "
-                "away the old one.")   # legal 07.11.: required after a change
-LOST = "Lost your code?"
-LOST_KEY = "Request a new protection code"
+CHANGE_CODE = "Change {key}"   # legal 07.11. (PLAN-EINFACH D: under „Problems with the code?“)
+CHANGE_OLD = "First your current {key}:"   # legal 07.11.
+CODE_CHANGED = ("From now on only the new {key} works – also for restoring your online backup. You can throw away the "
+                "old one.")   # legal 07.11.: required after a change
+LOST = "Lost your {key}?"
+LOST_KEY = "Request a new {key}"
 LOST_TAKES = "– takes 14 days."
-REQ_TITLE = "New protection code"
-REQ_WHY = ("This is your new protection code – write it down or keep it in a password manager; we can't send it to you. "
-           "It won't work for the next 14 days: during that time all your devices show the request, and it can be "
-           "declined with the old code.")
+REQ_TITLE = "New {key}"
+REQ_WHY = ("This is your new {key} – write it down or keep it in a password manager; we can't send it to you. It "
+           "won't work for the next 14 days: during that time all your devices show the request, and it can be "
+           "declined with the old {key}.")
 REQ_SEND = "Request"
 REQ_BUSY = "Sending the request …"
-REQ_MINE = "Request made. If nobody declines with the old code, your new protection code applies on {date}."
-REQ_OTHER = ("One of your devices wants a new protection code – because the old one is lost? If that isn't you, decline "
-             "with your protection code and then remove the unknown device with ✕ in the list of your devices. Otherwise "
-             "the new code applies from {date}.")   # legal 08.11. (B5: the ✕ instead of „Remove device“)
-REQ_DECLINE = "Decline (with protection code)"
+REQ_MINE = "Request made. If nobody declines with the old {key}, your new {key} applies on {date}."
+REQ_OTHER = ("One of your devices wants a new {key} – because the old one is lost? If that isn't you, decline with "
+             "your {key} and then remove the unknown device with ✕ in the list of your devices. Otherwise the new "
+             "{key} applies from {date}.")   # legal 08.11. (B5: the ✕ instead of „Remove device“)
+REQ_DECLINE = "Decline (with {key})"
 REQ_FAILED = "That didn't work – try again later."
 
 
@@ -561,14 +562,29 @@ def fmt_when(sec):
     return f"{lt.tm_mday} {_t.strftime('%b', lt)}, {hm}"
 
 
+MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
+
+
+def fmt_day(sec):
+    """A day (seconds, local time): „09.01.2027“ in German, „9 Jan 2027“ in English (legal 10.12.) – the month names
+    fixed, never the system locale's."""
+    from system import i18n
+    lt = time.localtime(int(sec))
+    if i18n.LANG == "de":
+        return f"{lt.tm_mday:02d}.{lt.tm_mon:02d}.{lt.tm_year}"
+    return f"{lt.tm_mday} {MONTHS[lt.tm_mon - 1]} {lt.tm_year}"
+
+
 def fold(ui, mem, key, title, items, refresh):
-    """A folded part (PLAN-EINFACH): the title as a key with › / ‹, the items only while open (this page's memory)."""
+    """A folded part (PLAN-EINFACH): the title as a key with ▾ / ▴ (one arrow, lead 05.12.), the items only while open
+    (this page's memory)."""
     is_open = bool(mem.get(key))
 
     def flip():
         mem[key] = not is_open
         refresh()
-    return [ui.col([ui.row([ui.button(title + (" ‹" if is_open else " ›"), flip), ui.stretch()])]
+    from ui import moretext
+    return [ui.col([ui.row([ui.button(title + " " + moretext.arrow(is_open), flip), ui.stretch()])]
                    + (list(items) if is_open else []), spacing=6)]
 
 
@@ -667,11 +683,11 @@ def request_items(ui, ctrl, st, refresh, on_back, on_done):
     return items
 
 
-NOTICE_TITLE = "Protection code"
+NOTICE_TITLE = "Code"
 
 
 def foreign_request(ctrl):
-    """Another device asked for a new protection code (not this one): the dot on „Your devices“ (lead 07.11.)."""
+    """Another device asked for a new code (not this one): the dot on „Your devices“ (lead 07.11.)."""
     if not built() or not hasattr(ctrl, "guard_request_info"):
         return False
     try:
@@ -704,7 +720,7 @@ def notice_group(ui, ctrl, mem, refresh, form=None):
 
 def notice_items(ui, ctrl, mem, refresh, form=None, on_lost=None):
     """A request running (guard_request_info): this device's own line (sync_guard_mine) or – on every other device –
-    legal's big line with [Decline (with protection code)] (A4 field, guard_decline). mem: the page's RAM dict."""
+    legal's big line with [Decline (with code)] (A4 field, guard_decline). mem: the page's RAM dict."""
     info = ctrl.guard_request_info() if hasattr(ctrl, "guard_request_info") else None
     if not info:
         mem.clear()
@@ -781,7 +797,7 @@ def guard_items(ui, state, wait, mem, go_label, on_go, on_cancel, form=None, on_
              slot(ui, line)]
     items.append(ui.row([ui.button(tr(CANCEL), cancel),
                          ui.button(tr(go_label), send, enabled=bool((mem.get("code") or "").strip())), ui.stretch()]))
-    if on_lost is not None:   # legal A4: „Lost your code? [Request a new protection code] – takes 14 days.“
+    if on_lost is not None:   # legal A4: „Lost your code? [Request a new code] – takes 14 days.“
         def lost():
             forget()
             on_lost()
@@ -791,8 +807,8 @@ def guard_items(ui, state, wait, mem, go_label, on_go, on_cancel, form=None, on_
 
 # ---------- Settings → Backup: the same switch, deleting asked inline ----------
 def nocode_hint_items(ui, ctrl, st, refresh, on):
-    """Oliver 13.11. (via Gordon): the online backup on without a protection code – ONCE a short line right under the
-    switch, [Set up protection code] [Later]; no must, no pop-up. Once = settings["sync_nocode_hint"], set by either key
+    """Oliver 13.11. (via Gordon): the online backup on without a code – ONCE a short line right under the
+    switch, [Set up code] [Later]; no must, no pop-up. Once = settings["sync_nocode_hint"], set by either key
     (lead: „after Later or Set up never again“) – merely drawing doesn't count. Never while the server's answer is
     unknown (it may have a code)."""
     s = ctrl.settings
@@ -806,7 +822,7 @@ def nocode_hint_items(ui, ctrl, st, refresh, on):
         if hasattr(ctrl, "settings_changed"):
             ctrl.settings_changed()
         if setup:
-            st["rescue"] = {"second": True}   # the known offer, without „Without protection code“
+            st["rescue"] = {"second": True}   # the known offer, without „Without code“
         refresh()
     return [ui.label(tr(NOCODE_HINT)),
             ui.row([ui.button(tr(ADD_SET_UP), lambda: done(True), primary=True),
@@ -814,7 +830,7 @@ def nocode_hint_items(ui, ctrl, st, refresh, on):
 
 
 def nocode_notice_due(ctrl):
-    """Fassung A (Oliver 30.11.2026 via Gordon/lead): the protection code is no longer offered in the setup – instead
+    """Fassung A (Oliver 30.11.2026 via Gordon/lead): the code is no longer offered in the setup – instead
     the tip comes ONCE as the notice at the top (like the backup's expiry). The same „once“ as the line under the switch
     (settings["sync_nocode_hint"]): it stays until a code is set up or the tip is closed (legal 29.11.) – never while
     the server's answer is unknown (it may have a code). -> {"kind", "text", "key"} or None"""
@@ -825,7 +841,8 @@ def nocode_notice_due(ctrl):
     ss = status(ctrl)
     if orbit.level(s) != "full" or s.get("sync_backup") is not True or s.get("sync_nocode_hint")             or getattr(ctrl, "guard_on", lambda: True)() or ss.get("gate") == "missing" or ss.get("reached") is False:
         return None
-    return {"kind": "nocode", "text": tr(NOCODE_HINT), "key": ADD_SET_UP}
+    from ui.accountui import acc
+    return {"kind": "nocode", "text": tr(NOCODE_HINT), "key": acc(NOTICE_KEY)}
 
 
 def nocode_notice_closed(ctrl):
@@ -835,15 +852,10 @@ def nocode_notice_closed(ctrl):
 
 
 def nocode_notice_act(ctrl):
-    """[Set up protection code]: Settings → Backup with the known offer open (without „Without protection code“)."""
+    """[Set up account key] (legal 10.12.): the account page – the account key is set up there."""
     nocode_notice_closed(ctrl)
     ctrl.stream.show_page("settings", back=True)
-    ctrl.show_settings("backup")
-    b = (getattr(getattr(ctrl, "shell", None), "backends", None) or {}).get("settings")
-    if b is not None:
-        b.__dict__.setdefault("backup_ui", {})["rescue"] = {"second": True}
-        if hasattr(b, "form"):
-            b.form.refresh()
+    ctrl.show_settings("account")
 
 
 def settings_items(ui, ctrl, b, refresh, more=()):
@@ -912,7 +924,7 @@ def settings_items(ui, ctrl, b, refresh, more=()):
         items.append(ui.note(tr(CODE_ONLINE_ONLY)))
     else:
         items.append(ui.note(tr(CODE_ONLINE_ONLY)))
-    guard = ss.get("delete_guard")   # a protection code is set: asked before deleting (legal A4) – never an error line
+    guard = ss.get("delete_guard")   # a code is set: asked before deleting (legal A4) – never an error line
     if guard in ("need", "wrong", "wait") and not ss.get("busy"):
         items += guard_items(ui, guard, ss.get("guard_wait"), st.setdefault("guard", {}), DELETE,
                              lambda code: delete(True, code), guard_cancel, getattr(b, "form", None),
@@ -926,7 +938,7 @@ def settings_items(ui, ctrl, b, refresh, more=()):
         items.append(ui.note(tr(DELETED)))
     elif ss.get("deleted") is False:   # the server first, then off (lead 07.11.): nothing changed – say so
         items.append(ui.label(tr(DELETE_FAILED), color="gray"))
-    # with a protection code set, a new one needs the old one (performance: need_old) – the key waits for that page (A4)
+    # with a code set, a new one needs the old one (performance: need_old) – the key waits for that page (A4)
     guarded = getattr(ctrl, "guard_on", lambda: False)()
     framed = []
     if on and guarded and not st.get("ask_delete") and not guard:   # a request running: the lines (A5); else „lost?“
@@ -945,7 +957,7 @@ def settings_items(ui, ctrl, b, refresh, more=()):
             items += notice_items(ui, ctrl, st.setdefault("notice", {}), refresh, getattr(b, "form", None))
     # never reached the server (access code missing, not synced yet): it can't know whether a code exists (T2 07.11.)
     unknown = ss.get("gate") == "missing" or ss.get("reached") is False
-    # no code yet: only [Set up protection code] – no „new code / the old one no longer works“ (lead 13.11.: there is no
+    # no code yet: only [Set up code] – no „new code / the old one no longer works“ (lead 13.11.: there is no
     # old one); while the one-time line above shows the same key, not twice
     if on and not st.get("ask_delete") and not guarded and not guard and not unknown and not hint:
         items.append(ui.row([ui.button(tr(ADD_SET_UP), lambda: (st.update(rescue={"second": True}), refresh())),
@@ -969,7 +981,7 @@ def settings_items(ui, ctrl, b, refresh, more=()):
 
 
 def restore_items(ui, ctrl, st, refresh, form=None):
-    """„Restore with protection code“: a password field, never pre-filled; the key reads it once and empties the page
+    """„Restore with code“: a password field, never pre-filled; the key reads it once and empties the page
     memory and the form's draft at once – the code only in the call (ports/lead 07.11.)."""
     rs = status(ctrl).get("rescue")
 
@@ -1013,13 +1025,14 @@ def news_items(ui, ctrl, d, refresh):
         if b is not None:
             b.__dict__.setdefault("backup_ui", {})["rescue"] = {}
         ctrl.stream.show_page("settings", back=True)
-        ctrl.show_settings("backup")
+        ctrl.show_settings("account")   # lead 10.12.: „Create account“ leads to the account page
 
     def without():
         answer_without(ctrl)
         refresh()
+    from ui.accountui import acc
     return [ui.line(), ui.label(tr(CARD)),
-            ui.row([ui.button(tr(CARD_ON), turn_on), ui.button(tr(CARD_OFF), without), ui.stretch()])]
+            ui.row([ui.button(acc(CARD_ON), turn_on), ui.button(acc(CARD_OFF), without), ui.stretch()])]
 
 
 def answer_without(ctrl):
@@ -1033,13 +1046,14 @@ def answer_without(ctrl):
 
 # ---------- existing users in Full Orbit: the card in Settings → Backup too (sync_asked missing) ----------
 def card_items(ui, ctrl, st, refresh):
+    from ui.accountui import acc
+
     def turn_on():
-        st["rescue"] = {}
-        refresh()
+        ctrl.show_settings("account")   # lead 10.12.: „Create account“ leads to the account page
 
     def without():
         answer_without(ctrl)
         refresh()
     return ui.col([ui.label(tr(CARD)),
-                   ui.row([ui.button(tr(CARD_ON), turn_on), ui.button(tr(CARD_OFF), without), ui.stretch()])],
+                   ui.row([ui.button(acc(CARD_ON), turn_on), ui.button(acc(CARD_OFF), without), ui.stretch()])],
                   spacing=8)

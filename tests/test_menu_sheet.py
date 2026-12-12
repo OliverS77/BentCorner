@@ -146,3 +146,45 @@ class MenuPoint(unittest.TestCase):
             self.assertEqual(sub.at, (40, 50))
             given = qdialogs.menu("Deck", [], lambda i: None, at=QtCore.QPoint(7, 8))
             self.assertEqual(given.at, (7, 8))
+
+
+class SheetsPickAfterClick(unittest.TestCase):
+    """qsheets.Sheets.pick (QML MenuCard.picked): a single choice runs only after the click has been handled – it may
+    open a question (own event loop) while the menu card is destroyed; inside its handler Qt aborts (10.12.2026)."""
+
+    def setUp(self):
+        from PySide6 import QtCore
+        from ui import qsheets
+        self.app = QtCore.QCoreApplication.instance() or QtCore.QCoreApplication([])
+        self.sheets = qsheets.Sheets()
+
+    def _menu(self, multi):
+        got = []
+        d = qdialogs.Dialog("Deck", kind="menu")
+        d.items, d.parent_menu, d.multi, d.pick = [{"text": "Delete deck …"}], None, multi, got.append
+        self.sheets._open.append(d)
+        return got
+
+    def _spin(self):
+        from PySide6 import QtCore
+        loop = QtCore.QEventLoop()
+        QtCore.QTimer.singleShot(20, loop.quit)
+        loop.exec()
+
+    def test_single_choice_runs_after_the_click(self):
+        got = self._menu(multi=False)
+        self.sheets.pick(0, 0)
+        self.assertEqual(got, [])      # not inside the QML handler
+        self._spin()
+        self.assertEqual(got, [0])
+
+    def test_switches_run_at_once(self):
+        got = self._menu(multi=True)
+        self.sheets.pick(0, 0)
+        self.assertEqual(got, [0])
+
+    def test_bad_index_nothing(self):
+        got = self._menu(multi=False)
+        self.sheets.pick(5, 0)
+        self._spin()
+        self.assertEqual(got, [])

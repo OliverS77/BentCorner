@@ -8,6 +8,9 @@
 // text: what is loading (optional, below); small: a compact version for inside a surface.
 // leaving: loading is done and the surroundings are fading out anyway – the card sinks away meanwhile (the same 0.3 s
 // as between two cards; never waited for).
+// One full round (DEV round 2, D1 – Oliver 08.12.): once it moves, the first card always comes, folds open and glints
+// (holding, 1.6 s = NEXT in the shader). An owner that hides it by itself sets want (is something loading?) and
+// visible: shown – then, after the round, the card also sinks away (0.3 s) before it goes.
 import QtQuick
 
 Item {
@@ -17,9 +20,21 @@ Item {
     property bool still: false
     property bool running: visible
     property bool leaving: false
+    property bool want: true                          // something is loading (owners with visible: shown)
+    readonly property bool holding: round.running     // the first round is still running
+    readonly property bool shown: want || holding || sink.running
     readonly property bool fx: GraphicsInfo.api !== GraphicsInfo.Software
-    readonly property bool moving: running && !still && fx && (typeof shell === "undefined" || !shell || shell.animate)
+    readonly property bool moving: ld.running && !ld.still && ld.fx && (typeof shell === "undefined" || !shell || shell.animate)
     readonly property real k: small ? 0.42 : 1
+    Timer { id: round; interval: 1600; onTriggered: ld.settle() }   // NEXT in shaders/loadcard.frag
+    Timer { id: sink; interval: 300; onTriggered: ld.went = true }     // GAP: sinks away
+    // the shader's time starts at 0 then, too. Only while something loads: a card that loads nothing never holds –
+    // at creation it can move for a moment (graphics API not known yet), and its round held the busy box over the
+    // start screen's card (Oliver 10.12., DEV .136: two loading cards at the start)
+    onMovingChanged: if (moving && want) { went = false; round.restart() }
+    onWantChanged: { if (want) { went = false; if (sink.running) { sink.stop(); fxv.leave = 0 } } settle() }
+    property bool went: true   // nothing shown since the last sink: no round to end, no sinking away
+    function settle() { if (!want && !went && moving && !round.running && !sink.running) sink.start() }
     implicitWidth: Math.max(box.width + 120 * k, label.implicitWidth)
     implicitHeight: box.height + 14 * k + (label.text !== "" ? label.implicitHeight + 14 * k : 0)
 
@@ -54,7 +69,7 @@ Item {
             UniformAnimator {   // done: sink away (GAP in the shader: 0.3 s)
                 target: fxv; uniform: "leave"
                 from: 0; to: 1; duration: 300
-                running: ld.moving && ld.leaving
+                running: ld.moving && (ld.leaving || sink.running)
             }
         }
         Item {   // no shaders (software rendering): the logo card as a picture that floats gently up and down
@@ -62,7 +77,7 @@ Item {
             visible: !ld.fx
             width: parent.width; height: parent.height
             Image {
-                id: still
+                id: stillPic   // not 'still': that id hid the property still in moving (the card stood still since 03.11.)
                 anchors.centerIn: parent
                 width: 128 * ld.k / 70 * 100; height: width
                 sourceSize: Qt.size(width * 2, height * 2)
@@ -70,7 +85,7 @@ Item {
                 source: visible ? Qt.resolvedUrl("../../brand/logo/loading-still-" + (T.light ? "auf-hell" : "auf-dunkel") + ".svg") : ""
             }
             Rectangle {   // without brand/: a plain card in the loading card's colour (neutral placeholder)
-                visible: !still.visible
+                visible: !stillPic.visible
                 anchors.centerIn: parent
                 width: 128 * ld.k * 50 / 70; height: 128 * ld.k
                 radius: width * 0.1

@@ -91,21 +91,13 @@ class Conflicts(unittest.TestCase):
         devices_ctl.DevicesControl._remove_done(c, None, relay.RelayError("moved", 410, {"moved": True}))
         self.assertEqual(c.sync_status["remove"], "conflict")
 
-    def test_no_pairing_or_leaving_during_a_run(self):
+    def test_no_leaving_during_a_run(self):
         c = mock.Mock()
         c.sync_status = {"busy": True}
         c.sync_on.return_value = True
         c.sync_orbit_ok.return_value = True
-        c.pair = {}
-        sync_ctl.SyncControl.pair_show(c)
-        c._sync_bg.assert_not_called()
-        self.assertTrue(c.pair["error"])
         c.sync_leave_plan.return_value = "leave"
         sync_ctl.SyncControl.sync_leave(c)
-        c._sync_bg.assert_not_called()
-        c.sync_status = {"busy": False}
-        c.pair = {"busy": True}
-        sync_ctl.SyncControl.sync_now(c)
         c._sync_bg.assert_not_called()
 
     def test_leaving_ends_the_earlier_join(self):

@@ -651,7 +651,8 @@ def auto_share(ctrl, force=False):
         fp = hashlib.sha256(json.dumps(binders.share_payload(b, owned), sort_keys=True).encode()).hexdigest()[:16]
         post = relay.posted(s, key, f"binder-{b['id']}") or {}
         old = time.time() - float(post.get("t") or 0) > 22 * 3600
-        if force or not post or old or fps.get(f"{key}/binder-{b['id']}") != fp:
+        # stale: taken off the server after a removal or block (relay.retire/recut) – up again with a new key
+        if force or not post or old or post.get("stale") or fps.get(f"{key}/binder-{b['id']}") != fp:
             share_put(ctrl, key, b, quiet=True)
 
 

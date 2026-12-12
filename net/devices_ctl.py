@@ -138,6 +138,13 @@ class DevicesControl:
                 st["join_wait"] = {"declined": True}
             st["dev_request"] = [dict(r, dev=r["dev_id"]) for r in (res or {}).get("dev_request") or []
                                  if r.get("dev_id") != mine]
+            e = getattr(self, "sync_engine", None)
+            try:   # D: the box now lists a device the key entry lacks – share again after the next sync run
+                from net import account_ctl
+                if e is not None and e.on() and account_ctl._box_shows_missing(e, (res or {}).get("list")):
+                    self._key_share_tried = None
+            except Exception:  # noqa: BLE001 – never breaks the device list
+                log.exception("Devices: checking the key entry")
             self._sync_changed()
             return
         if step == "dev_decide":
@@ -201,8 +208,10 @@ class DevicesControl:
         „This device isn't in the list any more“ – desk-geraete3 box run 12.11.)."""
         return bool(getattr(self, "_dev_listing", False) or time.time() - getattr(self, "_rm_wait", 0) < 20)
 
-    def sync_remove(self, dev, guard=None):
-        """Remove one device (and those it added): a new key for this identity, the others follow by themselves."""
+    def sync_remove(self, dev, guard=None, no_code_ok=False):
+        """Remove one device (and those it added): a new key for this identity, the others follow by themselves.
+        no_code_ok (Koppeln neu, Gordon S2): the server needs no code – guard is then only the stored code, sent along
+        so the envelope moves to the new address with it (after_change); None: no envelope, the page offers a code."""
         from collection import syncrun
         from net import rekey
         st = self.sync_status
@@ -214,7 +223,7 @@ class DevicesControl:
             self._sync_changed()
             return
         st.pop("delete_guard", None)
-        if self.guard_on() and not guard:
+        if self.guard_on() and not guard and not no_code_ok:
             st.update(delete_guard="need")
             self._sync_changed()
             return
@@ -226,9 +235,10 @@ class DevicesControl:
         plan = (getattr(self, "_remove_plans", None) or {}).get(rid)
 
         def work():
-            res = rekey.remove_one(s, rid, guard, known, plan)
+            # no_code_ok: the server wants no code (S2) – the stored code only seals the envelope anew, unsigned (S7)
+            res = rekey.remove_one(s, rid, None if no_code_ok else guard, known, plan)
             # the code moved along with the identity; the envelope holds the old seed: up anew (M11: after the change)
-            return dict(res, **rekey.after_change(s, guard))
+            return dict(res, **rekey.after_change(s, guard, main=not no_code_ok))
         self._sync_bg("remove_one", work)
 
     def _remove_done(self, res, err):
@@ -265,6 +275,7 @@ class DevicesControl:
             e.drop_devices(res.get("gone"))
         self._rekey_done(dict(res, mode="remove_one"), None)   # the new vault from here, sharing anew, sync
         st.update(remove="ok")
+        getattr(self, "key_rotate_after_remove", lambda: None)()   # D 3: the removed device knew the key
         self._sync_changed()
         self._dev_refresh()
 
@@ -306,6 +317,7 @@ class DevicesControl:
             if e is not None:
                 e.drop_devices(res["gone"])
             self._rekey_done(dict(res, mode="remove_one"), None)
+            getattr(self, "key_rotate_after_remove", lambda: None)()   # D 3: a removed device knew the key
         self._sync_changed()
         self._dev_refresh()
 

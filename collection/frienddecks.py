@@ -124,7 +124,7 @@ def auto_share(ctrl, force=False, only=None):
             continue
         fp = fingerprint(body)
         old = time.time() - float(post.get("t") or 0) > 22 * 3600
-        if force or not post or old or fps.get(key) != fp:
+        if force or not post or old or post.get("stale") or fps.get(key) != fp:   # stale: relay.retire/recut
             fps[key] = fp
             codes = relay.share_codes(s)
             ctrl._relay_bg("decks_put", lambda k=key, b=body, c=codes: relay.board_put(s, k, SLOT, b, c, title=""))

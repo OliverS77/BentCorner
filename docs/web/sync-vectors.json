@@ -297,6 +297,17 @@
     "seen"
    ],
    "global": true
+  },
+  "codeshared": {
+   "file": "sync state (not a document)",
+   "explode": "the one entry",
+   "key": "me",
+   "fields": [
+    "t",
+    "by",
+    "for"
+   ],
+   "global": true
   }
  },
  "snap_ops": 500,
@@ -312,7 +323,8 @@
   "sync_ops",
   "pending_trades",
   "orbit_age",
-  "orbit_age_asked"
+  "orbit_age_asked",
+  "relay_recut"
  ],
  "groups": {
   "binderslots": [
@@ -2126,6 +2138,29 @@
      "name": "Pixel 8",
      "kind": "phone",
      "seen": 1793491200000
+    }
+   }
+  },
+  {
+   "kind": "codeshared",
+   "doc": {
+    "me": {
+     "t": 1796700100,
+     "by": "a1b2",
+     "for": {
+      "a1b2": "c2VhbGVkLWZvci1h",
+      "c3d4": "c2VhbGVkLWZvci1j"
+     }
+    }
+   },
+   "entries": {
+    "me": {
+     "t": 1796700100,
+     "by": "a1b2",
+     "for": {
+      "a1b2": "c2VhbGVkLWZvci1h",
+      "c3d4": "c2VhbGVkLWZvci1j"
+     }
     }
    }
   }
@@ -4012,6 +4047,39 @@
      "name": "Pixel 8!",
      "kind": "phone",
      "seen": 1793491200000
+    }
+   }
+  },
+  {
+   "kind": "codeshared",
+   "doc": {
+    "me": {
+     "t": 1796700100,
+     "by": "a1b2",
+     "for": {
+      "a1b2": "c2VhbGVkLWZvci1h",
+      "c3d4": "c2VhbGVkLWZvci1j"
+     }
+    }
+   },
+   "view": {
+    "me": {
+     "t": 1796700101,
+     "by": "a1b2",
+     "for": {
+      "a1b2": "c2VhbGVkLWZvci1h",
+      "c3d4": "c2VhbGVkLWZvci1j"
+     }
+    }
+   },
+   "out": {
+    "me": {
+     "t": 1796700101,
+     "by": "a1b2",
+     "for": {
+      "a1b2": "c2VhbGVkLWZvci1h",
+      "c3d4": "c2VhbGVkLWZvci1j"
+     }
     }
    }
   }

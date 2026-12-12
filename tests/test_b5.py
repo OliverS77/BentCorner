@@ -251,6 +251,22 @@ class Page(Home, unittest.TestCase):
         c._dev_done("dev_list", {"list": [{"dev_id": me}], "dev_request": []}, None)
         self.assertTrue(devkeys.registered(c.settings))
 
+    def test_box_list_with_a_device_the_key_lacks_shares_again(self):
+        """lead 09.12. (D): the box list shows a vault device the key entry lacks -> the share is tried again at the
+        next sync run, without waiting RESHARE_S. A list without it changes nothing."""
+        c = ctl()
+        me = devkeys.mine()["dev_id"]
+        c.sync_engine.on = lambda: True
+        c.sync_engine.devices = lambda: [{"rid": me}, {"rid": "dB"}]
+        c.sync_engine.code_shared = lambda: {"t": 1, "by": me, "for": {me: "sealed"}}
+        tried = ((1, frozenset({me, "dB"})), 0.0)
+        c._key_share_tried = tried
+        c._dev_done("dev_list", {"list": [{"dev_id": me, "box_pk": "p"}], "dev_request": []}, None)
+        self.assertEqual(c._key_share_tried, tried, "B not in the box list yet: nothing changes")
+        c._dev_done("dev_list", {"list": [{"dev_id": me, "box_pk": "p"}, {"dev_id": "dB", "box_pk": "q"}],
+                                 "dev_request": []}, None)
+        self.assertIsNone(c._key_share_tried)
+
 
 class ListLoaded(Home, unittest.TestCase):
     def test_registered_device_fetches_the_list_once(self):

@@ -17,6 +17,7 @@ from system import orbit
 from system import userprofile
 from system.i18n import tr
 from ui.librarycore import THUMBS, _esc
+from ui.qdecks import DecksBackend, art_credit
 from ui.qlibrary import LibraryBackend, back_image
 from collection import tradelib
 from collection.tradelib import LANG_SHORT, PAY_NOTE, eur, money_text, same_cards, value
@@ -439,7 +440,7 @@ class TradeBackend(QtCore.QObject):
             lid = x["id"]
             entries = trade.list_entries(kind, lid, items)
             n = sum(e["count"] for e in entries)
-            value, art, artist = self.lists_b._list_value_art(kind, entries)
+            value, art, artist, row = self.lists_b._list_value_art(kind, entries, with_row=True)
             est, day = self.lists_b._list_value_est(kind, entries) if value else (False, None)
             main = lid in (trade.MAIN_WISH, trade.MAIN_HAVE)
             friends = sum(1 for e in entries if hold.get(e["name"])) if hold else 0
@@ -448,6 +449,9 @@ class TradeBackend(QtCore.QObject):
                         "info": tr(f"{n} cards") + (f" · {tradelib.value(value, est)}" if value and tradelib.value(value) else "")
                         + (" · " + tr("automatic") if x.get("rule") else ""),
                         "art": art, "artist": artist, "example": bool(x.get("example")), "main": main,
+                        # Magic: the art crop fills the picture like on the deck tile – only with the credit line
+                        # (legal 16.11., Oliver 08.12.2026); else the whole card
+                        "crop": DecksBackend._crop(row), **art_credit((row or {}).get("artist")),
                         "alarm": alarms.find_list(self.ctrl.settings, lid) is not None,
                         "friends": tr(f"{friends} of them your friends have") if friends else ""})
         return out

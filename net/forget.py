@@ -24,9 +24,12 @@ log = logging.getLogger("booster")
 
 DELETED, ALREADY, FAILED, NO_ID, UNAVAILABLE = "deleted", "already", "failed", "no_id", "unavailable"
 MAIN_REQUIRED = "main_required"   # a protection code is set: needed (or wrong; detail = retry_after s)
-EXIT = {DELETED: 0, ALREADY: 2, FAILED: 3, NO_ID: 4, UNAVAILABLE: 3, "main_required": 3}
+NOT_ENROLLED = "dev_required"     # the address has a device list and this device isn't on it: only an enrolled device
+                                  # can delete (box _need_device) – the account key doesn't help (legal/lead 10.12.)
+EXIT = {DELETED: 0, ALREADY: 2, FAILED: 3, NO_ID: 4, UNAVAILABLE: 3, "main_required": 3, NOT_ENROLLED: 3}
 CHECK_FULL, CHECK_SHARED = 10, 11   # `--forget-server --check`: version B (/v1/forget) or A (lists and binders only)
-CHECK_GUARD = 12   # ... B, but a protection code is set: the uninstaller has no code – it shows legal's line (0.9.9)
+CHECK_GUARD = 12   # ... B, an account key is set AND this device isn't enrolled: the box wants the key, the uninstaller
+                   # has none – it shows legal's line. An enrolled device deletes without the key (box koppel-neu 1fb3695)
 # the server's automatic deadlines (Gordon, live code + privacy policy, 03.11.2026) – the texts name exactly these
 BOARD_DAYS = relay.BOARD_DAYS   # shared lists and binders: 6 months after they were last shared
 KEY_DAYS = 365                  # ID and key: after 365 days without use
@@ -66,6 +69,19 @@ def guarded(settings):
         return bool(meta.get("guard"))
     except (OSError, ValueError, AttributeError):
         return False
+
+
+def needs_key(settings):
+    """Deleting online needs the account key here: one is set and this device isn't in its address' registry. Since D
+    the box lets an enrolled device delete without it (its device signature, devkeys.attach) – legal 10.12.: then the
+    uninstaller shows the checkbox like for everybody."""
+    if not guarded(settings):
+        return False
+    from net import devkeys
+    try:
+        return not devkeys.registered(settings)
+    except Exception:  # noqa: BLE001 – an unreadable key file: not enrolled as far as we know
+        return True
 
 
 def _raw_post(settings, path, payload):
@@ -127,6 +143,8 @@ def forget(settings, guard_code=None):
         return Result(ALREADY, code=relay.pretty(code))
     if status == 404 and not d.get("error"):
         return Result(UNAVAILABLE, "no /v1/forget yet", relay.pretty(code))
+    if status == 403 and d.get("dev_required"):
+        return Result(NOT_ENROLLED, str(d.get("error") or status), relay.pretty(code))
     if status in (403, 429) and d.get("main_required"):
         return Result(MAIN_REQUIRED, str(d.get("retry_after") or ""), relay.pretty(code))
     return Result(FAILED, str(d.get("error") or status), relay.pretty(code))
@@ -205,12 +223,31 @@ def finish_pending(guard_code=None):
     return r
 
 
+def _withdraw_first(settings):
+    """Before /v1/forget: withdraw everything shared (board_gone to the friends who had it). Errors are only logged –
+    without a server nothing is deleted anyway (forget fails offline)."""
+    from net import boxbase
+    if not boxbase.full() or not relay.state(settings).get("posted"):
+        return 0
+    try:
+        with relay.job():
+            n = relay.withdraw_all(settings)
+    except Exception:  # noqa: BLE001
+        log.info("Delete Bent°Corner: withdrawing first failed – forget goes on")
+        return 0
+    log.info("Delete Bent°Corner: withdrew first, %s friends told", n)
+    return n
+
+
 def delete_server(settings, notify=True, full=None, guard_code=None):
     """What the checkbox does: B if the server has /v1/forget, otherwise A. full: the version the page showed
     (None: ask the server now) – the request never does more than the text promised. guard_code: the protection code
     if one is set (Oliver 07.11.)."""
     if full is None:
         full = available(settings)
+    if full and notify:   # Settings, like the web (legal 05.12.): first take back what is shared and tell those friends –
+        _withdraw_first(settings)   # one friend never blocks it; the friends' own check (relay.gone_probe) heals the rest.
+    # The uninstaller (notify=False) sends nothing else – no register, no messages (legal); the 410 heal covers it.
     r = forget(settings, guard_code) if full else Result(UNAVAILABLE)
     from net import boxbase
     if r.status == UNAVAILABLE and boxbase.full():   # A (one request per list) only in Full Orbit (lead 14.11.)
@@ -241,7 +278,7 @@ def _main(settings, datastore):
         if not has_id(settings):
             raise SystemExit(EXIT[NO_ID])
         full = available(settings)
-        raise SystemExit(CHECK_GUARD if full and guarded(settings) else CHECK_FULL if full else CHECK_SHARED)
+        raise SystemExit(CHECK_GUARD if full and needs_key(settings) else CHECK_FULL if full else CHECK_SHARED)
     r = delete_server(settings, notify=False)
     if r.status in (DELETED, ALREADY):
         datastore.SETTINGS.write_text(json.dumps(settings, ensure_ascii=False, indent=1), "utf-8")

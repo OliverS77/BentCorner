@@ -9,7 +9,7 @@ import types
 import unittest
 from unittest import mock
 
-from ui import qsync
+from ui import accountui, qsync
 
 
 class UI:
@@ -108,7 +108,7 @@ class SignOutTest(unittest.TestCase):
         self.assertEqual(calls, [])                 # nothing happened yet
         p = page(b)
         notes = [x[1][0] for x in find(p, "note")]
-        self.assertIn(qsync.ONLY_ASK, notes)
+        self.assertIn(accountui.tr(qsync.ONLY_ASK), notes)
         self.assertIn(qsync.ONLY_183, notes)
         keys = [x for x in find(p, "button") if x[1][0] in (qsync.KEEP_OFF, qsync.DEL_BACKUP)]
         self.assertFalse(any(k[2].get("primary") or k[2].get("active") for k in keys))   # equal
@@ -119,7 +119,7 @@ class SignOutTest(unittest.TestCase):
         b, calls = setup("delete")
         sign_out(b)
         p = page(b)
-        self.assertIn(qsync.ONLY_NOCODE, [x[1][0] for x in find(p, "note")])
+        self.assertIn(accountui.tr(qsync.ONLY_NOCODE), [x[1][0] for x in find(p, "note")])
         press(p, "Cancel")
         self.assertEqual(calls, [])
         sign_out(b)
@@ -146,7 +146,7 @@ class SignOutTest(unittest.TestCase):
         press(page(b), qsync.DEL_BACKUP)
         b.ctrl.sync_status.update(busy=False, delete_guard="need")
         p = page(b)
-        self.assertIn(backupui.GUARD_NEED, [x[1][0] for x in find(p, "label")])
+        self.assertIn(backupui.tr(backupui.GUARD_NEED), [x[1][0] for x in find(p, "label")])
         self.assertNotIn(qsync.OFF_FAILED, [x[1][0] for x in find(p, "label")])
         find(p, "edit")[0][1][1]("TEST-CODE")
         press(page(b), qsync.DEL_BACKUP)
@@ -201,135 +201,6 @@ class NoNameFieldTest(unittest.TestCase):
         for st in ("busy", "ok", "choice"):
             b.ctrl.sync_status.update(join=st, join_n=2)
             self.assertEqual([x for x in find(page(b), "edit") if x[2].get("key") == "devname_join"], [])
-
-
-class NoCodeLeftTest(unittest.TestCase):
-    """lead 08.11. (performance' step 8): after signing out or joining no code is left in any field."""
-
-    def setUp(self):
-        from collection import syncrun
-        self.p = mock.patch.object(syncrun, "available", return_value=True)   # the join field is built in
-        self.p.start()
-
-    def tearDown(self):
-        self.p.stop()
-
-    def _enter(self, b):
-        b.ctrl.sync_orbit_ok = lambda: True
-        b.ctrl.sync_join_code = lambda code: b.ctrl.sync_status.update(join="busy")
-        b.form.forget = lambda k: None
-
-    def codes(self, b):
-        return [x[1][0] for x in find(page(b), "edit") if "XXXXX" in str(x[2].get("placeholder"))]
-
-    def test_after_joining(self):
-        b, _ = setup("leave")
-        self._enter(b)
-        edit = [x for x in find(page(b), "edit") if "XXXXX" in str(x[2].get("placeholder"))][0]
-        edit[2]["live"]("ABCDE-1234")
-        edit[1][1]("ABCDE-1234")                                       # Enter with 9: not sent, the field keeps it
-        self.assertEqual(self.codes(b), ["ABCDE-1234"])
-        edit[2]["live"]("ABCDE-12345")                                 # the 10th sign: off by itself
-        self.assertEqual(b.ctrl.sync_status.get("join"), "busy")
-        self.assertEqual(self.codes(b), [""])                          # read once – empty at once
-        b.ctrl.sync_status.update(join="ok")
-        self.assertFalse(any(self.codes(b)))                           # joined: no code left anywhere
-
-    def test_after_signing_out(self):
-        b, _ = setup("leave")
-        self._enter(b)
-        [x for x in find(page(b), "edit") if "XXXXX" in str(x[2].get("placeholder"))][0][2]["live"]("ABCDE-123")
-        sign_out(b)
-        press(page(b), qsync.SIGN_OUT)
-        b.ctrl.sync_status.update(left=True)
-        page(b)
-        from ui import joinui
-        self.assertNotIn("code", joinui._ui_state(b))
-
-
-class AddDeviceTest(unittest.TestCase):
-    """Fassung A (Oliver 30.11.): one box „Add a device“ for both directions, always open."""
-
-    def setUp(self):
-        from collection import syncrun
-        self.p = mock.patch.object(syncrun, "available", return_value=True)
-        self.p.start()
-
-    def tearDown(self):
-        self.p.stop()
-
-    def test_one_box_both_halves(self):
-        b, _ = setup("leave")
-        b.ctrl.sync_orbit_ok = lambda: True
-        b.ctrl.sync_join_code = lambda code: None
-        shown = []
-        b.ctrl.pair_show = lambda **k: shown.append(k)
-        p = page(b)
-        groups = [g[1] for g in find(p, "group")]
-        self.assertIn(qsync.ADD_TITLE, groups)
-        labels = [x[1][0] for x in find(p, "label")]
-        self.assertIn(qsync.SHOW_HEAD, labels)
-        self.assertIn(qsync.ENTER_HEAD, labels)
-        for old in (qsync.SHOW_CODE, qsync.ENTER_CODE, "Next"):
-            self.assertNotIn(old, [x[1][0] for x in find(p, "button")])
-        press(p, "●●●●● ●●●●●   " + qsync.TAP_SHOW)
-        self.assertEqual(shown, [{"reveal": True}])                    # made only now, shown at once
-
-    def test_without_the_backup_only_show_waits(self):
-        # ports/lead 07.11.: a fresh device joins without setting up its own backup – only showing needs it
-        b, _ = setup("leave")
-        b.ctrl.sync_engine.on = lambda: False
-        b.ctrl.settings["sync_backup"] = False
-        b.ctrl.sync_orbit_ok = lambda: True
-        b.ctrl.sync_join_code = lambda code: None
-        opened = []
-        b.ctrl.show_settings = opened.append
-        p = page(b)
-        self.assertIn(qsync.NEED_BACKUP, [x[1][0] for x in find(p, "note")])
-        code = [x for x in find(p, "edit") if x[2].get("key") == "join_code"][0]
-        self.assertIsNot(code[2].get("enabled"), False)
-        press(p, qsync.TO_BACKUP)
-        self.assertEqual(opened, ["backup"])
-
-    def test_outside_full_orbit_the_line_first_nothing_sent(self):
-        # legal 29.11.: not ticked beforehand; without it the field is dimmed and nothing reaches the server
-        from system import orbit
-        b, _ = setup("leave")
-        level = {"v": "near"}
-        b.ctrl.sync_orbit_ok = lambda: level["v"] == "full"
-        sent = []
-        b.ctrl.sync_join_code = sent.append
-        b.ctrl.pair_show = lambda **k: sent.append(("show", k))
-        b.form.forget = lambda k: None
-        p = page(b)
-        consent = find(p, "consent")
-        self.assertEqual(len(consent), 2)                               # 13+ and „Understood“ (lead/legal 04.12.)
-        self.assertEqual([c[1][1] for c in consent], [False, False])    # never ticked beforehand
-        code = [x for x in find(p, "edit") if x[2].get("key") == "join_code"][0]
-        self.assertIs(code[2].get("enabled"), False)
-        code[2]["live"]("ABCDE-12345")
-        tap = [x for x in find(p, "button") if qsync.TAP_SHOW in x[1][0]][0]
-        self.assertIs(tap[2].get("enabled"), False)
-        self.assertEqual(sent, [])
-        with mock.patch.object(orbit, "confirm_age", side_effect=orbit.confirm_age) as age,                 mock.patch.object(orbit, "set_level", side_effect=lambda c, lv: level.update(v=lv)) as setl,                 mock.patch.object(orbit, "level", side_effect=lambda s: level["v"]):
-            consent[0][1][2](True)                                      # 13+ alone: age stored, not yet Full Orbit
-            age.assert_called_once()
-            setl.assert_not_called()
-            code = [x for x in find(page(b), "edit") if x[2].get("key") == "join_code"][0]
-            self.assertIs(code[2].get("enabled"), False)
-            code[2]["live"]("ABCDE-12345")
-            self.assertEqual(sent, [])                                  # still nothing reaches the server
-            consent = find(page(b), "consent")
-            consent[1][1][2](True)                                      # „Understood“ too: Full Orbit
-            setl.assert_called_with(b.ctrl, "full")
-            code = [x for x in find(page(b), "edit") if x[2].get("key") == "join_code"][0]
-            self.assertIsNot(code[2].get("enabled"), False)
-            code[2]["live"]("ABCDE-12345")
-            self.assertEqual(sent, ["ABCDE12345"])
-            consent = find(page(b), "consent")
-            self.assertEqual([c[1][1] for c in consent], [True, True])  # both stay visible and on during this visit
-            consent[1][1][2](False)                                     # „Understood“ off again: the level of before
-            self.assertEqual(level["v"], "near")
 
 
 if __name__ == "__main__":

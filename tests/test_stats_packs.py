@@ -158,9 +158,9 @@ def core_eur(v):
 
 class ShareCard(unittest.TestCase):
     def _texts(self, d):
-        from PySide6 import QtGui
+        from PySide6 import QtGui, QtWidgets
         from collection import share
-        app = QtGui.QGuiApplication.instance() or QtGui.QGuiApplication([])
+        app = QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
         self.assertIsNotNone(app)
         seen = []
 

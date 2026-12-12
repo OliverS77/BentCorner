@@ -6,7 +6,6 @@ FilesBackend: done([paths], filter text) or done(None) on cancel; ColorBackend: 
 import fnmatch
 import os
 import re
-import string
 import time
 from pathlib import Path
 
@@ -16,10 +15,23 @@ from system.i18n import tr
 
 
 def _places():
+    """The left column: the cloud folders first (Oliver 10.12.: his Proton Drive was missing), then the usual folders,
+    then the drives with what they are (USB stick …). Nothing here may hang on a dead network drive (system/places)."""
+    from system import places
     home = Path.home()
     out = []
+    try:
+        clouds = places.cloud()
+        live = set(places.alive([p for _, p in clouds]))
+        clouds = [(n, p) for n, p in clouds if p in live]
+    except Exception:  # noqa: BLE001 – the list is never worth an error
+        clouds = []
+    if clouds:
+        out.append({"name": tr("Cloud"), "path": "", "head": True})
+        out += [{"name": n, "path": str(p), "cloud": True} for n, p in clouds]
+        out.append({"name": tr("This PC"), "path": "", "head": True})
     for name, p in ((tr("Desktop"), home / "Desktop"), (tr("Downloads"), home / "Downloads"),
-                    (tr("Documents"), home / "Documents"), (tr("images"), home / "Pictures"),
+                    (tr("Documents"), home / "Documents"), (tr("Pictures"), home / "Pictures"),
                     (tr("Home folder"), home)):
         if p.is_dir():
             out.append({"name": name, "path": str(p)})
@@ -31,10 +43,10 @@ def _places():
     except Exception:  # noqa: BLE001 – without a data folder just leave it out
         pass
     if os.name == "nt":
-        for letter in string.ascii_uppercase:
-            p = Path(f"{letter}:/")
-            if p.exists():
-                out.append({"name": f"{letter}:", "path": str(p), "drive": True})
+        try:
+            out += [{"name": n, "path": p, "drive": True, "kind": k} for n, p, k in places.drives()]
+        except Exception:  # noqa: BLE001
+            pass
     else:
         out.append({"name": "/", "path": "/", "drive": True})
     return out

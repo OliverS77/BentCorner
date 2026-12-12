@@ -68,8 +68,8 @@ class Flat(unittest.TestCase):
     """The art crop keeps its corners (the card images are rounded once while loading)."""
 
     def test_flat_key_is_not_rounded(self):
-        from PySide6 import QtGui
-        _app = QtGui.QGuiApplication.instance() or QtGui.QGuiApplication([])  # noqa: F841
+        from PySide6 import QtGui, QtWidgets
+        _app = QtWidgets.QApplication.instance() or QtWidgets.QApplication([])  # noqa: F841
         with tempfile.TemporaryDirectory() as d:
             p = Path(d) / "x.png"
             img = QtGui.QImage(200, 140, QtGui.QImage.Format_ARGB32)
@@ -107,9 +107,9 @@ class Tile(unittest.TestCase):
     def setUpClass(cls):
         os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
         import shiboken6
-        from PySide6 import QtGui, QtQml, QtQuick
+        from PySide6 import QtGui, QtQml, QtQuick, QtWidgets
         from ui import quickui
-        cls.app = QtGui.QGuiApplication.instance() or QtGui.QGuiApplication([])
+        cls.app = QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
         cls.tmp = tempfile.TemporaryDirectory()
         cls.png = Path(cls.tmp.name) / "art.png"
         img = QtGui.QImage(240, 175, QtGui.QImage.Format_RGB32)

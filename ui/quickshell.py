@@ -66,8 +66,9 @@ class Shell(QtCore.QObject):
         self._nav_items = [{"key": k, "text": tr(t)} for k, t in NAV_ITEMS]
         self._back, self._badges = "", {}
         self.engine = QtQml.QQmlApplicationEngine(self)
+        # set only once the start page stands (ownIncubation): until then Qt Quick's own controller builds,
+        # outside Python – the start hung now and then inside incubateFor called from Python (12.12.2026)
         self._incubator = Incubator()
-        self.engine.setIncubationController(self._incubator)
         ctx = self.engine.rootContext()
         ctx.setContextProperty("T", quickui.palette())
         brand.expose(ctx)   # logo and the loading logo card – or neutral placeholders without brand/
@@ -222,6 +223,9 @@ class Shell(QtCore.QObject):
         self.register("decks", qdecks.DecksBackend(self.ctrl), "DecksPage.qml")
         from ui import qsettings
         self.register("settings", qsettings.SettingsBackend(self.ctrl), "SettingsPage.qml")
+        from ui import accountlock   # Koppeln neu: the whole-window „removed“ / „deleted on …“ (lead 08.12.)
+        self.account_lock = accountlock.LockBackend(self.ctrl, self)
+        self.engine.rootContext().setContextProperty("accountLock", self.account_lock)
         from ui import qimport
         self.register("import", qimport.ImportBackend(self.ctrl), "ImportPage.qml")
         from ui import qtrade
@@ -346,7 +350,7 @@ class Shell(QtCore.QObject):
     def openDevices(self):
         """The profile menu's „Devices“: Settings → Your devices (sync builds only)."""
         self.ctrl.stream.show_page("settings", back=True)
-        self.ctrl.show_settings("devices")
+        self.ctrl.show_settings("account")
 
     @QtCore.Slot()
     def openOrbitSettings(self):
@@ -712,6 +716,12 @@ class Shell(QtCore.QObject):
     @QtCore.Slot()
     def goBack(self):
         self.stream.go_back()
+
+    @QtCore.Slot()
+    def ownIncubation(self):
+        """Main.qml, once the start page is ready: from now on asynchronous QML is built in our 6 ms slices."""
+        if self.engine.incubationController() is not self._incubator:
+            self.engine.setIncubationController(self._incubator)
 
     @QtCore.Slot(str, float, float)
     def tip(self, text, x, y):

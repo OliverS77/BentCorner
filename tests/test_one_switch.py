@@ -30,16 +30,6 @@ def ctl(others=False, guard=False, seeded=True):
     return c
 
 
-class PairingSwitchesOn(unittest.TestCase):
-    def test_joining_switches_on(self):
-        c = ctl()
-        c.sync_engine.switch_off()
-        c.settings["sync_backup"] = False
-        sync_ctl.SyncControl._join_apply(c, {"seed": SEED, "extra": {"device": "pc"}})   # A2: after the code
-        self.assertTrue(c.sync_engine.on())
-        self.assertTrue(c.settings["sync_backup"])
-        c.sync_now.assert_called()
-
 
 class Leave(unittest.TestCase):
     def test_with_others_only_this_device_goes(self):
@@ -57,12 +47,6 @@ class Leave(unittest.TestCase):
         self.assertTrue(c.sync_status["left"])
         c.vault_delete.assert_not_called()
 
-    def test_joining_again_clears_the_left_line(self):
-        """Guide run 08.11.: after signing out and adding the device again it still said „leaves the sync“."""
-        c = ctl(others=True)
-        c.sync_status["left"] = True
-        sync_ctl.SyncControl._join_apply(c, {"seed": SEED, "extra": {"device": "pc"}})   # A2: after the code
-        self.assertNotIn("left", c.sync_status)
 
     def test_last_device_asks_first_and_deletes_only_on_the_answer(self):
         c = ctl(guard=True)
@@ -115,7 +99,7 @@ class BackupOffForAll(unittest.TestCase):
     def test_the_others_go_off_when_it_is_deleted(self):
         from collection import syncrun
         c = ctl()
-        c.sync_engine.deleted_elsewhere = lambda: c.sync_engine.switch_off()
+        c.sync_engine.deleted_elsewhere = lambda by="": c.sync_engine.switch_off()
         c.guard_on = lambda: False
         sync_ctl.SyncControl._sync_done(c, "fetch", None, syncrun.VaultDeleted(1793600000))
         self.assertFalse(c.sync_engine.on())

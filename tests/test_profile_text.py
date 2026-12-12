@@ -88,16 +88,6 @@ class SamePlaces(unittest.TestCase):
 class DataPathLegal(unittest.TestCase):
     """legal 16.11. evening: the code warning is device-neutral (web alike); the privacy summary and Full Orbit's small
     print name the online backup and sync – word for word."""
-    def test_code_warning(self):
-        from ui import joinui
-        self.assertEqual(joinui.JOIN_SAFE, "Only enter a code one of your own devices is showing right now – never one "
-                         "someone sends you. This device then gets access to your whole online backup and your friends, "
-                         "and its data is synced with your other devices.")
-        self.assertEqual(de.TEXTS[joinui.JOIN_SAFE], "Gib hier nur einen Code ein, den eines deiner eigenen Geräte gerade "
-                         "zeigt – nie einen, den dir jemand schickt. Dieses Gerät bekommt dann Zugang zu deiner ganzen "
-                         "Online-Sicherung und deinen Freunden, und seine Daten werden mit deinen anderen Geräten "
-                         "abgeglichen.")
-
     def test_privacy_summary(self):
         import app
         en = next(t for _k, t in app.LEGAL_TEXT if "Only in Full Orbit" in t)
@@ -111,11 +101,13 @@ class DataPathLegal(unittest.TestCase):
 
     def test_full_orbit_small_print(self):
         from system import orbit
-        self.assertTrue(orbit.OUT["full"].endswith("the server can't read them. If you also switch on “Online backup "
-                                                   "and sync” there: your online backup, end-to-end encrypted as well."))
-        self.assertTrue(de.TEXTS[orbit.OUT["full"]].endswith("Schaltest du dort zusätzlich „Online-Sicherung und "
-                                                             "Abgleich“ ein: deine Online-Sicherung, ebenfalls "
-                                                             "Ende-zu-Ende verschlüsselt."))
+        # legal 08.12. (Koppeln neu): the account instead of the old switch
+        self.assertTrue(orbit.OUT["full"].endswith("the server can't read them. With an account on top: your online "
+                                                   "backup and the sync between your devices, end-to-end encrypted as "
+                                                   "well."))
+        self.assertTrue(de.TEXTS[orbit.OUT["full"]].endswith("Mit Konto zusätzlich: deine Online-Sicherung und der "
+                                                             "Abgleich deiner Geräte, ebenfalls Ende-zu-Ende "
+                                                             "verschlüsselt."))
 
 
 if __name__ == "__main__":

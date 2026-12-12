@@ -72,7 +72,7 @@ class SameCodeTest(unittest.TestCase):
 
     def test_german(self):
         from locales import de
-        self.assertEqual(de.TEXTS[backupui.SAME_CODE], "Schutz-Code nicht geändert – das ist schon dein Code.")
+        self.assertEqual(de.TEXTS[backupui.SAME_CODE], "Code nicht geändert – das ist schon dein Code.")
 
 
 class DefaultNameTest(unittest.TestCase):
@@ -104,28 +104,6 @@ class NumberAndFromTest(unittest.TestCase):
         self.assertEqual(sync_ctl.next_number([], mine=3), 4)
         self.assertEqual(sync_ctl.next_number([{"n": 1}, {"n": 2}]), 3)
 
-    def test_extra_names_the_showing_device(self):
-        from net import vault
-        with mock.patch("net.guard.salt_of", return_value=None):
-            ex = vault.pair_extra({"device_name": "Küche"}, 2, "d1", None, dev_nick=[34, 0, 0])
-            self.assertEqual((ex["dev_nick"], ex["dev_name"], ex["next_n"]), ([34, 0, 0], "Küche", 2))
-            self.assertNotIn("dev_name", vault.pair_extra({}, 2, "d1", None, dev_nick=[34, 0, 0]))
-
-    def test_line_only_with_an_own_code(self):
-        from tests.test_join_ui import UI, joiner, texts
-        with mock.patch.object(syncrun, "available", return_value=True):
-            b = joiner(sync_status={"join": "need_guard", "join_had_own": True, "join_from": "PC 1"})
-            b.ctrl.sync_join_guard = lambda code: None
-            b.ctrl.sync_join_drop = lambda: None
-            self.assertIn(joinui.JOIN_FROM.format(device="PC 1"), texts(joinui.join_items(UI(), b, lambda: None)))
-            b.ctrl.sync_status.update(join_had_own=False)
-            t = texts(joinui.join_items(UI(), b, lambda: None))
-            self.assertFalse([x for x in t if "applies to all devices" in str(x)])
-
-    def test_german(self):
-        from locales import de
-        self.assertEqual(de.TEXTS[joinui.JOIN_FROM], "Ab jetzt gilt der Schutz-Code von {device} für alle Geräte.")
-        self.assertIn(joinui.JOIN_FROM_OTHER, de.TEXTS)
 
 
 class OwnCodeJoinedTest(unittest.TestCase):
@@ -149,9 +127,9 @@ class OwnCodeJoinedTest(unittest.TestCase):
         c.sync_status["guard"] = "need_old"
         f.refresh()                                       # the page switches over (its own refresh), then draws it
         t = lines(f)
-        self.assertIn(backupui.CHANGE_OLD, t)
+        self.assertIn(backupui.tr(backupui.CHANGE_OLD), t)
         self.assertNotIn(backupui.CODE_FAILED, t)
-        self.assertNotIn(backupui.GUARD_WRONG, t)        # not „wrong“ – it wasn't typed yet
+        self.assertNotIn(backupui.tr(backupui.GUARD_WRONG), t)        # not „wrong“ – it wasn't typed yet
         self.assertEqual(st.get("change"), "old")
 
     def test_half_never_says_not_set_up(self):
@@ -175,7 +153,7 @@ class OwnCodeJoinedTest(unittest.TestCase):
         f.refresh()
         t = lines(f)
         self.assertNotIn(backupui.CODE_BUSY, t)
-        self.assertIn(backupui.CHANGE_OLD, t)
+        self.assertIn(backupui.tr(backupui.CHANGE_OLD), t)
 
     def test_ctrl_half(self):
         from net import sync_ctl
@@ -279,7 +257,7 @@ class TakenCodeTest(unittest.TestCase):
         from net import sync_ctl, vault
         calls = []
 
-        def put(settings, code, keys=None):
+        def put(settings, code, keys=None, main=True):
             calls.append("put")
             if fail_put:
                 raise vault.VaultError(409, "taken", {})
@@ -304,7 +282,7 @@ class TakenCodeTest(unittest.TestCase):
         from net import sync_ctl, vault
         calls, reg = [], {"ok": False}
 
-        def put(settings, code, keys=None):
+        def put(settings, code, keys=None, main=True):
             calls.append("put")
             if not reg["ok"]:
                 raise vault.VaultError(403, "dev", {"dev_required": True})
@@ -409,7 +387,7 @@ class LegalCodeConditionsTest(unittest.TestCase):
 
     def test_share_line(self):
         from locales import de
-        self.assertEqual(de.TEXTS[backupui.SHARE_LINE], "Wer deinen Schutz-Code kennt, kann deine Online-Sicherung "
+        self.assertEqual(de.TEXTS[backupui.SHARE_LINE], "Wer deinen Code kennt, kann deine Online-Sicherung "
                          "zurückholen. Gib ihn niemandem und nimm keinen, den du schon woanders nutzt.")
         f, _ = own_page({"mode": "own"}, [])
         self.assertIn(backupui.SHARE_LINE, lines(f))

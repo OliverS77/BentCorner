@@ -79,8 +79,8 @@ class NothingSwitches(unittest.TestCase):
     def test_linking_and_backup_skip_the_profile_step(self):
         """Linking a device or loading a backup goes to „finish“ – the profile comes from there, the setup never picks
         a back; ensure() without a back keeps what arrived."""
-        self.assertEqual(onboarding.BACK, {"join": "have", "restore": "have", "friends": "profile"})
-        for step in ("join", "restore", "have"):
+        self.assertEqual(onboarding.BACK, {"restore": "have", "friends": "profile"})   # "join" is gone (D, 09.12.2026)
+        for step in ("restore", "have"):
             ob = _ob({"onboarding": step})
             ob.st = {"more": False}
             ob.timer = mock.MagicMock()

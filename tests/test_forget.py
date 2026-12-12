@@ -52,6 +52,8 @@ class Box(http.server.BaseHTTPRequestHandler):
                 return self.answer(403, {"error": "Unterschrift falsch"})
             if Box.mode == "error":
                 return self.answer(500, {"error": "boom"})
+            if Box.mode == "dev":   # the box since D: a device list and this device isn't on it
+                return self.answer(403, {"error": "Gerät nicht eingetragen", "dev_required": True})
             Box.keys.pop(body["code"])
             return self.answer(200, {"ok": True, "deleted": True})
         if self.path == "/v1/board/del":
@@ -94,8 +96,10 @@ class Forget(unittest.TestCase):
         r = forget.delete_server(self.settings)
         self.assertEqual(r.status, forget.DELETED)
         self.assertEqual(r.exit_code, 0)
-        self.assertEqual([p for p, _ in Box.seen], ["/v1/health", "/v1/forget"])
-        body = Box.seen[1][1]
+        # first take back what is shared (like the web, legal 05.12.: board/del + board_gone), then /v1/forget
+        self.assertEqual([p for p, _ in Box.seen], ["/v1/health", "/v1/board/del", "/v1/board/del", "/v1/forget"])
+        self.assertEqual(self.settings["relay"].get("posted") or {}, {})
+        body = Box.seen[-1][1]
         self.assertEqual(set(body), {"code", "t", "sig"})
         for k in ("registered", "seed"):   # nothing left that points to the deleted ID, no re-registering
             self.assertNotIn(k, self.settings["relay"])
@@ -115,6 +119,15 @@ class Forget(unittest.TestCase):
             self.assertEqual(r.code, relay.pretty(relay.my_code(self.settings)))
             self.assertIn("registered", self.settings["relay"])   # nothing forgotten locally
 
+    def test_not_enrolled_is_its_own_answer(self):
+        # lead/legal 10.12.: the box refuses a device that isn't enrolled – nothing deleted, and the page says why
+        Box.mode = "dev"
+        r = forget.forget(self.settings)
+        self.assertEqual(r.status, forget.NOT_ENROLLED)
+        self.assertFalse(r.ok)
+        self.assertEqual(r.exit_code, 3)
+        self.assertIn("registered", self.settings["relay"])   # nothing forgotten locally
+
     def test_offline_is_not_deleted(self):
         self.settings["relay"]["url"] = "http://127.0.0.1:9"   # nobody listens there
         r = forget.delete_server(self.settings)
@@ -131,6 +144,19 @@ class Forget(unittest.TestCase):
         self.assertEqual(sorted(b["slot"] for p, b in Box.seen if p == "/v1/board/del"), ["binder-1", "lists"])
         self.assertEqual(set(paths), {"/v1/health", "/v1/board/del"})   # uninstaller: nothing else
         self.assertEqual(self.settings["relay"]["posted"], {})
+
+    def test_shared_decks_go_too(self):
+        """The texts say "lists, binders and decks" (legal 04.12.): a posted deck slot is deleted like the others –
+        by delete_shared (with and without notifying) and by withdraw_all (exchange off)."""
+        for run in (lambda: forget.delete_shared(self.settings, notify=False),
+                    lambda: forget.delete_shared(self.settings),
+                    lambda: relay.withdraw_all(self.settings)):
+            self.settings["relay"]["posted"] = {"mtg/lists": {"to": []}, "mtg/binder-1": {"to": []},
+                                                "mtg/decks": {"to": []}}
+            Box.seen = []
+            run()
+            self.assertIn("decks", [b["slot"] for p, b in Box.seen if p == "/v1/board/del"])
+            self.assertEqual(self.settings["relay"]["posted"], {})
 
     def test_version_from_health(self):
         self.assertTrue(forget.available(self.settings))

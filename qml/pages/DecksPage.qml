@@ -53,15 +53,10 @@ Item {
             color: Qt.darker(T.surface, 1.1)
             border.width: 1; border.color: T.line
             clip: true
-            Item {
-                x: 8; y: 10; width: parent.width - 16; height: 30
-                Text { visible: page.dk.sidebarOpen; x: 6; anchors.verticalCenter: parent.verticalCenter
-                       text: shell.text("Folder"); color: T.text; font.family: T.font; font.pixelSize: 15; font.bold: true }
-                Text { anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter
-                       text: page.dk.sidebarOpen ? "«" : "»"; color: tg.hovered ? T.text : T.muted
-                       font.pixelSize: 15; font.bold: true
-                       HoverHandler { id: tg; cursorShape: Qt.PointingHandCursor }
-                       TapHandler { onTapped: page.dk.toggleSidebar() } }
+            CollapseHead {   // the whole header row folds in / out (Oliver 08.12.2026)
+                x: 8; y: 10; width: parent.width - 16
+                title: shell.text("Folder"); open: page.dk.sidebarOpen
+                onToggled: page.dk.toggleSidebar()
             }
             Column {
                 id: entries
@@ -184,11 +179,30 @@ Item {
                        visible: !page.dk.selecting && !page.dk.hasDecks   // selection mode: the actions sit on the right
                        width: visible ? Math.max(0, head.width - 640) : 0 }
             }
-            Rectangle {
-                visible: page.dk.hasDecks && width > 20
-                x: headL.x + headL.width + 16; width: headR.x - 16 - x
-                anchors.verticalCenter: parent.verticalCenter; height: 1
-                color: T.line
+            // where the line was (Oliver 05.12.): search by deck name + Built / Not built – only what is shown changes.
+            // Oliver 08.12.: Built and Not built are switches, both on from the start; the search runs up to „Select“
+            Row {
+                id: findRow
+                visible: page.dk.hasDecks && !page.dk.selecting && avail > 200
+                readonly property real avail: headR.x - 16 - x
+                x: headL.x + headL.width + 24
+                anchors.verticalCenter: parent.verticalCenter
+                spacing: 16
+                SearchField {
+                    id: deckFind
+                    objectName: "deckFind"
+                    width: Math.max(160, findRow.avail - builtF.width - notF.width - 2 * findRow.spacing - 8); height: 34
+                    placeholder: shell.text("Search decks …")
+                    text: page.dk.query
+                    onEdited: function (v) { page.dk.setQuery(v) }
+                    Keys.onEscapePressed: page.dk.setQuery("")
+                }
+                CheckBox { id: builtF; objectName: "builtFilter"; anchors.verticalCenter: parent.verticalCenter
+                           text: shell.text("Built"); checked: page.dk.builtFilter === "" || page.dk.builtFilter === "built"
+                           onToggled: { page.dk.setBuiltFilter("built"); builtF.checked = Qt.binding(function () { return page.dk.builtFilter === "" || page.dk.builtFilter === "built" }) } }
+                CheckBox { id: notF; objectName: "notBuiltFilter"; anchors.verticalCenter: parent.verticalCenter
+                           text: shell.text("Not built"); checked: page.dk.builtFilter === "" || page.dk.builtFilter === "not"
+                           onToggled: { page.dk.setBuiltFilter("not"); notF.checked = Qt.binding(function () { return page.dk.builtFilter === "" || page.dk.builtFilter === "not" }) } }
             }
             Row {
                 id: headR
@@ -209,11 +223,17 @@ Item {
                           text: modelData.t + (page.dk.selected.length > 0 ? "  (" + page.dk.selected.length + ")" : "")
                           onClicked: page.dk.exportTo(modelData.k) }
                 }
+                Btn { objectName: "deleteSelected"; danger: true
+                      visible: opacity > 0.01; opacity: page.dk.selecting ? 1 : 0
+                      Behavior on opacity { NumberAnimation { duration: 200 } }
+                      enabled: page.dk.selected.length > 0
+                      text: shell.text("Delete") + (page.dk.selected.length > 0 ? "  (" + page.dk.selected.length + ")" : "")
+                      onClicked: page.dk.deleteSelected() }
                 Btn { visible: page.dk.selecting; text: page.dk.allSelected ? shell.text("Keine") : shell.text("Alle")
                       onClicked: page.dk.allSelected ? page.dk.selectNone() : page.dk.selectAll() }
                 Btn { text: page.dk.selecting ? shell.text("Done") : shell.text("Select"); enabled: page.dk.hasDecks
                       active: page.dk.selecting
-                      tip: page.dk.selecting ? "" : shell.text("Select several decks – to export or as an image")
+                      tip: page.dk.selecting ? "" : shell.text("Select several decks – to export, as an image or to delete")
                       onClicked: page.dk.selecting ? page.dk.clearSelect() : page.dk.startSelect() }
                 Btn {
                     id: ioBtn
@@ -263,6 +283,7 @@ Item {
                     Behavior on scale { NumberAnimation { duration: 150 } }
                     onOpen: function (half) { page.dk.openTile(cell.modelData.i, half) }
                     onBuiltToggled: page.dk.toggleBuilt(cell.modelData.i)
+                    onShareToggled: page.dk.toggleShared(cell.modelData.i)
                     onMenuRequested: function (x, y) {   // the menu in the window, at the click (x, y: window coordinates)
                         var g = page.Window.contentItem.mapToGlobal(x, y)
                         page.dk.deckMenuAt(cell.modelData.i, g.x, g.y) }

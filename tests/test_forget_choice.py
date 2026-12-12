@@ -70,7 +70,7 @@ class ChoiceTest(unittest.TestCase):
         self.assertIn(qforget.ONLY_HERE_WHY, texts(p, "label"))
         dims = {x[1][0]: x[2].get("dim") for x in find(p, "button") if x[1][0] in (qforget.ONLY_HERE, qforget.ALL_ONLINE)}
         self.assertEqual(dims, {qforget.ONLY_HERE: False, qforget.ALL_ONLINE: True})   # selection = brightness
-        self.assertIn(qforget.LAST_DEVICE, texts(p, "label"))             # legal: always
+        self.assertIn(qforget.accountui.tr(qforget.LAST_DEVICE), texts(p, "label"))             # legal: always
         press(p, qforget.BUTTON)
         self.assertEqual(self.sent, [])
         self.assertEqual(self.st.state, "local_done")
@@ -80,15 +80,47 @@ class ChoiceTest(unittest.TestCase):
         press(self.page(), qforget.ALL_ONLINE)
         p = self.page()
         self.assertIn(qforget.ALL_ONLINE_WHY, texts(p, "label"))
+        from ui.accountui import OTHERS_EMPTIED
+        self.assertIn(OTHERS_EMPTIED, texts(p, "label"))   # legal 10.12. (.145)
         press(p, qforget.BUTTON)
         p = self.page()
-        self.assertIn(backupui.GUARD_NEED, texts(p, "label"))
-        self.assertIn(backupui.LOST, texts(p, "label"))                  # „lost?“ under the field
+        self.assertIn(backupui.tr(backupui.GUARD_NEED), texts(p, "label"))
+        self.assertNotIn(backupui.tr(backupui.LOST), texts(p, "label"))               # „lost?“ gone: the 14-day way is cut (lead 08.12.)
         find(p, "edit")[0][1][1]("TEST-CODE")
         press(self.page(), qforget.BUTTON)
         self.assertEqual(self.sent, [None, "TEST-CODE"])
         self.assertEqual(self.st.state, "local_done")
         self.assertIsNone(self.st.guard_code)                            # never kept
+
+    def test_not_enrolled_says_why_without_try_again(self):
+        # lead/legal 10.12.: a device that isn't enrolled can never delete online – the reason, no [Try again]
+        self.results = [forget.Result(forget.NOT_ENROLLED, "403")]
+        press(self.page(), qforget.ALL_ONLINE)
+        press(self.page(), qforget.BUTTON)
+        p = self.page()
+        self.assertEqual(self.st.state, "not_enrolled")
+        self.assertIn(qforget.NOT_ENROLLED, texts(p, "label"))
+        from system import contacts
+        self.assertIn(qforget.NOT_ENROLLED_MAIL.format(mail=contacts.MAIL), texts(p, "label"))   # no dead end (lead/legal)
+        self.assertNotIn(qforget.FAILED.split(".")[0], " ".join(texts(p, "label")))
+        labels = [x[1][0] for x in find(p, "button")]
+        self.assertNotIn(qforget.RETRY, labels)
+        press(p, qforget.SKIP)                                           # this PC can still go
+        self.assertEqual(self.st.state, "local_done")
+        self.assertIsNone(self.st.guard_code)
+
+    def test_not_enrolled_german(self):
+        from locales import de
+        self.assertEqual(de.TEXTS[qforget.NOT_ENROLLED], "Dieses Gerät ist nicht mehr eingetragen. Melde dich mit deinem "
+                         "Konto-Schlüssel an und lösche dann – oder lösche auf einem eingetragenen Gerät.")
+        self.assertEqual(de.TEXTS[qforget.NOT_ENROLLED_MAIL], "Oder lass deine Serverdaten per Mail löschen: {mail}")
+
+    def test_backup_line_says_what_it_does(self):
+        # legal 10.12. (Oliver on DEV .138): a backup reads the online backup too (pairing.vault_key from the ID's seed)
+        from locales import de
+        from ui import qsetpages
+        self.assertEqual(de.TEXTS[qsetpages.BACKUP_ID_KEY], "Wer eine Sicherung hat, kann deine Sammlung lesen – auch "
+                         "deine Online-Sicherung – und als du auftreten. Gib Sicherungen nicht weiter.")
 
     def test_wrong_code_and_wait(self):
         self.results = [forget.Result(forget.MAIN_REQUIRED, ""), forget.Result(forget.MAIN_REQUIRED, "4")]
@@ -98,7 +130,7 @@ class ChoiceTest(unittest.TestCase):
         press(self.page(), qforget.BUTTON)
         self.assertIn(backupui.GUARD_WAIT_SEC.format(n=4), texts(self.page(), "label"))
         self.st.result = forget.Result(forget.MAIN_REQUIRED, "")
-        self.assertIn(backupui.GUARD_WRONG, texts(self.page(), "label"))
+        self.assertIn(backupui.tr(backupui.GUARD_WRONG), texts(self.page(), "label"))
 
     def test_offline_with_a_code_deletes_nothing(self):
         self.guarded = True

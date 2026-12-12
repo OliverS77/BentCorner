@@ -218,12 +218,14 @@ Rectangle {
                         onHeightChanged: if (!open && height < 0.5 && row.modelData.ask === true && p.askKind !== "") p.askKind = ""
                         extra: Component { Column {   // (built only while open)
                             spacing: 8
-                            Seg {   // default: private (own lists are always private)
+                            DropList {   // default: private (own lists are always private) – a dropdown (Oliver 05.12.)
+                                objectName: "newListShare"
                                 visible: rowAsk.ident === "wish" || rowAsk.ident === "have"
                                 anchors.horizontalCenter: parent.horizontalCenter
+                                minWidth: 150; width: Math.min(implicitWidth, rowAsk.width - 28); height: 36
                                 items: [{"key": "p", "text": shell.text("private")},
                                         {"key": "s", "text": shell.text("shared with friends"),
-                                         "tip": shell.text("Friends see the list – encrypted, visible only to them")}]
+                                         "desc": shell.text("Friends see the list – encrypted, visible only to them")}]
                                 current: rowAsk.shared ? "s" : "p"
                                 onPicked: function (k) { rowAsk.shared = k === "s" }
                             }

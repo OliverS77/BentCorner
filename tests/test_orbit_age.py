@@ -46,10 +46,10 @@ class OrbitAge(unittest.TestCase):
         lang = i18n.LANG
         self.addCleanup(i18n.set_language, lang)
         i18n.set_language("de")
-        self.assertEqual(i18n.tr(orbit.AGE), "Ich bin mindestens 13. Bin ich unter 18, sind meine Eltern einverstanden.")
+        self.assertEqual(i18n.tr(orbit.AGE), "Ich bin mindestens 13. Unter 18: Meine Eltern sind einverstanden.")   # legal 05.12.
         self.assertTrue(i18n.tr(orbit.TRADE_TIP).startswith("Tipp: Tausch nur mit Leuten, die du kennst"))
-        self.assertEqual(i18n.tr(orbit.AGE_NOTE), "Wir können dein Alter nicht prüfen und fragen deshalb nur dieses eine "
-                                                  "Mal. Die Antwort bleibt auf deinem Gerät.")
+        self.assertEqual(i18n.tr(orbit.AGE_NOTE), "Wir können dein Alter nicht prüfen und fragen nur einmal. "
+                                                  "Die Antwort bleibt auf deinem Gerät.")   # legal 05.12.
 
 
 if __name__ == "__main__":

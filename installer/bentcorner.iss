@@ -191,19 +191,19 @@ de.AddonHostProgramNotFound=%1 wurde im gewählten Ordner nicht gefunden.%n%nMö
 [CustomMessages]
 de.ForgetTitle=Bent°Corner deinstallieren
 en.ForgetTitle=Uninstall Bent°Corner
-de.ForgetA=Meine geteilten Listen und Binder auf dem Bent°Corner-Server löschen
-en.ForgetA=Delete my shared lists and binders on the Bent°Corner server
-de.ForgetASmall=Deine ID und dein Schlüssel bleiben, bis sie 365 Tage nicht genutzt wurden. Päckchen werden nach dem Abholen gelöscht, spätestens nach 14 Tagen.
-en.ForgetASmall=Your ID and key remain until they haven't been used for 365 days. Parcels are deleted once picked up, at the latest after 14 days.
+de.ForgetA=Meine geteilten Listen, Binder und Decks auf dem Bent°Corner-Server löschen
+en.ForgetA=Delete my shared lists, binders and decks on the Bent°Corner server
+de.ForgetASmall=Deine ID und dein Schlüssel bleiben, bis sie ein Jahr (365 Tage) nicht genutzt wurden. Päckchen werden nach dem Abholen gelöscht, spätestens nach 14 Tagen.
+en.ForgetASmall=Your ID and key remain until they haven't been used for one year (365 days). Parcels are deleted once picked up, at the latest after 14 days.
 ; legal 13.11.2026 (Legal/bentcorner/2026-11-13-deinstaller-haken.md) – verbatim
-de.ForgetB=Meine Daten auf dem Bent°Corner-Server löschen – deine ID mit Schlüssel, deine Online-Sicherung, geteilte Listen und Binder, Päckchen und Blockaden. Sofort und für alle deine Geräte.
-en.ForgetB=Delete my data on the Bent°Corner server – your ID and key, your online backup, shared lists and binders, parcels and blocks. Immediately and for all your devices.
-de.ForgetBSmall=Deine anderen Geräte gleichen danach nicht mehr ab, und die Online-Sicherung lässt sich nicht mehr zurückholen – auch nicht mit dem Schutz-Code. Ausnahmen: Meldungen bleiben 180 Tage, die Sicherungen des Servers enthalten die Daten noch bis zu 4 Wochen verschlüsselt (siehe Datenschutz).
-en.ForgetBSmall=Your other devices stop syncing afterwards, and the online backup can't be restored any more – not even with the protection code. Exceptions: reports are kept for 180 days, and the server's backups still contain the data, encrypted, for up to 4 weeks (see privacy policy).
-de.ForgetStay=Ohne Haken bleiben deine ID und deine Online-Sicherung – du kannst Bent°Corner neu installieren und weitermachen. Nutzt du sie nicht mehr, löschen wir die Online-Sicherung nach 183 Tagen und die ID nach 365 Tagen.
-en.ForgetStay=Without the tick your ID and online backup stay – you can reinstall Bent°Corner and carry on. If you don't use them any more, we delete the online backup after 183 days and the ID after 365 days.
-de.ForgetGuard=Du hast einen Schutz-Code. Deine Daten auf dem Server löschst du in der App mit „Alles löschen, auch online“ – vor dem Deinstallieren.
-en.ForgetGuard=You have a protection code. Delete your data on the server in the app with “Delete everything, also online” – before uninstalling.
+de.ForgetB=Auch mein Konto online löschen
+en.ForgetB=Also delete my account online
+de.ForgetBSmall=Das löscht deine Daten auf dem Server sofort – und auf deinen anderen Geräten, sobald sie online sind. Dort bleibt 30 Tage eine Kopie. Die Online-Sicherung lässt sich nicht zurückholen, auch nicht mit dem Konto-Schlüssel. Ausnahmen: Meldungen bleiben 6 Monate (180 Tage), die Sicherungen des Servers enthalten die Daten noch bis zu 4 Wochen verschlüsselt (siehe Datenschutz).
+en.ForgetBSmall=This deletes your data on the server at once – and on your other devices as soon as they're online. A copy stays there for 30 days. The online backup can't be restored, not even with the account key. Exceptions: reports are kept for 6 months (180 days), and the server's backups still contain the data, encrypted, for up to 4 weeks (see privacy policy).
+de.ForgetStay=Ohne Haken bleiben deine ID und deine Online-Sicherung – du kannst Bent°Corner neu installieren und weitermachen. Nutzt du sie nicht mehr, löschen wir die Online-Sicherung nach 6 Monaten (183 Tagen) und die ID nach einem Jahr (365 Tagen).
+en.ForgetStay=Without the tick your ID and online backup stay – you can reinstall Bent°Corner and carry on. If you don't use them any more, we delete the online backup after 6 months (183 days) and the ID after one year (365 days).
+de.ForgetGuard=Du hast ein Konto. Deine Daten auf dem Server löschst du auf einem deiner eingetragenen Geräte mit „Alles löschen, auch online“ – vor dem Deinstallieren.
+en.ForgetGuard=You have an account. Delete your data on the server on one of your signed-in devices with “Delete everything, online too” – before uninstalling.
 ; the storage page (0.9.9, library's plan; wording lead 13.11.)
 de.HomeTitle=Deine Sammlung
 en.HomeTitle=Your collection
@@ -213,8 +213,8 @@ de.HomeLine=Hier liegt deine Sammlung (nicht das Programm):
 en.HomeLine=Your collection is kept here (not the program):
 de.HomeInApp=Bitte einen Ordner außerhalb des Programmordners wählen – der wird beim Deinstallieren gelöscht.
 en.HomeInApp=Please choose a folder outside the program folder – it is deleted when uninstalling.
-de.ForgetFriends=Deine Freunde sehen deine geteilten Listen und Binder danach nicht mehr.
-en.ForgetFriends=Your friends will no longer see your shared lists and binders.
+de.ForgetFriends=Deine Freunde sehen deine geteilten Listen, Binder und Decks danach nicht mehr.
+en.ForgetFriends=Your friends will no longer see your shared lists, binders and decks.
 de.ForgetKeep=Deine Sammlung bleibt in deinem Datenordner.
 en.ForgetKeep=Your collection stays in your data folder.
 de.ForgetGo=Deinstallieren
@@ -225,8 +225,8 @@ de.ForgetDone=Gelöscht.
 en.ForgetDone=Deleted.
 de.ForgetAlready=War bereits gelöscht.
 en.ForgetAlready=Was already deleted.
-de.ForgetFailed=Deine Daten auf dem Server sind NICHT gelöscht. Ohne Nutzung löscht der Server sie automatisch: geteilte Listen und Binder 6 Monate nach dem letzten Teilen, deine ID und dein Schlüssel nach 365 Tagen, Päckchen nach dem Abholen, spätestens nach 14 Tagen. Sofort geht es per Mail an hello@bentcorner.app.
-en.ForgetFailed=Your data on the server is NOT deleted. Without use, the server deletes it automatically: shared lists and binders 6 months after they were last shared, your ID and key after 365 days, parcels once picked up, at the latest after 14 days. To have it deleted right away, email hello@bentcorner.app.
+de.ForgetFailed=Deine Daten auf dem Server sind NICHT gelöscht. Ohne Nutzung löscht der Server sie automatisch: geteilte Listen, Binder und Decks 6 Monate nach dem letzten Teilen, deine ID und dein Schlüssel nach einem Jahr (365 Tagen), Päckchen nach dem Abholen, spätestens nach 14 Tagen. Sofort geht es per Mail an hello@bentcorner.app.
+en.ForgetFailed=Your data on the server is NOT deleted. Without use, the server deletes it automatically: shared lists, binders and decks 6 months after they were last shared, your ID and key after one year (365 days), parcels once picked up, at the latest after 14 days. To have it deleted right away, email hello@bentcorner.app.
 de.ForgetYourId=Deine ID: %1 (bitte in der Mail angeben)
 en.ForgetYourId=Your ID: %1 (please include it in the email)
 
@@ -378,12 +378,12 @@ end;
 
 { The uninstaller's one page: the server checkbox – ALWAYS unticked (Oliver/Gordon 13.11., legal's texts) – shown
   unless the program already did it (/BCSERVER=done from „Bent°Corner löschen“) or nothing of ours is on the server.
-  A protection code set (program exit 12, net/forget.py): no checkbox – the uninstaller has no code – but legal's line
-  to delete in the app first. Silent: no page, no request. }
+  An account key set and this device not enrolled (program exit 12, net/forget.needs_key): no checkbox – the
+  uninstaller has no key – but legal's line to delete in the app first. An enrolled device gets the checkbox (D). Silent: no page, no request. }
 function InitializeUninstall: Boolean;
 var
   Form: TSetupForm;
-  Small, Friends, Keep: TNewStaticText;
+  Small, Keep: TNewStaticText;   // Friends is the global one: ServerBoxClick swaps it with Stay
   Go, Cancel: TNewButton;
   Mode, Y: Integer;
 begin
@@ -391,7 +391,7 @@ begin
   ForgetResult := '';
   if UninstallSilent or (ExpandConstant('{param:BCSERVER|}') = 'done') then Exit;
   Mode := ForgetMode;
-  Form := CreateCustomForm(ScaleX(520), ScaleY(290), False, True);
+  Form := CreateCustomForm(ScaleX(520), ScaleY(330), False, True);   // .145: legal's longer small text
   try
     Form.Caption := CustomMessage('ForgetTitle');
     Y := ScaleY(16);
@@ -416,9 +416,9 @@ begin
       Small.Parent := Form;
       Small.AutoSize := False;
       Small.WordWrap := True;
-      Small.SetBounds(ScaleX(34), Y, Form.ClientWidth - ScaleX(50), ScaleY(52));
+      Small.SetBounds(ScaleX(34), Y, Form.ClientWidth - ScaleX(50), ScaleY(92));
       if Mode = 10 then Small.Caption := CustomMessage('ForgetBSmall') else Small.Caption := CustomMessage('ForgetASmall');
-      Y := Y + ScaleY(60);
+      Y := Y + ScaleY(100);
       Friends := TNewStaticText.Create(Form);
       Friends.Parent := Form;
       Friends.AutoSize := False;

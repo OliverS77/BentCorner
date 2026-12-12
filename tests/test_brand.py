@@ -11,12 +11,12 @@ import tempfile
 import unittest
 from unittest import mock
 
-from PySide6 import QtCore, QtGui, QtQml
+from PySide6 import QtCore, QtGui, QtQml, QtWidgets
 
 from ui import brand, iconkit
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-APP = QtGui.QGuiApplication.instance() or QtGui.QGuiApplication(["test", "-platform", "offscreen"])
+APP = QtWidgets.QApplication.instance() or QtWidgets.QApplication(["test", "-platform", "offscreen"])
 
 
 class WithBrand(unittest.TestCase):

@@ -6,7 +6,8 @@ from ui.scanlook import eur
 
 
 def pack_types_dialog(settings):
-    """Manage pack types: rename, "counts as pack" on/off, create/delete custom types.
+    """Manage pack types: rename, create/delete custom types („counts as pack“ is a line at the top of the stats now –
+    DEV round 2, D5).
     -> new list or None (cancelled)."""
     items = [dict(t) for t in packtypes.types(settings)]
     st = {"new": ""}
@@ -22,8 +23,7 @@ def pack_types_dialog(settings):
         rows = []
         for i, t in enumerate(items):
             parts = [ui.edit(t["name"], lambda v, t=t: t.update(name=v.strip() or t["name"]), key=f"name{t['key']}",
-                             live=lambda v, t=t: t.update(name=v.strip() or t["name"])),
-                     ui.check(tr("counts as pack"), t["counts"], lambda on, t=t: t.update(counts=on))]
+                             live=lambda v, t=t: t.update(name=v.strip() or t["name"]))]
             if not t.get("builtin"):
                 parts.append(ui.button("✕", lambda t=t: items.remove(t),
                                        tip=tr("Delete custom type (packs of this type then count as “Booster”)")))
@@ -31,10 +31,6 @@ def pack_types_dialog(settings):
         new = ui.edit(st["new"], lambda v: (st.update(new=v), add()), key="new", live=lambda v: st.update(new=v),
                       placeholder=tr("Custom type, e.g. prerelease kit, Secret Lair drop …"))
         return ui.col([
-            # Weniger Text Runde 2 (EN.md Nr. 25, lead 30.11.: only the ⓘ): the full note of before folds open in place
-            __import__("ui.moretext", fromlist=["x"]).folds(
-                ui, st, "packs", "", [("ⓘ", tr("“counts as pack”: included in Ø value per pack, pack values and pack count – that's what the stats show by default. You can still switch each type on or off in the stats."),
-                                      "What counts as a pack")], lambda: d.form.soon()),
             ui.col(rows, spacing=6),
             ui.row([new, ui.button(tr("+ Add"), lambda: (d.form._drafts.pop("new", None), add()))]),
             ui.row([ui.stretch(), ui.button(tr("Cancel"), lambda: d.close(None)),

@@ -12,7 +12,6 @@ import time
 
 from cards import carddb
 from collection import collection as coll_mod
-from collection import decks
 from cards import packtypes
 from collection import trade
 from scanner import core
@@ -242,6 +241,23 @@ class StatsPage:
         self.on_save()
         self.update_sessions()
 
+    def counts_toggled(self, key, on):
+        """„Counts as pack“ – the line at the top of the stats (DEV round 2, D5; before a switch per type in „Pack
+        types …“). The setting stays per type (the default filter); a filter picked by hand takes the type in or out
+        with it, so the figures follow at once."""
+        items = packtypes.types(self.settings)
+        for t in items:
+            if t["key"] == key:
+                t["counts"] = bool(on)
+        packtypes.save_types(self.settings, items)
+        f = self.settings.get("stats_filter")
+        if f and f.get("types") is not None:
+            ts = set(f["types"])
+            (ts.add if on else ts.discard)(key)
+            f["types"] = sorted(ts)
+        self.on_save()
+        self.update_sessions()
+
     def type_toggled(self, key, on):
         types, tags = self.selection()
         (types.add if on else types.discard)(key)
@@ -300,6 +316,13 @@ class StatsPage:
                 k = pk.get("type") or packtypes.DEFAULT
                 if pk.get("cards") and k not in present:
                     present.append(k)
+        # logs booked as Booster with a number (05.12.): their pack type is in the filter too
+        boosted = [s for s in self.all if sessions.booster_count(s)]
+        for sess in boosted:
+            k = sessions.booster_type(sess.get("info"))
+            if k not in present:
+                present.append(k)
+        self.has_packs = self.has_packs or bool(boosted)
         order = [t["key"] for t in packtypes.types(self.settings)]
         present.sort(key=lambda k: order.index(k) if k in order else 99)
         self.types_present = [(k, tr(known[k]["name"]) if k in known else k,
@@ -319,7 +342,9 @@ class StatsPage:
 
         sig = (sorted(types_sel), list(tags_sel), self.settings.get("hit"),
                [(s["id"], s["stats"]["cards"], round(s["stats"]["total"], 2), (s.get("info") or {}).get("paid"),
-                 (s.get("info") or {}).get("title"), (s.get("info") or {}).get("kind")) for s in self.all])
+                 (s.get("info") or {}).get("title"), (s.get("info") or {}).get("kind"),
+                 (s.get("info") or {}).get(sessions.BOOSTERS), (s.get("info") or {}).get(sessions.BOOSTER_TYPE))
+                for s in self.all])
         if sig == getattr(self, "_sig_s", None):
             self._notify()
             return
@@ -340,7 +365,12 @@ class StatsPage:
         prices = self._now_prices(data)
         now = sum(self._card_now(c, prices) for s in data for p in s["packs"] for c in p["cards"]) if prices else None
         change = (now / d["total"] - 1) * 100 if d["total"] and now is not None else None
-        avg = dp["total"] / dp["packs"] if dp["packs"] else 0.0
+        # imports booked as Booster with a number (Oliver 05.12.): their value over that many packs joins Ø per pack
+        # (05.12.: of the pack types in the filter – like real packs, a Display only when chosen)
+        b_n = sum(sessions.booster_count(s, types=types_sel) for s in data)
+        b_t = sum(s["stats"]["total"] for s in data if sessions.booster_count(s, types=types_sel))
+        n_pk = dp["packs"] + b_n
+        avg = (dp["total"] + b_t) / n_pk if n_pk else 0.0
         packs_hit = sum(1 for s in pdata for p in s["packs"] if p["cards"] and
                         max((c.get("price") or 0) for c in p["cards"]) >= hit)
         rate = packs_hit / dp["packs"] * 100 if dp["packs"] else 0.0
@@ -374,10 +404,13 @@ class StatsPage:
                 .format(n=n, packs=d["packs"], cards=d["cards"]) + _approx_line(est_all, est_day),
                 self._session_facts(d, now, change, best))
         first = [
-            (tr("Ø per pack"), avg, fmt_e, CYAN, tr(f"across {dp['packs']} packs")),
+            (tr("Ø per pack"), avg, fmt_e, CYAN, tr(f"across {n_pk} packs")),
             (tr("Hit rate"), rate, lambda v: f"{v:.0f} %", PINK,
              tr(f"{packs_hit} packs with a card worth {fmt(hit)}+")),
-        ] if self.packs_on else [   # no packs: per card instead of per pack
+        ] if self.packs_on else [   # only imports booked as Booster with a number: Ø per pack, hits per card
+            (tr("Ø per pack"), avg, fmt_e, CYAN, tr(f"across {n_pk} packs")),
+            (tr("Hits"), cards_hit, lambda v: str(round(v)), PINK, tr("cards worth {value}+").format(value=fmt(hit))),
+        ] if b_n else [   # no packs: per card instead of per pack
             (tr("Ø per card"), d["total"] / d["cards"] if d["cards"] else 0.0, fmt_e, CYAN, tr(f"{d['cards']} cards")),
             (tr("Hits"), cards_hit, lambda v: str(round(v)), PINK, tr("cards worth {value}+").format(value=fmt(hit))),
         ]
@@ -406,6 +439,14 @@ class StatsPage:
                 r[2] += sum(self._card_now(c, prices_t) for c in p["cards"])
                 if any(core.entry_est(c) for c in p["cards"]):
                     rows_est.add(k)
+        for s in filter_sessions(boosted, None, tags_sel):   # booked as Booster: n packs of its type (05.12.)
+            k, cards_ = sessions.booster_type(s.get("info")), [c for p in s["packs"] for c in p["cards"]]
+            r = rows.setdefault(k, [0, 0.0, 0.0])
+            r[0] += sessions.booster_count(s)
+            r[1] += s["stats"]["total"]   # the same value as in Ø per pack
+            r[2] += sum(self._card_now(c, prices_t) for c in cards_)
+            if any(core.entry_est(c) for c in cards_):
+                rows_est.add(k)
         type_rows = []
         for k, (np_, then, nowv) in sorted(rows.items(), key=lambda kv: -kv[1][1] / kv[1][0]):
             ch = (nowv / then - 1) * 100 if then and prices_t else None
@@ -534,20 +575,10 @@ class StatsPage:
         owned = {}
         for it in items:
             owned[it["name"]] = owned.get(it["name"], 0) + int(it.get("count", 1))
-        # what I want: wishlist + (if enabled) missing deck cards
+        # what I want: the wishlists (missing deck cards no longer count on their own – Oliver 08.12.2026)
         want = {}
         for w in trade.wishes():
             want[w["name"]] = want.get(w["name"], 0) + int(w.get("count", 1))
-        if self.settings.get("wish_decks", True):
-            try:
-                dl = decks.load()
-                sids = {c["sid"] for d in dl for c in d.get("cards") or []} | \
-                    {s for d in dl for s in d.get("commanders") or []}
-                rows = carddb.cards_by_ids(sids) if carddb.exists() else {}
-                for name, e in trade.deck_needs(dl, rows, owned).items():
-                    want[name] = max(want.get(name, 0), e["need"])
-            except Exception:
-                pass
         friends = trade.friends()
         sig = (want, [(d["id"], d.get("name"), len(d.get("cards") or []), len(d.get("wants") or [])) for d in friends],
                [(it.get("name"), it.get("count"), it.get("trade"), coll_mod.price(it)) for it in items],

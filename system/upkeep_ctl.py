@@ -236,11 +236,12 @@ class UpkeepControl:
         except Exception:  # noqa: BLE001
             log.exception("Saving before backup")
         s = self.settings
+        nick = self.backup_nick()
 
         def work():
             autobackup.background_thread()   # low CPU/disk priority – a scan or the UI never feels it
             try:
-                res = autobackup.run(s, force=force, only_changed=not force)   # by hand: always a fresh one
+                res = autobackup.run(s, force=force, only_changed=not force, nick=nick)   # by hand: always a fresh one
             except Exception:  # noqa: BLE001
                 log.exception("Automatic backup")
                 res = []
@@ -260,6 +261,18 @@ class UpkeepControl:
         stream = getattr(self, "stream", None)
         return getattr(stream, "page", "") == "settings" and getattr(self, "settings_page", "") == "game"
 
+    def backup_nick(self):
+        """This device's nickname for the backup's file name (Oliver 10.12.): as in Your devices („PC 1“ or the name
+        it was given), else its own name in the settings, else "" (the file then carries only the computer name)."""
+        try:
+            me = next((d for d in (self.sync_devices() if hasattr(self, "sync_devices") else []) if d.get("me")), None)
+            if me is not None:
+                from ui import qsync
+                return qsync.device_name(me)
+        except Exception:  # noqa: BLE001 – a missing nickname never stops a backup
+            log.exception("Backup nickname")
+        return str(self.settings.get("device_name") or "")
+
     def autobackup_on_exit(self):
         """Closing: one last backup if the content changed since the last one – invisibly, at most EXIT_LIMIT
         seconds (a slow cloud folder, a stick pulled out: caught up at the next start). A backup already running
@@ -271,11 +284,12 @@ class UpkeepControl:
         t = getattr(self, "_ab_thread", None)
         if t is None or not t.is_alive():
             s = self.settings
+            nick = self.backup_nick()
 
             def work():
                 autobackup.background_thread()
                 try:
-                    autobackup.run(s, force=True, only_changed=True)
+                    autobackup.run(s, force=True, only_changed=True, nick=nick)
                 except Exception:  # noqa: BLE001
                     log.exception("Backup on exit")
             t = threading.Thread(target=work, daemon=True)
@@ -308,7 +322,9 @@ class UpkeepControl:
         state = (teamnews.unread(self.settings) > 0, autobackup.attention(self.settings),
                  bool(u is not None and u.state in ("ready", "available")), autobackup.lamp(self.settings),
                  backupui.request_unseen(self) or __import__("ui.qsync", fromlist=["x"]).join_request_unseen(self)
-                 or __import__("ui.qsync", fromlist=["x"]).code_set_unseen(self))
+                 or __import__("ui.qsync", fromlist=["x"]).code_set_unseen(self),
+                 bool(__import__("ui.accountui", fromlist=["x"]).note_due(self)
+                      or __import__("ui.accountui", fromlist=["x"]).notices_due(self)))   # the code page waits (lead 09.12.)
         if only_changed and state == getattr(self, "_badge_state", None):
             return
         self._badge_state = state
@@ -320,7 +336,7 @@ class UpkeepControl:
             warn = bool(state[3])   # the lamp follows lamp(); the notice text (state[1]) may stay without it
             # (the backup lamp only lights up in the settings: button at the top + "Backup" tab)
             # a protection-code request not seen yet: the button pulses (PLAN-EINFACH D)
-            st.set_badge("settings", "pulse" if state[4] else (warn or state[2]))
+            st.set_badge("settings", "pulse" if state[4] else (warn or state[2] or state[5]))
             st.set_badge("import", False)
             ib = getattr(getattr(self, "shell", None), "backends", {}).get("import")
             if ib is not None:

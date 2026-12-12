@@ -83,7 +83,7 @@ class DeckEditorBackend(QtCore.QObject):
         chances = qtesting.chance_items(ui, self.ed.deck, self.__dict__.setdefault("more", {}),
                                         lambda: self.stats_m.soon()) if self.ed.deck else None
         return ui.col([
-            self._share_block(ui, tile),
+            self._friend_block(ui, tile),
             chart(st.kpis), chart(st.kpis2),
             ui.group("", [ui.label(st.bracket_html, rich=True)], flat=True) if st.bracket_html else None,
             tile(tr("Combos (Commander Spellbook)"), [ui.label(st.combo_html, rich=True)]) if st.combo_shown else None,
@@ -97,32 +97,13 @@ class DeckEditorBackend(QtCore.QObject):
             tile(tr("Missing from collection"), [ui.label(st.missing_html, rich=True)]) if st.missing_html else None,
         ], spacing=12)
 
-    # Deck teilen (lead/legal 04.12.2026, docs/entscheidungen/deck-teilen.md): ONE switch per deck, here at the top of
-    # „Deck info“ – off by default, no other choice. Legal 5d behind „More about it“.
-    SHARE_LINE = "Only your friends see it – name, format and cards. No prices, no notes."
-    SHARE_MORE = ("Your friends see the deck like one of their own – with combos and tournament data. For that their app "
-                  "looks up the card list, without your name and without the deck's name.")
-
-    def _share_block(self, ui, tile):
-        from net import relay
-        from ui import moretext
+    def _friend_block(self, ui, tile):
+        """A friend's deck: who shares it, view only. Sharing my own deck is the chip beside the name (Oliver 05.12.)."""
         deck = self.ed.orig or self.ed.deck
-        if not deck:
+        friend = (deck or {}).get("_friend")
+        if not friend:
             return None
-        friend = deck.get("_friend")
-        if friend:   # a friend's deck: who shares it, view only
-            return tile(tr("Shared with you"), [ui.note(tr(f"From {friend.get('name') or '?'} · view only – values with your prices (≈)."))])
-        full = relay.enabled(self.ctrl.settings)
-        on = deck.get("shared") is True
-
-        def flip(v):
-            self.page.set_shared(self.ed.orig or self.ed.deck, bool(v))
-            self.stats_m.soon()
-        return tile(tr("Friends"), [
-            ui.check(tr("Share with friends"), on and full, flip, enabled=full),
-            moretext.more(ui, self.__dict__.setdefault("more", {}), "deckshare", tr(self.SHARE_LINE),
-                          tr(self.SHARE_MORE), lambda: self.stats_m.soon()),
-        ] + ([] if full else [ui.note(tr("Only in Full Orbit – the exchange with friends runs through the Bent°Corner mailbox."))]))
+        return tile(tr("Shared with you"), [ui.note(tr(f"From {friend.get('name') or '?'} · view only – values with your prices (≈)."))])
 
     def later(self, sig):
         """Emit the signal batched at the end of the event loop."""
@@ -140,6 +121,8 @@ class DeckEditorBackend(QtCore.QObject):
     @QtCore.Slot(bool)
     def setActive(self, on):
         self._tick.start() if on else self._tick.stop()
+        if on:   # back from e.g. the settings: Full Orbit may have changed (the share chip)
+            self.changed.emit()
 
     # ---------- Header ----------
     @QtCore.Property(bool, notify=changed)
@@ -151,6 +134,42 @@ class DeckEditorBackend(QtCore.QObject):
     def owner(self):
         f = (self.ed.orig or {}).get("_friend") if self.ed.readonly else None
         return tr(f"Shared by {f.get('name') or '?'} · view only") if f else ""
+
+    # Deck teilen, chip beside the name (Oliver 05.12., legal 05.12.: the words say what a tap does; no extra sentence).
+    # Off by default; outside Full Orbit there is no chip at all (Oliver 05.12. 02:58).
+    SHARE_TIP = "Only your friends see it – name, format and cards. No prices, no notes."   # tooltip (legal 05.12.)
+
+    def _share_full(self):
+        from net import relay
+        return relay.enabled(self.ctrl.settings)
+
+    @QtCore.Property(bool, notify=changed)
+    def shareShown(self):
+        return bool(self.ed.deck) and not self.ed.readonly and self._share_full()
+
+    def _share_on(self):
+        d = self.ed.orig or self.ed.deck
+        return bool(d) and d.get("shared") is True and self._share_full()
+
+    @QtCore.Property(bool, notify=changed)
+    def shareOn(self):
+        return self._share_on()
+
+    @QtCore.Property(str, notify=changed)
+    def shareText(self):
+        return tr("Shared with friends") if self._share_on() else tr("Share with friends")
+
+    @QtCore.Property(str, notify=changed)
+    def shareTip(self):
+        return tr(self.SHARE_TIP)
+
+    @QtCore.Slot()
+    def toggleShare(self):
+        d = self.ed.orig or self.ed.deck
+        if not d or self.ed.readonly or not self._share_full():
+            return
+        self.page.set_shared(d, d.get("shared") is not True)
+        self.changed.emit()
 
     @QtCore.Property(str, notify=changed)
     def name(self):

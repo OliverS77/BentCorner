@@ -109,12 +109,12 @@ class FirstWindow(unittest.TestCase):
     def test_two_keys_one_sentence(self):
         qml = _src("qml/FirstRun.qml")
         self.assertIn('shell.text("Is this your first time with Bent°Corner?")', qml)
-        self.assertIn('shell.text("New here")', qml)
-        self.assertIn('shell.text("I already have Bent°Corner")', qml)
+        self.assertIn('shell.text("First time with Bent°Corner")', qml)   # Koppeln neu (Oliver 08.12.)
+        self.assertIn('shell.text("I have an account")', qml)
         self.assertIn("visible: setup.page !== 3", qml)
         self.assertEqual(de.TEXTS["Is this your first time with Bent°Corner?"], "Nutzt du Bent°Corner zum ersten Mal?")
-        self.assertEqual(de.TEXTS["New here"], "Neu hier")
-        self.assertEqual(de.TEXTS["I already have Bent°Corner"], "Ich habe Bent°Corner schon")
+        self.assertEqual(de.TEXTS["First time with Bent°Corner"], "Zum ersten Mal Bent°Corner")
+        self.assertEqual(de.TEXTS["I have an account"], "Ich habe ein Konto")
 
 
 class FakeCtrl:
@@ -182,37 +182,12 @@ class FullOnlyWithConsent(unittest.TestCase):
                         nxt["fn"]()
                     self.assertEqual(ob.ctrl.levels, [lv])
 
-    def test_link_page_code_only_after_consent_and_back_restores(self):
-        ob = _ob({"orbit": "near"}, "have")
-        a, b = _levels(ob)
-        with a, b, mock.patch("ui.joinui.join_items", lambda ui, bb, r: [ui.label("CODE FIELD")]), \
-                mock.patch.object(ob, "_arrived", lambda: False):
-            ob._enter = onboarding.Onboarding._enter.__get__(ob)
-            with mock.patch.object(ob, "go", lambda step: ob.s.update(onboarding=step)):
-                ob._enter("join")
-                page = ob._join(Ui())
-                self.assertIn(onboarding.LINK_LINE, texts(page))
-                self.assertNotIn("CODE FIELD", texts(page))            # no code before the consent
-                consent = [n for n in walk(page) if n["t"] == "consent"]
-                self.assertEqual([c["texts"][0] for c in consent], [orbit.AGE, orbit.OK_KEY])   # lead/legal 04.12.
-                self.assertEqual([c["checked"] for c in consent], [False, False])
-                self.assertEqual(ob.ctrl.levels, [])
-                consent[0]["fn"](True)                                # 13+ alone: stored, no Full Orbit, no code
-                self.assertTrue(orbit.age_ok(ob.s))
-                self.assertEqual(ob.ctrl.levels, [])
-                self.assertNotIn("CODE FIELD", texts(ob._join(Ui())))
-                consent[1]["fn"](True)                                # „Understood“ too
-                self.assertEqual(ob.ctrl.levels, ["full"])
-                self.assertIn("CODE FIELD", texts(ob._join(Ui())))
-                ob.back()                                             # cancel: the old level stays
-                self.assertEqual(ob.ctrl.levels, ["full", "near"])
-                self.assertEqual(ob.s["onboarding"], "have")
-                ob._enter("join")
-                self.assertFalse(ob.st["full_ok"])                    # never on beforehand – also the 2nd time
-                consent = [n for n in walk(ob._join(Ui())) if n["t"] == "consent"]
-                self.assertEqual([c["texts"][0] for c in consent], [orbit.OK_KEY])   # age answered now: „Understood“ alone
-                self.assertFalse(consent[0]["checked"])
-
+    def test_closed_on_the_old_pairing_step_starts_at_have(self):
+        # D (09.12.): the „join“ step is gone – a setup closed there is still running and shows „have“
+        self.assertNotIn("join", onboarding.STEPS)
+        self.assertTrue(onboarding.active({"onboarding": "join"}))
+        ob = _ob({"orbit": "near"}, "join")
+        self.assertEqual(ob.step, "have")
     def test_no_set_level_full_without_confirmation_in_code(self):
         # every place that switches to Full Orbit: the setup step (Next locked), the link/restore consent
         # (_full_on after confirm_age), the settings (only in confirm), the old users' window (apply blocked)
@@ -241,36 +216,66 @@ class HaveOnePage(unittest.TestCase):
     """Fassung A (Oliver 30.11.2026 via Gordon/lead): „I already have Bent°Corner“ is ONE page – the code field
     (dimmed until the Full Orbit line is ticked), below it folded „No other device to hand?“ (protection code / file)."""
 
-    def test_code_field_dimmed_until_ticked_rest_folded(self):
+    def test_sign_in_with_code_dimmed_until_ticked_rest_folded(self):
+        """Koppeln neu (Oliver 08.12.): „I have an account“ = sign in with the code; the 10-minute device code and the
+        backup file stay folded below under „Other ways“ – since D (09.12.) only the file."""
+        from ui import accountui
         ob = _ob({"orbit": "near"}, "have")
         a, b = _levels(ob)
-        seen = []
-
-        def join(ui, bb, r, ready=True, box=False):
-            seen.append(ready)
-            return [ui.label("CODE FIELD")]
-        with a, b, mock.patch("ui.backupui.built", lambda: True), mock.patch("ui.joinui.join_items", join),                 mock.patch.object(ob, "_arrived", lambda: False),                 mock.patch("ui.backupui.restore_items", lambda *x: {"t": "label", "texts": ["ONLINE"], "items": []}):
+        with a, b, mock.patch("ui.backupui.built", lambda: True), mock.patch.object(ob, "_arrived", lambda: False):
             page = ob._have(Ui())
             t = texts(page)
             self.assertIn(onboarding.LINK_LINE, t)
-            self.assertIn("CODE FIELD", t)
-            self.assertEqual(seen, [False])                             # no server before the line (legal 29.11.)
-            self.assertNotIn(onboarding.RESTORE_LINE, t)                # folded
+            self.assertIn(accountui.SIGN_IN, t)
+            self.assertIn(onboarding.TICK_FIRST, t)
+            sign = [n for n in walk(page) if n["t"] == "button" and accountui.SIGN_IN in n["texts"]][0]
+            self.assertFalse(sign["kw"].get("enabled"))                 # no server before the switches (legal 29.11.)
             self.assertFalse([n for n in walk(page) if n["t"] == "consent"][0]["checked"])
             ob.st["other"] = True
             t = texts(ob._have(Ui()))
-            self.assertIn(onboarding.RESTORE_LINE, t)                   # legal's sentence at the code field too
-            self.assertIn(onboarding.TICK_FIRST, t)
-            self.assertNotIn("ONLINE", t)
+            self.assertFalse(hasattr(__import__("ui.joinui", fromlist=["x"]), "join_items"))   # D: no pairing code
+            self.assertIn("<b>From a file</b>", t)                       # only the backup file stays folded
             ob.st["full_ok"] = True
-            t = texts(ob._have(Ui()))
-            self.assertIn("ONLINE", t)
-            self.assertEqual(seen[-1], True)
+            page = ob._have(Ui())
+            sign = [n for n in walk(page) if n["t"] == "button" and accountui.SIGN_IN in n["texts"]][0]
+            self.assertTrue(sign["kw"].get("enabled"))
+            self.assertNotIn(onboarding.TICK_FIRST, texts(page))
 
     def test_no_protection_code_page_in_the_setup(self):
         self.assertNotIn("rescue", onboarding.STEPS)
         src = _src("ui/onboarding.py")
         self.assertIn('self.ctrl.sync_backup_set(True)\n            self.go("finish")', src)
+
+
+class CodePageInSetup(unittest.TestCase):
+    """Koppeln neu (Oliver 08.12.): Full Orbit in the setup makes the account, then its code page with the red hint."""
+
+    def test_code_page_red_hint_then_finish(self):
+        from ui import accountui
+        ob = _ob({"orbit": "full"}, "code")
+        ob.ctrl.account_code = lambda: "K7QM-4RXT-9WHC-2NPA"
+        ob.ctrl.sync_status["create"] = "ok"
+        page = ob._code(Ui())
+        t = texts(page)
+        self.assertIn(accountui.acc(accountui.RED[0]), t)
+        self.assertEqual([n for n in walk(page) if n["t"] == "edit"], [])     # no last-5 check (legal 08.12.)
+        self.assertIn(accountui.RED[2], t)                                     # legal 09.12.: a must
+        self.assertEqual(accountui.note_due(ob.ctrl), "create")               # waits until noted, across starts
+        done = [n for n in walk(page) if n["t"] == "button" and accountui.NOTED in n["texts"]][0]
+        done["fn"]()
+        self.assertEqual(ob.s["onboarding"], "finish")
+        self.assertEqual(accountui.note_due(ob.ctrl), "")
+
+    def test_not_reachable_later(self):
+        ob = _ob({"orbit": "full"}, "code")
+        ob.ctrl.account_code = lambda: ""
+        ob.ctrl.sync_status["create"] = "error"
+        ob.ctrl.account_create = mock.MagicMock()
+        page = ob._code(Ui())
+        [n for n in walk(page) if n["t"] == "button" and "Try again" in n["texts"]][0]["fn"]()
+        ob.ctrl.account_create.assert_called_once()
+        [n for n in walk(page) if n["t"] == "button" and "Later" in n["texts"]][0]["fn"]()
+        self.assertEqual(ob.s["onboarding"], "finish")
 
 
 class OnlineRestoreLine(unittest.TestCase):
@@ -352,15 +357,17 @@ class ShortTexts(unittest.TestCase):
         with mock.patch.object(backupui, "built", lambda: True):
             sync = backupui.setup_sync({}, "full", lambda: None)
         self.assertEqual(sync["notes"], ["Backs up your collection, lists and friends encrypted on our server and "
-                                         "syncs them between your devices.", backupui.SETUP_NOCODE])   # + legal 29.11.
+                                         "syncs them between your devices."])   # SETUP_NOCODE gone (lead 08.12.)
         self.assertEqual(sync["more"], [backupui.SETUP_LINE, backupui.BACKUP_HINT])
         self.assertEqual(de.TEXTS[sync["notes"][0]], "Sichert Sammlung, Listen und Freunde verschlüsselt auf unserem "
                          "Server und gleicht sie zwischen deinen Geräten ab.")
 
     def test_more_by_keyboard(self):
         qml = _src("qml/components/OrbitSlider.qml")
-        self.assertIn("Keys.onReturnPressed: o.more = !o.more", qml)
-        self.assertIn("Keys.onReturnPressed: o.syncOpen = !o.syncOpen", qml)
+        # since 05.12. a framed Btn (one fold key, lead): Tab reaches it, Enter/Space press it (Btn.qml)
+        self.assertIn("onClicked: o.more = !o.more", qml)
+        self.assertIn("onClicked: o.syncOpen = !o.syncOpen", qml)
+        self.assertIn("activeFocusOnTab: enabled && visible", _src("qml/components/Btn.qml"))
         self.assertIn("activeFocusOnTab: true   // by keyboard too", _src("qml/components/MirrorNode.qml"))
 
 

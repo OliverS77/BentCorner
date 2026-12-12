@@ -47,16 +47,6 @@ class ListsBackend(QtCore.QObject):
                             kind, tr("New own list"))})
         return out
 
-    @QtCore.Property(bool, notify=listsChanged)
-    def wishDecks(self):
-        return bool(self.ctrl.settings.get("wish_decks", True))
-
-    @QtCore.Slot(bool)
-    def setWishDecks(self, on):
-        self.ctrl.settings.update(wish_decks=on)
-        self.ctrl.settings_changed()
-        self.host.listsChanged.emit()
-
     @QtCore.Slot(str, str)
     def openList(self, kind, lid):
         self.page.open_list(kind, lid)
@@ -122,11 +112,12 @@ class ListsBackend(QtCore.QObject):
                 lb.changed.emit()
             self.host.listsChanged.emit()
 
-    def _list_value_art(self, kind, entries):
-        """(value of the list, image of the most valuable card, artist of that image)."""
+    def _list_value_art(self, kind, entries, with_row=False):
+        """(value of the list, image of the most valuable card, artist of that image) – with_row: plus the card's
+        database row (the list tile takes Magic's art crop from it, like the deck tile)."""
         from collection import alarms
         if not entries or not carddb.exists():
-            return 0.0, "", ""
+            return (0.0, "", "", None) if with_row else (0.0, "", "")
         best, value = None, 0.0
         if kind in ("wish", "custom"):
             cheap = alarms.cheapest({e["name"] for e in entries})
@@ -148,7 +139,8 @@ class ListsBackend(QtCore.QObject):
                 if it is not None and (best is None or pr > best[1]):
                     best, sid = (e, pr), scryfall_id(it["id"])
             row = carddb.cards_by_ids({sid}).get(sid) if sid else None
-        return value, db_image(row) if row else "", (row or {}).get("artist") or ""
+        out = (value, db_image(row) if row else "", (row or {}).get("artist") or "")
+        return out + (row,) if with_row else out
 
     def _list_value_est(self, kind, entries):
         """(converted?, newest rate day) of a list's value – the same prints _list_value_art prices (legal 14.11.)."""

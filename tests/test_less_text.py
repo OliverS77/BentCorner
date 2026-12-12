@@ -50,13 +50,13 @@ class MoreText(unittest.TestCase):
     def test_folds_open_in_place(self):
         ui, mem, calls = _UI(), {}, []
         node = moretext.more(ui, mem, "k", "short", "the full text", lambda: calls.append(1))
-        self.assertEqual(_texts(node), ["short", "More about it ›"])
+        self.assertEqual(_texts(node), ["short", "More about it ▾"])
         key = next(i for row in node["items"] if row["t"] == "row" for i in row["items"] if i["t"] == "button")
         key["fn"]()                                   # the key folds open – the page rebuilds, no pop-up
         self.assertEqual(calls, [1])
         self.assertTrue(moretext.is_open(mem, "k"))
         node = moretext.more(ui, mem, "k", "short", "the full text", lambda: None)
-        self.assertEqual(_texts(node), ["short", "More about it ‹", "the full text"])
+        self.assertEqual(_texts(node), ["short", "More about it ▴", "the full text"])
 
     def test_german_key(self):
         self.assertEqual(de.TEXTS["More about it"], "Mehr dazu")

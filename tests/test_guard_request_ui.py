@@ -77,20 +77,20 @@ class RequestPageTest(unittest.TestCase):
         c = ctrl()[0]
         b = types.SimpleNamespace(form=None)
         t = texts(self.page(c, b, trouble=False))
-        self.assertIn(backupui.GUARD_SET, t)
-        self.assertNotIn(backupui.LOST, t)
-        self.assertIn(backupui.CODE_TROUBLE + " ›", t)
-        press(self.page(c, b, trouble=False), backupui.CODE_TROUBLE + " ›")
-        self.assertIn(backupui.LOST, texts(backupui.settings_items(UI(), c, b, lambda: None)))
+        self.assertIn(backupui.tr(backupui.GUARD_SET), t)
+        self.assertNotIn(backupui.tr(backupui.LOST), t)
+        self.assertIn(backupui.tr(backupui.CODE_TROUBLE) + " ▾", t)
+        press(self.page(c, b, trouble=False), backupui.tr(backupui.CODE_TROUBLE) + " ▾")
+        self.assertIn(backupui.tr(backupui.LOST), texts(backupui.settings_items(UI(), c, b, lambda: None)))
 
     def test_lost_line_then_the_request_in_two_steps(self):
         c, code, sent, _ = ctrl()
         b = types.SimpleNamespace(form=types.SimpleNamespace(forget=lambda k: None))
         p = self.page(c, b)
-        self.assertIn(backupui.LOST, texts(p))
-        press(p, backupui.LOST_KEY)
+        self.assertIn(backupui.tr(backupui.LOST), texts(p))
+        press(p, backupui.tr(backupui.LOST_KEY))
         p = self.page(c, b)
-        self.assertIn(backupui.REQ_WHY, texts(p))
+        self.assertIn(backupui.tr(backupui.REQ_WHY), texts(p))
         self.assertIn(backupui.blocks(code), " ".join(t for t in texts(p) if isinstance(t, str)))
         edit = [n for n in flat(p) if n[0] == "edit"][0]
         self.assertTrue(edit[2].get("nopaste"))                       # typed proves it was written down
@@ -111,17 +111,17 @@ class RequestPageTest(unittest.TestCase):
         self.assertNotIn(backupui.blocks(code), " ".join(t for t in texts(p) if isinstance(t, str)))
         with mock.patch.object(i18n, "LANG", "de"):
             self.assertEqual(backupui.fmt_when(until), "8.11., 14:05")
-        self.assertIn(backupui.REQ_MINE.format(date=backupui.fmt_when(until)), texts(p))
+        self.assertIn(backupui.tr(backupui.REQ_MINE).format(date=backupui.fmt_when(until)), texts(p))
 
     def test_back_and_leaving_drop_the_code(self):
         c, code, sent, _ = ctrl()
         b = types.SimpleNamespace(form=types.SimpleNamespace(forget=lambda k: None))
-        press(self.page(c, b), backupui.LOST_KEY)
+        press(self.page(c, b), backupui.tr(backupui.LOST_KEY))
         self.page(c, b)
         self.assertEqual(b.backup_ui["req"]["code"], code)
         c.show_settings("devices")                                    # another section: gone
         self.assertNotIn("req", b.backup_ui)
-        press(self.page(c, b), backupui.LOST_KEY)
+        press(self.page(c, b), backupui.tr(backupui.LOST_KEY))
         self.page(c, b)
         press(self.page(c, b), backupui.CODE_BACK)                    # Back: gone, nothing sent
         self.assertNotIn("req", b.backup_ui)
@@ -132,38 +132,38 @@ class RequestPageTest(unittest.TestCase):
         c.sync_status = {"delete_guard": "need", "busy": False}
         b = types.SimpleNamespace(form=types.SimpleNamespace(forget=lambda k: None))
         p = self.page(c, b)
-        self.assertIn(backupui.GUARD_NEED, texts(p))
-        press(p, backupui.LOST_KEY)
+        self.assertIn(backupui.tr(backupui.GUARD_NEED), texts(p))
+        press(p, backupui.tr(backupui.LOST_KEY))
         self.assertNotIn("delete_guard", c.sync_status)
-        self.assertIn(backupui.REQ_WHY, texts(self.page(c, b)))
+        self.assertIn(backupui.tr(backupui.REQ_WHY), texts(self.page(c, b)))
 
     def test_others_see_the_big_line_and_decline_with_the_code(self):
         until = int(time.time()) + 600
         c, _, _, declined = ctrl(info={"since": until - 600, "until": until})
         b = types.SimpleNamespace(form=types.SimpleNamespace(forget=lambda k: None))
         p = self.page(c, b)
-        self.assertIn(backupui.REQ_OTHER.format(date=backupui.fmt_when(until)), texts(p))
-        self.assertIn("remove the unknown device with ✕", backupui.REQ_OTHER)   # legal: decline AND remove (B5: the ✕)
-        self.assertNotIn(backupui.LOST, texts(p))
-        press(p, backupui.REQ_DECLINE)
+        self.assertIn(backupui.tr(backupui.REQ_OTHER).format(date=backupui.fmt_when(until)), texts(p))
+        self.assertIn("remove the unknown device with ✕", backupui.tr(backupui.REQ_OTHER))   # legal: decline AND remove (B5: the ✕)
+        self.assertNotIn(backupui.tr(backupui.LOST), texts(p))
+        press(p, backupui.tr(backupui.REQ_DECLINE))
         p = self.page(c, b)
         edit = [n for n in flat(p) if n[0] == "edit"][0]
         self.assertTrue(edit[2].get("secret"))
         edit[1][1]("TEST-CODE")
         self.assertEqual(declined, [])
-        press(self.page(c, b), backupui.REQ_DECLINE)
+        press(self.page(c, b), backupui.tr(backupui.REQ_DECLINE))
         self.assertEqual(declined, ["TEST-CODE"])
         c.sync_status.update(guard="wrong")
-        self.assertIn(backupui.GUARD_WRONG, texts(self.page(c, b)))
+        self.assertIn(backupui.tr(backupui.GUARD_WRONG), texts(self.page(c, b)))
         c.sync_status.update(guard="ok")
-        self.assertNotIn(backupui.REQ_OTHER.format(date=backupui.fmt_when(until)), texts(self.page(c, b)))
+        self.assertNotIn(backupui.tr(backupui.REQ_OTHER).format(date=backupui.fmt_when(until)), texts(self.page(c, b)))
 
     def test_own_request_no_decline(self):
         until = int(time.time()) + 600
         c, _, _, _ = ctrl(info={"since": until - 600, "until": until}, mine={"until": until})
         p = self.page(c, types.SimpleNamespace(form=types.SimpleNamespace(forget=lambda k: None)))
-        self.assertIn(backupui.REQ_MINE.format(date=backupui.fmt_when(until)), texts(p))
-        self.assertNotIn(backupui.REQ_DECLINE, texts(p))
+        self.assertIn(backupui.tr(backupui.REQ_MINE).format(date=backupui.fmt_when(until)), texts(p))
+        self.assertNotIn(backupui.tr(backupui.REQ_DECLINE), texts(p))
 
     def test_no_14_days_reckoned(self):
         import inspect
@@ -189,8 +189,8 @@ class FrameDotRestoreTest(unittest.TestCase):
         p = backupui.settings_items(UI(), c, types.SimpleNamespace(form=None), lambda: None)
         groups = [n for n in p if n[0] == "group"]
         self.assertEqual(groups[0][1], backupui.NOTICE_TITLE)          # first, its own frame
-        self.assertIn(backupui.REQ_OTHER.format(date=backupui.fmt_when(until)), texts(groups[0]))
-        self.assertNotIn(backupui.REQ_OTHER.format(date=backupui.fmt_when(until)), texts(groups[1]))
+        self.assertIn(backupui.tr(backupui.REQ_OTHER).format(date=backupui.fmt_when(until)), texts(groups[0]))
+        self.assertNotIn(backupui.tr(backupui.REQ_OTHER).format(date=backupui.fmt_when(until)), texts(groups[1]))
         c.settings["sync_guard_mine"] = {"until": until}                # my own: no dot, no frame
         self.assertFalse(backupui.foreign_request(c))
         c.guard_request_info = lambda: None

@@ -20,20 +20,21 @@ import sys
 import time
 
 from system.i18n import tr
+from ui import accountui   # its tr puts the account key's name in ({key})
 
 RED = "#ff5252"   # the desktop's warning red (paused, camera off) – only the button and the NOT line
 
 # legal 03.11.2026 (PLAN.md § 8) – word for word; {…} are filled in after tr()
 EXPORT = "Export your collection first?"
 EXPORT_GO = "Go to export"
-A_CHECK = "Delete my shared lists and binders on the Bent°Corner server"
-A_SMALL = ("Your ID (the address your friends find you by) and key remain until they haven't been used for 365 days. Parcels are deleted once picked up, at "
+A_CHECK = "Delete my shared lists, binders and decks on the Bent°Corner server"
+A_SMALL = ("Your ID (the address your friends find you by) and key remain until they haven't been used for one year (365 days). Parcels are deleted once picked up, at "
            "the latest after 14 days.")
-B_CHECK = ("Delete my data on the Bent°Corner server – your ID (the address your friends find you by) and key, shared lists and binders, parcels and blocks. "
+B_CHECK = ("Delete my data on the Bent°Corner server – your ID (the address your friends find you by) and key, shared lists, binders and decks, parcels and blocks. "
            "Immediately.")
-B_SMALL = ("Exceptions: reports are kept for 180 days, and the server's backups still contain the data, encrypted, for "
+B_SMALL = ("Exceptions: reports are kept for 6 months (180 days), and the server's backups still contain the data, encrypted, for "
            "up to 4 weeks (see privacy policy).")
-BOTH = "Your friends will no longer see your shared lists and binders."
+BOTH = "Your friends will no longer see your shared lists, binders and decks."
 NO_ID = "There is nothing of yours on the Bent°Corner server."
 LOCAL_CHECK = "Delete my collection and settings on this PC"
 BACKUP_KEPT = "Your latest backup: {file}, {date} (will be kept)"
@@ -44,10 +45,14 @@ BACKUP_MAKE = "Create a backup now"
 BUTTON = "Delete Bent°Corner"
 DONE = "Deleted."
 ALREADY = "Was already deleted."
-FAILED = ("Your data on the server is NOT deleted. Without use, the server deletes it automatically: shared lists and "
-          "binders 6 months after they were last shared, your ID and key after 365 days, parcels once picked up, at "
+FAILED = ("Your data on the server is NOT deleted. Without use, the server deletes it automatically: shared lists, "
+          "binders and decks 6 months after they were last shared, your ID and key after one year (365 days), parcels once picked up, at "
           "the latest after 14 days. To have it deleted right away, email {mail}.")
 FAILED_ID = "Your ID: {id} (please include it in the email)"
+# lead/legal 10.12.: a device that isn't enrolled can never delete online – say why, no [Try again] (it never helps)
+NOT_ENROLLED = ("This device is no longer signed in. Sign in with your account key and delete then – or delete on a "
+                "signed-in device.")
+NOT_ENROLLED_MAIL = "Or have your server data deleted by email: {mail}"   # legal 10.12. – the skip note's mail route
 COPY = "Copy"
 RETRY = "Try again"
 SKIP = "Continue without deleting server data"
@@ -61,13 +66,14 @@ ONLY_HERE = "Delete only this device"
 ALL_ONLINE = "Delete everything, online too"
 ONLY_HERE_WHY = ("Deletes your collection and settings on this PC. Your other devices, your online backup and your friends "
                  "stay.")
-ALL_ONLINE_WHY = ("First deletes your data on our server – online backup, mailbox, shared lists and binders and your ID – the address your friends find you by – "
-                  "and then the data on this PC. Your other devices stop syncing; what's on them stays there. You'll need "
-                  "to add friends again afterwards.")
+ALL_ONLINE_WHY = ("First deletes your data on our server – online backup, mailbox, shared lists, binders and decks and your ID – the address your friends find you by – "
+                  "and then the data on this PC. You'll need to add friends again afterwards.")
+# legal 10.12. (.145): the old line on the other devices („stop syncing; what's on them stays“) went – they empty
+# themselves now (sync_ctl: 410 gone without removed = the account deleted), the same line as „Delete account online“
 LOST_DEVICE = "Device lost or no longer yours? Use “Remove device” on one of your other devices."
 OFFLINE = ("No connection: your collection and settings on this PC are deleted; Bent°Corner only keeps the key f" "or deleting on the server until that has worked. We'll delete your data on our server as soon as Ben" "t°Corner is online again – until then Bent°Corner doesn't set anything new up here. If you uninstall" " Bent°Corner before that, your data on the server is deleted automatically after the periods in the " "privacy policy.")   # legal 07.11.: the key stays – said
-LAST_DEVICE = ("If this is your last device, your online backup stays on our server for up to 183 days and is then d" "eleted – without a protection code you can't get to it in that time. If you don't want that, choose " "“Delete everything, online too”.")   # legal: always (we can't know it's the last)
-NEEDS_NET = "“Delete everything, online too” needs a connection."   # with a protection code: no offline route (the code is never kept)
+LAST_DEVICE = ("If this is your last device, your online backup stays on our server for up to 6 months (183 days) and is then d" "eleted – without an {key} you can't get to it in that time. If you don't want that, choose " "“Delete everything, online too”.")   # legal: always (we can't know it's the last)
+NEEDS_NET = "“Delete everything, online too” needs a connection."   # with a code: no offline route (the code is never kept)
 PENDING = "Your data on our server isn't deleted yet – that happens as soon as there's a connection."
 
 
@@ -90,12 +96,12 @@ class Forget:
         self.full = None                       # None = still asking the server (A or B)
         self.state = "idle"     # idle · server · failed · need_code · server_pending · server_done · local_done
         self.result = None
-        self.guard_code = None                 # the protection code, typed for this one deletion (never stored)
+        self.guard_code = None                 # the code, typed for this one deletion (never stored)
         self.skipped = False
         self.plan = None
         self.choice = None                     # 0.9.7: "here" | "all" – nothing preselected (lead/legal 07.11.)
         self.typed = False                     # a code went with the last call: main_required = wrong, else needed
-        self.guarded = lambda: False           # a protection code is set (the page sets ctrl.guard_on): no offline route
+        self.guarded = lambda: False           # a code is set (the page sets ctrl.guard_on): no offline route
 
     def choose(self, kind):
         """The two keys: only this device (nothing sent) or everything, online too (the server first, then here)."""
@@ -154,13 +160,13 @@ class Forget:
         self.changed()
         full = self.full
         kw = {"full": full}
-        if self.guard_code:   # only when typed in (a protection code is set) – otherwise the call as always
+        if self.guard_code:   # only when typed in (a code is set) – otherwise the call as always
             kw["guard_code"] = self.guard_code
         self.run(lambda: forget.delete_server(self.settings, **kw), self._server_done,
                  forget.Result(forget.FAILED, "error"))   # an error = NOT deleted
 
     def with_code(self, code):
-        """A protection code is set (the server said main_required): the deletion again with it."""
+        """A code is set (the server said main_required): the deletion again with it."""
         if self.state == "need_code":
             self.guard_code, self.typed = code, True
             self._server()
@@ -169,14 +175,18 @@ class Forget:
         from net import forget
         self.result = r
         self.guard_code = None
+        if r is not None and r.status == forget.NOT_ENROLLED:
+            self.state = "not_enrolled"
+            self.changed()
+            return
         if r is not None and r.status == forget.MAIN_REQUIRED:
-            self.state = "need_code"   # the page asks for the protection code (429: detail = seconds to wait)
+            self.state = "need_code"   # the page asks for the code (429: detail = seconds to wait)
             self.changed()
             return
         from collection import syncrun
         offline = r is not None and r.status == forget.FAILED and getattr(r, "offline", False)
         if offline and self.local and syncrun.available() and self.guarded():
-            # legal 07.11.: with a protection code the later deletion would need the code, which is never kept – so
+            # legal 07.11.: with a code the later deletion would need the code, which is never kept – so
             # „everything, online too“ needs a connection; nothing was deleted
             self.state = "needs_net"
             self.changed()
@@ -205,7 +215,7 @@ class Forget:
 
     def skip(self):
         """Continue without deleting server data: then this PC (if chosen), else nothing more."""
-        if self.state != "failed":
+        if self.state not in ("failed", "not_enrolled"):
             return
         self.skipped = True
         if self.local:
@@ -380,10 +390,29 @@ def page(ui, b):
         items.append(ui.row([ui.button(tr(RETRY), st.retry), ui.button(tr(SKIP), st.skip), ui.stretch()]))
         if st.local:
             items.append(ui.note(tr(SKIP_LOCAL)))
+    if st.state == "not_enrolled":
+        items += _not_enrolled_items(ui, st)
     if st.state in ("local_done", "quitting") and st.plan is not None:
         items += [ui.label(tr(PORTABLE).format(data=st.plan.folder, program=program_folder())),
                   ui.row([ui.button(tr(QUIT), st.finish, enabled=st.state == "local_done"), ui.stretch()])]
     return ui.col(items, spacing=10)
+
+
+def _not_enrolled_items(ui, st):
+    """The box refused this device (not enrolled): legal's line, the ID (SKIP_LOCAL points to it), [Skip] – no
+    [Try again], it never helps (lead/legal 10.12.)."""
+    from PySide6 import QtGui
+    from system import contacts
+    items = [ui.label(tr(NOT_ENROLLED), color=RED), ui.label(tr(NOT_ENROLLED_MAIL).format(mail=contacts.MAIL))]
+    code = st.my_id()
+    if code:
+        items.append(ui.row([ui.label(tr(FAILED_ID).format(id=code), fixed=True),
+                             ui.button(tr(COPY), lambda: QtGui.QGuiApplication.clipboard().setText(code)),
+                             ui.stretch()]))
+    items.append(ui.row([ui.button(tr(SKIP), st.skip), ui.stretch()]))
+    if st.local:
+        items.append(ui.note(tr(SKIP_LOCAL)))
+    return items
 
 
 def _backup_items(ui, b, ctrl, st, busy):
@@ -423,7 +452,7 @@ def _backup_items(ui, b, ctrl, st, busy):
 
 def _choice_page(ui, b, ctrl, st, items):
     """0.9.7: [Delete only this device] [Delete everything, online too] – equal, nothing preselected; legal's 03.11.
-    sentences under the chosen one; with a protection code the A4 field (performance' need_code / with_code)."""
+    sentences under the chosen one; with a code the A4 field (performance' need_code / with_code)."""
     from net import forget
     busy = st.state not in ("idle", "needs_net")
     has_id = st.has_id()
@@ -439,17 +468,18 @@ def _choice_page(ui, b, ctrl, st, items):
     if not has_id:
         items.append(ui.note(tr(NO_ID)))
     if st.choice == "here":
-        items += [ui.note(tr(ONLY_HERE_WHY)), ui.note(tr(LAST_DEVICE))]
+        items += [ui.note(tr(ONLY_HERE_WHY)), ui.note(accountui.tr(LAST_DEVICE))]
     elif st.choice == "all":
-        items += [ui.note(tr(ALL_ONLINE_WHY)), ui.note(tr(B_SMALL if st.full else A_SMALL)), ui.note(tr(BOTH))]
+        from ui.accountui import OTHERS_EMPTIED
+        items += [ui.note(tr(ALL_ONLINE_WHY)), ui.note(tr(OTHERS_EMPTIED)), ui.note(tr(B_SMALL if st.full else A_SMALL)),
+                  ui.note(tr(BOTH))]
     if st.choice:
         items += _backup_items(ui, b, ctrl, st, busy)
     if st.state == "need_code":   # legal A4: the field, never an error line; „lost?“ under it
         from ui import backupui
         state, wait = st.code_state()
         items += backupui.guard_items(ui, state, wait, b.__dict__.setdefault("forget_code", {}), BUTTON,
-                                      st.with_code, st.cancel_code, getattr(b, "form", None),
-                                      on_lost=lambda: (st.cancel_code(), backupui.open_request(ctrl)))
+                                      st.with_code, st.cancel_code, getattr(b, "form", None))  # no „Lost your code?“ – the 14-day way is gone (lead 08.12.)
     else:
         items.append(ui.row([ui.button(tr(BUTTON), st.start, enabled=bool(st.choice) and st.can_start(), alert=RED),
                              ui.stretch()]))
@@ -458,7 +488,7 @@ def _choice_page(ui, b, ctrl, st, items):
     line = st.server_line()
     if line:
         items.append(ui.label(line))
-    if st.state == "needs_net":   # a protection code is set and no connection: nothing deleted (legal 07.11.)
+    if st.state == "needs_net":   # a code is set and no connection: nothing deleted (legal 07.11.)
         items += [ui.label(tr(NEEDS_NET), color="gray"), ui.row([ui.button(tr(RETRY), st.retry), ui.stretch()])]
     if st.state == "failed":
         from system import contacts
@@ -471,6 +501,8 @@ def _choice_page(ui, b, ctrl, st, items):
                                  ui.stretch()]))
         items.append(ui.row([ui.button(tr(RETRY), st.retry), ui.button(tr(SKIP), st.skip), ui.stretch()]))
         items.append(ui.note(tr(SKIP_LOCAL)))
+    if st.state == "not_enrolled":   # lead/legal 10.12.: why, and no [Try again]
+        items += _not_enrolled_items(ui, st)
     if st.state in ("local_done", "quitting") and st.plan is not None:
         if getattr(st, "pending", False):   # no connection: here now, the server later (lead 07.11.)
             items.append(ui.label(tr(OFFLINE), bold=True))

@@ -4,7 +4,7 @@
  "restore": ["decks", "lists", "wishlist", "binders", "collection", "logs", "bookings", "offers", "profile", "price_alarms", "list_alarms"],
  "view_only": ["pending"],
  "never": ["friends_shared", "friendboards", "friendlibs", "friendnotes", "friendfolders", "relay", "devices", "inbox"],
- "compare_not": ["devices", "friends", "friendlibs", "friendnotes", "friendfolders", "friendboards", "inbox"],
+ "compare_not": ["devices", "codeshared", "friends", "friendlibs", "friendnotes", "friendfolders", "friendboards", "inbox"],
  "ticket_keep": ["id", "partner", "give", "get", "money", "t"],
  "sync_after_restore": {"sync_on": false, "keeps_identity": true},
  "web_keeps_not": ["price_alarms", "list_alarms"]

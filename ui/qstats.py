@@ -9,6 +9,7 @@ from system.i18n import tr
 
 class StatsBackend(QtCore.QObject):
     changed = QtCore.Signal()
+    countsChanged = QtCore.Signal()   # the „Counts as pack“ line – only when it really changes (see _data)
 
     def __init__(self, ctrl, parent=None):
         super().__init__(parent)
@@ -24,6 +25,10 @@ class StatsBackend(QtCore.QObject):
         sp.listeners.append(self._data)
 
     def _data(self):
+        line = self._count_line()
+        if line != getattr(self, "_counts", None):
+            self._counts = line
+            self.countsChanged.emit()
         if self._active:
             self.forms[self.sp.tab].soon()   # the others when they show again
             self.filt.soon()
@@ -69,7 +74,7 @@ class StatsBackend(QtCore.QObject):
                           + [ui.button(label, lambda k=k: sp.type_toggled(k, k not in types_sel), tip=tip,
                                        active=k in types_sel) for k, label, tip in sp.types_present]
                           + [ui.stretch(), ui.button(tr("Default"), sp.reset_filter,
-                                                     tip=tr("Only types that count as packs (setting in “Pack types …”), no tags"))], spacing=6)
+                                                     tip=tr("Only types that count as packs (the line at the top), no tags"))], spacing=6)
         tag_row = ui.row([ui.label(tr("Tags"), bold=True, color="gray", fixed=True)]
                          + [ui.button(t, lambda t=t: sp.tag_toggled(t, t not in tags_sel), active=t in tags_sel)
                             for t in shown] + [ui.stretch()], spacing=6) if shown else None
@@ -109,6 +114,27 @@ class StatsBackend(QtCore.QObject):
     def hasPacks(self):
         """Any session that opens boosters? Only then pack types (filter) and pack figures."""
         return bool(self.sp.has_packs)
+
+    def _count_line(self):
+        from cards import packtypes
+        known = packtypes.by_key(self.sp.settings)
+        return [{"key": k, "text": label, "on": bool(known[k]["counts"])}
+                for k, label, _tip in self.sp.types_present if k in known]
+
+    @QtCore.Property("QVariantList", notify=countsChanged)
+    def countTypes(self):
+        """„Counts as pack: …“ at the top (DEV round 2, D5): the pack types of the logs, lit = counts. Its own signal:
+        a new list on every `changed` rebuilt the keys each time (offscreen runs hung in the incubator)."""
+        if getattr(self, "_counts", None) is None:
+            self._counts = self._count_line()
+        return self._counts
+
+    @QtCore.Slot(str, bool)
+    def setCounts(self, key, on):
+        self.sp.counts_toggled(key, on)   # -> update_sessions -> _data (the line, countsChanged)
+        self._data()
+        self.filt.refresh()
+        self.changed.emit()
 
     @QtCore.Property(bool, notify=changed)
     def filterOpen(self):

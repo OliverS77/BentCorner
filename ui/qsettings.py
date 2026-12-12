@@ -81,10 +81,11 @@ def _hits(node, terms, group=""):
 
 
 def _flatten(node, inside=False):
-    """Design rule "no boxes in boxes": a group inside a group becomes a section (divider + heading)."""
+    """Design rule "no boxes in boxes": a group inside a group becomes a section (divider + heading). Not the small
+    frame of an opened fold (ui/moretext.py, lead 05.12.) – that frame is how its text belongs to its key."""
     if not isinstance(node, dict):
         return
-    if node.get("t") == "group":
+    if node.get("t") == "group" and not node.get("fold"):
         if inside:
             node["flat"] = True
         inside = True
@@ -157,13 +158,10 @@ class SettingsBackend(QtCore.QObject):
             return self._search(ui)
         node = qsetpages.build(self.ctrl.settings_page, ui, self)
         front = self._active and in_front(self.ctrl)   # really seen: not minimized/in the tray (lead 14.11.)
-        if front and self.ctrl.settings_page in ("backup", "devices"):   # the request's frame seen: no pulse
+        from collection import syncrun
+        if front and not syncrun.available() and self.ctrl.settings_page == "backup":   # old builds: request seen
             from ui import backupui
             backupui.request_seen(self.ctrl)
-        if front and self.ctrl.settings_page == "devices":   # a device's join request seen (B5)
-            from ui import qsync
-            qsync.join_request_seen(self.ctrl)
-            qsync.code_set_seen(self.ctrl, self)   # „A protection code was set up on …“ drawn: noted for good
         _flatten(node)
         if self._flash == ARRIVE:
             _mark_first(node)
@@ -241,20 +239,26 @@ class SettingsBackend(QtCore.QObject):
         from app import SETTINGS_PAGES, SETTINGS_SECTIONS
         from system import autobackup
         warn = autobackup.lamp(self.ctrl.settings)   # backup missing: indicator light on the "Backup" tab
+        from collection import syncrun
+        sync_on = syncrun.available()   # Koppeln neu (Oliver 08.12., lead): the backup is quiet – no dot on „Backup“
         u = getattr(self.ctrl, "updater", None)
         ready = bool(u is not None and u.state in ("ready", "available"))   # update available: indicator light on the "Updates" tab
         from ui import backupui
-        pulse = backupui.request_unseen(self.ctrl)   # another device wants a new protection code: „Backup“ pulses until
+        # Koppeln neu (lead 08.12., for legal): nothing reaches the 14-day way any more – no request pulse, no join request
+        pulse = False if sync_on else backupui.request_unseen(self.ctrl)   # (old builds: „Backup“ pulses until
         # seen (PLAN-EINFACH D, lead 07.11.) – its frame stands on „Backup“ and „Your devices“
         from ui import expiryui, qsync
         asked = bool(expiryui.info(self.ctrl))   # the online backup's expiry (legal 07.11.)
-        joinreq = qsync.join_request_unseen(self.ctrl) or qsync.code_set_unseen(self.ctrl)   # B5: a device wants to
+        note = bool(sync_on and (__import__("ui.accountui", fromlist=["x"]).note_due(self.ctrl)
+                                 or __import__("ui.accountui", fromlist=["x"]).notices_due(self.ctrl)))   # + D hints   # code page waits (lead 09.12.)
+        joinreq = False if sync_on else (qsync.join_request_unseen(self.ctrl) or qsync.code_set_unseen(self.ctrl))   # B5
         # join / another device set the first protection code (13.11.) – „Your devices“ pulses until seen
-        return [{"key": k, "icon": icon, "title": tr(t), "sub": tr(sub), "section": tr(SETTINGS_SECTIONS.get(k, "")),
+        from ui import accountui   # its tr puts the account key's name in ({key})
+        return [{"key": k, "icon": icon, "title": tr(t), "sub": accountui.tr(sub), "section": tr(SETTINGS_SECTIONS.get(k, "")),
                  "hits": self._count.get(k, 0) if self._query else -1,
-                 "badge": ((warn or pulse) and k == "backup") or (ready and k == "updates")
-                          or ((asked or joinreq) and k == "devices"),
-                 "pulse": (pulse and k == "backup") or (joinreq and k == "devices")}
+                 "badge": (((warn and not sync_on) or pulse) and k == "backup") or (ready and k == "updates")
+                          or ((asked or joinreq) and k in ("devices", "account")) or (note and k == "account"),
+                 "pulse": (pulse and k == "backup") or (joinreq and k in ("devices", "account"))}
                 for k, icon, t, sub in SETTINGS_PAGES]
 
     @QtCore.Property(str, notify=changed)

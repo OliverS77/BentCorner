@@ -85,7 +85,10 @@ def latest_backup(settings):
     for t in autobackup.cfg(settings).get("targets", []):
         folder = pathlib.Path(t["path"]) / autobackup.FOLDER
         if folder.is_dir():
-            found += [(f, f.stat().st_mtime) for f in folder.glob("BentCorner backup *.zip")]
+            # only this PC's backups (and old ones without a PC name) – another PC's file in a shared cloud folder
+            # is not this PC's latest backup (Oliver 10.12.)
+            found += [(f, f.stat().st_mtime) for f in folder.glob(autobackup.PREFIX + " *.zip")
+                      if autobackup.own(f.name) or autobackup.is_old(f.name)]
     hand = settings.get("last_backup_path")
     if hand and pathlib.Path(hand).exists():
         found.append((pathlib.Path(hand), float(settings.get("last_backup") or pathlib.Path(hand).stat().st_mtime)))

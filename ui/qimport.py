@@ -471,8 +471,12 @@ class ImportBackend(QtCore.QObject):
             self._guard(ui, p.coll_guard, "collection", p.do_collection if p._coll else None),
             ui.group("", [ui.label(p.missing_html(), rich=True)], flat=True) if p.coll_missing else None,
             ui.list([{"text": t, "enabled": ok} for t, ok in rows], h=300) if rows else None,
+            # DEV round 08.12. B3: two keys – „Import and edit“ opens the new log in Logs, already in „Edit log“; the
+            # origin (Import / Booster, number – Oliver 05.12.) is set there only, no longer here
             # another game fits / few cards found: only "Import anyway (12 of 40)" above – no silent import
-            ui.row([ui.stretch(), ui.button(tr("Add to collection"), p.do_collection, primary=True)])
+            ui.row([ui.stretch(), ui.button(tr("Import and edit"), p.do_collection_edit,
+                                            tip=tr("Import, then open the log to set its origin, title, costs …")),
+                    ui.button(tr("Importieren"), p.do_collection, primary=True)])   # like the deck list: DE „Importieren“, EN „Import“
             if p._coll and not p.guard_line(p.coll_guard) else None,
         ])
 
@@ -526,7 +530,7 @@ class ImportBackend(QtCore.QObject):
     @QtCore.Property("QVariantMap", constant=True)
     def backupLink(self):
         """Backups live only in the settings (STREAMLINE §4) – the way there, at the foot of the side bar."""
-        return {"title": tr("Settings → Backup"), "sub": tr("Automatic backup, one-off backup, restore and moving")}
+        return {"title": tr("Settings → Backup"), "sub": tr("Online and offline backups")}
 
     @QtCore.Slot()
     def openBackup(self):

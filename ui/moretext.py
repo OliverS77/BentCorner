@@ -11,6 +11,14 @@ folds in Settings → Backup). Used by the settings pages, Import/Export and the
 from system.i18n import tr
 
 KEY = "More about it"   # de: „Mehr dazu“
+# one arrow everywhere, PC = web (lead 05.12., docs/entscheidungen/einstellungen-freunde.md): closed ▾, open ▴ – never „‹“
+CLOSED, OPEN = "▾", "▴"
+# the measure for text lines (lead 05.12.): about as wide as the switch rows – a line, a key and its framed text never wider
+TEXT_W = 600
+
+
+def arrow(on):
+    return OPEN if on else CLOSED
 
 
 def is_open(mem, key):
@@ -46,8 +54,9 @@ def folds(ui, mem, key, short, parts, refresh, *, rich=False):
             keys.append(ui.button(label.strip(), flip, tip=tr(word)))
         else:
             keys.append(ui.button(INFO + tr(label[len(INFO):]) if label.startswith(INFO)
-                                  else tr(label) + (" ‹" if on else " ›"), flip))
-        if on:
-            texts.append(ui.label(full, color="gray", rich=True) if rich else ui.note(full))
+                                  else tr(label) + " " + arrow(on), flip))
+        if on:   # framed, right under its key – visibly the text the key opened (lead 05.12.)
+            text = ui.label(full, color="gray", rich=True) if rich else ui.note(full)
+            texts.append(ui.group("", [text], fold=True) if hasattr(ui, "group") else text)   # a builder without boxes: bare
     items = ([ui.note(short)] if short else []) + [ui.row(keys + [ui.stretch()])] + texts
-    return ui.col(items, spacing=4)
+    return ui.col(items, spacing=4, maxw=TEXT_W)

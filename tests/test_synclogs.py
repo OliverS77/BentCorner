@@ -407,5 +407,18 @@ class Vectors(unittest.TestCase):
             self.assertEqual(synclogs.checksum(synclogs.library(view)), c["sum"], c["name"])
 
 
+class KeyWithoutFields(unittest.TestCase):
+    """E2E 09.12.2026: a library key that only a manual line adds to has a count but no fields – reconcile kept
+    raising KeyError 'id', and every sync of a second device with such an entry broke off (no write back, no
+    device registration after it)."""
+
+    def test_the_entry_keeps_its_own_fields(self):
+        items = [{"uid": "u1", "src": None, "id": "c1", "lang": "en", "count": 1}]
+        lib = {"uid:u1": {"count": 2}}   # no fields – like _compute gives for such a key
+        n = synclogs.reconcile(items, set(), lib, {"logrows": {}}, [], None)
+        self.assertEqual(n, 1)
+        self.assertEqual((items[0]["id"], items[0]["lang"], items[0]["count"]), ("c1", "en", 2))
+
+
 if __name__ == "__main__":
     unittest.main()

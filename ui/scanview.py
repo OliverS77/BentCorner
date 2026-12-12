@@ -216,8 +216,8 @@ class ScanView(QtCore.QObject):
         p.drawText(QRectF(c.left() + 20, y + side + 14, c.width() - 40, 44), Qt.AlignHCenter | Qt.TextWordWrap,
                    tr(PHONE_LINE))
         y += 50
-        keys = [("first", tr(moretext.FIRST) + (" ‹" if fold == "first" else " ›")),
-                ("stuck", tr(moretext.STUCK) + (" ‹" if fold == "stuck" else " ›"))]
+        keys = [("first", tr(moretext.FIRST) + " " + moretext.arrow(fold == "first")),   # one arrow (lead 05.12.)
+                ("stuck", tr(moretext.STUCK) + " " + moretext.arrow(fold == "stuck"))]
         fm = QtGui.QFontMetrics(p.font())
         widths = [fm.horizontalAdvance(t) + 24 for _, t in keys]
         x = c.center().x() - (sum(widths) + 12) / 2

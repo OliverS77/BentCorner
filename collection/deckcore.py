@@ -648,7 +648,7 @@ class StatsPanel:
                     parts.append(f"<span style='color:#6c7390'>{tr(f"… and {len(alm) - 10} more")}</span>")
             when = time.strftime("%d.%m.%Y", time.localtime(csb.get("t") or time.time()))
             parts.append(f"<br><span style='color:#6c7390'>{tr("Source")}: "
-                         f"<a style='color:#62f2ff' href='https://commanderspellbook.com'>Commander Spellbook</a> · "
+                         f"<a style='color:#62f2ff' href='https://commanderspellbook.com'>Commander Spellbook&nbsp;↗</a> · "
                          f"{tr("as of")} {when}{' · ' + tr('offline') if status == 'offline' else ''}</span>")
         if cedh.get("count"):
             parts.append(f"<br><b style='color:#62f2ff'>{tr("cEDH tournaments (EDHTop16, 12 months)")}</b><br>"
@@ -1970,6 +1970,21 @@ class CompareView(QtCore.QObject):
 
 
 # ---------- Page ----------
+def filter_decks(shown, query="", built=""):
+    """Overview search (Oliver 05.12.): part of the deck name, any case; built "built" / "not" / "" = all /
+    "none" = both switches off (Oliver 08.12.: Built and Not built are two switches, each can be switched off)."""
+    q = (query or "").strip().casefold()
+    if q:
+        shown = [d for d in shown if q in (d.get("name") or "").casefold()]
+    if built == "built":
+        shown = [d for d in shown if d.get("built")]
+    elif built == "not":
+        shown = [d for d in shown if not d.get("built")]
+    elif built == "none":
+        shown = []
+    return shown
+
+
 class DeckPage(QtCore.QObject):
     """The "Decks" page: overview of all decks (tiles, folders) or one deck in the editor, comparison, suggestion.
     view: overview | editor | compare | suggest."""
@@ -1985,6 +2000,8 @@ class DeckPage(QtCore.QObject):
         self._save = QtCore.QTimer(self, singleShot=True, interval=600, timeout=self.save)
         self.folder = ctrl.settings.get("deck_folder")  # None = all decks, "" = no folder, otherwise folder name
         self.tiles = []  # [(deck, info)] or ({"_tile": "new"}, {})
+        self.query = ""          # overview search: part of the deck name (Oliver 05.12.) – not saved
+        self.built_filter = ""   # "" all · "built" · "not" · "none" (both switches off) – not saved
         self.init_folders()
         self.editor = DeckEditor(self)
         self.compare = CompareView(self)
@@ -2075,7 +2092,7 @@ class DeckPage(QtCore.QObject):
             share()
 
     def set_shared(self, deck, on):
-        """Share a deck with friends (Deck teilen, lead/legal 04.12.): one switch per deck, off by default – saved
+        """Share a deck with friends (Deck teilen, lead/legal 04.12.; a chip beside the name since 05.12.): one per deck, off by default – saved
         without touching the deck changes; the post of the open game is rebuilt right away (relay_share_decks)."""
         for d in (deck, self.editor.deck, self.editor.orig):
             if d is not None and d.get("id") == deck.get("id"):
@@ -2105,6 +2122,14 @@ class DeckPage(QtCore.QObject):
         self.toast(tr("Marked as built – these cards now count as in use.") if on else
                    tr("No longer marked as built – the cards are free again."), 3000)
 
+    def set_overview_filter(self, query=None, built=None):
+        """The overview's search (deck name) and Built / Not built filter; only what is shown changes."""
+        if query is not None:
+            self.query = query
+        if built is not None:
+            self.built_filter = built if built in ("built", "not", "none") else ""
+        self.fill_overview()
+
     def fill_overview(self):
         """Decks of the selected folder as tiles, with "+ New deck" first."""
         ids = set()
@@ -2120,6 +2145,7 @@ class DeckPage(QtCore.QObject):
             shown = [d for d in self.decks if not d.get("folder")]
         else:
             shown = [d for d in self.decks if d.get("folder") == self.folder]
+        shown = filter_decks(shown, self.query, self.built_filter)
         items = [({"_tile": "new"}, {})]
         # custom order (set by dragging) first, all others by "last edited"
         order = {i: n for n, i in enumerate(self.ctrl.settings.get("deck_order") or [])}
@@ -2305,6 +2331,37 @@ class DeckPage(QtCore.QObject):
             self.fill_overview()
             if deck.get("shared"):   # Deck teilen: gone from the friends' copies too
                 self._share_now()
+
+    def delete_decks(self, ids):
+        """Delete several decks at once (selection in the overview): one question, then each to the trash like
+        ask_delete; shared ones leave the friends' copies with a single _share_now. One deck = the known question.
+        -> True if deleted."""
+        gone = [d for d in self.decks if d["id"] in set(ids)]
+        if not gone:
+            return False
+        if len(gone) == 1:
+            if not qdialogs.question(tr("Delete deck"), tr(f"Delete “{gone[0]['name']}” for good?"),
+                                     yes=tr("Delete"), no=tr("Cancel"), danger=True):   # as in the editor
+                return False
+        elif not qdialogs.question(tr("Delete decks"),
+                                   tr(f"Delete {len(gone)} decks? They go to the trash (Logs → Trash) for 60 days."),
+                                   yes=tr("To the trash"), no=tr("Cancel"), danger=True):
+            return False
+        from system import datastore
+        for d in gone:
+            datastore.trash_put("deck", d["name"], _unshared(d))  # 60 days in the trash (back unshared)
+        drop = {d["id"] for d in gone}
+        self.decks = [d for d in self.decks if d["id"] not in drop]
+        ed = self.editor   # like delete_deck: a deleted deck must not come back from the editor on the next save
+        if any((x or {}).get("id") in drop for x in (ed.deck, getattr(ed, "orig", None))):
+            ed.dirty = False
+            ed.deck = None
+        self.save()
+        self.fill_overview()
+        if any(d.get("shared") for d in gone):   # Deck teilen: gone from the friends' copies too – once for all
+            self._share_now()
+        self.toast(tr("1 deck is in the trash.") if len(gone) == 1 else tr(f"{len(gone)} decks are in the trash."))
+        return True
 
     def show_overview(self):
         if self.view == "editor" and not self.editor.maybe_leave():

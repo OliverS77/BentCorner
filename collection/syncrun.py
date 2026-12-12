@@ -55,7 +55,11 @@ ENGINE = None      # the running Engine (net/sync_ctl.py) – the save hooks rec
 ON_RECORD = None   # called after a save produced ops (the window syncs 20 s later)
 
 
-JOIN_FLAGS = ("join_merge", "join_theirs", "join_mine", "join_hold")   # one join's answer – used up by that join
+JOIN_FLAGS = ("join_merge", "join_theirs", "join_mine", "join_hold", "join_only")   # one join's answer – used up by it
+# Switching into another account and merging (Oliver/legal 10.12., docs/entscheidungen/konto-wechseln.md): only these
+# kinds (and the logs) are seeded – friends, trades, inbox, profile and the old account's own entries are not, so
+# write_back replaces them with the account's state and none of them ever goes up
+SWITCH_KINDS = ("lists", "havecards", "wishcards", "decks", "deckcards", "binders", "binderslots", "alarms", "listalarms")
 SHIP_FLAG = "ship-sync.flag"   # in the exe only from `build.ps1 -Ship` (the candidate) – never in a normal build
 
 
@@ -179,9 +183,10 @@ class VaultDeleted(Exception):
     sync off and says so; it never offers to back it up again in this case. Switching on again by the user's own hand is
     a deliberate new backup (Engine.switch_on)."""
 
-    def __init__(self, when):
+    def __init__(self, when, by=""):
         super().__init__(f"deleted at {when}")
         self.when = when
+        self.by = str(by or "")   # the deleting device's registry id (box koppel-neu „deleted_by“), "" if unknown
 
 
 class Docs:
@@ -445,10 +450,12 @@ class Engine:
             self._save()
             self._suffix()
 
-    def deleted_elsewhere(self):
-        """VaultDeleted: off, and remember why (the settings page says so; switching on again = new backup)."""
+    def deleted_elsewhere(self, by=""):
+        """VaultDeleted: off, and remember why (the settings page says so; switching on again = new backup). by: the
+        deleting device's registry id (Koppeln neu: the lock screen names it)."""
         with self.lock:
-            self.meta.update(on=False, deleted_off=True)
+            self.meta.update(on=False, deleted_off=True, deleted_by=str(by or ""))
+            self.meta.pop("deleted_seen", None)
             self.meta.pop("restore", None)
             self.meta.pop("snap_next", None)
             self._save()
@@ -612,6 +619,22 @@ class Engine:
         view = self.state.view("*/devices")
         out = [dict(e, dev=k, me=(k == me), n=int(e.get("n") or device_number(k, view))) for k, e in view.items()]
         return sorted(out, key=lambda e: (not e["me"], -int(e.get("seen") or 0), e["dev"]))
+
+    def code_shared(self):
+        """The account key entry (D, kind codeshared) -> {"t", "by", "for": {dev_id: sealed}} | None"""
+        return self.state.value("*/codeshared", "me")
+
+    def set_code_shared(self, t, by, sealed):
+        """Write the account key entry whole (one op). -> 1, or 0 when the sync isn't running here."""
+        if not (self.on() and self.meta.get("seeded")):
+            return 0
+        with self.lock:
+            o = syncops.op(self.clock, "*/codeshared", "me", s={"t": int(t), "by": str(by or ""), "for": dict(sealed)},
+                           create=True)
+            self.state.apply(o)
+            self.pending.append(o)
+            self._save()
+        return 1
 
     def drop_self(self):
         """„Dieses Gerät abmelden“: this device leaves the device list (a tombstone, sent with the next push) – the
@@ -782,6 +805,22 @@ class Engine:
         if kind == "mine":
             self.keep_mine(device="pc")
 
+    def switch_into(self, kind):
+        """This device switches into another account (its seed already swapped): on again – nothing seeded, version 0 –
+        with the answer given ahead, so the join asks nothing: "merge" (own state aside first, then only SWITCH_KINDS
+        merged) or "theirs" (own state aside, the account 1:1)."""
+        self.switch_on()
+        with self.lock:
+            if kind == "theirs":
+                self.meta["join_theirs"] = True
+                self.meta["aside_next"] = {"why": "theirs", "other": ""}
+            else:
+                self.meta["join_merge"] = True
+                self.meta["join_only"] = list(SWITCH_KINDS)
+                self.meta["aside_next"] = {"why": "merge", "other": ""}
+            self._save()
+            self._suffix()
+
     def _fetch_mine(self):
         """„Keep this device's state“ on joining: the vault's state is not taken – only its version (the base for
         the snap); this device's documents are seeded against nothing and go up whole, with takeover."""
@@ -885,12 +924,42 @@ class Engine:
         return d
 
     def _deleted(self, d):
-        """{"deleted": t} -> VaultDeleted, unless this device itself is backing up anew (then it is just empty)."""
+        """{"deleted": t} -> VaultDeleted, unless this device itself is backing up anew (then it is just empty).
+        A mark this very device left (deleted_by = its own dev_id: deleted, then a new account at once – the box keeps
+        the mark until the next vault/put) never empties it: an empty vault, and the next run sends a snap that clears
+        the mark (ports' web finding, lead 10.12.)."""
         if d.get("deleted"):
-            if not self.meta.get("restore"):
-                raise VaultDeleted(d["deleted"])
-            return {"version": 0, "items": []}
+            if not self.meta.get("restore") and not self._own_mark(d.get("deleted_by")):
+                raise VaultDeleted(d["deleted"], d.get("deleted_by"))
+            own = not self.meta.get("restore")
+            with self.lock:
+                if own:   # its own mark: the vault is just empty – back it up whole from here (version 0 = the snap's base)
+                    self.meta.update(restore=True, snap_next=True, version=0)
+                    self._save()
+            return {"version": 0, "items": [], "own_mark": own}
         return d
+
+    @staticmethod
+    def _own_mark(by):
+        """True if the delete mark names this device (its own registry id, never made here)."""
+        if not by:
+            return False
+        try:
+            from net import devkeys
+            me = devkeys.mine(create=False)
+        except Exception:  # noqa: BLE001 – unreadable keys: not provably ours
+            return False
+        return bool(me) and me.get("dev_id") == str(by)
+
+    def deleted_here(self):
+        """This device deleted the account online itself: off, and the next switch_on is a new backup – its first run
+        sends the whole state as a snap (clears the box's delete mark at once)."""
+        with self.lock:
+            self.meta["on"] = False
+            self.meta.update(restore=True, snap_next=True)
+            self.meta.pop("deleted_off", None)
+            self._save()
+            self._suffix()
 
     def _whole_vault(self):
         """The whole vault, for taking it 1:1 (offline too long) or healing – but never an emptied/expired one: a vault
@@ -907,7 +976,7 @@ class Engine:
 
     def _pull(self, since):
         d = self._deleted(self._get(since))
-        if since and int(d.get("version") or 0) < since:
+        if since and int(d.get("version") or 0) < since and not d.get("own_mark"):
             # older than what this device fetched: emptied – or emptied and already backed up anew by another device.
             # Look at the whole vault before asking anything (ports' finding 06.11.: never two "back it up" in a row)
             d = self._deleted(self._get(0))
@@ -974,12 +1043,15 @@ class Engine:
         return got, bad
 
     def _seed_now(self):
+        only = self.meta.get("join_only")
         for game, fname, kinds in self._units():
             if fname == LOGS:   # on the main thread, in write_back (the transition writes the app's files)
                 continue
             doc = self.docs.read(game, fname)
             ops = []
             for kind in kinds:
+                if only and kind not in only:
+                    continue   # switching accounts: not taken along (write_back gives it the account's state)
                 ops += syncops.seed_ops(self.clock, game, kind, doc, self.state)[0]
             for o in ops:
                 self.state.apply(o)
@@ -988,6 +1060,7 @@ class Engine:
                 _write(self._shadow_path(game, fname), doc)
         self.meta["seeded"] = True
         self.meta.pop("join_merge", None)   # done: this answer is used up
+        self.meta.pop("join_only", None)
         self._record_device()   # in the device list from the first run on
 
     # ---------- 2. write back ----------
@@ -1298,7 +1371,7 @@ class Engine:
 
 # kinds whose documents syncaside never copies aside (friends' data, the device list, … – syncaside.OWN_*): a
 # difference there alone is no reason to set aside (ports 07.11.: a new „seen“ in the device list changed nothing)
-NOT_ASIDE = frozenset({"devices", "friends", "friendlibs", "friendnotes", "friendfolders", "friendboards", "inbox"})
+NOT_ASIDE = frozenset({"devices", "codeshared", "friends", "friendlibs", "friendnotes", "friendfolders", "friendboards", "inbox"})
 
 
 def _from_relay(game, pid):

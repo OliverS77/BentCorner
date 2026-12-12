@@ -8,7 +8,7 @@ import "."
 Item {
     id: root
     property var de
-    onVisibleChanged: de.setActive(visible)
+    onVisibleChanged: { de.setActive(visible); if (!visible) shell.tip("", 0, 0) }   // a tip from the share chip must not stay
     Component.onCompleted: de.setActive(visible)
 
     // ================= Header row =================
@@ -35,11 +35,23 @@ Item {
                        text: de.owner; color: T.muted; font.family: T.font; font.pixelSize: 13 }
             }
             RenameField {   // click on the name = rename, like everywhere (review .101)
+                id: nameF
                 visible: !de.readOnly
                 x: 6; anchors.verticalCenter: parent.verticalCenter
-                width: Math.min(implicitWidth, parent.width - 12); height: 30
+                width: Math.min(implicitWidth, parent.width - 12 - (shareC.visible ? shareC.width + 12 : 0)); height: 30
                 text: de.name; pixelSize: 20; bold: true
                 commit: function (v) { de.setName(v); return true }
+            }
+            // Deck teilen (Oliver 05.12.): the chip says what a tap does – grey „Share with friends“, lit „Shared with
+            // friends“; the same tap takes it back. Outside Full Orbit no chip at all.
+            Chip {
+                id: shareC
+                objectName: "shareChip"
+                visible: de.shareShown
+                x: nameF.x + nameF.width + 12; anchors.verticalCenter: parent.verticalCenter
+                px: 12; text: de.shareText; lit: de.shareOn
+                tip: de.shareTip
+                onClicked: de.toggleShare()
             }
         }
         // narrow window (lead 06.11.): Export, Versions and Delete move into one „⋯“ key when the name would get less
@@ -71,7 +83,7 @@ Item {
             Btn { id: builtB; height: 38; visible: !de.readOnly; text: shell.text("Built"); checkable: true; checked: de.built
                   tip: shell.text("I really built this deck – its cards are in use: they no longer count as free for suggestions, upgrades and other decks")
                   onClicked: de.toggleBuilt() }
-            Btn { id: verB; height: 38; visible: !head.compact && !de.readOnly; text: shell.text("Versions ▾")
+            Btn { id: verB; height: 38; visible: !head.compact && !de.readOnly; foldArrow: false; text: shell.text("Versions ▾")
                   tip: shell.text("Save as a new version, compare with another deck, put into a folder")
                   onClicked: de.versionsMenu() }
             Btn { id: delB; height: 38; visible: !head.compact && !de.readOnly; danger: true; text: shell.text("Delete"); onClicked: de.deleteDeck() }

@@ -2,20 +2,18 @@
 code“ shows the code at once; a quiet line under the list with [Set up protection code] while there are other devices
 and no code; „Without protection code“ in the offer with several devices too; legal's bold line before the FIRST code
 with more than one device (performance' guard_note_all); the joining device types a code only if the ID has one
-(join "need_guard"), otherwise [Try again] after an error; „A protection code was set up on {device}.“ once on the
+(join "need_guard"), otherwise [Try again] after an error; „A code was set up on {device}.“ once on the
 other devices (performance' guard_set_by / code_set_seen). Stand-in ctrls, no network.
 
     python -m unittest tests/test_guard_add_ui.py
 """
 import types
 import unittest
-from unittest import mock
 
-from collection import syncrun
 from tests.test_device_remove import setup
 from tests.test_device_switch import find, page, press
-from tests.test_join_ui import UI, joiner, texts
-from ui import backupui, joinui, qsync
+from tests.test_join_ui import UI, texts
+from ui import backupui, qsync
 
 
 def labels(p):
@@ -33,25 +31,6 @@ def with_others(b, on=True):
 
 
 class AddWithoutCodeTest(unittest.TestCase):
-    def test_show_code_at_once_without_a_code(self):
-        b, _ = setup(guarded=False)
-        shown = []
-        b.ctrl.pair_show = lambda reveal=False: shown.append(reveal)
-        b.ctrl.sync_orbit_ok = lambda: True
-        b.ctrl.pair = {}
-        press(page(b), "●●●●● ●●●●●   " + qsync.TAP_SHOW)
-        self.assertEqual(shown, [True])                                     # no setup in between any more
-        self.assertFalse(hasattr(backupui, "ADD_NEEDS_CODE"))
-
-    def test_with_a_code_as_before(self):
-        b, _ = setup(guarded=True)
-        shown = []
-        b.ctrl.pair_show = lambda reveal=False: shown.append(reveal)
-        b.ctrl.sync_orbit_ok = lambda: True
-        b.ctrl.pair = {}
-        press(page(b), "●●●●● ●●●●●   " + qsync.TAP_SHOW)
-        self.assertEqual(shown, [True])
-
     def test_no_hint_under_the_list_any_more(self):
         # Fassung A (Oliver 30.11.): the protection code tip comes once as a notice at the top, not under the list
         b, _ = setup(guarded=False)
@@ -86,37 +65,6 @@ class OfferTest(unittest.TestCase):
         self.assertIn("from then on you need it on each of them", backupui.ALL_DEVICES)      # legal 1g
 
 
-class JoinTest(unittest.TestCase):
-    def test_need_guard_field_and_send(self):
-        with mock.patch.object(syncrun, "available", return_value=True):
-            b = joiner(sync_status={"join": "need_guard"})
-            sent, dropped = [], []
-            b.ctrl.sync_join_guard = sent.append
-            b.ctrl.sync_join_drop = lambda: dropped.append(1)
-            draw = lambda: joinui.join_items(UI(), b, lambda: None)   # noqa: E731
-            t = texts(draw())
-            self.assertIn(joinui.JOIN_CODE, t)
-            self.assertNotIn(joinui.JOIN_HOW, t)
-            find(draw(), "edit")[0][1][1]("my code")
-            press(draw(), "Add device")
-            self.assertEqual(sent, ["my code"])
-            press(draw(), "Cancel")
-            self.assertEqual(dropped, [1])
-
-    def test_error_try_again(self):
-        with mock.patch.object(syncrun, "available", return_value=True):
-            b = joiner(sync_status={"join": "error", "text": "No connection"})
-            tries = []
-            b.ctrl._join_payload = {"seed": "x"}
-            b.ctrl.sync_join_retry = lambda: tries.append(1)
-            p = joinui.join_items(UI(), b, lambda: None)
-            self.assertIn("No connection", texts(p))
-            press(p, "Try again")
-            self.assertEqual(tries, [1])
-            b.ctrl._join_payload = None                                     # nothing arrived: no [Try again]
-            self.assertNotIn("Try again", keys(joinui.join_items(UI(), b, lambda: None)))
-
-
 class CodeSetNoticeTest(unittest.TestCase):
     """lead 13.11.: the second device sees it exactly once (also not after a restart), the setter never, no line on a
     change (performance sends nothing then), a later device nothing (likewise)."""
@@ -132,13 +80,13 @@ class CodeSetNoticeTest(unittest.TestCase):
         return b, seen
 
     def line(self, b):
-        return [t for t in labels(page(b)) if "protection code was set up" in t]
+        return [t for t in labels(page(b)) if "was set up on" in t]
 
     def test_once_then_gone_after_a_restart(self):
         b, seen = self.dev()
         b.ctrl.sync_status["guard_set_by"] = {"name": "Küchen-PC", "n": 2, "key": 1763030000}
         self.assertTrue(qsync.code_set_unseen(b.ctrl))                     # Settings + „Your devices“ pulse
-        self.assertEqual(self.line(b), ["A protection code was set up on Küchen-PC."])
+        self.assertEqual(self.line(b), ["An account key was set up on Küchen-PC."])
         qsync.code_set_seen(b.ctrl, b)                                     # what qsettings does after drawing
         self.assertEqual(seen, [1763030000])
         self.assertFalse(qsync.code_set_unseen(b.ctrl))                    # the pulse stops
@@ -151,7 +99,7 @@ class CodeSetNoticeTest(unittest.TestCase):
     def test_name_missing_device_n(self):
         b, _ = self.dev()
         b.ctrl.sync_status["guard_set_by"] = {"name": "", "n": 3, "key": 1}
-        self.assertEqual(self.line(b), ["A protection code was set up on Device 3."])
+        self.assertEqual(self.line(b), ["An account key was set up on Device 3."])
 
     def test_setter_change_and_later_device_see_nothing(self):
         b, seen = self.dev()                                               # no guard_set_by from performance
@@ -173,7 +121,7 @@ class NoCodeHintTest(unittest.TestCase):
         return backupui.nocode_hint_items(UI(), c, st, lambda: None, on)
 
     def test_shown_only_with_backup_on_and_no_code(self):
-        self.assertIn(backupui.NOCODE_HINT, texts(self.draw(self.ctrl(), {})))
+        self.assertIn(__import__('ui.accountui', fromlist=['x']).tr(backupui.NOCODE_HINT), texts(self.draw(self.ctrl(), {})))
         self.assertEqual(self.draw(self.ctrl(), {}, on=False), [])
         self.assertEqual(self.draw(self.ctrl(guarded=True), {}), [])
         c = self.ctrl()
@@ -202,17 +150,17 @@ class NoCodeHintTest(unittest.TestCase):
         self.assertFalse(backupui.request_unseen(types.SimpleNamespace(sync_status={})))   # no badge from it
 
     def test_wording_legal(self):
-        self.assertIn("up to 183 days after the last sync", backupui.NOCODE_HINT)
+        self.assertIn("up to 6 months (183 days) after the last sync", backupui.NOCODE_HINT)
 
 
 class GermanTest(unittest.TestCase):
     def test_german(self):
         from locales import de
-        for t in (joinui.JOIN_CODE, backupui.ADD_SET_UP, backupui.WITHOUT_LINE, backupui.FIRST_ALONE,
+        for t in (backupui.ADD_SET_UP, backupui.WITHOUT_LINE, backupui.FIRST_ALONE,
                   backupui.NO_CODE_HINT, backupui.ALL_DEVICES, qsync.CODE_SET, backupui.NOCODE_HINT, "Later"):
             self.assertIn(t, de.TEXTS)
-        self.assertTrue(de.TEXTS[backupui.NO_CODE_HINT].startswith("Ohne Schutz-Code kann jedes deiner Geräte"))
-        self.assertEqual(de.TEXTS[qsync.CODE_SET], "Auf {device} wurde ein Schutz-Code eingerichtet.")
+        self.assertTrue(de.TEXTS[backupui.NO_CODE_HINT].startswith("Ohne Code kann jedes deiner Geräte"))
+        self.assertEqual(de.TEXTS[qsync.CODE_SET], "Auf {device} wurde ein {key} eingerichtet.")
 
     def test_highlight_097_legal_1e(self):
         import version

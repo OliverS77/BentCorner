@@ -231,7 +231,7 @@ def _notes(settings, st, old, new, new_st, new_pk, t):
     return notes
 
 
-def after_change(settings, guard_code=None):
+def after_change(settings, guard_code=None, main=True):
     """The steps AFTER a key change that went through (review 08.11., M11): the friends' notes and, with a protection
     code, the rescue envelope at the new address. The change itself counts either way – a failure here is no error
     of the change: the notes stay pending (sent at the next start), a missing envelope is marked (rescue_missing).
@@ -246,7 +246,7 @@ def after_change(settings, guard_code=None):
     if guard_code:
         from net import vault
         try:
-            vault.rescue_put(settings, guard_code)
+            vault.rescue_put(settings, guard_code, main=main)
             rescued = True
         except Exception as e:  # noqa: BLE001
             log.info("Key change: the rescue envelope didn't go up (%s)", e.__class__.__name__)

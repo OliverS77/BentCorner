@@ -165,95 +165,6 @@ class EqualCountsTest(unittest.TestCase):
         self.assertIsNotNone(e._join_question())
 
 
-class CancelAtTableTest(unittest.TestCase):
-    """U5 (ports' T3/T5): [Cancel] at the table – this device as before, out of the joined ID; offline: a mark, again at
-    the next start; 200 or 403/404/410 -> the mark goes."""
-
-    def setUp(self):
-        from net import sync_ctl
-        self.cls = next(v for v in vars(sync_ctl).values() if isinstance(v, type) and hasattr(v, "_join_cancel"))
-        self.tmp = tempfile.TemporaryDirectory()
-        self.p = mock.patch.object(syncrun, "available", return_value=True)
-        self.p.start()
-
-    def tearDown(self):
-        self.p.stop()
-        self.tmp.cleanup()
-
-    def ctrl(self):
-        import threading
-        c = self.cls.__new__(self.cls)
-        old = {"relay": {"seed": "OLD", "url": "http://127.0.0.1:1", "friends": {"F": {"status": "ok"}}},
-               "sync_backup": False, "profile": {"name": "Me"}}
-        c.settings = json.loads(json.dumps(old))
-        c.sync_status = {}
-        e = types.SimpleNamespace(meta={"on": False, "dev": "d1"}, lock=threading.Lock(), _save=lambda: None,
-                                  _suffix=lambda: None, join_answer=lambda kind: None, switch_on=lambda: None)
-        c.sync_engine = e
-        c.settings_changed = lambda: None
-        c.sync_setup = lambda: None
-        c._sync_changed = lambda: None
-        c.sync_now = lambda manual=False: None
-        c.bg = []
-        c._sync_bg = lambda step, fn: c.bg.append((step, fn))
-        return c, old
-
-    def test_cancel_puts_everything_back_and_leaves(self):
-        c, old = self.ctrl()
-        c._join_dk = "OLDCODE"
-        c._join_apply({"seed": "NEW", "extra": {"friends": {"G": {"status": "ok"}}, "next_n": 2}})
-        self.assertEqual(c.settings["relay"]["seed"], "NEW")
-        self.assertTrue(c.settings["sync_backup"])
-        updates = []
-        with mock.patch("net.devkeys._update", side_effect=lambda **kw: updates.append(kw)):
-            c.sync_join_answer("")
-        self.assertEqual(c.settings["relay"], old["relay"])            # the old ID, its friends only
-        self.assertEqual(c.settings["sync_backup"], False)
-        self.assertNotIn("sync_paired", c.settings)
-        self.assertEqual(c.sync_engine.meta, {"on": False, "dev": "d1"})
-        self.assertEqual(updates, [{"code": "OLDCODE"}])               # the device key points back
-        self.assertEqual(c.settings["sync_leave_pending"]["seed"], "NEW")
-        self.assertEqual([s for s, _ in c.bg], ["join_leave"])
-
-    def test_leave_answers(self):
-        from net.vault import VaultError
-        for err, kept in ((None, False), (VaultError(404, "gone", {}), False), (VaultError(403, "no", {}), False),
-                          (OSError("offline"), True), (VaultError(500, "?", {}), True)):
-            c, _ = self.ctrl()
-            c.settings["sync_leave_pending"] = {"seed": "NEW", "at": 1}
-            c._join_leave_done(True if err is None else None, err)
-            self.assertEqual("sync_leave_pending" in c.settings, kept, err)
-
-    def test_retry_at_start(self):
-        c, _ = self.ctrl()
-        c.leave_pending_check()
-        self.assertEqual(c.bg, [])                                     # no mark: nothing
-        c.settings["sync_leave_pending"] = {"seed": "NEW", "at": 1}
-        c.leave_pending_check()
-        self.assertEqual([s for s, _ in c.bg], ["join_leave"])
-        with mock.patch("net.devkeys._post") as post, mock.patch("net.devkeys._load",
-                                                                  return_value={"dev_id": "d1", "sign_sk": "A" * 44}), \
-                mock.patch("net.devkeys.sign", return_value="sig"), mock.patch("net.relay._signed", return_value="s"), \
-                mock.patch("net.relay.my_code", return_value="CODE"), \
-                mock.patch("net.vault._me", side_effect=AssertionError("no register before the leave (legal 14.11.)")):
-            c.bg[0][1]()
-        self.assertEqual(post.call_args[0][1], "/v1/dev/leave")
-        self.assertEqual(post.call_args[0][0]["relay"]["seed"], "NEW")   # signed as the joined ID
-
-
-class SphereOffTest(unittest.TestCase):
-    def test_off_by_default(self):
-        from net import sync_ctl
-        self.assertFalse(sync_ctl.SPHERE)
-        self.assertFalse(sync_ctl.sphere_on({"sync_sphere": True}))   # no setting turns it on
-
-    def test_german(self):
-        from locales import de
-        from ui import joinui, qsync
-        for t in (joinui.JOIN_HOW_CODE, qsync.SHOW_HEAD, qsync.TAP_SHOW, qsync.ENTER_HEAD, joinui.MERGE_HEAD,
-                  joinui.MERGE_HEAD_NAMED, joinui.NO_MERGE, joinui.NO_MERGE_LINE, joinui.MERGED, joinui.MERGED_UNDO):
-            self.assertIn(t, de.TEXTS)
-
 
 if __name__ == "__main__":
     unittest.main()
@@ -292,22 +203,6 @@ class FollowUpTest(unittest.TestCase):
         self.assertNotIn(diff, texts({"mode": "own", "a": "x" * 30, "b": "x" * 12}))    # still typing
         self.assertIn(diff, texts({"mode": "own", "a": "x" * 30, "b": "y" * 30}))       # as long, differs
         self.assertIn(diff, texts({"mode": "own", "a": "x" * 30, "b": "x" * 12, "tried": True}))   # Enter pressed
-
-    def test_joining_without_backup_only_the_join(self):
-        from tests.test_device_switch import find, page, setup
-        from ui import qsync
-        b, _ = setup("leave")
-        b.ctrl.settings["sync_backup"] = False
-        b.ctrl.sync_engine.on = lambda: False
-        b.ctrl.sync_join_code = lambda code: None
-        b.ctrl.sync_orbit_ok = lambda: True
-        b.ctrl.sync_status["join"] = "busy"                           # this device is joining
-        p = page(b)
-        labels = [x[1][0] for x in find(p, "button")]
-        self.assertNotIn(qsync.TO_BACKUP, labels)
-        self.assertNotIn(qsync.NEED_BACKUP, [x[1][0] for x in find(p, "note")])
-        tap = [x for x in find(p, "button") if qsync.TAP_SHOW in x[1][0]][0]
-        self.assertIs(tap[2].get("enabled"), False)
 
 
 class FreshDeviceTest(unittest.TestCase):

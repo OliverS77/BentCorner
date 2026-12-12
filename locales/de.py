@@ -4,6 +4,29 @@ CODE = "de"
 NAME = "Deutsch"
 
 TEXTS = {
+    # Settings › Backup (Oliver/legal 10.12., P4 + DEV .136)
+    'In Core and Near Orbit': 'Im Kern und Nahen Orbit',
+    'nothing of yours': 'nichts von dir',
+    'In Full Orbit': 'Im Ganzen Orbit',
+    'a random ID, no name, no cards': 'eine Zufalls-ID, kein Name, keine Karten',
+    'If you share with friends': 'Teilst du mit Freunden',
+    'only what you share': 'nur das Geteilte',
+    'With an {acc}': 'Mit {Acc}',
+    'your online backup as well': 'dazu deine Online-Sicherung',
+    "Content is end-to-end encrypted. We can't read it.": 'Inhalte sind Ende-zu-Ende verschlüsselt. Wir können sie nicht lesen.',
+    'Details are in the privacy policy': 'Genaueres steht im Datenschutz',
+    'Backups protect your collection.': 'Sicherungen schützen deine Sammlung.',
+    'Best in more than one place – e.g. a USB stick and a cloud folder.': 'Am besten an mehreren Orten – z. B. USB-Stick und Cloud-Ordner.',
+    'The online backup helps, but it is no guarantee.': 'Die Online-Sicherung hilft, ist aber keine Garantie.',
+    'So make a backup of your own as well.': 'Mach deshalb auch selbst eine Sicherung.',
+    'Add destination – up to 3 different': 'Ziel hinzufügen – bis zu 3 verschiedene',
+    'Choose a destination first.': 'Wähle zuerst ein Ziel.',
+    'Manual backup': 'Manuelle Sicherung',
+    'Last manual backup: {when}': 'Letzte manuelle Sicherung: {when}',
+    'Online and offline backups': 'Online- und Offline-Sicherungen',
+    # Delete Bent°Corner on a device that isn't enrolled (legal 10.12.)
+    'Or have your server data deleted by email: {mail}': 'Oder lass deine Serverdaten per Mail löschen: {mail}',
+    'This device is no longer signed in. Sign in with your account key and delete then – or delete on a signed-in device.': 'Dieses Gerät ist nicht mehr eingetragen. Melde dich mit deinem Konto-Schlüssel an und lösche dann – oder lösche auf einem eingetragenen Gerät.',
     "  (doesn't count as a pack)": '  (zählt nicht als Pack)',
     '  Total spent': '  Ausgaben gesamt',
     ' (more when scrolling)': ' (weitere beim Scrollen)',
@@ -431,6 +454,7 @@ TEXTS = {
     'Delete from this PC': 'Von diesem PC löschen',
     'Delete incl. cards': 'Löschen inkl. Karten',
     'Delete list': 'Liste löschen',
+    'Delete decks': 'Decks löschen',
     'Delete pack': 'Pack löschen',
     'Delete log': 'Log löschen',
     'Delete the card database?': 'Kartendatenbank löschen?',
@@ -445,6 +469,7 @@ TEXTS = {
     'Display: how cards and lists look (settings)': 'Darstellung: wie Karten und Listen aussehen (Einstellungen)',
     'Do you want to trade with friends?': 'Willst du mit Freunden tauschen?',
     'Documents': 'Dokumente',
+    'Pictures': 'Bilder',
     "Doesn't share a profile via the server – only the trade file.": 'Teilt sein Profil nicht über den Server – nur die Tausch-Datei.',
     "Don't give away cards from my decks": 'Karten aus meinen Decks nicht hergeben',
     "Don't have": 'Hab ich nicht',
@@ -589,6 +614,12 @@ TEXTS = {
     'Hold the ticket in the frame – e.g. the image on your phone.': 'Halte das Ticket in den Rahmen – z. B. das Bild auf dem Handy.',
     'Hold the trade ticket in the frame – e.g. the image on your phone screen.': 'Tauschticket in den Rahmen halten – z. B. das Bild auf dem Handy-Bildschirm.',
     'Home folder': 'Persönlicher Ordner',
+    'Cloud': 'Cloud',
+    'This PC': 'Dieser PC',
+    'USB stick': 'USB-Stick',
+    'Network drive': 'Netzlaufwerk',
+    'Local disk': 'Lokaler Datenträger',
+    'OneDrive (work)': 'OneDrive (Arbeit)',
     'Hover: today and change': 'Hover: heute und Veränderung',
     'Hover: what you give for it': 'Hover: was du dafür gibst',
     'How are your packs, trades and collection doing?': 'Wie laufen deine Packs, Tausche und deine Sammlung?',
@@ -924,6 +955,8 @@ TEXTS = {
     'Only possible in the built program (.exe).': 'Nur im fertigen Programm (.exe) möglich.',
     'Only show the cards that are also in built decks – each row says which one': 'Nur die Karten zeigen, die auch in gebauten Decks stecken – an jeder Zeile steht, in welchem',
     'Only types that count as packs (setting in “Pack types …”), no tags': 'Nur Typen, die als Pack zählen (Einstellung in „Pack-Typen …“), keine Tags',
+    'Only types that count as packs (the line at the top), no tags': 'Nur Typen, die als Pack zählen (Zeile oben), keine Tags',
+    'Counts as pack:': 'Zählt als Pack:',
     'Only unpinned ones': 'Nur nicht angepinnte',
     "Only what you share with friends: shared lists, your library (if you share it) and shared binders – encrypted, only your friends can read it. It stays for 6 months after you last shared it (while you use the app, it re-shares regularly); if you take something back, it's gone at once. This is not a backup: logs, decks, private lists and settings are never there.": 'Nur was du mit Freunden teilst: geteilte Listen, deine Bibliothek (wenn du sie teilst) und geteilte Binder – verschlüsselt, lesen können es nur deine Freunde. Es bleibt 6 Monate nach dem letzten Teilen (solange du die App nutzt, teilt sie regelmäßig neu); nimmst du etwas zurück, ist es sofort weg. Das ist kein Backup: Logs, Decks, private Listen und Einstellungen liegen nie dort.',
     "Only what you share with friends: shared lists, your library (if you share it) and shared binders – encrypted, only your friends can read it. It stays for 6 months after you last shared it (while you use the app, it re-shares regularly); if you take something back, it's gone at once.": 'Nur was du mit Freunden teilst: geteilte Listen, deine Bibliothek (wenn du sie teilst) und geteilte Binder – verschlüsselt, lesen können es nur deine Freunde. Es bleibt 6 Monate nach dem letzten Teilen (solange du die App nutzt, teilt sie regelmäßig neu); nimmst du etwas zurück, ist es sofort weg.',
@@ -1215,7 +1248,7 @@ TEXTS = {
     'Section on/off – the selection inside is kept': 'Abschnitt an/aus – die Auswahl darin bleibt erhalten',
     'Security stamp': 'Sicherheitsstempel',
     'Select': 'Auswählen',
-    'Select several decks – to export or as an image': 'Mehrere Decks auswählen – zum Exportieren oder als Bild',
+    'Select several decks – to export, as an image or to delete': 'Mehrere Decks auswählen – zum Exportieren, als Bild oder zum Löschen',
     'Selected pack (or the whole log if a card/nothing is selected) as a deck': 'Ausgewähltes Pack (oder das ganze Log, wenn eine Karte/nichts gewählt ist) als Deck',
     'Send anonymous numbers (once a week, without identifier)': 'Anonyme Zahlen senden (einmal pro Woche, ohne Kennung)',
     'Send request': 'Anfrage senden',
@@ -1326,6 +1359,7 @@ TEXTS = {
     'To the trash, keep cards': 'In den Papierkorb, Karten behalten',
     'To the trash incl. cards': 'In den Papierkorb mit Karten',
     'To the trash': 'In den Papierkorb',
+    '1 deck is in the trash.': '1 Deck liegt im Papierkorb.',
     'matched to the library': 'an die Bibliothek angeglichen',
     'undone': 'rückgängig gemacht',
     'from a log deleted for good': 'aus einem endgültig gelöschten Log',
@@ -2098,6 +2132,9 @@ RULES = [
     ('In\\ deck:\\ <b>(.+?)×</b>', 'Im Deck: <b>\\1×</b>'),
     ('“(.+?)”\\ has\\ unsaved\\ changes\\.', '„\\1“ hat ungespeicherte Änderungen.'),
     ('Delete\\ “(.+?)”\\ for\\ good\\?', '„\\1“ endgültig löschen?'),
+    (r"Delete (\d+) decks\? They go to the trash \(Logs → Trash\) for 60 days\.",
+     r"\1 Decks löschen? Sie kommen für 60 Tage in den Papierkorb (Logs → Papierkorb)."),
+    (r"(\d+) decks are in the trash\.", r"\1 Decks liegen im Papierkorb."),
     ('(.+?)\\ matching\\ cards\\ in\\ your\\ collection', '\\1 passende Karten in deiner Sammlung'),
     ('New\\ version:\\ “(.+?)”', 'Neue Version: „\\1“'),
     ('(.+?)\\ cards\\ from\\ the\\ deck', '\\1 Karten aus dem Deck'),
@@ -2911,7 +2948,6 @@ TEXTS.update({  # Settings pages (ui/qsetpages.py)
     'Search …': 'Suchen …',
     'Open this section': 'Diesen Bereich öffnen',
     'Click a path to open its section – the switches work right here in the list.': 'Ein Klick auf einen Pfad öffnet den Bereich – die Schalter wirken direkt hier in der Trefferliste.',
-    'Back up once, by hand': 'Einmalig sichern, von Hand',
     'Collection & prices →': 'Sammlung & Preise →',
     'Set list for search': 'Set-Liste für die Suche',
     'YOUR COLLECTION': 'DEINE SAMMLUNG',
@@ -2925,7 +2961,6 @@ TEXTS.update({  # Settings pages (ui/qsetpages.py)
     'How cards and lists look, animations & performance': 'Wie Karten und Listen aussehen, Animationen & Leistung',
     'Skin': 'Skin',
     'Look, colors, fonts and corners': 'Look, Farben, Schriften und Ecken',
-    'Automatic backup, one-off backup, restore and moving': 'Automatische Sicherung, einmalige Sicherung, Wiederherstellen und Umziehen',
     'Friends & privacy': 'Freunde & Privatsphäre',
     'What the program shares and sends – every switch is only here': 'Was das Programm teilt und sendet – jeder Schalter steht nur hier',
     'What the program knows: database, languages, images': 'Was das Programm weiß: Datenbank, Sprachen, Bilder',
@@ -3178,8 +3213,8 @@ TEXTS.update({  # Bent°Corner Orbit (Oliver, 2026-10-29): Kern · Naher Orbit �
     "Nothing from your collection leaves the device.": "Aus deiner Sammlung verlässt nichts das Gerät.",
     "Price downloads from our price server and the price sources (MTGJSON, Cardmarket, exchange rates) – they see your IP address like any website, but nothing from your collection. Plus, for Commander decks, Commander Spellbook and EDHTop16: Spellbook gets the card list (names and counts) of the deck you open or edit, to find combos; EDHTop16 gets only the commander's name, for tournament numbers (switch below).":
         "Preisabrufe von unserem Preis-Server und den Preisquellen (MTGJSON, Cardmarket, Wechselkurse) – sie sehen wie jede Webseite deine IP-Adresse, aber nichts aus deiner Sammlung. Dazu bei Commander-Decks Commander Spellbook und EDHTop16: Spellbook bekommt die Kartenliste (Namen und Anzahl) des Decks, das du öffnest oder änderst, und sucht darin Kombos; EDHTop16 bekommt nur den Namen des Commanders, für Turnierzahlen (Schalter unten).",
-    "On top: a random ID at the Bent°Corner mailbox and end-to-end encrypted parcels only to your friends – the server can't read them. If you also switch on “Online backup and sync” there: your online backup, end-to-end encrypted as well.":
-        "Dazu: eine Zufalls-ID am Bent°Corner-Briefkasten und Ende-zu-Ende verschlüsselte Päckchen nur an deine Freunde – der Server kann sie nicht lesen. Schaltest du dort zusätzlich „Online-Sicherung und Abgleich“ ein: deine Online-Sicherung, ebenfalls Ende-zu-Ende verschlüsselt.",
+    "On top: a random ID at the Bent°Corner mailbox and end-to-end encrypted parcels only to your friends – the server can't read them. With an account on top: your online backup and the sync between your devices, end-to-end encrypted as well.":
+        "Dazu: eine Zufalls-ID am Bent°Corner-Briefkasten und Ende-zu-Ende verschlüsselte Päckchen nur an deine Freunde – der Server kann sie nicht lesen. Mit Konto zusätzlich: deine Online-Sicherung und der Abgleich deiner Geräte, ebenfalls Ende-zu-Ende verschlüsselt.",
     "With Full Orbit you accept the <a href='{url}'>terms of use</a> for the exchange (age 13+). Change it any time.":
         "Mit „Ganzer Orbit“ akzeptierst du die <a href='{url}'>Nutzungsbedingungen</a> für den Austausch (ab 13 Jahren). Ändern geht jederzeit.",
     "Bent°Corner Orbit": "Bent°Corner Orbit", "Bent°Corner Orbit …": "Bent°Corner Orbit …",
@@ -3197,7 +3232,7 @@ TEXTS.update({  # Bent°Corner Orbit (Oliver, 2026-10-29): Kern · Naher Orbit �
     "Core: Bent°Corner fetches no prices. Prices, marketplaces and price alerts come with Near Orbit.":
         "Kern: Bent°Corner holt keine Preise. Preise, Kartenmärkte und Preisalarme gibt es ab „Naher Orbit“.",
     "Only in Full Orbit – the exchange with friends runs through the Bent°Corner mailbox.":
-        "Nur im ganzen Orbit – der Austausch mit Freunden läuft über den Bent°Corner-Briefkasten.",
+        "Nur im Ganzen Orbit – der Austausch mit Freunden läuft über den Bent°Corner-Briefkasten.",
     "Full Orbit – share with friends": "Ganzer Orbit – mit Freunden teilen",
     "This lets you add friends by their ID and share lists and binders with them.\n\nEverything is end-to-end encrypted: the server only sees a random ID and encrypted parcels – no names, no cards. Parcels are deleted once fetched, IP addresses are not stored.\n\nBack to Near Orbit any time under Settings → Friends & privacy.":
         "Damit kannst du Freunde über ihre ID hinzufügen und Listen und Binder mit ihnen teilen.\n\nAlles ist Ende-zu-Ende verschlüsselt: Der Server sieht nur eine Zufalls-ID und verschlüsselte Päckchen – keine Namen, keine Karten. Päckchen werden nach dem Abholen gelöscht, IP-Adressen nicht gespeichert.\n\nZurück zu „Naher Orbit“ jederzeit unter Einstellungen → Freunde & Privatsphäre.",
@@ -3205,11 +3240,10 @@ TEXTS.update({  # Bent°Corner Orbit (Oliver, 2026-10-29): Kern · Naher Orbit �
     "prices and friends off": "Preise und Freunde aus", "prices and alerts on, friends off": "Preise und Alarme an, Freunde aus",
     "prices, alerts and friends on": "Preise, Alarme und Freunde an",
     "Leave Full Orbit?": "Ganzen Orbit verlassen?",
-    "Leaving Full Orbit deletes your shared lists and binders from the server, and your friends delete their copy. Your friends and your ID stay – switch back any time.":
-        "Beim Verlassen werden deine geteilten Listen und Binder vom Server gelöscht, deine Freunde löschen ihre Kopie. Deine Freunde und deine ID bleiben – du kannst jederzeit zurück.",
+    "Leaving Full Orbit deletes your shared lists, binders and decks from the server, and your friends delete their copy. Your friends and your ID stay – switch back any time.":
+        "Beim Verlassen werden deine geteilten Listen, Binder und Decks vom Server gelöscht, deine Freunde löschen ihre Kopie. Deine Freunde und deine ID bleiben – du kannst jederzeit zurück.",
     "Leave": "Verlassen", "Stay": "Bleiben",
     # backup notice (Oliver, 29.10.)
-    'Why is this important?': 'Warum ist das wichtig?',
     "Bent°Corner has no server for your collection: it lives only on this computer. If the computer breaks, gets lost or is set up anew, it is gone without a backup – we can't restore it either. The copies Bent°Corner makes on this computer at start only help with errors. That's why: a place outside – a USB stick, an external drive or a cloud folder. Bent°Corner backs up there by itself, as often as you set it below, keeps your last 5 backups (at most one per hour) and catches up as soon as the stick is back.": 'Bent°Corner hat keinen Server für deine Sammlung: Sie liegt nur auf diesem Computer. Geht er kaputt, verloren oder wird er neu aufgesetzt, ist sie ohne Sicherung weg – auch wir können sie nicht wiederherstellen. Die Kopien, die Bent°Corner beim Start auf diesem Computer anlegt, helfen nur bei Fehlern. Darum ein Ort außerhalb: ein USB-Stick, eine externe Festplatte oder ein Cloud-Ordner. Bent°Corner sichert dorthin von selbst, so oft du es unten einstellst, behält die letzten 7 und vier Wochen lang je eine, und holt verpasste Sicherungen nach, sobald der Stick wieder da ist.',
     'Bent°Corner supports local backups – automatically, too, into a cloud folder (OneDrive, Google Drive …) or onto a USB stick.': 'Bent°Corner unterstützt lokale Sicherungen – auch automatisch in einen Cloud-Ordner (OneDrive, Google Drive …) oder auf einen USB-Stick.',
     'Set up ›': 'Einrichten ›',
@@ -3224,6 +3258,20 @@ TEXTS.update({  # Bent°Corner Orbit (Oliver, 2026-10-29): Kern · Naher Orbit �
     '+ Friends & trading': '+ Freunde & Tausch',
     'Share lists & binders end-to-end encrypted': 'Listen & Binder Ende-zu-Ende verschlüsselt teilen',
     'More about it': 'Mehr dazu',
+    # Einstellungen → Freunde & Privatsphäre aufräumen (lead 05.12., docs/entscheidungen/einstellungen-freunde.md)
+    'Online lookups': 'Nachschlagen im Netz',
+    "For Commander decks: the deck list goes to Spellbook, the commander's name to EDHTop16.":
+        'Bei Commander-Decks: die Deckliste geht an Spellbook, der Name des Commanders an EDHTop16.',
+    'When you look up a card, Bent°Corner asks online – for that card only, with no identifier. No tracking.':   # legal 05.12.
+        'Schlägst du eine Karte nach, fragt Bent°Corner im Netz – nur nach dieser Karte, ohne Kennung. Kein Tracking.',
+    "I'm at least 13. If under 18: my parents agree.": 'Ich bin mindestens 13. Unter 18: Meine Eltern sind einverstanden.',
+    "We can't check your age, so we ask only once. Your answer stays on your device.":
+        'Wir können dein Alter nicht prüfen und fragen nur einmal. Die Antwort bleibt auf deinem Gerät.',
+    'Friends see your name, your card back and the names of your lists, binders and decks – and can report them to us.':
+        'Freunde sehen deinen Namen, deine Kartenrückseite und die Namen deiner Listen, Binder und Decks – und können sie uns melden.',
+    'Share my whole library with friends (all cards and counts)': 'Ganze Bibliothek mit Freunden teilen (alle Karten und Anzahlen)',
+    'Only the crop of a corrected card, no camera image. Stays on this PC until you click “Send”.':
+        'Nur der Ausschnitt korrigierter Karten, kein Kamerabild. Bleibt auf diesem PC, bis du auf „Senden“ klickst.',
     'Loading the online backup switches this device to Full Orbit – from then on it syncs with your other devices and backs up online.': 'Das Laden der Online-Sicherung schaltet dieses Gerät in den Ganzen Orbit – ab dann gleicht es sich mit deinen anderen Geräten ab und sichert online.',
     'Is this your first time with Bent°Corner?': 'Nutzt du Bent°Corner zum ersten Mal?',
     'New here': 'Neu hier',
@@ -3275,7 +3323,6 @@ TEXTS.update({  # Bent°Corner Orbit (Oliver, 2026-10-29): Kern · Naher Orbit �
     'Portable copy: download the new version and unpack it over this folder – your data stays.': 'Portable Fassung: neue Version herunterladen und über diesen Ordner entpacken – deine Daten bleiben.',
     'Updates come signed from {host} – nothing is installed without your OK.': 'Updates kommen unterschrieben von {host} – installiert wird erst nach deinem OK.',
     'Ideally two places: a USB stick and a cloud folder.': 'Am besten zwei Orte: ein USB-Stick und ein Cloud-Ordner.',
-    'Everything personal in one backup – handy before moving to a new PC.': 'Alles Persönliche in einer Sicherung – praktisch vor einem Umzug auf einen neuen PC.',
     'Helps with errors: send both files along. They contain folder paths, card names and device details – feel free to look first.': 'Hilft bei Fehlern: beide Dateien mitschicken. Darin stehen Ordnerpfade, Kartennamen und Geräteangaben – schau gern vorher rein.',
     'Less': 'Weniger',
     "<a href='{url}'>Terms of use</a> · age 13+": "<a href='{url}'>Nutzungsbedingungen</a> · ab 13 Jahren",
@@ -3347,6 +3394,11 @@ TEXTS.update({
 TEXTS.update({  # review .101 (legal): lists, logs, settings, decks, backup note
     'Logs': 'Logs',
     'Advanced log search': 'Erweiterte Log-Suche',
+    'Extra costs': 'Zusatzkosten',   # DEV round 08.12. B4
+    'Import and edit': 'Importieren und bearbeiten',   # B3
+    'Import, then open the log to set its origin, title, costs …':
+        'Importieren, dann das Log öffnen: Herkunft, Titel, Kosten …',
+    'Shipping, fees … – not in the stats yet': 'Versand, Gebühren … – zählt noch nicht in die Statistik',
     'Import/Export': 'Import/Export',
     'Choose and sort columns': 'Spalten wählen und sortieren',
     'Share image': 'Bild teilen',
@@ -3520,7 +3572,7 @@ TEXTS.update({  # card search: year + artist, more details (ui/panels.py, ui/sea
     "No other languages known for this print": "Für diesen Druck keine weiteren Sprachen bekannt",
     "Not counted – another card came during the question": "Nicht gezählt – während der Frage kam eine andere Karte",
     "Search?": "Suchen?",
-    "Click = show/hide · drag the grip = sort": "Klicken = zeigen/verbergen · Griff ziehen = sortieren",
+    "Tick = show · drag the dots = sort": "Haken = zeigen · Punkte ziehen = sortieren",
     "Fingerpr.": "Fingerabdr.",
     "Match": "Abgleich",
     "Which version?": "Welche Version?",
@@ -3664,16 +3716,16 @@ TEXTS.update({  # 0.9.7.21 – the small round after the web's decks (03.11.2026
     "Your data on the server and on this PC": "Deine Daten auf dem Server und auf diesem PC",
     "Export your collection first?": "Sammlung vorher exportieren?",
     "Go to export": "Zum Export",
-    "Delete my shared lists and binders on the Bent°Corner server":
-        "Meine geteilten Listen und Binder auf dem Bent°Corner-Server löschen",
-    "Your ID (the address your friends find you by) and key remain until they haven't been used for 365 days. Parcels are deleted once picked up, at the latest after 14 days.":
-        "Deine ID (die Adresse, unter der dich Freunde finden) und dein Schlüssel bleiben, bis sie 365 Tage nicht genutzt wurden. Päckchen werden nach dem Abholen gelöscht, spätestens nach 14 Tagen.",
-    "Delete my data on the Bent°Corner server – your ID (the address your friends find you by) and key, shared lists and binders, parcels and blocks. Immediately.":
-        "Meine Daten auf dem Bent°Corner-Server löschen – deine ID (die Adresse, unter der dich Freunde finden) mit Schlüssel, geteilte Listen und Binder, Päckchen und Blockaden. Sofort.",
-    "Exceptions: reports are kept for 180 days, and the server's backups still contain the data, encrypted, for up to 4 weeks (see privacy policy).":
-        "Ausnahmen: Meldungen bleiben 180 Tage, die Sicherungen des Servers enthalten die Daten noch bis zu 4 Wochen verschlüsselt (siehe Datenschutz).",
-    "Your friends will no longer see your shared lists and binders.":
-        "Deine Freunde sehen deine geteilten Listen und Binder danach nicht mehr.",
+    "Delete my shared lists, binders and decks on the Bent°Corner server":
+        "Meine geteilten Listen, Binder und Decks auf dem Bent°Corner-Server löschen",
+    "Your ID (the address your friends find you by) and key remain until they haven't been used for one year (365 days). Parcels are deleted once picked up, at the latest after 14 days.":
+        "Deine ID (die Adresse, unter der dich Freunde finden) und dein Schlüssel bleiben, bis sie ein Jahr (365 Tage) nicht genutzt wurden. Päckchen werden nach dem Abholen gelöscht, spätestens nach 14 Tagen.",
+    "Delete my data on the Bent°Corner server – your ID (the address your friends find you by) and key, shared lists, binders and decks, parcels and blocks. Immediately.":
+        "Meine Daten auf dem Bent°Corner-Server löschen – deine ID (die Adresse, unter der dich Freunde finden) mit Schlüssel, geteilte Listen, Binder und Decks, Päckchen und Blockaden. Sofort.",
+    "Exceptions: reports are kept for 6 months (180 days), and the server's backups still contain the data, encrypted, for up to 4 weeks (see privacy policy).":
+        "Ausnahmen: Meldungen bleiben 6 Monate (180 Tage), die Sicherungen des Servers enthalten die Daten noch bis zu 4 Wochen verschlüsselt (siehe Datenschutz).",
+    "Your friends will no longer see your shared lists, binders and decks.":
+        "Deine Freunde sehen deine geteilten Listen, Binder und Decks danach nicht mehr.",
     "There is nothing of yours on the Bent°Corner server.": "Auf dem Bent°Corner-Server liegt nichts von dir.",
     "Delete my collection and settings on this PC": "Meine Sammlung und Einstellungen auf diesem PC löschen",
     "Your latest backup: {file}, {date} (will be kept)": "Deine letzte Sicherung: {file}, {date} (bleibt erhalten)",
@@ -3684,8 +3736,8 @@ TEXTS.update({  # 0.9.7.21 – the small round after the web's decks (03.11.2026
     "Create a backup now": "Sicherung jetzt erstellen",
     "Deleted.": "Gelöscht.",
     "Was already deleted.": "War bereits gelöscht.",
-    "Your data on the server is NOT deleted. Without use, the server deletes it automatically: shared lists and binders 6 months after they were last shared, your ID and key after 365 days, parcels once picked up, at the latest after 14 days. To have it deleted right away, email {mail}.":
-        "Deine Daten auf dem Server sind NICHT gelöscht. Ohne Nutzung löscht der Server sie automatisch: geteilte Listen und Binder 6 Monate nach dem letzten Teilen, deine ID und dein Schlüssel nach 365 Tagen, Päckchen nach dem Abholen, spätestens nach 14 Tagen. Sofort geht es per Mail an {mail}.",
+    "Your data on the server is NOT deleted. Without use, the server deletes it automatically: shared lists, binders and decks 6 months after they were last shared, your ID and key after one year (365 days), parcels once picked up, at the latest after 14 days. To have it deleted right away, email {mail}.":
+        "Deine Daten auf dem Server sind NICHT gelöscht. Ohne Nutzung löscht der Server sie automatisch: geteilte Listen, Binder und Decks 6 Monate nach dem letzten Teilen, deine ID und dein Schlüssel nach einem Jahr (365 Tagen), Päckchen nach dem Abholen, spätestens nach 14 Tagen. Sofort geht es per Mail an {mail}.",
     "Your ID: {id} (please include it in the email)": "Deine ID: {id} (bitte in der Mail angeben)",
     "Copy": "Kopieren",
     "Quit now": "Jetzt beenden",
@@ -3755,7 +3807,7 @@ RULES += [(r"(.+) declined\.", r"\1 hat abgelehnt."),
           # with the name – we never know a friend's gender (lead 06.11.)
           (r"Couldn't be delivered – (.+)'s mailbox is full\. Try again later or send the ticket as an image\.",
            r"Konnte nicht zugestellt werden – der Briefkasten von \1 ist voll. Versuch es später oder schick das Ticket als Bild.")]
-TEXTS["Share lists, binders and trade tickets end-to-end encrypted"] = "Listen, Binder und Tausch-Tickets Ende-zu-Ende verschlüsselt teilen"
+TEXTS["Share lists, binders, decks and trade tickets end-to-end encrypted"] = "Listen, Binder, Decks und Tausch-Tickets Ende-zu-Ende verschlüsselt teilen"
 TEXTS.update({
     "Book": "Buchen",
     "Sending …": "Wird gesendet …",
@@ -3883,7 +3935,7 @@ TEXTS.update({  # first start: collections already on this PC (performance 06.11
     'The online backup is empty. Back it up again from this device? Your collection, decks, lists, binders, price alerts, trade offers, friends and your profile then go into the online backup, encrypted, and your other devices get this state.': 'Die Online-Sicherung ist leer. Von diesem Gerät neu sichern? Deine Sammlung, Decks, Listen, Binder, Preisalarme, Tauschangebote, Freunde und dein Profil gehen dann verschlüsselt in die Online-Sicherung, und deine anderen Geräte bekommen diesen Stand.',
     'Back it up again': 'Neu sichern',
     "The last 5 characters don't match the protection code.": 'Die letzten 5 Zeichen passen nicht zum Schutz-Code.',
-    "This protection code doesn't fit.": 'Dieser Schutz-Code passt nicht.',
+    "This code doesn't fit.": 'Dieser Code passt nicht.',   # „Code“ statt „Schutz-Code“ (Oliver 08.12.)
     'Sync once first – then show a code for a new device.': 'Erst einmal abgleichen – dann einen Code für ein neues Gerät zeigen.',
     'Wrong access code.': 'Falscher Zugangscode.',
     'Too many tries – please try again later.': 'Zu viele Versuche – bitte später noch einmal.',
@@ -4011,8 +4063,8 @@ TEXTS.update({  # signed out / backup of a removed identity (ui/joinui.py status
 TEXTS.setdefault('another device', 'einem anderen Gerät')   # A6 without a name ("von einem anderen Gerät")
 
 TEXTS.update({  # the protection code page: offer, own code, strength (ui/backupui.py, legal 07.11.2026)
-    "With this code you get your backup back if all your devices are gone – up to 183 days after the last sync. Every device also needs it to remove other devices, delete the online backup or delete everything. We don't store it and can't send it to you – write it down or keep it in a password manager. If you lose it, you can request a new one on one of your devices; it applies after 14 days.":
-        'Mit diesem Code holst du deine Sicherung zurück, wenn alle deine Geräte weg sind – bis zu 183 Tage nach dem letzten Abgleich. Außerdem braucht jedes Gerät ihn, um andere Geräte zu entfernen, die Online-Sicherung zu löschen oder alles zu löschen. Wir speichern ihn nicht und können ihn dir nicht schicken – schreib ihn auf oder bewahre ihn in einem Passwort-Manager auf. Geht er verloren, kannst du an einem deiner Geräte einen neuen beantragen; der gilt nach 14 Tagen.',
+    "With this code you get your backup back if all your devices are gone – up to 6 months (183 days) after the last sync. Every device also needs it to remove other devices, delete the online backup or delete everything. We don't store it and can't send it to you – write it down or keep it in a password manager. If you lose it, you can request a new one on one of your devices; it applies after 14 days.":
+        'Mit diesem Code holst du deine Sicherung zurück, wenn alle deine Geräte weg sind – bis zu 6 Monate (183 Tage) nach dem letzten Abgleich. Außerdem braucht jedes Gerät ihn, um andere Geräte zu entfernen, die Online-Sicherung zu löschen oder alles zu löschen. Wir speichern ihn nicht und können ihn dir nicht schicken – schreib ihn auf oder bewahre ihn in einem Passwort-Manager auf. Geht er verloren, kannst du an einem deiner Geräte einen neuen beantragen; der gilt nach 14 Tagen.',
     'Set up a protection code? Then no device can remove other devices, delete the online backup or delete everything without it. Write it down – if you lose it, a replacement takes 14 days.':
         'Schutz-Code einrichten? Dann kann kein Gerät ohne diesen Code andere Geräte entfernen, die Online-Sicherung löschen oder alles löschen. Schreib ihn auf – geht er verloren, dauert ein Ersatz 14 Tage.',
     'Let Bent°Corner make a code':
@@ -4060,8 +4112,8 @@ TEXTS.update({  # the device switch OFF (ui/qsync.py, lead/legal 07.11.2026 – 
         'Dieses Gerät verlässt den Abgleich. Deine Daten auf diesem Gerät werden gelöscht – eine Sicherung bleibt 30 Tage hier; deine anderen Geräte und die Online-Sicherung behalten alles.',
     "You're not coupled with any other device. Keep the online backup (e.g. for a new device with your protection code) or delete it?":
         'Du bist mit keinem anderen Gerät gekoppelt. Willst du die Online-Sicherung behalten (z. B. für ein neues Gerät mit deinem Schutz-Code) oder löschen?',
-    'Without sync it stays for 183 days, then we delete it.':
-        'Ohne Abgleich bleibt sie 183 Tage, dann löschen wir sie.',
+    'Without sync it stays for 6 months (183 days), then we delete it.':
+        'Ohne Abgleich bleibt sie 6 Monate (183 Tage), dann löschen wir sie.',
     "You're not coupled with any other device and have no protection code – the online backup will be deleted.":
         'Du bist mit keinem anderen Gerät gekoppelt und hast keinen Schutz-Code – die Online-Sicherung wird dabei gelöscht.',
     'Keep and turn off':
@@ -4086,13 +4138,11 @@ TEXTS.update({  # A4: the protection code asked for an action (legal 07.11.)
         'Dafür brauchst du deinen Schutz-Code.',
     "That protection code isn't right.":
         'Der Schutz-Code stimmt nicht.',
-    'Too many wrong codes – try again in {n} min.':
-        'Zu viele falsche Codes – versuch es in {n} Min. noch einmal.',
+    'Too many wrong tries – try again in {n} min.': 'Zu viele falsche Versuche – versuch es in {n} Min. noch einmal.',
 })
 
 TEXTS.update({  # A4 wait line under a minute (legal 07.11.)
-    'Too many wrong codes – try again in {n} sec.':
-        'Zu viele falsche Codes – versuch es in {n} Sek. noch einmal.',
+    'Too many wrong tries – try again in {n} sec.': 'Zu viele falsche Versuche – versuch es in {n} Sek. noch einmal.',
 })
 
 TEXTS.update({  # Gerät entfernen (legal A8 07.11.)
@@ -4114,8 +4164,7 @@ TEXTS.update({  # A3 nach dem Abholen (legal 07.11.)
 TEXTS.update({  # A5 Code verloren am PC (legal 07.11.)
     'A protection code is set.':
         'Ein Schutz-Code ist gesetzt.',
-    'Lost your code?':
-        'Code verloren?',
+    'Lost your {key}?': '{Key} verloren?',
     'Request a new protection code':
         'Neuen Schutz-Code beantragen',
     '– takes 14 days.':
@@ -4148,8 +4197,8 @@ TEXTS.update({  # A7 Löschen-Seite (Entwurf an legal 07.11.)
         'Alles löschen, auch online',
     'Deletes your collection and settings on this PC. Your other devices, your online backup and your friends stay.':
         'Löscht deine Sammlung und Einstellungen auf diesem PC. Deine anderen Geräte, deine Online-Sicherung und deine Freunde bleiben.',
-    "First deletes your data on our server – online backup, mailbox, shared lists and binders and your ID – the address your friends find you by – and then the data on this PC. Your other devices stop syncing; what's on them stays there. You'll need to add friends again afterwards.":
-        'Löscht zuerst deine Daten auf unserem Server – Online-Sicherung, Briefkasten, geteilte Listen und Binder und deine ID – die Adresse, unter der dich Freunde finden – und danach die auf diesem PC. Deine anderen Geräte gleichen danach nicht mehr ab; was auf ihnen liegt, bleibt dort. Freunde musst du danach neu hinzufügen.',
+    "First deletes your data on our server – online backup, mailbox, shared lists, binders and decks and your ID – the address your friends find you by – and then the data on this PC. You'll need to add friends again afterwards.":
+        'Löscht zuerst deine Daten auf unserem Server – Online-Sicherung, Briefkasten, geteilte Listen, Binder und Decks und deine ID – die Adresse, unter der dich Freunde finden – und danach die auf diesem PC. Freunde musst du danach neu hinzufügen.',
     'Device lost or no longer yours? Use “Remove device” on one of your other devices.':
         'Gerät verloren oder nicht mehr deins? Dann nimm „Gerät entfernen“ auf einem deiner anderen Geräte.',
     "No connection: your collection and settings on this PC are deleted; Bent°Corner only keeps the key for deleting on the server until that has worked. We'll delete your data on our server as soon as Bent°Corner is online again – until then Bent°Corner doesn't set anything new up here. If you uninstall Bent°Corner before that, your data on the server is deleted automatically after the periods in the privacy policy.":
@@ -4159,8 +4208,8 @@ TEXTS.update({  # A7 Löschen-Seite (Entwurf an legal 07.11.)
 })
 
 TEXTS.update({  # A7 legal 07.11. Zusätze
-    "If this is your last device, your online backup stays on our server for up to 183 days and is then deleted – without a protection code you can't get to it in that time. If you don't want that, choose “Delete everything, online too”.":
-        'Ist das dein letztes Gerät, bleibt deine Online-Sicherung noch bis zu 183 Tage auf unserem Server und wird dann gelöscht – ohne Schutz-Code kommst du in der Zeit nicht mehr an sie. Willst du das nicht, nimm „Alles löschen, auch online“.',
+    "If this is your last device, your online backup stays on our server for up to 6 months (183 days) and is then deleted – without a protection code you can't get to it in that time. If you don't want that, choose “Delete everything, online too”.":
+        'Ist das dein letztes Gerät, bleibt deine Online-Sicherung noch bis zu 6 Monate (183 Tage) auf unserem Server und wird dann gelöscht – ohne Schutz-Code kommst du in der Zeit nicht mehr an sie. Willst du das nicht, nimm „Alles löschen, auch online“.',
     '“Delete everything, online too” needs a connection.':
         'Für „Alles löschen, auch online“ braucht Bent°Corner eine Verbindung.',
 })
@@ -4215,8 +4264,8 @@ TEXTS.update({  # „Was ist neu?“ – 0.9.7 mit Abgleich, Schutz-Code, Ticket
 TEXTS.update({  # Koppeln nur im Ganzen Orbit (legal 07.11.)
     'Coupling is only available in Full Orbit – sync and the online backup are part of it.':
         'Koppeln gibt es nur im Ganzen Orbit – dazu gehören der Abgleich und die Online-Sicherung.',
-    "Sync is paused until you're back in Full Orbit. Your online backup stays; if none of your devices accesses it for 183 days, it is deleted.":
-        'Der Abgleich pausiert, bis du wieder im Ganzen Orbit bist. Deine Online-Sicherung bleibt; greift 183 Tage lang keines deiner Geräte darauf zu, wird sie gelöscht.',
+    "Sync is paused until you're back in Full Orbit. Your online backup stays; if none of your devices accesses it for 6 months (183 days), it is deleted.":
+        'Der Abgleich pausiert, bis du wieder im Ganzen Orbit bist. Deine Online-Sicherung bleibt; greift 6 Monate (183 Tage) lang keines deiner Geräte darauf zu, wird sie gelöscht.',
 })
 
 TEXTS.update({  # 5-Monats-Warnung der Online-Sicherung (legal 07.11.)
@@ -4233,30 +4282,23 @@ TEXTS.update({  # Einfach für Endnutzer (PLAN-EINFACH C/D, 07.11.)
     "The protection code protects your online backup and your devices (removing, deleting). It doesn't apply to backup files – treat every backup file like a key.":
         'Der Schutz-Code schützt deine Online-Sicherung und deine Geräte (Entfernen, Löschen). Für Sicherungsdateien gilt er nicht – behandle jede Sicherungsdatei wie einen Schlüssel.',
     # legal 07.11. (desk-backup2) – abgenommen
-    'Problems with the code?':
-        'Probleme mit dem Code?',
+    'Problems with the {key}?': 'Probleme mit dem {key}?',
     'Change Orbit settings':
         'Orbit-Einstellungen ändern',
     'Restore on a new device':
         'Auf einem neuen Gerät wiederherstellen',
     'Offline backups':
         'Offline-Sicherungen',
-    'Crash backup':
-        'Absturz-Sicherung',
-    'Bent°Corner also keeps a copy in its data folder at every start (at most every 6 hours, the last 7). It helps after a crash – not if the computer breaks.':
-        'Bent°Corner legt außerdem bei jedem Start eine Kopie in seinen Datenordner (höchstens alle 6 Stunden, die letzten 7). Sie hilft nach einem Absturz – nicht, wenn der Computer kaputtgeht.',
 })
 
 TEXTS.update({  # legal 07.11. „Warum ist das wichtig?“ neu (Zahlen = autobackup.KEEP)
-    "Your collection is stored on this computer. If it breaks, gets lost or is set up anew, it is gone without a backup – we don't have a copy we could read. The crash backup only helps after a crash. That's why: a place outside – a USB stick, an external drive or a cloud folder. Bent°Corner backs up there by itself, as often as you set it above, keeps your last 5 backups (at most one per hour) and catches up as soon as the stick is back. In Full Orbit the online backup also helps – but you can only get to it through another of your devices or with your protection code. Treat every backup file like a key.":
-        'Deine Sammlung liegt auf diesem Computer. Geht er kaputt, verloren oder wird er neu aufgesetzt, ist sie ohne Sicherung weg – eine Kopie, die wir lesen könnten, haben wir nicht. Die Absturz-Sicherung hilft nur nach einem Absturz. Darum ein Ort außerhalb: ein USB-Stick, eine externe Festplatte oder ein Cloud-Ordner. Bent°Corner sichert dorthin von selbst, so oft du es oben einstellst, behält deine letzten 5 Sicherungen (höchstens eine pro Stunde) und holt verpasste Sicherungen nach, sobald der Stick wieder da ist. Im Ganzen Orbit hilft zusätzlich die Online-Sicherung – an sie kommst du aber nur über ein anderes deiner Geräte oder mit deinem Schutz-Code. Behandle jede Sicherungsdatei wie einen Schlüssel.',
 })
 
 TEXTS.update({  # legal 07.11. „Was auf dem Server liegt“ je Schalterstand (der Geräte-Satz nur mit B5)
-    "If “Online backup and sync” is off, only what you share is stored there – never your collection, logs, decks, private lists or settings.":
-        'Ist „Online-Sicherung und Abgleich“ aus, liegt dort nur, was du teilst – deine Sammlung, Logs, Decks, private Listen und Einstellungen nie.',
-    "If “Online backup and sync” is on, your online backup is stored there too: your collection with logs, decks, lists, binders, price alerts, trade offers, friends and your profile – end-to-end encrypted, we can't read it.{devices} Settings stay on the device. If you turn the switch off, we delete the online backup; the same happens if none of your devices accesses it for 183 days.":
-        'Ist „Online-Sicherung und Abgleich“ an, liegt dort zusätzlich deine Online-Sicherung: deine Sammlung samt Logs, Decks, Listen, Binder, Preisalarme, Tauschangebote, Freunde und dein Profil – Ende-zu-Ende verschlüsselt, lesen können wir sie nicht.{devices} Einstellungen bleiben auf dem Gerät. Schaltest du den Schalter aus, löschen wir die Online-Sicherung; ebenso, wenn 183 Tage lang keines deiner Geräte darauf zugreift.',
+    "Without an account, only what you share is stored there – never your collection, logs, decks, private lists or settings.":
+        'Ohne Konto liegt dort nur, was du teilst – deine Sammlung, Logs, Decks, private Listen und Einstellungen nie.',
+    "With an account, your online backup is stored there too: your collection with logs, decks, lists, binders, price alerts, trade offers, friends and your profile – end-to-end encrypted, we can't read it.{devices} Settings stay on the device. If you delete your account online, we delete the online backup at once (our server's backup copies: up to 4 weeks); the same happens if none of your devices accesses it for 6 months (183 days).":
+        'Mit Konto liegt dort zusätzlich deine Online-Sicherung: deine Sammlung samt Logs, Decks, Listen, Binder, Preisalarme, Tauschangebote, Freunde und dein Profil – Ende-zu-Ende verschlüsselt, lesen können wir sie nicht.{devices} Einstellungen bleiben auf dem Gerät. Löschst du dein Konto online, löschen wir die Online-Sicherung sofort (Sicherungskopien des Servers: bis zu 4 Wochen); ebenso, wenn 6 Monate (183 Tage) lang keines deiner Geräte darauf zugreift.',
     'Plus, per device, a random device ID and its public keys, no names.':
         'Dazu je Gerät eine zufällige Geräte-ID und seine öffentlichen Schlüssel, keine Namen.',
 })
@@ -4277,8 +4319,8 @@ TEXTS.update({  # Einfach für Endnutzer – Deine Geräte (PLAN-EINFACH B, 07.1
         'Zeig auf einem Gerät einen Code und gib ihn auf dem anderen ein – am PC oder in der Bent°Corner-Web-App. Jedes Gerät kann beides.',
     'Show a code': 'Code zeigen',
     'Enter a code': 'Code eingeben',
-    'Your devices sync through the online backup – turn on “Online backup and sync” under Backup.':
-        'Deine Geräte gleichen über die Online-Sicherung ab – schalte unter Sicherung „Online-Sicherung und Abgleich“ ein.',
+    'Your devices sync through your account – create it under Settings → Account.':   # legal 08.12. (A2)
+        'Deine Geräte gleichen über dein Konto ab – leg es unter Einstellungen → Konto an.',
     'Go to Backup': 'Zur Sicherung',
     'Web app': 'Web-App',
     'Do it this way?': 'So machen?',
@@ -4303,8 +4345,6 @@ TEXTS.update({  # Name beim Hinzufügen auf dem neuen Gerät (Oliver 07.11.) –
 TEXTS.update({  # B5 (Oliver 07.11.) – legal 07.11. abgenommen (plan-einfach.md)
     "This device was removed. Your data on this device has therefore been deleted; a backup of it stays here for 30 days (Settings → Backup). Wasn't that you? Then a device that isn't yours has taken over your ID: restore the backup and save your collection as a file, then start over (“Delete Bent°Corner”) and tell your friends to decline the “moved” message from you.":
         'Dieses Gerät wurde entfernt. Deine Daten auf diesem Gerät sind deshalb gelöscht; eine Sicherung davon bleibt 30 Tage hier (Einstellungen → Sicherung). Warst du das nicht? Dann hat ein fremdes Gerät deine ID übernommen: Hol die Sicherung zurück und speichere deine Sammlung als Datei, fang dann neu an („Bent°Corner löschen“) und sag deinen Freunden, dass sie „umgezogen“ von dir ablehnen sollen.',
-    "Remove {name}? It no longer syncs afterwards; your other devices automatically get a new key. Your friends get a message to accept, your online backup stays. Once it's online again, Bent°Corner deletes your data there; a backup of it stays on the device for another 30 days. If it never goes online again, everything stays there – we can't delete it.":
-        '{name} entfernen? Es gleicht danach nicht mehr ab; deine übrigen Geräte bekommen automatisch einen neuen Schlüssel. Deine Freunde bekommen eine Nachricht zum Annehmen, deine Online-Sicherung bleibt. Geht es wieder online, löscht Bent°Corner dort deine Daten; eine Sicherung davon bleibt noch 30 Tage auf dem Gerät. Geht es nie mehr online, bleibt alles dort – das können wir nicht löschen.',
     'Removed with it: {names}': 'Mit entfernt: {names}',
     'No': 'Nein',
     'Removing {name} …': '{name} wird entfernt …',
@@ -4394,10 +4434,10 @@ TEXTS.update({  # Schutz-Code Pflicht ab dem zweiten Gerät (Oliver 08.11., lega
     'Set up protection code': 'Schutz-Code einrichten',
     'Enter the protection code of your other devices. If this device had its own before, it no longer applies afterwards.':
         'Gib den Schutz-Code deiner anderen Geräte ein. Hatte dieses Gerät vorher einen eigenen, gilt der danach nicht mehr.',
-    "If a request for a new code is running, that's still the old one until the set date.":
-        'Läuft gerade ein Antrag auf einen neuen Code, ist das bis zum Stichtag noch der alte.',
-    'If you cancel here, you need a new code from your other device.':
-        'Brichst du hier ab, brauchst du einen neuen Code von deinem anderen Gerät.',
+    "If a request for a new {key} is running, that's still the old one until the set date.":
+        'Läuft gerade ein Antrag auf einen neuen {key}, ist das bis zum Stichtag noch der alte.',
+    'If you cancel here, you need a new {key} from your other device.':
+        'Brichst du hier ab, brauchst du einen neuen {key} von deinem anderen Gerät.',
     'Add device': 'Gerät hinzufügen',
     'A first protection code can only be set while just this one device is linked. Sign out your other devices there (“Sign out this device”), set up the code here and add them again afterwards – they then get your data back from the online backup.':
         'Einen ersten Schutz-Code kannst du nur einrichten, solange nur dieses eine Gerät verbunden ist. Melde deine anderen Geräte dort ab („Dieses Gerät abmelden“), richte hier den Code ein und füge sie danach wieder hinzu – sie holen sich deine Daten dann aus der Online-Sicherung zurück.',
@@ -4414,7 +4454,7 @@ TEXTS.update({  # the device test round 11.11. (lead/ports): the code only, no s
 
 
 TEXTS.update({  # D – a device that leaves the sync empties itself after a 30-day copy (Oliver/lead 12.11., library)
-    "Restore data from before removing (until {date})": "Daten vor dem Entfernen zurückholen (bis {date})",
+    "Restore data (until {date})": "Daten zurückholen (bis {date})",
     "Bring back the data this device had before it left the sync? Your current state is saved first. Bent°Corner restarts afterwards.":
         "Die Daten zurückholen, die dieses Gerät vor dem Verlassen des Abgleichs hatte? Dein aktueller Stand wird vorher gesichert. Bent°Corner startet danach neu.",
     "The data couldn't be restored – your current state is back.":
@@ -4450,8 +4490,8 @@ TEXTS.update({  # without a protection code (Oliver 13.11., A2 taken back) – l
     "This code applies to all your linked devices – from then on you need it on each of them to add or remove devices.":
         "Dieser Code gilt für alle verbundenen Geräte – zum Hinzufügen und Entfernen von Geräten brauchst du ihn ab dann auf jedem.",
     "A protection code was set up on {device}.": "Auf {device} wurde ein Schutz-Code eingerichtet.",
-    "With a protection code you get your online backup back even if all your devices are broken or gone – up to 183 days after the last sync.":
-        "Mit einem Schutz-Code holst du deine Online-Sicherung zurück, auch wenn alle deine Geräte kaputt oder weg sind – bis zu 183 Tage nach dem letzten Abgleich.",
+    "With a protection code you get your online backup back even if all your devices are broken or gone – up to 6 months (183 days) after the last sync.":
+        "Mit einem Schutz-Code holst du deine Online-Sicherung zurück, auch wenn alle deine Geräte kaputt oder weg sind – bis zu 6 Monate (183 Tage) nach dem letzten Abgleich.",
 })
 
 TEXTS.update({  # Review 0.9.7, niedrige Funde (lead 10.11.)
@@ -4559,7 +4599,6 @@ TEXTS.update({  # Geräte verbinden, Fassung A (Oliver 30.11.2026 über Gordon/l
     "Without a protection code you need another of your devices or a backup file to restore.":
         "Ohne Schutz-Code brauchst du zum Wiederherstellen ein anderes deiner Geräte oder eine Sicherungsdatei.",
     "Enter on the new device:": "Auf dem neuen Gerät eingeben:",
-    "Tap to show a code": "Antippen, um einen Code zu zeigen",
     "Code from your other device:": "Code von deinem anderen Gerät:",
     "brings back this device's earlier state – sync then stays off here, and your other devices keep what was merged.":
         "holt den Stand dieses Geräts von vorher zurück – der Abgleich bleibt dann hier aus, auf deinen anderen Geräten bleibt das Zusammengeführte.",
@@ -4617,10 +4656,11 @@ TEXTS.update({
 # Deck teilen PC (library 04.12.2026, Entwurf – vor dem Bau über lead zu legal: labs\_library\deckteilen\TEXTE.md)
 TEXTS.update({
     "Share with friends": "Mit Freunden teilen",
+    "Shared with friends": "Mit Freunden geteilt",
+    "Search decks …": "Decks suchen …",
+    "Not built": "Nicht gebaut",
     "Only your friends see it – name, format and cards. No prices, no notes.":
         "Nur deine Freunde sehen es – Name, Format und Karten. Keine Preise, keine Notizen.",
-    "Your friends see the deck like one of their own – with combos and tournament data. For that their app looks up the card list, without your name and without the deck's name.":
-        "Deine Freunde sehen das Deck wie ein eigenes – mit Kombos und Turnierdaten. Dafür schlägt ihre App die Kartenliste nach, ohne deinen Namen und ohne den Decknamen.",
     "Shared with you": "Mit dir geteilt",
     "DECKS": "DECKS",
     "Isn't sharing a deck with you right now.": "Teilt gerade kein Deck mit dir.",
@@ -4664,10 +4704,28 @@ TEXTS.update({
     "Switch Full Orbit off ›": "Ganzen Orbit ausschalten ›",
 })
 
+# „Was ist neu?“ – highlights of 0.9.14 (version.HIGHLIGHTS; legal 08.12. via lead) – performance
+TEXTS.update({
+    'Decks: delete several at once – select them, then “Delete”. Account and devices: “Show” and “Copy” for your account key, “Rename” for each device.':
+        'Decks: mehrere auf einmal löschen – auswählen, dann „Löschen“. Konto und Geräte: „Zeigen“ und „Kopieren“ für deinen Konto-Schlüssel, „Umbenennen“ für jedes Gerät.',
+    'New: switch to another account – in Settings → Account and devices. A copy stays on the device for 30 days.':   # legal 12.12. via lead, verbatim
+        'Neu: In ein anderes Konto wechseln – unter Einstellungen → Konto und Geräte. Eine Kopie bleibt 30 Tage auf dem Gerät.',
+    'Fixed: deleting a deck from the ⋯ menu could close the app.':
+        'Fehler behoben: Ein Deck über das ⋯-Menü zu löschen, konnte die App schließen.',
+    "New: your account. Create it under Settings → Account and devices and you get an account key. The page with your account key stays until you click “I've noted it”. On a new device, pick “I have an account” in the setup and enter your account key.":
+        'Neu: dein Konto. Unter Einstellungen → Konto und Geräte legst du es an und bekommst einen Konto-Schlüssel. Die Seite mit deinem Konto-Schlüssel bleibt, bis du „Ich habe ihn notiert“ klickst. Auf einem neuen Gerät in der Einrichtung „Ich habe ein Konto“ wählen und den Konto-Schlüssel eingeben.',
+    'The code is now called account key. One account key for everything: it adds devices and brings your online backup back. The pairing code is gone. If you already had a code, you get a new account key once after the update. The old one then stops working. A note shows you the new one.':
+        'Der Code heißt jetzt Konto-Schlüssel. Ein Konto-Schlüssel für alles: Er fügt Geräte hinzu und holt deine Online-Sicherung zurück. Der Koppel-Code entfällt. Hattest du schon einen Code, bekommst du nach dem Update einmal einen neuen Konto-Schlüssel. Der alte gilt dann nicht mehr. Ein Hinweis zeigt dir den neuen.',
+    'Fixed: when you remove or block friends, their app now deletes your shared lists, binders and decks – and, once it is up to date, your name and card back too. On PC these used to stay with them. This does not apply retroactively to earlier removals.':
+        'Fehler behoben: Entfernst oder blockierst du Freunde, löscht ihre App jetzt deine geteilten Listen, Binder und Decks – und, sobald sie aktuell ist, auch deinen Namen und Kartenrücken. Am PC blieb das bisher bei ihnen stehen. Für früheres Entfernen gilt das nicht nachträglich.',
+    'Fixed: “Delete everything, online too” removed your data from the server at once – but your friends kept your name, your card back and their copy of shared lists, binders and decks (since November, PC and web). Their app now deletes these as soon as it is up to date and opened online again – also for earlier deletions.':
+        'Fehler behoben: „Alles löschen, auch online“ hat deine Daten am Server sofort gelöscht – bei deinen Freunden blieben aber dein Name, dein Kartenrücken und die Kopie geteilter Listen, Binder und Decks stehen (seit November, PC und Web). Jetzt löscht die App deiner Freunde das, sobald sie aktuell ist und wieder online geöffnet wird – auch für frühere Löschungen.',
+})
+
 # „Was ist neu?“ – highlights of 0.9.13 (version.HIGHLIGHTS; legal 04.12. via lead) – performance
 TEXTS.update({
-    'Share decks with friends: one switch per deck under “Deck info”. Your friends see the deck like one of their own – with combos and tournament data.':
-        'Decks mit Freunden teilen: ein Schalter je Deck unter „Deck-Infos“. Deine Freunde sehen das Deck wie ein eigenes – mit Kombos und Turnierdaten.',
+    'Share decks with friends: tap the chip next to the deck name.':
+        'Decks mit Freunden teilen: ein Tipp auf den Chip neben dem Decknamen.',
     "Linking devices is easier: one box “Add device” for both directions. If both devices have data, you can merge them – this device's state is set aside first and can be brought back. “Your devices” is now in the profile menu.":
         'Geräte verbinden ist einfacher: ein Kasten „Gerät hinzufügen“ für beide Richtungen. Haben beide Geräte Daten, kannst du sie zusammenführen – der Stand dieses Geräts wird vorher beiseitegelegt und lässt sich zurückholen. „Deine Geräte“ steht jetzt im Profil-Menü.',
     '“Play” is now “Playtest”, a sub-tab of Decks – like Logs | Stats.':
@@ -4676,6 +4734,204 @@ TEXTS.update({
         'Helles Aussehen: Texte in den Deck-Infos sind wieder gut lesbar. Neue Nutzer starten mit dem Kartenrücken „Sternennacht“.',
     'About Bent°Corner: a new paragraph on why Bent°Corner is free and is meant to stay free, and which costs come up anyway – with “Buy me a coffee”.':
         'Über Bent°Corner: ein neuer Absatz, warum Bent°Corner kostenlos ist und es bleiben soll und welche Kosten trotzdem anfallen – mit „Kaffee ausgeben“.',
+    # Import als Booster (Oliver 05.12.)
+    'Origin': 'Herkunft',
+    'Number of boosters': 'Anzahl Booster',
+    'optional': 'optional',
+    'Coming later': 'Kommt später',
+    'Edit cards': 'Karten bearbeiten',
+    'Throw the changes away': 'Änderungen verwerfen',
     'Share decks with friends – and easier device linking':
         'Decks mit Freunden teilen – und Geräte einfacher verbinden',
+})
+
+# Koppeln neu – Account (library 08.12.2026)
+TEXTS.update({
+    '{Acc}': '{Acc}',
+    'account': 'Konto',
+    'Account': 'Konto',
+    'Account and devices': 'Konto und Geräte',
+    'Your {key} and your devices': 'Dein {key} und deine Geräte',
+    'Your collection on all your devices – no name, no mail, no password.': 'Deine Sammlung auf all deinen Geräten – ohne Name, ohne Mail, ohne Passwort.',
+    'Without your {key} and without a device nobody gets to your backup – not even us.': 'Ohne deinen {key} und ohne Gerät kommt niemand an deine Sicherung – auch wir nicht.',
+    'account key': 'Konto-Schlüssel',
+    '{Key}': '{Key}',   # a field named only by the account key (backupui.GUARD_FIELD)
+    'Create {acc}': '{Acc} anlegen',
+    'Your {key}': 'Dein {key}',
+    'Copied': 'Kopiert',
+    'Click to show': 'Zum Zeigen klicken',
+    'Keep this {key} outside this device – on paper or in a password manager.': 'Bewahre den {key} außerhalb dieses Geräts auf – auf Papier oder im Passwort-Manager.',
+    'If no device is left, only this {key} gets your online backup back.': 'Ist kein Gerät mehr da, holt nur dieser {key} deine Online-Sicherung zurück.',
+    "We don't know it and can't send it to you.": 'Wir kennen ihn nicht und können ihn dir nicht schicken.',
+    "I've noted it": 'Ich habe ihn notiert',
+    'Without access we delete the data after 6 months (183 days).': 'Ohne Zugriff löschen wir die Daten nach 6 Monaten (183 Tagen).',   # legal 08.12.
+    'Create an account': 'Konto anlegen',   # legal/lead 08.12. (A2): the switch in the first start
+    'A copy stays on this device for 30 days – without your {key}.': 'Eine Kopie bleibt 30 Tage auf diesem Gerät – ohne deinen {key}.',
+    'Bent°Corner offers several ways to back up. You find them under Settings › Backup.': 'Bent°Corner bietet mehrere Wege zum Sichern. Du findest sie unter Einstellungen › Sicherung.',
+    'New {key}': 'Neuer {key}',
+    'The old {key} stops working at once.': 'Der alte {key} gilt dann sofort nicht mehr.',
+    'This is your new {key}. The old one no longer works.': 'Das ist dein neuer {key}. Der alte gilt nicht mehr.',
+    'New {key} (formerly: code).': 'Neuer {key} (bisher: Code).',
+    'The old one no longer works – not in a password manager either.': 'Der alte gilt ab jetzt nicht mehr – auch nicht im Passwort-Manager.',
+    'View {key}': '{Key} ansehen',
+    'Got it': 'Verstanden',
+    'Keep your {key} on this device': '{Key} auf diesem Gerät hinterlegen',
+    'Type it in once.': 'Tipp ihn einmal ein.',
+    'Then you can see it here.': 'Dann siehst du ihn hier.',
+    'Forgot it? Make a new {key}.': 'Vergessen? Mach einen neuen {key}.',
+    'Your online backup has no {key} yet.': 'Deine Online-Sicherung hat noch keinen {key}.',
+    'Without an {key}, nobody can get it back.': 'Ohne {key} kann sie niemand zurückholen.',
+    'Make an {key}': '{Key} anlegen',
+    'Your new {key} is on {name}.': 'Dein neuer {key} liegt auf {name}.',
+    'Read it there and type it in here – or make a new one.': 'Dort ablesen und hier eintippen – oder einen neuen machen.',
+    'syncs': 'gleicht ab',
+    'Sync starts by itself as soon as a second device signs in.': 'Der Abgleich startet von selbst, sobald sich ein zweites Gerät anmeldet.',
+    'Remove {name}?': '{name} entfernen?',
+    'Its data there is deleted when it is online again.': 'Die Daten dort werden gelöscht, wenn es wieder online ist.',
+    '{name} is removed.': '{name} ist entfernt.',
+    'Delete {acc} online': '{Acc} online löschen',
+    'Delete your {acc} online?': 'Dein {Acc} online löschen?',
+    'Sync ends.': 'Der Abgleich endet.',
+    'Your other devices ask: empty them or keep the data.': 'Deine anderen Geräte fragen: leeren oder Daten behalten.',
+    "Your other devices are emptied as soon as they're online. A copy stays there for 30 days.":
+        'Deine anderen Geräte werden geleert, sobald sie online sind. Dort bleibt 30 Tage eine Kopie.',
+    'Your data here was deleted.': 'Deine Daten hier sind gelöscht.',
+    'You can create a new {acc} again from {time}.': 'Neues {Acc} wieder möglich ab {time}.',
+    'A copy stays here for 30 days – in Settings › Backup.': 'Eine Kopie bleibt 30 Tage hier – unter Einstellungen › Sicherung.',
+    'The server deletes your data at once.': 'Der Server löscht deine Daten sofort.',
+    'Its backup copies are gone after 4 weeks at the latest.': 'Seine Sicherungskopien sind nach spätestens 4 Wochen weg.',
+    'Your friends no longer see what you share.': 'Freunde sehen nicht mehr, was du teilst.',
+    'This device keeps everything.': 'Dieses Gerät behält alles.',
+    'Delete {acc}': '{Acc} löschen',
+    '{Acc} deleted. This device keeps everything.': '{Acc} gelöscht. Dieses Gerät behält alles.',
+    'No connection. Nothing changed. Try again in a moment.': 'Keine Verbindung. Nichts geändert. Gleich noch mal versuchen.',
+    'This device was removed.': 'Dieses Gerät wurde entfernt.',
+    'Was that you?': 'Warst du das?',
+    'Make a device code': 'Koppel-Code erzeugen',
+    'Show code': 'Anzeigen',
+    'Your online backup stays. Without access it is deleted after 6 months (183 days).': 'Deine Online-Sicherung bleibt. Ohne Zugriff wird sie nach 6 Monaten (183 Tagen) gelöscht.',
+    'To delete it: Settings → Account and devices.': 'Löschen: Einstellungen → Konto und Geräte.',
+    "Enter this code only on your own devices – don't show or send it to anyone. It works for 5 minutes and only once.": 'Gib diesen Code nur auf deinen eigenen Geräten ein – zeig oder schick ihn niemandem. Er gilt 5 Minuten und nur einmal.',
+    'Go to {acc} ›': 'Zum {Acc} ›',
+    'Your online backup is part of your {acc}.': 'Deine Online-Sicherung gehört zu deinem {Acc}.',
+    "Yes, that's right": 'Ja, stimmt',
+    "No, that's not right": 'Nein, stimmt nicht',
+    'This device starts fresh.': 'Dieses Gerät startet neu.',
+    'Your data here is deleted.': 'Deine Daten hier werden gelöscht.',
+    'Enter your {key} to sign in again.': 'Gib deinen {key} ein, um dich wieder anzumelden.',
+    'Your {acc} was deleted on {name}.': 'Dein {Acc} wurde auf {name} gelöscht.',
+    'Your {acc} was deleted on another device.': 'Dein {Acc} wurde auf einem anderen Gerät gelöscht.',
+    'No other device is signed in. Nothing changed. To end it, delete the {acc} online.': 'Kein anderes Gerät ist angemeldet. Nichts geändert. Zum Beenden: {Acc} online löschen.',
+    'Empty this device?': 'Dieses Gerät leeren?',
+    'All Bent°Corner data on this device is deleted.': 'Alle Bent°Corner-Daten auf diesem Gerät werden gelöscht.',
+    'Empty': 'Leeren',
+    'Keep it here (unlinked)': 'Hier behalten (getrennt)',
+    'Sign in': 'Anmelden',
+    "That {key} doesn't fit.": 'Dieser {key} passt nicht.',
+    'Signing in …': 'Anmelden …',
+    # switching into another account (Oliver 10.12., legal 10.12. word for word)
+    'Sign in with another {key}': 'Mit anderem {key} anmelden',
+    "This device switches to the other account. Your previous account is deleted online completely – your friends there too. This can't be undone.": 'Dieses Gerät wechselt in das andere Konto. Dein bisheriges Konto wird dabei online ganz gelöscht – auch deine Freunde dort. Das lässt sich nicht zurückholen.',
+    'This device switches to the other account. Your previous one stays for your other devices.': 'Dieses Gerät wechselt in das andere Konto. Dein bisheriges bleibt für deine anderen Geräte.',
+    'Merge and sign in': 'Zusammenführen und anmelden',
+    'Only the other account': 'Nur das andere Konto',
+    "Merge: collection, lists, decks, binders and alerts come along – friends, trades and profile don't. All devices in the other account get them.": 'Zusammenführen: Sammlung, Listen, Decks, Binder und Alarme kommen mit – Freunde, Tausche und Profil nicht. Alle Geräte im anderen Konto bekommen sie.',
+    'Only the other account: this device is emptied.': 'Nur das andere Konto: Dieses Gerät wird geleert.',
+    'A copy stays on this device for 30 days.': 'Eine Kopie bleibt 30 Tage auf diesem Gerät.',
+    'That is already your account.': 'Das ist schon dein Konto.',
+    'No connection. Nothing deleted, no switch.': 'Keine Verbindung. Nichts gelöscht, kein Wechsel.',
+    'Switching …': 'Wechseln …',
+    'Creating your {acc} …': 'Dein {Acc} wird angelegt …',
+    '15 January 2027': '15. Januar 2027',
+    'Other ways': 'Andere Wege',
+    'First time with Bent°Corner': 'Zum ersten Mal Bent°Corner',
+    'I have an account': 'Ich habe ein Konto',
+    # 0.9.14 way B (legal 12.12.2026, word for word): the view „Full Orbit“ that „Create“ / „I have an account“ lead to
+    'An account needs Full Orbit.': 'Ein Konto gibt es nur im Ganzen Orbit.',
+    'Full Orbit includes syncing your devices and the online backup.': 'Zum Ganzen Orbit gehören der Abgleich deiner Geräte und die Online-Sicherung.',
+    'Full Orbit is on.': 'Ganzer Orbit ist an.',
+    'Back to the account': 'Zurück zum Konto',
+    'I have an account ›': 'Ich habe ein Konto ›',
+    'Moving to another device': 'Umziehen auf ein anderes Gerät',
+    'At most once per hour.': 'Höchstens einmal je Stunde.',
+    'Possible again from {time}.': 'Wieder möglich ab {time}.',
+    'New {key} comes at {time}. Until then the old one is valid.': 'Neuer {key} kommt um {time}. Bis dahin gilt der alte.',
+    'Your {key} is new now. The old one no longer works.': 'Dein {key} ist jetzt neu. Der alte gilt nicht mehr.',
+    "New device: {name}. Don't know it? Remove it with ✕.": 'Neues Gerät: {name}. Kennst du es nicht? Entferne es mit ✕.',
+    'New {key} from {name} – the old one no longer works.': 'Neuer {key} von {name} – der alte gilt nicht mehr.',
+    'New {key} – the old one no longer works.': 'Neuer {key} – der alte gilt nicht mehr.',
+    'Enter the {key} from one of your devices.': 'Gib den {key} von einem deiner Geräte ein.',
+    'With your {key} you get your backup back or sign in more devices.': 'Mit deinem {key} holst du deine Sicherung zurück oder meldest weitere Geräte an.',
+    'On the new device, pick “I have an account” and enter your {key}.': 'Wähle auf dem neuen Gerät „Ich habe ein Konto“ und gib deinen {key} ein.',
+    "Then your data is back, including your ID and your friends. Settings and photos don't come along.": 'Dann sind deine Daten wieder da, auch deine ID und deine Freunde. Einstellungen und Fotos kommen nicht mit.',
+    'If you give the old device away: sign it out first.': 'Gibst du das alte Gerät weg: melde es vorher ab.',
+    "Whoever has a backup can read your collection – your online backup too – and act as you. Don't pass backups on.": 'Wer eine Sicherung hat, kann deine Sammlung lesen – auch deine Online-Sicherung – und als du auftreten. Gib Sicherungen nicht weiter.',
+    'Without an account: restore a backup there (Settings → Backup).': 'Ohne Konto: Spiel dort eine Sicherung ein (Einstellungen → Sicherung).',
+    "Never use the same backup on two devices at the same time: both would have the same ID and overwrite each other's shared lists.": 'Nutze dieselbe Sicherung nie auf zwei Geräten gleichzeitig: Beide hätten dieselbe ID und würden sich die geteilten Listen gegenseitig überschreiben.',
+    # Moving (Oliver 10.12., legal 10.12.)
+    'If you have an {acc}: sign in on the new device with your {key} – your devices then sync.':
+        'Hast du ein {Acc}: Melde dich am neuen Gerät mit deinem {Key} an – deine Geräte gleichen sich dann ab.',
+    "Without an {acc}: export a <a href='bc:backup'>backup</a> and restore it on the new device.":
+        "Ohne {Acc}: Exportiere eine <a href='bc:backup'>Sicherung</a> und stelle sie am neuen Gerät wieder her.",
+    'Use a backup on one device at a time – otherwise shared lists can overwrite each other.':
+        'Nutze eine Sicherung immer nur auf einem Gerät gleichzeitig – sonst können sich geteilte Listen gegenseitig überschreiben.',
+    'Never open a data folder in a cloud folder on two PCs at the same time.':
+        'Datenordner im Cloud-Ordner nie auf zwei PCs gleichzeitig öffnen.',
+    'If your data folder is in a cloud folder you can use it on two PCs – but only one at a time, never open on both at once.': 'Liegt dein Datenordner in einem Cloud-Ordner, kannst du ihn auf zwei PCs nutzen – aber nur abwechselnd, nie auf beiden gleichzeitig geöffnet.',
+})
+
+# „Code“ instead of „Schutz-Code“ (lead 08.12.)
+TEXTS.update({
+    'No other device is signed in. Keep the online backup (e.g. for a new device with your {key}) or delete it?': 'Kein anderes Gerät ist angemeldet. Willst du die Online-Sicherung behalten (z. B. für ein neues Gerät mit deinem {key}) oder löschen?',
+    'Only couple with your own devices. The new device sees your whole online backup and your friends, can share in your name and – without a code – remove your other devices, delete the online backup or delete everything.': 'Nur mit deinen eigenen Geräten koppeln. Das neue Gerät sieht deine ganze Online-Sicherung und deine Freunde, kann in deinem Namen teilen und – ohne Code – deine anderen Geräte entfernen, die Online-Sicherung löschen oder alles löschen.',
+    "With your {key} you sign this device in; your other devices stay. Then check the list of your devices: if you don't recognise one, remove it with ✕ – your ID, your friends and your online backup stay with you.": 'Mit deinem {key} meldest du dieses Gerät an; deine anderen Geräte bleiben. Schau danach in die Liste deiner Geräte: Kennst du eins nicht, entferne es mit ✕ – deine ID, deine Freunde und deine Online-Sicherung bleiben bei dir.',
+    "Your ID is already used on other devices. If they're yours, sign this device in with your {key}.": 'Deine ID wird schon auf anderen Geräten genutzt. Sind es deine, melde dieses Gerät mit deinem {key} an.',
+    'No other device is signed in and you have no {key} – the online backup will be deleted.': 'Kein anderes Gerät ist angemeldet und du hast keinen {key} – die Online-Sicherung wird dabei gelöscht.',
+    'An {key} was set up on {device}.': 'Auf {device} wurde ein {key} eingerichtet.',
+    'Enter the {key} of your other devices. If this device had its own before, it no longer applies afterwards.': 'Gib den {key} deiner anderen Geräte ein. Hatte dieses Gerät vorher einen eigenen, gilt der danach nicht mehr.',
+    'From now on, the {key} of {device} applies to all devices.': 'Ab jetzt gilt der {key} von {device} für alle Geräte.',
+    'From now on, the {key} of your other device applies to all devices.': 'Ab jetzt gilt der {key} deines anderen Geräts für alle Geräte.',
+    'Continue without {acc}': 'Ohne {Acc} weiter',
+    'Set up {key}': '{Key} einrichten',
+    'With an {key} you get your online backup back even if all your devices are broken or gone – up to 6 months (183 days) after the last sync.': 'Mit einem {Key} holst du deine Online-Sicherung zurück, auch wenn alle deine Geräte kaputt oder weg sind – bis zu 6 Monate (183 Tage) nach dem letzten Abgleich.',
+    "That {key} isn't right.": 'Der {key} stimmt nicht.',
+    'Decline (with {key})': 'Ablehnen (mit {key})',
+    'Set up code': 'Code einrichten',
+    'Set up a code? Then no device can remove other devices, delete the online backup or delete everything without it. Write it down – if you lose it, a replacement takes 14 days.': 'Code einrichten? Dann kann kein Gerät ohne diesen Code andere Geräte entfernen, die Online-Sicherung löschen oder alles löschen. Schreib ihn auf – geht er verloren, dauert ein Ersatz 14 Tage.',
+    'Change {key}': '{Key} ändern',
+    "Your code is set but isn't on our server yet – until then it won't help if all your devices are gone. Try again.": 'Dein Code ist gesetzt, liegt aber noch nicht auf unserem Server – bis dahin hilft er nicht, wenn alle deine Geräte weg sind. Versuch es noch einmal.',
+    "This is your new {key} – write it down or keep it in a password manager; we can't send it to you. It won't work for the next 14 days: during that time all your devices show the request, and it can be declined with the old {key}.": 'Das ist dein neuer {key} – schreib ihn auf oder bewahre ihn in einem Passwort-Manager auf; wir können ihn dir nicht schicken. 14 Tage lang gilt er noch nicht: In der Zeit zeigen alle deine Geräte den Antrag, und mit dem alten {key} kann man ihn ablehnen.',
+    'From now on only the new {key} works – also for restoring your online backup. You can throw away the old one.': 'Ab jetzt gilt nur der neue {key} – auch zum Zurückholen deiner Online-Sicherung. Den alten kannst du wegwerfen.',
+    'A first code can only be set while just this one device is linked. Sign out your other devices there (“Sign out this device”), set up the code here and add them again afterwards – they then get your data back from the online backup.': 'Einen ersten Code kannst du nur einrichten, solange nur dieses eine Gerät verbunden ist. Melde deine anderen Geräte dort ab („Dieses Gerät abmelden“), richte hier den Code ein und füge sie danach wieder hinzu – sie holen sich deine Daten dann aus der Online-Sicherung zurück.',
+    "One of your devices wants a new {key} – because the old one is lost? If that isn't you, decline with your {key} and then remove the unknown device with ✕ in the list of your devices. Otherwise the new {key} applies from {date}.": 'Eines deiner Geräte möchte einen neuen {key} – weil der alte verloren ist? Kommt das nicht von dir, lehne mit deinem {key} ab und entferne danach das fremde Gerät mit ✕ in der Liste deiner Geräte. Sonst gilt der neue {key} ab {date}.',
+    'Request a new {key}': 'Neuen {key} beantragen',
+    'An {key} is set.': 'Ein {key} ist gesetzt.',
+    "The {key} protects your online backup and your devices (removing, deleting). It doesn't apply to backup files – treat every backup file like a key.": 'Der {key} schützt deine Online-Sicherung und deine Geräte (Entfernen, Löschen). Für Sicherungsdateien gilt er nicht – behandle jede Sicherungsdatei wie einen Schlüssel.',
+    "Anyone who knows your code can restore your online backup. Don't share it, and don't use one you already use elsewhere.": 'Wer deinen Code kennt, kann deine Online-Sicherung zurückholen. Gib ihn niemandem und nimm keinen, den du schon woanders nutzt.',
+    'You need your {key} for this.': 'Dafür brauchst du deinen {key}.',
+    'Without a code you can only get back to your online backup through this device or your backup file – with the file only after 14 days.': 'Ohne Code kommst du nur über dieses Gerät oder deine Sicherungsdatei wieder an deine Online-Sicherung – mit der Datei erst nach 14 Tagen.',
+    'Without a code, any of your devices can remove the others or set a code for all of them. If all your devices are gone, only your backup file gets you back to your online backup.': 'Ohne Code kann jedes deiner Geräte die anderen entfernen oder einen Code für alle festlegen. Sind alle Geräte weg, kommst du nur noch mit deiner Sicherungsdatei an deine Online-Sicherung.',
+    'Code not changed – that is already your code.': 'Code nicht geändert – das ist schon dein Code.',
+    'First your current {key}:': 'Zuerst dein bisheriger {key}:',
+    'Request made. If nobody declines with the old {key}, your new {key} applies on {date}.': 'Antrag gestellt. Lehnt niemand mit dem alten {key} ab, gilt am {date} dein neuer {key}.',
+    "If this is your last device, your online backup stays on our server for up to 6 months (183 days) and is then deleted – without an {key} you can't get to it in that time. If you don't want that, choose “Delete everything, online too”.": 'Ist das dein letztes Gerät, bleibt deine Online-Sicherung noch bis zu 6 Monate (183 Tage) auf unserem Server und wird dann gelöscht – ohne {key} kommst du in der Zeit nicht mehr an sie. Willst du das nicht, nimm „Alles löschen, auch online“.',
+    'Not backed up online': 'Nicht online gesichert',
+    "You don't have an {acc} yet.": 'Du hast noch kein {Acc}.',
+    'Backed up online': 'Online gesichert',
+    'Online backup without an {key}': 'Online-Sicherung ohne {key}',
+    'Online backup is on': 'Online-Sicherung ist an',
+    'Last synced: {when}': 'Zuletzt abgeglichen: {when}',
+    'Nothing uploaded yet.': 'Noch nichts hochgeladen.',
+    'Sync is paused.': 'Abgleich pausiert.',
+    'Sync between your devices needs an {acc}.': 'Abgleich zwischen deinen Geräten geht nur mit {Acc}.',
+    'Offline backups work without one.': 'Offline-Sicherungen gehen auch ohne.',
+    'This version has no account and no online backup.': 'In dieser Fassung gibt es kein Konto und keine Online-Sicherung.',
+    'Offline backups work as usual.': 'Offline-Sicherungen gehen wie gewohnt.',
+    'No place chosen yet – nothing is backed up automatically.': 'Noch kein Ziel gewählt – es wird nichts automatisch gesichert.',
+    'none yet': 'noch keine',
+    'With an {acc} you get an {key}.': 'Mit {Acc} bekommst du einen {key}.',
+    'It opens your online backup.': 'Er öffnet deine Online-Sicherung.',
+    "This device isn't in your device list yet. Nothing changed.": 'Dieses Gerät steht noch nicht in deiner Geräteliste. Nichts geändert.',
+    "That didn't work. Nothing changed. Try again later.": 'Hat nicht geklappt. Nichts geändert. Später noch mal versuchen.',
+    'That may not have worked. Check again in a moment.': 'Unklar, ob es geklappt hat. Schau gleich noch mal nach.',
 })

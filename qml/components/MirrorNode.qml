@@ -1,6 +1,7 @@
 // One element of a mirrored form (see qform.py). Containers (row/col/form/grid/group) draw their
 // children recursively; input goes back to the real widget via mirror.act(id, wert).
 import QtQuick
+import QtQuick.Effects
 import QtQuick.Window
 
 Item {
@@ -91,7 +92,7 @@ Item {
                        : n.t === "image" ? cImage : n.t === "frames" ? cFrames : n.t === "tabs" ? cTabs : n.t === "chart" ? cChart
                        : n.t === "camera" ? cCamera : n.t === "live" ? cLive : n.t === "table" ? cTable : n.t === "pixel" ? cPixel
                        : n.t === "datetime" ? cDateTime : n.t === "tags" ? cTags : n.t === "space" ? cSpace : n.t === "cards" ? cCards
-                       : n.t === "swatch" ? cSwatch : n.t === "scroll" ? cScroll : n.t === "picker" ? cPicker : n.t === "checklist" ? cCheckList : n.t === "game" ? cGame : n.t === "fortune" ? cFortune : n.t === "tag" ? cTag : n.t === "orbit" ? cOrbit : n.t === "consent" ? cConsent : null
+                       : n.t === "swatch" ? cSwatch : n.t === "scroll" ? cScroll : n.t === "picker" ? cPicker : n.t === "checklist" ? cCheckList : n.t === "game" ? cGame : n.t === "fortune" ? cFortune : n.t === "tag" ? cTag : n.t === "orbit" ? cOrbit : n.t === "consent" ? cConsent : n.t === "code" ? cCode : null
     }
 
     Component {
@@ -102,10 +103,15 @@ Item {
             textFormat: n.nv.rich ? Text.RichText : Text.PlainText
             wrapMode: n.nv.wrap ? Text.Wrap : Text.NoWrap
             elide: n.nv.wrap || n.nv.fixed ? Text.ElideNone : Text.ElideRight
-            color: n.nv.color && n.nv.color !== "gray" ? n.nv.color : (n.nv.color === "gray" ? T.muted : T.text2)
+            // "gray" = muted, "" = normal; one step brighter (Friends & privacy, Oliver 08.12.2026): "soft", "bright"
+            color: n.nv.color === "gray" ? T.muted : n.nv.color === "soft" ? T.text2 : n.nv.color === "bright" ? T.text
+                   : n.nv.color ? n.nv.color : T.text2
             font.family: n.nv.font || T.font; font.pixelSize: n.nv.px || (n.nv.big ? 16 : 13); font.bold: n.nv.bold === true
             // only web and mail links – never file:, search-ms: & co. from a friend's or a file's text (review 08.11.)
-            onLinkActivated: function (link) { if (/^(https:|mailto:)/i.test(link)) Qt.openUrlExternally(link) }
+            onLinkActivated: function (link) {
+                if (/^(https:|mailto:)/i.test(link)) Qt.openUrlExternally(link)
+                else if (/^bc:/i.test(link) && n.nv.id !== undefined) n.mirror.act(n.nv.id, link)   // in-app (qform label link=)
+            }
             // Text with a set width works out its own height only when first asked – and reports the change during
             // that very query (binding loop in n.implicitHeight). Ask once here, before n reads it.
             Component.onCompleted: implicitHeight
@@ -117,7 +123,7 @@ Item {
             text: n.nv.text || ""
             glyph: n.nv.glyph || ""
             compact: true
-            height: 30
+            height: n.nv.h || 30
             enabled: n.nv.enabled !== false
             danger: n.nv.danger === true
             alertInk: n.nv.alert ? n.nv.alert : "transparent"   // e.g. "Delete Bent°Corner": red text
@@ -130,20 +136,55 @@ Item {
             opacity: n.nv.hover === true && !n.rowHover && !activeFocus ? 0 : n.nv.dim === true ? 0.45 + 0.4 * h : 1
             tip: n.nv.tip || ""
             onClicked: n.mirror.act(n.nv.id, null)
+            // blink (Account: „New code“ after a removal, Oliver 08.12.): the frame pulses softly – nothing moves
+            Rectangle {
+                visible: n.nv.blink === true
+                anchors.fill: parent; anchors.margins: -3; radius: 9; color: "transparent"
+                border.width: 2; border.color: T.text
+                SequentialAnimation on opacity {
+                    running: n.nv.blink === true && shell.animate; loops: Animation.Infinite
+                    NumberAnimation { from: 0.15; to: 0.95; duration: 650; easing.type: Easing.InOutSine }
+                    NumberAnimation { from: 0.95; to: 0.15; duration: 650; easing.type: Easing.InOutSine }
+                }
+                opacity: 0.8
+            }
+        }
+    }
+    Component {   // code: the account's code – big, spaced, framed; blurred until tapped (Oliver 08.12.), the tap stays here
+        id: cCode
+        Rectangle {
+            id: cc
+            readonly property bool open: !n.nv.blurred
+            implicitWidth: codeT.implicitWidth + 36; implicitHeight: 48
+            radius: 10; color: T.surface; border.width: 1; border.color: T.line2
+            Text { id: codeT; anchors.centerIn: parent; text: n.nv.text || ""; color: T.text
+                   font.family: "Consolas"; font.pixelSize: 22; font.bold: true; font.letterSpacing: 2
+                   layer.enabled: !cc.open
+                   layer.effect: MultiEffect { blurEnabled: true; blurMax: 32; blur: 1.0 } }
+            Text { visible: !cc.open && text !== ""; anchors.centerIn: parent; text: n.nv.hint || ""; color: T.text2
+                   font.family: T.font; font.pixelSize: 13; font.bold: true }
+            // no click on the field (Oliver 10.12.): a tap here broke the binding of open, so [Show]/[Hide] beside it
+            // stopped working – only the keys switch it
         }
     }
     Component {   // tag: outlined, transparent (condition, finish …) – click cycles through
         id: cTag
         Rectangle {
-            implicitWidth: tagT.implicitWidth + (n.nv.plain ? 4 : 16); implicitHeight: 24
+            readonly property bool fold: /[^ ] [▾▴]$/.test(n.nv.text || "")   // a fold: the arrow bigger (lead 05.12.)
+            implicitWidth: tagT.implicitWidth + (fold ? tagA.implicitWidth + 4 : 0) + (n.nv.plain ? 4 : 16); implicitHeight: 24
             radius: 6; color: "transparent"
             border.width: n.nv.plain ? 0 : 1.2   // plain: text only (finish), outlined = condition
             border.color: tagH.hovered && n.nv.click ? T.text : (n.nv.on === false ? T.line2 : T.text2)
             Behavior on border.color { ColorAnimation { duration: 140 } }
-            Text { id: tagT; anchors.centerIn: parent; text: n.nv.text || ""
+            Text { id: tagT; anchors.centerIn: parent; anchors.horizontalCenterOffset: parent.fold ? -(tagA.implicitWidth + 4) / 2 : 0
+                   text: parent.fold ? (n.nv.text || "").slice(0, -2) : n.nv.text || ""
                    color: tagH.hovered && n.nv.click ? T.text : (n.nv.on === false ? T.dim : T.text2)
                    font.family: T.font; font.pixelSize: n.nv.plain ? 13 : 12; font.bold: !n.nv.plain
                    font.underline: n.nv.plain === true && tagH.hovered && n.nv.click === true }
+            Text { id: tagA; visible: parent.fold; anchors.left: tagT.right; anchors.leftMargin: 4
+                   anchors.verticalCenter: tagT.verticalCenter; anchors.verticalCenterOffset: 1
+                   text: parent.fold ? (n.nv.text || "").slice(-1) : ""; color: tagT.color; font.family: T.font
+                   font.pixelSize: Math.round(tagT.font.pixelSize * 1.45); font.bold: true }
             HoverHandler { id: tagH; cursorShape: n.nv.click ? Qt.PointingHandCursor : Qt.ArrowCursor
                            onHoveredChanged: if (hovered && n.nv.tip) { var p = parent.mapToItem(null, parent.width / 2, parent.height + 2); shell.tip(n.nv.tip, p.x, p.y) }
                                              else shell.tip("", 0, 0) }
@@ -209,7 +250,9 @@ Item {
         id: cCombo
         DropList {
             height: 32
+            implicitHeight: n.nv.h || 36   // h: a form with one line spacing (the log's details, 05.12.)
             minWidth: 90
+            arrow: n.nv.arrow !== false   // no „▾“ where it is plain (the log's details, 05.12.)
             items: { var out = []; var it = n.nv.items || []; for (var i = 0; i < it.length; i++) out.push({key: "" + i, text: it[i]}); return out }
             current: "" + n.nv.index
             enabled: n.nv.enabled !== false
@@ -230,6 +273,7 @@ Item {
         id: cEdit
         SearchField {
             height: 32
+            implicitHeight: n.nv.h || 36   // h: a form with one line spacing (the log's details, 05.12.)
             text: n.nv.text || ""
             placeholder: n.nv.placeholder || ""
             clearable: false
@@ -360,14 +404,19 @@ Item {
                 delegate: Item {
                     required property var modelData
                     width: parent.width
-                    height: Math.max(lab.implicitHeight, fld.implicitHeight)
+                    height: Math.max(n.nv.rowh || 0, lab.implicitHeight, fld.implicitHeight)   // rowh: one line spacing
                     // label narrow, single fields not across the full width – stays together
                     readonly property bool single: ["combo", "spin", "edit", "slider", "datetime"].indexOf((modelData.field || {}).t) >= 0
+                    // the date picker grows downwards when open: its label stays beside the key (34 px), not in the middle
+                    readonly property bool tall: (modelData.field || {}).t === "datetime"
                     Child { id: lab; nd: modelData.label || {}; flexW: modelData.field ? Math.min(170, parent.width * 0.32) : parent.width
-                            anchors.verticalCenter: parent.verticalCenter }
+                            y: parent.tall ? Math.max(0, ((n.nv.rowh || 32) - height) / 2) : 0
+                            anchors.verticalCenter: parent.tall ? undefined : parent.verticalCenter }
                     Child { id: fld; nd: modelData.field || {}
                             x: modelData.label ? lab.width + 12 : 0
-                            flexW: parent.single ? Math.min(Math.max(340, fld.item ? fld.item.implicitWidth : 0), parent.width - x) : parent.width - x
+                            // fw: every field one width (one edge on the right too); otherwise single fields 340+
+                            flexW: n.nv.fw ? Math.min(n.nv.fw, parent.width - x)
+                                   : parent.single ? Math.min(Math.max(340, fld.item ? fld.item.implicitWidth : 0), parent.width - x) : parent.width - x
                             anchors.verticalCenter: parent.verticalCenter }
                 }
             }
@@ -392,12 +441,16 @@ Item {
             width: n.width
             readonly property bool titled: !!n.nv.title || n.nv.id !== undefined
             readonly property bool flat: n.nv.flat === true   // no box: divider + heading
-            readonly property real pad: flat ? 0 : 20
+            // the text a fold opened (ui/moretext.py, lead 05.12.): a small frame right under its key – visibly its text
+            readonly property bool fold: n.nv.fold === true
+            readonly property real pad: flat ? 0 : (fold ? 12 : 20)
+            // air (ui.group(air=…), Oliver via lead 09.12.): wider gaps, and a bit more under the title and at the bottom
+            readonly property real gap: n.nv.air ? 6 : 0
             // more air inside: 20 px at the sides, equal at top/bottom (previously only 6 px at the bottom)
-            implicitHeight: col.implicitHeight + (flat ? (titled ? 54 : 16) : (titled ? 66 : 36))
-            radius: Math.min(16, T.panelRadius)
-            color: flat ? "transparent" : Qt.darker(T.surface, 1.0)
-            border.width: flat ? 0 : 1; border.color: T.line
+            implicitHeight: col.implicitHeight + 2 * gap + (flat ? (titled ? 54 : 16) : fold ? 22 : (titled ? 66 : 36))
+            radius: fold ? 8 : Math.min(16, T.panelRadius)
+            color: flat ? "transparent" : fold ? T.surface2 : Qt.darker(T.surface, 1.0)   // fold: lifted, light in the light look
+            border.width: flat ? 0 : 1; border.color: fold ? T.line2 : T.line
             Rectangle { visible: parent.flat; width: parent.width; height: 1; color: T.line }
             Row {
                 x: parent.pad; y: parent.flat ? 16 : 16; spacing: 8
@@ -409,9 +462,10 @@ Item {
             }
             Column {
                 id: col
-                x: parent.pad; y: parent.titled ? (parent.flat ? 46 : 48) : (parent.flat ? 14 : 18)
-                width: parent.width - 2 * parent.pad
-                spacing: 8
+                x: parent.pad; y: parent.gap + (parent.titled ? (parent.flat ? 46 : 48) : (parent.flat ? 14 : parent.fold ? 11 : 18))
+                // textw: the lines never across the full width (Oliver via lead 09.12.)
+                width: Math.min(parent.width - 2 * parent.pad, n.nv.textw || 100000)
+                spacing: n.nv.air || 8
                 Repeater {
                     model: n.node.items || []
                     delegate: Child { required property var modelData; nd: modelData; flexW: parent ? parent.width : 0 }
@@ -447,7 +501,9 @@ Item {
         property var nd: ({})
         property real flexW: -1
         property bool rowHover: false
-        width: flexW >= 0 ? flexW : (item ? item.implicitWidth : 0)
+        // a width limit (ui.label/col maxw – lead 05.12.: text lines no wider than the switch rows)
+        readonly property real maxw: { try { var v = n.mirror.val(nd.k); return v && v.maxw > 0 ? v.maxw : 0 } catch (e) { return 0 } }
+        width: flexW >= 0 ? (maxw > 0 ? Math.min(flexW, maxw) : flexW) : (item ? item.implicitWidth : 0)
         height: item ? item.implicitHeight : 0
         Component.onCompleted: setSource(Qt.resolvedUrl("MirrorNode.qml"), {node: ch.nd, mirror: n.mirror, hub: n.hub})
         onNdChanged: if (item) item.node = nd

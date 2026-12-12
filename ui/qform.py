@@ -118,25 +118,33 @@ class UI:
         return wid
 
     # ---------- Texts ----------
-    def label(self, html, *, color="", wrap=True, bold=False, big=False, px=0, tip="", rich=None, fixed=False, font=""):
+    def label(self, html, *, color="", wrap=True, bold=False, big=False, px=0, tip="", rich=None, fixed=False, font="",
+              maxw=0, link=None):
         """color: color value, "gray" (muted) or "" (normal). fixed: in a row only as wide as the text.
-        font: own font family (e.g. for a preview)."""
+        font: own font family (e.g. for a preview). maxw: at most this wide in px (0 = the full width).
+        link: fn(href) for in-app links (<a href='bc:…'>, a page of the app – Oliver 10.12.: „backup“ underlined);
+        web and mail links still open outside."""
         from ui import textsafe
         html = "" if html is None else str(html)
         if rich is None:   # only our own tags or an entity make it rich text ("x <3 y", "<script>" stay text)
             rich = textsafe.looks_rich(html)
         if rich:   # the safety net: only our own tags, no remote image, no on…= (review T3/H2-3, lead 10.11.)
-            html = textsafe.rich(html)
+            html = textsafe.web_arrows(textsafe.rich(html))   # links into the browser end in ↗ (Oliver 10.12.)
             from ui import look   # fixed dark-look colors in the html -> the look's (light look, library 04.12.)
             html = look.themed_html(html)
-        return {"t": "label", "html": html, "rich": bool(rich), "wrap": wrap, "tip": tip, "color": color,
+        node = {"t": "label", "html": html, "rich": bool(rich), "wrap": wrap, "tip": tip, "color": color,
                 "bold": bold, "big": big, "px": px, "fixed": fixed, "font": font}
+        if maxw:
+            node["maxw"] = maxw
+        if link is not None:
+            node["id"] = self._id(lambda href: link(str(href)))
+        return node
 
     def title(self, text):
         return self.label(text, bold=True, big=True)
 
-    def note(self, text):
-        return self.label(text, color="gray")
+    def note(self, text, maxw=0):
+        return self.label(text, color="gray", maxw=maxw)
 
     def slot_note(self, text):
         """Hint that comes and goes without changing the structure (empty = invisible). For hints below
@@ -147,14 +155,25 @@ class UI:
 
     # ---------- Inputs ----------
     def button(self, text, fn, *, tip="", danger=False, active=False, enabled=True, checkable=False, checked=False,
-               glyph="", primary=False, alert="", dim=False, hover=False):
+               glyph="", primary=False, alert="", dim=False, hover=False, h=0, blink=False):
         """active = selected/on (sunken, e.g. segments); primary = main action (raised, light border); alert: the text
         in a warning colour (e.g. "#ff5252" – "Delete Bent°Corner"); dim: a choice not taken – darker, almost normal
         on hover (selection = brightness); hover: only visible while the mouse is over its row (or it has the keyboard
-        focus) – e.g. the ✕ on a device (Oliver 07.11.)."""
-        return {"t": "button", "id": self._id(lambda _v: fn()), "text": text, "enabled": enabled, "tip": tip,
+        focus) – e.g. the ✕ on a device (Oliver 07.11.). h: own height in px (0 = the usual 30; 32 = a field's height).
+        blink: the frame pulses softly – „look here“ without moving anything (Account: „New code“ after a removal)."""
+        node = {"t": "button", "id": self._id(lambda _v: fn()), "text": text, "enabled": enabled, "tip": tip,
                 "checkable": checkable, "checked": checked, "danger": danger, "glyph": glyph, "active": active,
                 "primary": primary, "alert": alert, "dim": bool(dim), "hover": bool(hover)}
+        if h:
+            node["h"] = h
+        if blink:
+            node["blink"] = True
+        return node
+
+    def code(self, text, *, blurred=True, hint=""):
+        """A secret shown on the page (Account: the code) – big, spaced, in a frame; blurred while `blurred` (the
+        caller's keys switch it – a click on the field does nothing, Oliver 10.12.). hint: a line over the blur."""
+        return {"t": "code", "text": "" if text is None else str(text), "blurred": bool(blurred), "hint": hint}
 
     def seg(self, options, current, fn, *, tip=""):
         """Short choice (≤ 4 values) as a row of buttons, the chosen one bright (instead of a dropdown).
@@ -179,16 +198,20 @@ class UI:
         """Oliver 16.11. (the 13+/terms line was too easy to miss): its own framed line with the app's switch, the
         terms line (head, rich) above and the note below; flash = the frame lights up (Next was clicked without it).
         lead: a sentence over the whole frame, above the switch (Orbit-Wahl B, legal 30.11.: „Keep in mind: …“)."""
+        from ui import textsafe   # the terms line's link ends in ↗ (Oliver 10.12.)
         return {"t": "consent", "id": self._id(lambda v: fn(bool(v))), "text": text, "checked": bool(checked),
-                "head": head, "note": note, "flash": bool(flash), "lead": lead}
+                "head": textsafe.web_arrows(head), "note": textsafe.web_arrows(note), "flash": bool(flash),
+                "lead": textsafe.web_arrows(lead)}
 
-    def combo(self, options, current, fn, *, tip="", enabled=True):
-        """options: [(value, text)] or [text]; fn(value)."""
+    def combo(self, options, current, fn, *, tip="", enabled=True, arrow=True):
+        """options: [(value, text)] or [text]; fn(value). arrow=False: no „▾“ on the key (where it is plain that
+        it is a choice – the log's details while editing, Oliver 05.12.)."""
         opts = [o if isinstance(o, (list, tuple)) else (o, o) for o in options]
         values = [v for v, _ in opts]
         index = values.index(current) if current in values else (0 if opts else -1)
         return {"t": "combo", "id": self._id(lambda i: fn(values[int(i)]) if 0 <= int(i) < len(values) else None),
-                "items": [str(t) for _, t in opts], "index": index, "enabled": enabled, "tip": tip}
+                "items": [str(t) for _, t in opts], "index": index, "enabled": enabled, "tip": tip,
+                **({} if arrow else {"arrow": False})}
 
     def spin(self, value, lo, hi, fn, *, step=1, suffix="", prefix="", decimals=0, tip="", enabled=True):
         cast = float if decimals else int
@@ -318,6 +341,7 @@ class UI:
         the settings' "Leave Full Orbit? [Stay] [Leave]" in that same place."""
         from system import contacts, orbit
         from system.i18n import tr
+        from ui import textsafe   # the terms and privacy links end in ↗ (Oliver 10.12.)
 
         def act(v):
             if v[0] in ("stay", "leave"):
@@ -337,8 +361,8 @@ class UI:
                 "footsLong": [tr(orbit.FOOTS_LONG[k]) for k in orbit.LEVELS],
                 "more": tr("More about it"), "less": tr("Less"),
                 # Full Orbit: the terms (exchange) and the age – visible in its column before you choose it
-                "terms": tr("<a href='{url}'>Terms of use</a> · age 13+").replace("{url}", contacts.SITE + "/nutzung.html"),
-                "privacy": tr("All details: <a href='{url}'>privacy policy</a>").replace("{url}", contacts.SITE + "/datenschutz.html")}
+                "terms": textsafe.web_arrows(tr("<a href='{url}'>Terms of use</a> · age 13+").replace("{url}", contacts.SITE + "/nutzung.html")),
+                "privacy": textsafe.web_arrows(tr("All details: <a href='{url}'>privacy policy</a>").replace("{url}", contacts.SITE + "/datenschutz.html"))}
 
     def picker(self, items, fn, *, placeholder="", tile_w=96, h=360):
         """Selection as tiles with search: items [{id, name, sub, img, icon, on}]; fn(id, on)."""
@@ -414,16 +438,22 @@ class UI:
     def row(self, items, spacing=8):
         return {"t": "row", "items": self._clean(items), "spacing": spacing, "ml": 0}
 
-    def col(self, items, spacing=6, w=1):
-        """w: share of the width when the column sits in a row next to others (default 1 = equal width)."""
-        return {"t": "col", "items": self._clean(items), "spacing": spacing, "ml": 0, "w": w}
+    def col(self, items, spacing=6, w=1, maxw=0):
+        """w: share of the width when the column sits in a row next to others (default 1 = equal width).
+        maxw: at most this wide in px (0 = the full width)."""
+        node = {"t": "col", "items": self._clean(items), "spacing": spacing, "ml": 0, "w": w}
+        if maxw:
+            node["maxw"] = maxw
+        return node
 
     def scroll(self, items, h=300, spacing=6):
         """Column in an area of fixed height – longer content scrolls (with scrollbar)."""
         return {"t": "scroll", "items": self._clean(items), "spacing": spacing, "h": h, "ml": 0}
 
-    def form(self, rows):
-        """rows: [(label or node or None, field node)] – None rows are dropped."""
+    def form(self, rows, *, fw=0, rowh=0):
+        """rows: [(label or node or None, field node)] – None rows are dropped. fw: every field this wide (px, at most
+        the room there is) – one width, one edge; rowh: every row at least this high – one line spacing (log form,
+        Oliver 05.12.)."""
         out = []
         for r in rows:
             if not r:
@@ -431,8 +461,15 @@ class UI:
             lab, field = r
             if isinstance(lab, str):
                 lab = self.label(lab, wrap=False)
+            if rowh:
+                _row_height(field, rowh)
             out.append({"t": "formrow", "label": lab, "field": field})
-        return {"t": "form", "items": out, "spacing": 8, "ml": 0}
+        node = {"t": "form", "items": out, "spacing": 8, "ml": 0}
+        if fw:
+            node["fw"] = fw
+        if rowh:
+            node["rowh"] = rowh
+        return node
 
     def grid(self, cells, cols):
         """cells: nodes row by row (cols per row)."""
@@ -440,11 +477,21 @@ class UI:
         return {"t": "grid", "cells": [{"r": i // cols, "c": i % cols, "node": n} for i, n in enumerate(cl) if n],
                 "cols": cols, "spacing": 8, "ml": 0}
 
-    def group(self, title, items, *, checked=None, fn=None, lamp=False, flat=False):
-        """flat: no box – section with a divider line above (for columns that are already a window themselves)."""
+    def group(self, title, items, *, checked=None, fn=None, lamp=False, flat=False, fold=False, air=0, textw=0):
+        """flat: no box – section with a divider line above (for columns that are already a window themselves).
+        fold: the small frame of a text a fold opened (ui/moretext.py) – no title.
+        air: px between the items (default 8) – more air (Oliver via lead 09.12.); textw: the items at most this wide
+        (lines never across the full width), the box itself keeps the page's width (not „maxw“: that one narrows the
+        node itself)."""
         node = {"t": "group", "title": title, "items": self._clean(items)}
+        if air:
+            node["air"] = int(air)
+        if textw:
+            node["textw"] = int(textw)
         if flat:
             node["flat"] = True
+        if fold:
+            node["fold"] = True
         if lamp:
             node["lamp"] = True   # orange hint light next to the heading (what triggers the glow)
         if checked is not None:
@@ -464,6 +511,18 @@ class UI:
 
     def space(self, h=8):
         return {"t": "space", "h": h}
+
+
+def _row_height(node, h):
+    """A form with one line spacing: edits and dropdowns (also in a row) report that height – they report 36 px
+    for the 32 they draw, which made their rows taller (log details, Oliver 05.12.)."""
+    if not isinstance(node, dict):
+        return
+    if node.get("t") in ("edit", "combo"):
+        node["h"] = h
+    elif node.get("t") == "row":
+        for k in node.get("items") or []:
+            _row_height(k, h)
 
 
 class Form(_Tree):

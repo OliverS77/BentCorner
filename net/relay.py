@@ -33,7 +33,12 @@ CODE_LEN = 16
 MAX_PLAIN = 60 * 1024        # compressed (zlib) – fits into the server's 64 KB
 MAX_UNPACKED = 4 * 1024 * 1024   # at most 4 MB decompressed (protection against "zip bombs")
 KINDS = ("friend", "friend_ok", "friend_no", "list", "board_key", "team", "list_delta", "board_gone", "ticket",
-         "ticket_gone", "rekey")
+         "ticket_gone", "rekey", "friend_gone")
+# „friend_gone“ (lead/Gordon/legal 07.12.2026; the web's web-forgetgone c5dc7151, same format): removed or blocked, the
+# friend's app drops me entirely – entry, name, card back, copies. Body {}. Owed until delivered (gone_out); after half
+# a year it lapses (the posts have lapsed by then too). Apps before it skip the kind silently (fetch: not in KINDS).
+FRIEND_GONE = "friend_gone"
+FRIEND_GONE_KEEP = 183 * 86400
 DELTA_MAX = 400   # more changed entries since the last full snapshot: better post everything anew
 BOARD_LISTS = "lists"   # slot for trade and want lists (binders get their own slots "binder-<id>")
 BOARD_DAYS = 180   # posted content stays 6 months (without re-posting), withdrawing deletes it immediately
@@ -237,6 +242,13 @@ def moved_away(settings, data):
     if changing():   # S7: the answer is about the address this device is leaving right now – nothing to follow
         log.info("Mailbox: 410 during the own key change – ignored")
         return False
+    # .147 (lead/legal 10.12.): only the box's explicit {"gone", "forgot": true} after /v1/forget = the account was
+    # deleted on another device. A plain {"gone"} is no proof (register on a moved address, old removals without „by“,
+    # dev/fwd without „removed“) – it goes the old „removed“ way. Marked BEFORE the steps below rewrite data
+    # (sync_ctl._account_forgotten reads it)
+    if (data.get("gone") and data.get("forgot") is True and not data.get("removed") and not data.get("by")
+            and data.get("fwd") is None and not data.get("per_device") and not data.get("moved")):
+        data["account_gone"] = True
     st = state(settings)
     if st.get("rekey_inflight"):   # M4: my own key change whose answer got lost – did it go through?
         from net import rekey
@@ -639,6 +651,46 @@ def retire(settings, keys):
     return n
 
 
+# a friend removed or blocked (lead/legal 04.12.2026, the PC gap closed 08.12. like the web, sharing.js markCut/recut):
+# nothing I posted may stay readable for them with the old key – not after an error either. mark_cut (before anything is
+# sent) keeps on THIS device what was posted and when (each post has a new key, so its "t" names the key); recut takes
+# off the server what still stands with that key (retire: "stale", posted again with a new key). The mark goes only when
+# nothing of it stands online with the old key any more. Better off for a while than readable. Device only: never in
+# a backup, never synced (datastore.DEVICE_SETTINGS / NOT_IN_BACKUP, syncops.LOCAL_SETTINGS).
+RECUT = "relay_recut"
+
+
+def _stamps(settings):
+    return {k: (v or {}).get("t") for k, v in (state(settings).get("posted") or {}).items()}
+
+
+def mark_cut(settings):
+    """Before a removal or block is sent: {"game/slot": t} of what is posted. Two removals: the oldest key counts."""
+    now = _stamps(settings)
+    if not now:
+        return
+    have = dict(settings.get(RECUT) or {})
+    for k, t in now.items():
+        have.setdefault(k, t)
+    settings[RECUT] = have
+
+
+def still_old(settings, before):
+    """What still stands online with the key it had at `before` (not posted anew, not taken off)."""
+    now = state(settings).get("posted") or {}
+    return [k for k in (before or {}) if k in now and not (now[k] or {}).get("stale")
+            and (now[k] or {}).get("t") == before[k]]
+
+
+def recut(settings):
+    """Network: what still stands with the old key comes off the server. -> the slots still old afterwards"""
+    before = settings.get(RECUT) or {}
+    take = still_old(settings, before)
+    if take:
+        retire(settings, take)
+    return still_old(settings, before)
+
+
 def report(settings, code, reason, note="", content=None):
     """Report a friend. content: what the reporter has seen (name, card back …) – sent along deliberately,
     the server cannot read any of it otherwise. -> report ID"""
@@ -787,6 +839,68 @@ def revoke(settings, code, keys):
             n += 1
         except RelayError as e:
             log.info("Mailbox: revoke %s: %s", k, e)
+    return n
+
+
+def _owed_key(g):
+    return f"{g['to']}|{FRIEND_GONE}" if g.get("kind") == FRIEND_GONE else f"{g['to']}|{g.get('game')}/{g.get('slot')}"
+
+
+def owe(settings, items):
+    """„gone“ parcels to send (and keep until delivered): [{to, game, slot, pk} | {to, kind: friend_gone, pk, t}]."""
+    if not items:
+        return
+    st = state(settings)
+    have = {_owed_key(g) for g in st.get("gone_out") or []}
+    st["gone_out"] = list(st.get("gone_out") or []) + [g for g in items if _owed_key(g) not in have]
+
+
+def cut_off_plan(settings, code, now=None):
+    """A friend is removed or blocked (lead/legal 07.12.2026): decided BEFORE the entry goes – the posts they had come
+    off their list, and they are owed a board_gone each (old apps drop the copies and keys with it) and, last, a
+    friend_gone. pk is kept in the plan: removing deletes the entry with their key. -> plan for owe()"""
+    code = norm(code)
+    f = friends(settings).get(code) or {}
+    pk = f.get("sign_pk")
+    if not pk or f.get("status") not in ("ok", "out", "in"):
+        return []
+    had = revoke_plan(settings, code)
+    t = int(time.time() if now is None else now)
+    boards = [{"to": code, "game": k.partition("/")[0], "slot": k.partition("/")[2], "pk": pk} for k in had]
+    return boards + [{"to": code, "kind": FRIEND_GONE, "pk": pk, "t": t}]
+
+
+def gone_retry(settings):
+    """Send what is owed (gone_out) – after a removal/block, and on every mailbox round until it went out. A board_gone
+    without a kept key goes only to a friend still „ok“. -> number sent"""
+    owed = list(state(settings).get("gone_out") or [])
+    if not owed:
+        return 0
+    done, n, now = set(), 0, time.time()
+    for g in owed:
+        f = friends(settings).get(g["to"]) or {}
+        pk = g.get("pk") or (f.get("sign_pk") if f.get("status") == "ok" else None)
+        if not pk:
+            done.add(_owed_key(g))
+            continue
+        if g.get("kind") == FRIEND_GONE:
+            if now - float(g.get("t") or 0) > FRIEND_GONE_KEEP:
+                done.add(_owed_key(g))
+                continue
+            kind, body, game = FRIEND_GONE, {}, None
+        else:
+            kind, body, game = "board_gone", {"game": g.get("game"), "slot": g.get("slot")}, g.get("game")
+        try:
+            send(settings, g["to"], kind, body, game=game, sign_pk=pk)
+        except RelayError as e:
+            log.info("Mailbox: owed %s to %s: %s", kind, pretty(g["to"]), e)
+            continue   # stays: next round
+        done.add(_owed_key(g))
+        n += 1
+    st = state(settings)
+    st["gone_out"] = [g for g in st.get("gone_out") or [] if _owed_key(g) not in done]
+    if not st["gone_out"]:
+        st.pop("gone_out")
     return n
 
 
@@ -1107,6 +1221,88 @@ def apply_delta(game, pid, d):
 MOVE_PROBE = "move-check"   # a board name nobody posts under: the read only asks „moved?“ (box: [A-Za-z0-9-_:])
 
 
+# ---------- A friend whose address is gone (lead/legal/Gordon 05.12.2026, docs/entscheidungen/loeschen-gone.md) ----------
+# „Delete everything, online too“ (/v1/forget) also deletes the „gone“ parcels that friend just sent – nothing else would
+# ever tell us. So once a day each friend is asked about. Only an unambiguous answer about EXACTLY this address counts:
+# the read says 410 {gone} and nothing else (a note for me = moved, fwd, removed, per_device, by: other ways), AND
+# /v1/key/<their address> says 410 {gone} too. Never on a network error, 5xx, 404, a block or a time-out. Then everything
+# of theirs goes, like removing the friend – copies, keys, the entry with name and card back – quietly. Finished trade
+# tickets stay (they are mine). Same rules as the web (web-forgetgone, relay.js healGone/goneCheck).
+MOVE_KEYS = ("moved", "fwd", "removed", "per_device", "by")
+GONE_EVERY = 22 * 3600   # at start, then at most every 22 h (server load, lead 05.12.)
+GONE_MAX = 30            # friends asked per round
+
+
+def gone_answer(status, data):
+    """410 {"gone": true} and nothing that means a move or a removed device."""
+    data = data if isinstance(data, dict) else {}
+    return status == 410 and data.get("gone") is True and not any(k in data for k in MOVE_KEYS)
+
+
+def _key_gone(settings, code):
+    """Second check: /v1/key/<code> – a question about THEM only. True only on 410 {gone}."""
+    from net import vault
+    try:
+        r = vault.gated("GET", f"{url(settings)}/v1/key/{norm(code)}", 20)
+        d = r.json() if r.status_code != 200 else {}
+    except Exception:  # noqa: BLE001 – no answer, blocked, no JSON: not sure, nothing happens
+        return False
+    return gone_answer(r.status_code, d)
+
+
+def _probe(settings, code):
+    """Ask the box about one friend's address (the move probe: no content travels). -> (status, data); 0 = no answer."""
+    me, t = my_code(settings), int(time.time())
+    msg = f"board_get|{me}|{norm(code)}|{MOVE_PROBE}|{BOARD_LISTS}|{t}"
+    try:
+        _post(settings, "/v1/board/get", _dev(settings, {"code": me, "owner": norm(code), "game": MOVE_PROBE,
+                                                         "slot": BOARD_LISTS, "t": t, "sig": _signed(settings, msg)},
+                                              msg))
+    except RelayError as e:
+        return e.status, e.data
+    return 200, {}
+
+
+def is_gone(settings, code, status=None, data=None):
+    """Is this friend's address gone for good? status/data: an answer already there (else the probe asks)."""
+    if status is None:
+        status, data = _probe(settings, code)
+    return gone_answer(status, data) and _key_gone(settings, code)
+
+
+def gone_probe(settings, now=None):
+    """The daily round (network only, in the background): -> the accepted friends whose address is gone."""
+    now = time.time() if now is None else now
+    st = state(settings)
+    if now - float(st.get("gone_check") or 0) < GONE_EVERY:
+        return []
+    st["gone_check"] = now
+    out = []
+    for code in list(ok_friends(settings))[:GONE_MAX]:
+        if is_gone(settings, code):
+            out.append(code)
+    return out
+
+
+def drop_gone(settings, code):
+    """Everything of a gone friend goes here, quietly (legal 05.12.): entry (name, card back, keys), lists in every game,
+    deck copies, out of my audience. Only accepted friends – blocked ones and requests keep their own ways.
+    -> True if something went"""
+    code = norm(code)
+    f = friends(settings).get(code)
+    if not f or f.get("status") != "ok":
+        return False
+    _drop_friend_files(f.get("pid"))
+    remove_friend(settings, code)
+    log.info("Mailbox: a friend's address is gone – their copies removed")
+    return True
+
+
+def gone_check(settings, now=None):
+    """Both steps at once (tests, tools): -> the codes removed."""
+    return [c for c in gone_probe(settings, now) if drop_gone(settings, c)]
+
+
 def _move_confirmed(settings, old, new):
     """M8 (review 08.11.): a move note that came as a parcel is only signed with the friend's OLD key – whoever still
     holds that seed (a removed device, a stolen backup) could send one. The server knows the truth: reading the old
@@ -1229,6 +1425,15 @@ def apply(settings, env):
                                                         "until": int(body.get("until") or 0),
                                                         "title": str(body.get("title") or "")[:60]}
         return {"kind": "board_key", "code": code, "name": f.get("name"), "game": game, "slot": slot}
+    if kind == FRIEND_GONE and f.get("status") in ("ok", "out", "in"):   # they removed/blocked me: all of them goes
+        name, pid = f.get("name"), f.get("pid")
+        fs.pop(code, None)
+        _leave_audience(settings, code)
+        revoke_plan(settings, code)   # my posts no longer list them
+        _drop_friend_files(pid)
+        from collection import frienddecks
+        frienddecks.drop(code)
+        return {"kind": FRIEND_GONE, "code": code, "name": name}
     if kind == "board_gone" and f.get("status") == "ok":   # friend withdrew something: my copy goes
         game, slot = str(body.get("game") or ""), str(body.get("slot") or "")
         (f.get("boards") or {}).pop(f"{game}/{slot}", None)

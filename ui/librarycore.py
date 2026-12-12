@@ -1545,7 +1545,7 @@ class DetailState(QtCore.QObject, Shown):
             digital.append(("Cardhoarder", c["purchase_uris"]["cardhoarder"]))
 
         def joined(items):
-            return " &nbsp;·&nbsp; ".join(f"<a style='color:#d0d0d0' href='{_esc(u)}'>{label}</a>" for label, u in items)
+            return " &nbsp;·&nbsp; ".join(f"<a style='color:#d0d0d0' href='{_esc(u)}'>{label}&nbsp;↗</a>" for label, u in items)
         groups = [(tr("Info"), info), (tr("Buy & sell"), shop), (tr("Magic Online"), digital)]
         sec["links"] = _table([(lab, joined(items)) for lab, items in groups if items], 30)
         empty = ("<span style='color:#6c7390'>" + (tr("keine") if complete else

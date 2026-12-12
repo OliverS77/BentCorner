@@ -23,7 +23,7 @@ SPOTS = [
     ("ui/qsetpages.py", "Your phone films, the PC recognizes – everything stays in your network.",
      "Dein Handy filmt, der PC erkennt – alles bleibt in deinem Netz.", "Windows asks once about the firewall"),
     ("ui/qsetpages.py", "Online lookups name only the cards or decks you look up – no identifier.",
-     "Online-Abfragen nennen nur Karten oder Decks, die du nachschlägst – ohne Kennung.", "There is no tracking."),
+     "Online-Abfragen nennen nur Karten oder Decks, die du nachschlägst – ohne Kennung.", "No tracking."),   # legal 05.12.
     ("ui/qsetpages.py", "Searching and scanning run on your computer; card images come from the internet when you look at them.",
      "Suchen und Scannen laufen auf deinem Rechner; Kartenbilder kommen beim Anschauen aus dem Internet.",
      "Everything is in the <b>data</b> folder next to the program."),
@@ -81,11 +81,11 @@ class Folds(unittest.TestCase):
         ui, mem = _UI(), {}
         parts = [(moretext.FIRST, "first text"), (moretext.STUCK, "stuck text")]
         node = moretext.folds(ui, mem, "phone", "line", parts, lambda: None)
-        self.assertEqual(_texts(node), ["line", "The first time ›", "Not working? ›"])
+        self.assertEqual(_texts(node), ["line", "The first time ▾", "Not working? ▾"])
         keys = [i for row in node["items"] if row["t"] == "row" for i in row["items"] if i["t"] == "button"]
         keys[1]["fn"]()
         node = moretext.folds(ui, mem, "phone", "line", parts, lambda: None)
-        self.assertEqual(_texts(node), ["line", "The first time ›", "Not working? ‹", "stuck text"])
+        self.assertEqual(_texts(node), ["line", "The first time ▾", "Not working? ▴", "stuck text"])
 
     def test_info_key_with_word_and_bare(self):
         ui, mem = _UI(), {}
@@ -96,7 +96,7 @@ class Folds(unittest.TestCase):
 
     def test_more_unchanged(self):
         node = moretext.more(_UI(), {}, "k", "short", "full", lambda: None)
-        self.assertEqual(_texts(node), ["short", "More about it ›"])
+        self.assertEqual(_texts(node), ["short", "More about it ▾"])
 
     def test_chances_note_behind_info(self):
         from ui import qtesting

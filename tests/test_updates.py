@@ -119,14 +119,20 @@ class Updates(unittest.TestCase):
         self.assertFalse(updater.newer("0.9.2", "0.9.2.0"))
 
 
+# legal 08.12., incident lines: the "Fixed:" points of 0.9.14 are long on purpose (legal text, exception to "short");
+# only these may go up to 400 characters – every other point stays below 300
+LEGAL_LONG = frozenset(p for p in version.HIGHLIGHTS.get("0.9.14", []) if p.startswith("Fixed: "))
+
+
 class Highlights(unittest.TestCase):
     def test_at_most_five_per_shipped_version_and_translated(self):
         self.assertTrue(version.HIGHLIGHTS)
+        self.assertLessEqual(len(LEGAL_LONG), 3)   # 0.9.14: 3 Fixed lines (legal 10.12. via lead)
         for v, points in version.HIGHLIGHTS.items():
             self.assertTrue(version.is_release(v), f"{v}: only shipped (three-part) versions")
-            self.assertTrue(1 <= len(points) <= 5, f"{v}: {len(points)} points")
+            self.assertTrue(1 <= len(points) <= (7 if v == "0.9.14" else 5), f"{v}: {len(points)} points")
             for p in points:
-                self.assertLess(len(p), 300, p[:40])
+                self.assertLess(len(p), 400 if p in LEGAL_LONG else 300, p[:40])
                 self.assertIn(p, de.TEXTS, f"not translated: {p[:50]}")
 
     def test_sharing_rules_stand_alone(self):
@@ -145,3 +151,21 @@ class Highlights(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Highlights0914(unittest.TestCase):
+    """0.9.14 (legal 10.12. + 12.12. via lead): seven points in this order, all shown – also after skipping 0.9.13."""
+
+    def test_all_seven_shown_in_order(self):
+        pts = version.HIGHLIGHTS["0.9.14"]
+        self.assertEqual(len(pts), 7)
+        self.assertTrue(pts[0].startswith("New: your account.") and pts[1].startswith("The code is now called"))
+        self.assertEqual(pts[2], "New: switch to another account – in Settings → Account and devices. "
+                                 "A copy stays on the device for 30 days.")   # legal 12.12., verbatim
+        self.assertTrue(pts[3].startswith("Decks: delete several at once"))
+        self.assertTrue(pts[4].startswith("Fixed: when you remove or block friends"))
+        self.assertTrue(pts[5].startswith("Fixed: “Delete everything, online too”"))
+        self.assertEqual(pts[6], "Fixed: deleting a deck from the ⋯ menu could close the app.")
+        self.assertNotIn("Share decks with friends: tap the chip next to the deck name.", pts)   # stands at 0.9.13
+        for seen in ("0.9.13", "0.9.12"):
+            self.assertEqual(version.highlights_since(seen, "0.9.14")[1], pts, seen)

@@ -19,14 +19,18 @@ Item {
             delegate: Rectangle {
                 id: pl
                 required property var modelData
-                width: ListView.view.width; height: 34; radius: 8
-                readonly property bool here: root.fb.path.toLowerCase().indexOf(modelData.path.toLowerCase().replace(/\\$/, "")) === 0 && (modelData.drive ? false : true)
-                color: plh.hovered ? T.surface2 : "transparent"
-                Text { x: 12; anchors.verticalCenter: parent.verticalCenter; width: parent.width - 20; elide: Text.ElideRight
+                // head: a group caption („Cloud“, „This PC“ – Oliver 10.12.), not clickable
+                readonly property bool head: modelData.head === true
+                width: ListView.view.width; height: head ? 28 : 34; radius: 8
+                readonly property bool here: !head && root.fb.path.toLowerCase().indexOf(modelData.path.toLowerCase().replace(/\\$/, "")) === 0 && (modelData.drive ? false : true)
+                color: plh.hovered && !head ? T.surface2 : "transparent"
+                Text { x: 12; anchors.verticalCenter: parent.verticalCenter; anchors.verticalCenterOffset: pl.head ? 3 : 0
+                       width: parent.width - 20; elide: Text.ElideRight
                        text: (pl.modelData.drive ? "▭  " : "") + pl.modelData.name
-                       color: T.text; font.family: T.font; font.pixelSize: 13 }
-                HoverHandler { id: plh; cursorShape: Qt.PointingHandCursor }
-                TapHandler { onTapped: root.fb.cd(pl.modelData.path) }
+                       color: pl.head ? T.dim : T.text; font.family: T.font; font.pixelSize: pl.head ? 11 : 13
+                       font.capitalization: pl.head ? Font.AllUppercase : Font.MixedCase; font.letterSpacing: pl.head ? 1 : 0 }
+                HoverHandler { id: plh; enabled: !pl.head; cursorShape: Qt.PointingHandCursor }
+                TapHandler { enabled: !pl.head; onTapped: root.fb.cd(pl.modelData.path) }
             }
         }
     }

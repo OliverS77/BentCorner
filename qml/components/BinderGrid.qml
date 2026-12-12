@@ -116,6 +116,7 @@ Item {
                         Chip {   // like the lists: private / shared, click toggles
                             id: shareChip
                             anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter
+                            px: 13; height: 26   // tile chips all alike (Oliver 05.12.)
                             text: bt.modelData.shared ? shell.text("shared") : shell.text("private")
                             lit: bt.modelData.shared === true
                             tip: bt.modelData.shared ? shell.text("Shared with friends – click: private")
@@ -157,10 +158,13 @@ Item {
                         onAccepted: function (mode, ident, text) { g.pp.newBinder(text, nask.size, nask.game) }
                         extra: Component { Column {   // (built only while open)
                             spacing: 8
-                            Seg {   // for which game – only for those who have several
+                            DropList {   // for which game – only for those who have several (Oliver 05.12.: dropdown)
+                                objectName: "newBinderGame"
                                 visible: g.pp.binderGames.length > 1
                                 anchors.horizontalCenter: parent.horizontalCenter
-                                items: g.pp.binderGames; current: nask.game
+                                minWidth: 150; width: Math.min(implicitWidth, nask.width - 28); height: 36
+                                items: g.pp.binderGames.map(function (x) { return {"key": x.key, "text": x.tip || x.text} })
+                                current: nask.game
                                 onPicked: function (k) { nask.game = k }
                             }
                             Seg {

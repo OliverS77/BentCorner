@@ -97,7 +97,7 @@ class SwitchOnTest(unittest.TestCase):
         c, mem = ctrl(), {}
         tag = next(x for x in joinui.choice_items(UI(), c, lambda: None, mem)
                    if x[0] == "row" and x[1] and x[1][0][0] == "tag")[1][0]
-        self.assertEqual(tag[1][0], joinui.NO_MERGE + " ›")
+        self.assertEqual(tag[1][0], joinui.NO_MERGE + " ▾")            # the one arrow (lead 05.12.)
         self.assertTrue(tag[2].get("plain"))                           # quiet, not a second key (lead 30.11.)
         tag[1][1]()
         items = joinui.choice_items(UI(), c, lambda: None, mem)
@@ -264,18 +264,6 @@ class CoupledTest(unittest.TestCase):
         self.assertFalse(joinui.really_coupled(self.ctrl(kept={"by": "PC 1", "at": 1})))   # … after a restart
         self.assertFalse(joinui.really_coupled(self.ctrl(deleted_off=True)))   # deleted on another device
 
-    def test_join_group_shows_it_only_then(self):
-        with mock.patch.object(syncrun, "available", return_value=True):
-            b = joiner()
-            c = b.ctrl
-            c.sync_status["join"] = "ok"
-            self.assertIn("Coupled ✓", " ".join(texts(joinui.join_items(UI(), b, lambda: None))))
-            c.sync_status["removed"] = {"by": "PC 1"}
-            items = joinui.join_items(UI(), b, lambda: None)
-            self.assertNotIn("Coupled ✓", " ".join(texts(items)))   # back to „type the code“ (SPHERE off, 11.11.)
-            self.assertIn(joinui.JOIN_HOW_CODE, texts(items))
-
-
 class StatusLineOffTest(unittest.TestCase):
     """The sync row's text only while the switch is on (lead 07.11.): off / signed out / deleted elsewhere – none."""
 
@@ -296,61 +284,6 @@ class StatusLineOffTest(unittest.TestCase):
         b.ctrl.sync_status["text"] = "Sync didn't work – try again later"
         labels = [x[1][0] for x in find(page(b), "label")]
         self.assertIn("Sync didn't work – try again later", labels)
-
-
-def joiner(**kw):
-    c = types.SimpleNamespace(sync_status={}, codes=[], cam=[], settings_listeners=[], settings={},
-                              sync_engine=types.SimpleNamespace(on=lambda: True, meta={}))   # paired and syncing
-    c.sync_join_code = lambda code: c.codes.append(code)
-    c.sync_join_camera = lambda on, device=None: c.cam.append((on, device))
-    c.sync_join_cameras = lambda: [(0, "Webcam"), (1, "Capture")]
-    c.__dict__.update(kw)
-    return types.SimpleNamespace(ctrl=c)
-
-
-class JoinTest(unittest.TestCase):
-    """This PC joins the phone (Paket 2c): read the sphere or type the code – legal's lines, the camera never left on."""
-
-    def test_off_without_sync(self):
-        with mock.patch.object(syncrun, "available", return_value=False):
-            self.assertEqual(joinui.join_items(UI(), joiner(), lambda: None), [])
-
-    def test_code_and_camera(self):
-        from net import sync_ctl   # the sphere behind its switch (11.11.): this test is about the switch on
-        with mock.patch.object(syncrun, "available", return_value=True), mock.patch.object(sync_ctl, "SPHERE", True):
-            b = joiner()
-            draw = lambda: joinui.join_items(UI(), b, lambda: None)   # noqa: E731
-            t = " ".join(texts(draw()))
-            self.assertIn(joinui.JOIN_HOW, t)
-            self.assertIn(joinui.JOIN_SAFE, t)
-            self.assertNotIn(joinui.CAM_LOCAL, t)                 # only while reading
-            edit = next(i for i in draw() if i[0] == "form")[1][0][0][1]
-            edit[1][1]("abc")                                     # too short: a line, nothing sent
-            self.assertEqual(b.ctrl.codes, [])
-            self.assertIn("The code has 10 letters and digits.", texts(draw()))
-            edit[1][1]("7f3a2-1c90b")
-            self.assertEqual(b.ctrl.codes, ["7F3A21C90B"])
-            press(draw(), "Read the sphere")
-            self.assertEqual(b.ctrl.cam[-1][0], True)
-            self.assertIn(joinui.CAM_LOCAL, texts(draw()))
-            for fn in b.ctrl.settings_listeners:                  # another settings page: the camera goes off
-                fn("backup")
-            self.assertEqual(b.ctrl.cam[-1][0], False)
-
-    def test_states(self):
-        with mock.patch.object(syncrun, "available", return_value=True):
-            b = joiner(sync_status={"join": "wrong"})
-            self.assertIn("The code doesn't fit or has expired – show a new one on your phone.",
-                          texts(joinui.join_items(UI(), b, lambda: None)))
-            b.__dict__.setdefault("join_ui", {})["cam"] = True   # reading the sphere again: the old answer goes
-            b.ctrl.sync_status = {"join": "wrong", "join_cam": "looking"}
-            self.assertNotIn("The code doesn't fit or has expired – show a new one on your phone.",
-                             texts(joinui.join_items(UI(), b, lambda: None)))
-            b.__dict__["join_ui"]["cam"] = False
-            b.ctrl.sync_status = {"join": "busy"}
-            self.assertTrue(all(k[2].get("enabled") is False for k in buttons(joinui.join_items(UI(), b, lambda: None))))
-            b.ctrl.sync_status = {"join": "ok"}
-            self.assertTrue(any("Coupled" in s for s in texts(joinui.join_items(UI(), b, lambda: None))))
 
 
 if __name__ == "__main__":

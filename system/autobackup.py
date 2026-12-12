@@ -13,11 +13,16 @@ settings["autobackup"] = {"on": True, "every": "change" | "daily" | "weekly",
 - Target not present right now (stick not plugged in): skipped and caught up as soon as it is back.
 - Kept per target: the last 5 backups, at most one per hour – a new one within the same hour replaces the last
   (Oliver, 29.10.: enough with a backup after every change; older ones only cost space on the stick).
+- Per PC (Oliver 10.12.2026): several PCs may share one target (a cloud folder). Each PC names its files with its
+  nickname and its computer name – „BentCorner backup PC 1 (DESKTOP-AB12) 2026-12-10 14-05.zip“ – and keeps, prunes
+  and cleans up only its own, recognized by the computer name in brackets. Not the device ID: two PCs can carry the
+  same (a copied data folder). Older files without a PC name are never deleted and never counted.
 - Each ZIP carries manifest.json (time, checksum, app version; address and vault version for the later sync).
 """
 import datetime
 import os
 import pathlib
+import re
 import threading
 import time
 
@@ -128,18 +133,63 @@ def content_sum():
     return h.hexdigest()
 
 
+PREFIX = "BentCorner backup"
+_STAMP = r"(\d{4}-\d{2}-\d{2} \d{2}-\d{2})"
+# „BentCorner backup [<nickname> ](<PC>) <time>.zip“ (Oliver 10.12.): the nickname is only shown – a file is
+# recognized by the computer name in brackets alone, so a renamed device keeps its files and two PCs with the same
+# nickname (a copied data folder) stay apart. Neither part has brackets, the PC name no spaces: a nickname or PC name
+# that looks like a date cannot shift the time stamp; fullmatch anchors both ends.
+_OWN = re.compile(PREFIX + r" (?:([^()]+?) )?\(([A-Za-z0-9_-]+)\) " + _STAMP + r"\.zip")
+_OLD = re.compile(PREFIX + r" " + _STAMP + r"\.zip")           # before 10.12.2026: no PC name
+
+
+def pc_name():
+    """This computer's name for the file name: letters, digits, - and _ only (the rest becomes -), at most 30.
+    Two names that end up the same („Kim's PC“, „Kim-s-PC“) share their last 5 – rare, accepted (lead 10.12.)."""
+    import platform
+    raw = os.environ.get("COMPUTERNAME") or platform.node() or ""
+    tag = re.sub(r"-{2,}", "-", re.sub(r"[^A-Za-z0-9_-]", "-", raw)).strip("-_")[:30].strip("-_")
+    return tag or "PC"
+
+
+def nick_clean(nick):
+    """The device's nickname as it may stand in a file name: no brackets, no characters Windows forbids, no control
+    characters, one space between words, at most 30; the same as the PC name (or empty) -> ""."""
+    t = re.sub(r'[()<>:"/\\|?*\x00-\x1f\x7f]', " ", str(nick or ""))
+    t = " ".join(t.split())[:30].strip(" .")
+    return "" if t.lower() == pc_name().lower() else t
+
+
+def backup_name(when=None, nick=""):
+    """The name of a new backup of this PC: „BentCorner backup PC 1 (DESKTOP-AB12) 2026-12-10 14-05.zip“; without a
+    nickname „BentCorner backup (DESKTOP-AB12) …“."""
+    n = nick_clean(nick)
+    return f"{PREFIX} {n + ' ' if n else ''}({pc_name()}) {time.strftime('%Y-%m-%d %H-%M', time.localtime(when))}.zip"
+
+
+def own(name, pc=None):
+    """The time stamp in a backup name of this PC (pc: another name), else None – other PCs' and old names: None.
+    Only the computer name in brackets counts, never the nickname."""
+    m = _OWN.fullmatch(name)
+    return m.group(3) if m and m.group(2) == (pc or pc_name()) else None
+
+
+def is_old(name):
+    """A backup from before the PC name (10.12.2026): never deleted, never counted by _prune."""
+    return bool(_OLD.fullmatch(name))
+
+
 def _prune(folder):
-    """Keep the last KEEP backups, at most one per hour: within an hour only the newest stays (a new backup in the
-    same hour replaces the one before)."""
+    """Keep the last KEEP backups of THIS PC, at most one per hour: within an hour only the newest stays (a new
+    backup in the same hour replaces the one before). Other PCs' files and old ones without a PC name stay."""
     # by the time in OUR name, never the file date (review 08.11. F5: five planted files dated 2099 deleted every new
     # backup); names that aren't ours or lie in the future are left alone and never count
-    import re
     now = datetime.datetime.now() + datetime.timedelta(days=1)
     stamped = []
-    for f in folder.glob("BentCorner backup *.zip"):
-        m = re.fullmatch(r"BentCorner backup (\d{4}-\d{2}-\d{2} \d{2}-\d{2})\.zip", f.name)
+    for f in folder.glob(PREFIX + " *.zip"):
+        stamp = own(f.name)
         try:
-            when = datetime.datetime.strptime(m.group(1), "%Y-%m-%d %H-%M") if m else None
+            when = datetime.datetime.strptime(stamp, "%Y-%m-%d %H-%M") if stamp else None
         except ValueError:
             when = None
         if when is not None and when <= now:
@@ -156,7 +206,10 @@ def _prune(folder):
                 f.unlink()
             except OSError:
                 pass
-    for f in folder.glob("*.partial"):   # leftovers from aborted runs
+    for f in folder.glob("*.partial"):   # leftovers from aborted runs: our own and old ones without a PC name
+        base = re.sub(r"(\.\d+)?\.partial$", "", f.name)
+        if not (own(base) or is_old(base)):
+            continue   # another PC's – it cleans up after itself
         try:
             if time.time() - f.stat().st_mtime > 3600:
                 f.unlink()
@@ -164,9 +217,10 @@ def _prune(folder):
             pass
 
 
-def run(settings, force=False, only_changed=True):
+def run(settings, force=False, only_changed=True, nick=None):
     """Back up (call in a background thread). -> [(path, ok?, text)]. force: even if not due. only_changed: skip a
-    target whose last backup has exactly this content (checksum) – "Back up now" by hand passes False."""
+    target whose last backup has exactly this content (checksum) – "Back up now" by hand passes False.
+    nick: the device's nickname for the file name („PC 1“, as in Your devices); None = its own name in the settings."""
     from system import datastore
     c = cfg(settings)
     out = []
@@ -190,7 +244,7 @@ def run(settings, force=False, only_changed=True):
                 out.append((t["path"], False, t["error"]))
                 continue
             folder = pathlib.Path(t["path"]) / FOLDER
-            name = f"BentCorner backup {time.strftime('%Y-%m-%d %H-%M')}.zip"
+            name = backup_name(nick=settings.get("device_name") if nick is None else nick)   # each PC its own (10.12.)
             try:
                 if zip_tmp is None:   # pack once, then copy to all targets
                     import tempfile
@@ -198,7 +252,7 @@ def run(settings, force=False, only_changed=True):
                     zip_tmp = pathlib.Path(tempfile.gettempdir()) / f"bentcorner-backup-{os.getpid()}.zip"
                     datastore.write_zip(zip_tmp, manifest=_manifest(settings, total))
                 import shutil
-                part = folder / (name + ".partial")
+                part = folder / f"{name}.{os.getpid()}.partial"   # own: PC name + process
                 shutil.copyfile(zip_tmp, part)
                 os.replace(part, folder / name)
                 _prune(folder)

@@ -493,9 +493,11 @@ def restorable_settings(text, current=None):
 
 
 # this device's own settings – never taken from a backup (review 08.11. F1)
-DEVICE_SETTINGS = ("autobackup", "last_backup", "last_backup_path", "device_name", "orbit_age", "orbit_age_asked")
+DEVICE_SETTINGS = ("autobackup", "last_backup", "last_backup_path", "device_name", "orbit_age", "orbit_age_asked",
+                   "relay_recut")
 # …and of those, what never even goes into a backup: the age answer belongs to the device (legal 30.11.)
-NOT_IN_BACKUP = ("orbit_age", "orbit_age_asked")   # + the mark of the one-time 13+ question (legal 04.12.)
+NOT_IN_BACKUP = ("orbit_age", "orbit_age_asked",   # + the mark of the one-time 13+ question (legal 04.12.)
+                 "relay_recut")                     # + the old keys after removing a friend (relay.RECUT, lead 08.12.)
 
 
 def _keep_device_answers(text):

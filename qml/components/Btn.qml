@@ -47,7 +47,13 @@ Item {
     readonly property bool statusSlot: !glyph && width - txt.implicitWidth - (navIcon ? 26 : 0) > (led ? 22 : 30)
     readonly property string label: backDir !== 0 && (statusSlot || navLevel >= 2) ? text
                                     : (backDir < 0 ? "←  " + text : (backDir > 0 ? text + "  →" : text))
-    implicitWidth: glyph ? 44 : Math.max(compact ? 40 : 60, txt.implicitWidth + (navIcon ? 26 + 18 : 0)
+    // a fold key („More about it ▾“ – one space before the arrow; dropdowns use two): the arrow as its own, larger
+    // glyph (lead 05.12.: a bit bigger, PC only). foldArrow: false for a menu key with one space („Versions ▾“).
+    property bool foldArrow: /[^ ] [▾▴]$/.test(text)
+    readonly property bool arrowOwn: foldArrow && backDir === 0 && navLevel < 2 && !marquee && /[^ ] [▾▴]$/.test(label)
+    readonly property string arrowCh: arrowOwn ? label.charAt(label.length - 1) : ""
+    implicitWidth: glyph ? 44 : Math.max(compact ? 40 : 60, txt.implicitWidth + (arrowOwn ? arw.implicitWidth + 4 : 0)
+                                          + (navIcon ? 26 + 18 : 0)
                                           + (iconSource.toString() !== "" ? 29 : 0) + (compact ? 28 : 40) + ledRoom)
     implicitHeight: compact ? 30 : 36
     opacity: enabled ? 1 : 0.55
@@ -154,7 +160,7 @@ Item {
         visible: b.glyph === ""
         anchors.centerIn: parent
         anchors.horizontalCenterOffset: b.statusSlot && b.ledRoom > 0 ? b.ledRoom / 2 : 0
-        spacing: b.navLevel === 1 ? 6 : 9
+        spacing: b.arrowOwn ? 4 : b.navLevel === 1 ? 6 : 9
         Image {
             visible: b.iconSource.toString() !== ""
             source: b.iconSource
@@ -178,7 +184,7 @@ Item {
             // too narrow (e.g. long selection in half a column): truncate instead of running over the edge
             width: Math.min(implicitWidth, Math.max(10, b.width - 24 - (b.navIcon !== "" ? 26 : 0)))
             elide: Text.ElideRight
-            text: b.label
+            text: b.arrowOwn ? b.label.slice(0, -2) : b.label
             color: b.marquee ? "transparent" : b.ink   // (opacity would also fade out the scrolling text inside)
             font.family: T.font
             // two words stacked (tab names like "Logs\nStats"): two small lines next to the icon, same height
@@ -199,6 +205,17 @@ Item {
                     running: hover.hovered
                 }
             }
+        }
+        Text {   // the fold arrow, a bit bigger than the text (lead 05.12.)
+            id: arw
+            visible: b.arrowOwn
+            anchors.verticalCenter: parent.verticalCenter
+            anchors.verticalCenterOffset: 1
+            text: b.arrowCh
+            color: b.ink
+            font.family: T.font
+            font.pixelSize: Math.round(b.fontPx * 1.45)
+            font.bold: true
         }
     }
     Text {   // icon only + origin: small arrow next to it

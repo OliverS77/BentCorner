@@ -13,10 +13,15 @@ Rectangle {
     property string sub: ""          // instead of „Loading … n / total“ (e.g. on game switch)
     property bool big: false         // game switch: name large, so you can see where it's going
     color: T.bg
-    opacity: finished ? 0 : 1
+    // D1: once the card moves, its first round runs fully before the screen fades (arriving: still fading in)
+    property bool arriving: false
+    onFinishedChanged: if (!finished && !deck.running) arriving = true   // already running: nothing to wait for
+    readonly property bool gone: finished && !arriving && !deck.holding
+    function arrived() { if (deck.running) arriving = false }
+    opacity: gone ? 0 : 1
     visible: !finished || opacity > 0.01   // (the OpacityAnimator writes opacity back only at its end)
     // fade in briskly, fade out softly (game switch: cover, switch, then calmly reveal)
-    Behavior on opacity { OpacityAnimator { duration: boot.finished ? 520 : 300; easing.type: Easing.InOutCubic } }
+    Behavior on opacity { OpacityAnimator { duration: boot.gone ? 520 : 300; easing.type: Easing.InOutCubic } }
     MouseArea { anchors.fill: parent; hoverEnabled: true; acceptedButtons: Qt.AllButtons }   // nothing passes through
 
     Loading {
@@ -28,7 +33,10 @@ Rectangle {
         // the screen; the OpacityAnimator writes opacity back only at its end); while the screen fades out it sinks
         // away – within that fade, not a millisecond longer
         running: boot.visible && boot.opacity > 0.99
-        leaving: boot.finished
+        // deferred: running flips while the OpacityAnimator writes opacity back - setting arriving right there
+        // restarted that animator inside its own end (offscreen start crashed in .117, scanner 08.12.)
+        onRunningChanged: if (running) Qt.callLater(boot.arrived)
+        leaving: boot.gone
     }
     Column {
         anchors.horizontalCenter: parent.horizontalCenter

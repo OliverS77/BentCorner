@@ -121,7 +121,7 @@ class Storage(unittest.TestCase):
 
 class ProgramWindow(unittest.TestCase):
     def test_steps_and_numbers(self):
-        self.assertEqual(onboarding.STEPS, ("have", "join", "restore", "profile", "friends", "finish"))   # no rescue page (Fassung A)
+        self.assertEqual(onboarding.STEPS, ("have", "restore", "profile", "friends", "code", "finish"))   # no rescue page (Fassung A); „code“: Koppeln neu (08.12.); no „join“ (D, 09.12.)
         for total, want in ((5, (4, 5)), (4, (3, 4))):
             self.assertEqual((total - onboarding.FROM_END["profile"], total - onboarding.FROM_END["friends"]), want)
 

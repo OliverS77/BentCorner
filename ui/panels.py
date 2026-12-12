@@ -766,8 +766,13 @@ class StatsPanel(qstate.Panel):
         pk_s = [s for s in all_s if sessions.counts_for_packs(s)]   # pack figures: only opening boosters
         self.g_has_packs = bool(pk_s)
         tot = sum(s["stats"]["total"] for s in all_s)
-        n_packs = sum(s["stats"]["packs"] for s in pk_s)
-        pk_tot = sum(s["stats"]["total"] for s in pk_s)
+        # imports booked as Booster with a number (Oliver 05.12.): value / that many packs joins Ø per pack
+        # (05.12.: of a pack type that counts as a pack – a Display doesn't)
+        st_ = self.ctrl.settings
+        n_packs = sum(s["stats"]["packs"] for s in pk_s) + sum(sessions.booster_count(s, st_) for s in all_s)
+        pk_tot = sum(s["stats"]["total"] for s in pk_s) + sum(s["stats"]["total"] for s in all_s
+                                                              if sessions.booster_count(s, st_))
+        self.g_has_packs = self.g_has_packs or n_packs > 0
         paid_s = [s for s in all_s if s["stats"]["paid"]]
         paid = sum(s["stats"]["paid"] for s in paid_s)
         g_profit = sum(s["stats"]["total"] for s in paid_s) - paid if paid_s else None

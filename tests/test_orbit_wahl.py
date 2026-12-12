@@ -28,7 +28,7 @@ class Ui(_Ui):
             return n
         return node
 
-SEE_DE = "Bedenke: Freunde sehen deinen Namen, deine Kartenrückseite und die Namen deiner Listen, Binder und Decks – und können sie uns melden."
+SEE_DE = "Freunde sehen deinen Namen, deine Kartenrückseite und die Namen deiner Listen, Binder und Decks – und können sie uns melden."
 
 
 def consents(items):
@@ -42,8 +42,8 @@ def kinds(items):
 
 class Texts(unittest.TestCase):
     def test_legal_wording(self):
-        self.assertEqual(orbit.SEE, "Keep in mind: friends see your name, your card back and the names of your lists, "
-                                    "binders and decks – and can report them to us.")   # with decks (legal 04.12.)
+        self.assertEqual(orbit.SEE, "Friends see your name, your card back and the names of your lists, "
+                                    "binders and decks – and can report them to us.")   # with decks (legal 04.12.), short (05.12.)
         self.assertEqual(de.TEXTS[orbit.SEE], SEE_DE)
         self.assertEqual(de.TEXTS[orbit.OK_KEY], "Verstanden")                  # not „Einverstanden“
         self.assertEqual(de.TEXTS[orbit.JOIN_HINT], "Damit schaltest du den Ganzen Orbit ein.")
@@ -70,6 +70,24 @@ class Setup(unittest.TestCase):
         items = self.build(ob)
         node = [n for n in walk(items) if n["t"] == "orbit"][0]
         node["fn"](2)
+
+    def leave_of(self, account):
+        from ui import accountui, qsetpages
+        ob = self.step({"orbit": "full", "age_ok": True})
+        ob.ctrl.sync_status = {"account": account}
+        a, b = _levels(ob)
+        with a, b, mock.patch("ui.backupui.built", lambda: True):
+            node = [n for n in walk(self.build(ob)) if n["t"] == "orbit"][0]
+        return node["kw"]["leave"], [accountui.acc(x) for x in qsetpages.LEAVE_BACKUP]
+
+    def test_leaving_full_with_an_account_names_the_backup(self):
+        # legal 08.12. (A3): after „I have an account“ the backup lines come too (Settings › Orbit the same)
+        leave, backup = self.leave_of("on")
+        self.assertTrue(leave.startswith(orbit.LEAVE))
+        for line in backup:
+            self.assertIn(line, leave)
+        leave, backup = self.leave_of("none")   # without an account: only orbit.LEAVE
+        self.assertEqual(leave, orbit.LEAVE)
 
     def test_two_blocks_off_both_lit_no_grey_line(self):
         ob = self.step()

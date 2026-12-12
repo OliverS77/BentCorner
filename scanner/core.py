@@ -197,8 +197,18 @@ def entry_est(e):
 
 def session_est(s):
     """(converted?, newest rate day) of a whole log – asked from its lines now (stored stats of an older log don't
-    know „est")."""
+    know „est"). A head (sessions.load_heads) carries only the ids of its priced lines – the same answer."""
+    if (s or {}).get("head"):
+        return ids_est({i for p in s.get("packs") or [] for i in p.get("priced") or []})
     return entries_est([c for p in (s or {}).get("packs") or [] for c in p.get("cards") or []])
+
+
+def ids_est(ids):
+    """entries_est for the ids of priced lines."""
+    from cards import currency
+    from collection.collection import scryfall_id
+    days = [currency.rate_day_of(scryfall_id(i)) or "" for i in ids if i and currency.estimated(scryfall_id(i))]
+    return bool(days), (max(days) or None) if days else None
 
 
 def entries_est(entries):

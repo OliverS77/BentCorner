@@ -143,21 +143,15 @@ Item {
                     Text { anchors.baseline: parent.children[0].baseline; text: me.cur.sub; color: T.dim
                            font.family: T.font; font.pixelSize: 13; width: Math.max(0, fcontent.width - 260); elide: Text.ElideRight }
                 }
-                CheckBox {
-                    id: wishDecks
-                    visible: me.fold === "wish"
-                    y: fhead2.y + fhead2.height + 8
-                    text: shell.text("Missing cards of my decks count as wishes (when trading)")
-                    checked: tl.wishDecks
-                    onToggled: function (on) { tl.setWishDecks(on) }
-                }
+                // (the switch for missing deck cards as wishes is gone – Oliver 08.12.2026: the deck puts its
+                // missing cards on a wishlist itself; only lists count as wishes)
                 // tiles: first „+ New list“
                 GridView {
                     ScrollHint {}
                     EdgeFade {}
                     id: tgrid
                     visible: me.fold !== "alarms" && me.fold !== "shared"
-                    y: (wishDecks.visible ? wishDecks.y + wishDecks.height : fhead2.y + fhead2.height) + 14
+                    y: fhead2.y + fhead2.height + 14
                     width: parent.width; height: parent.height - y - (tundo.visible ? tundo.height + 10 : 0)
                     clip: true; boundsBehavior: Flickable.StopAtBounds
                     readonly property int cols: Math.max(1, Math.floor(width / 250))
@@ -238,6 +232,8 @@ Item {
                                 onTapped: function (ev) {
                                     var p = ev.position   // click on „⋯“ only opens the menu, not the list
                                     if (tmBtn.visible && p.x >= tmBtn.x - 4 && p.y <= tmBtn.y + tmBtn.height + 4) return
+                                    if (tchips.visible && p.y >= tchips.y - 2 && p.y <= tchips.y + tchips.height + 2
+                                        && p.x >= tchips.x && p.x <= tchips.x + tchips.width) return   // the chips switch themselves
                                     if (!tc.modelData["new"] && p.y <= 36 && p.x <= tchips.x + tchips.width + 4) return   // chips
                                     if (tc.modelData["new"]) { tc.newGame = tp.gameKey; tc.newShared = false
                                                                tAsk.start("new", "", shell.text("Name of the new list"), "", shell.text("Create")) }
@@ -255,10 +251,13 @@ Item {
                                 }
                                 extra: Component { Column {   // (built only while open)
                                     spacing: 8
-                                    Seg {   // for which game – only those with several see the choice
+                                    DropList {   // for which game – only those with several see the choice (Oliver 05.12.)
+                                        objectName: "newListGame"
                                         visible: tAsk.mode === "new" && tl.listGames.length > 1
                                         anchors.horizontalCenter: parent.horizontalCenter
-                                        items: tl.listGames; current: tc.newGame
+                                        minWidth: 150; width: Math.min(implicitWidth, tAsk.width - 28); height: 36
+                                        items: tl.listGames.map(function (g) { return {"key": g.key, "text": g.tip || g.text} })
+                                        current: tc.newGame
                                         onPicked: function (k) { tc.newGame = k }
                                     }
                                     Seg {   // trade list: by hand / automatic (automatic comes later – greyed out)
@@ -269,12 +268,14 @@ Item {
                                                  "tip": shell.text("Coming soon: lists that fill themselves")}]
                                         current: "hand"
                                     }
-                                    Seg {   // default: private (tile is narrow: „shared“)
+                                    DropList {   // default: private (Oliver 05.12.: a dropdown, like the game)
+                                        objectName: "newListShare"
                                         visible: tAsk.mode === "new" && me.fold !== "custom"
                                         anchors.horizontalCenter: parent.horizontalCenter
+                                        minWidth: 150; width: Math.min(implicitWidth, tAsk.width - 28); height: 36
                                         items: [{"key": "p", "text": shell.text("private")},
                                                 {"key": "s", "text": shell.text("shared"),
-                                                 "tip": shell.text("shared with friends – encrypted, visible only to them")}]
+                                                 "desc": shell.text("shared with friends – encrypted, visible only to them")}]
                                         current: tc.newShared ? "s" : "p"
                                         onPicked: function (k) { tc.newShared = k === "s" }
                                     }
@@ -305,11 +306,41 @@ Item {
                                     width: parent.width; height: parent.height * 0.58
                                     clip: true
                                     Rectangle { anchors.fill: parent; color: Qt.darker(T.surface, 1.3) }
-                                    // the WHOLE card, never cut or zoomed – its artist/© line stays (legal 15.11., Scryfall's
-                                    // image rules, all games alike); the card itself carries the artist, so no tag over it
+                                    // Magic: the art crop fills the picture like on the deck tile (Oliver 08.12.2026) –
+                                    // ONLY with the credit line in its own band under it (legal 16.11.)
+                                    readonly property bool cropOk: (tc.modelData.crop || "") !== "" && (tc.modelData.credit || "") !== ""
+                                                                   && lcrop.status !== Image.Error
                                     Image {
-                                        visible: (tc.modelData.art || "") !== ""
-                                        source: tc.modelData.art || ""
+                                        id: lcrop
+                                        objectName: "listCrop"
+                                        visible: artBox.cropOk
+                                        source: (tc.modelData.credit || "") !== "" ? (tc.modelData.crop || "") : ""
+                                        anchors.left: parent.left; anchors.right: parent.right
+                                        anchors.top: parent.top; anchors.bottom: lband.top
+                                        fillMode: Image.PreserveAspectCrop; asynchronous: true; smooth: true; mipmap: true
+                                        sourceSize.width: 480
+                                    }
+                                    Rectangle {   // the credit line: its own band under the art, never over it
+                                        id: lband
+                                        objectName: "listCreditBand"
+                                        visible: artBox.cropOk
+                                        anchors.bottom: parent.bottom
+                                        width: parent.width; height: visible ? Math.max(22, lcredit.implicitHeight + 8) : 0
+                                        color: Qt.darker(T.surface, 1.6)
+                                        TextMetrics { id: lLongM; font: lcredit.font; text: tc.modelData.credit || "" }
+                                        Text {
+                                            id: lcredit
+                                            x: 10; width: parent.width - 20; anchors.verticalCenter: parent.verticalCenter
+                                            text: lLongM.advanceWidth <= width ? (tc.modelData.credit || "") : (tc.modelData.creditShort || "")
+                                            wrapMode: Text.Wrap   // never cut the name: rather a second line
+                                            color: T.text2; font.family: T.font; font.pixelSize: 11
+                                        }
+                                    }
+                                    // otherwise the WHOLE card, never cut or zoomed – its artist/© line stays (legal 15.11.,
+                                    // Scryfall's image rules, all games alike); the card itself carries the artist
+                                    Image {
+                                        visible: !artBox.cropOk && (tc.modelData.art || "") !== ""
+                                        source: artBox.cropOk ? "" : (tc.modelData.art || "")
                                         anchors.fill: parent; anchors.topMargin: 8; anchors.bottomMargin: 8
                                         fillMode: Image.PreserveAspectFit; asynchronous: true; smooth: true; mipmap: true
                                         sourceSize.width: 488
@@ -332,35 +363,27 @@ Item {
                                     Text { visible: (tc.modelData.friends || "") !== ""; width: parent.width; elide: Text.ElideRight
                                            text: tc.modelData.friends || ""; color: T.dim; font.family: T.font; font.pixelSize: 12 }
                                 }
-                                Row {   // top left: example / alert / automatic / private · shared
+                                // the chips in the bottom row, like the decks (Oliver 05.12.: nothing on the picture);
+                                // example / alert / automatic / private · shared – theme colours, 13 px, 26 high
+                                Row {
                                     id: tchips
-                                    x: 10; y: 10; spacing: 6
-                                    Rectangle { visible: tc.modelData.example === true; width: ext.implicitWidth + 16; height: 22; radius: 11
-                                                color: Qt.rgba(0.04, 0.04, 0.04, 0.78); border.width: 1; border.color: Qt.rgba(0.8, 0.8, 0.8, 0.5)
-                                                Text { id: ext; anchors.centerIn: parent; text: shell.text("EXAMPLE"); color: "#dedede"
-                                                       font.family: T.font; font.pixelSize: 10; font.bold: true; font.letterSpacing: 1.2 } }
-                                    Rectangle { visible: tc.modelData.alarm === true; width: 26; height: 22; radius: 11; color: "#dedede"
-                                                NavIcon { anchors.centerIn: parent; key: "bell"; s: 0.6; color: T.onHi } }
-                                    Rectangle { visible: tc.modelData.auto === true
-                                                width: aux.implicitWidth + 16; height: 22; radius: 11
-                                                color: Qt.rgba(0.04, 0.04, 0.04, 0.78); border.width: 1; border.color: Qt.rgba(0.8, 0.8, 0.8, 0.35)
-                                                Text { id: aux; anchors.centerIn: parent; text: shell.text("automatic"); color: "#a6a6a6"
-                                                       font.family: T.font; font.pixelSize: 11; font.bold: true } }
-                                    Rectangle {   // click: private <-> shared with friends
-                                                visible: tc.modelData.shareable === true && tc.modelData.example !== true
-                                                width: shx.implicitWidth + 16; height: 22; radius: 11
-                                                color: shh.hovered ? Qt.rgba(0.2, 0.2, 0.2, 0.9) : Qt.rgba(0.04, 0.04, 0.04, 0.78)
-                                                border.width: 1; border.color: tc.modelData.shared ? "#dedede" : Qt.rgba(0.8, 0.8, 0.8, 0.35)
-                                                Text { id: shx; anchors.centerIn: parent
-                                                       text: tc.modelData.shared ? shell.text("shared with friends") : shell.text("private")
-                                                       color: tc.modelData.shared ? "#ececec" : "#a6a6a6"
-                                                       font.family: T.font; font.pixelSize: 11; font.bold: true }
-                                                HoverHandler { id: shh; cursorShape: Qt.PointingHandCursor
-                                                    onHoveredChanged: if (hovered) { var p = parent.mapToItem(null, parent.width / 2, parent.height + 2)
-                                                        shell.tip(tc.modelData.shared ? shell.text("Click: private") : shell.text("Click: share with friends"), p.x, p.y) }
-                                                        else shell.tip("", 0, 0) }
-                                                TapHandler { gesturePolicy: TapHandler.ReleaseWithinBounds
-                                                             onTapped: { shell.tip("", 0, 0); tf.setShared(me.fold, tc.modelData.lid, !tc.modelData.shared) } } }
+                                    objectName: "listChips"
+                                    visible: tc.modelData.example === true || tc.modelData.alarm === true
+                                             || tc.modelData.auto === true || tc.modelData.shareable === true
+                                    x: 14; y: tile.height - height - 12; height: 26; spacing: 6
+                                    Chip { visible: tc.modelData.example === true; px: 13; height: 26; clickable: false
+                                           text: shell.text("EXAMPLE") }
+                                    Rectangle { visible: tc.modelData.alarm === true; width: 30; height: 26; radius: 13; color: T.text
+                                                NavIcon { anchors.centerIn: parent; key: "bell"; s: 0.66; color: T.onHi } }
+                                    Chip { visible: tc.modelData.auto === true; px: 13; height: 26; clickable: false
+                                           text: shell.text("automatic") }
+                                    Chip {   // click: private <-> shared with friends
+                                           objectName: "listShare"
+                                           visible: tc.modelData.shareable === true && tc.modelData.example !== true
+                                           px: 13; height: 26; lit: tc.modelData.shared === true
+                                           text: tc.modelData.shared ? shell.text("shared with friends") : shell.text("private")
+                                           tip: tc.modelData.shared ? shell.text("Click: private") : shell.text("Click: share with friends")
+                                           onClicked: tf.setShared(me.fold, tc.modelData.lid, !tc.modelData.shared) }
                                 }
                                 Rectangle {   // menu „⋯“ on hover – flat, semi-transparent (as with the decks)
                                     id: tmBtn
@@ -1096,7 +1119,7 @@ Item {
                 readonly property bool fits: fwho.width + 20 + ftabsNat.width <= friend.width
                 readonly property bool cardTab: tf.friendTab === "has" || tf.friendTab === "wants" || tf.friendTab === "library"
                 // too narrow even below the name (1000 px, lead 30.11.): the tabs wrap into a second line – none cut off
-                readonly property real top2: fits ? 44 : 44 + 8 + ftabs.height
+                readonly property real top2: fits ? Math.max(44, ftabs.height + 8) : 44 + 8 + ftabs.height
                 // their games in the order of the game button at the top (+ installed / loading from there)
                 readonly property var gameRow: {
                     var fg = tf.friendGames, ch = shell.gameChoices, out = []
@@ -1119,17 +1142,19 @@ Item {
                 Text { anchors.verticalCenter: parent.verticalCenter; text: tf.foreign === "" ? tf.friendInfo : ""
                        color: T.muted; font.family: T.font; font.pixelSize: 13 }
             }
-            Row {   // the tabs' natural width (one line) – only measured, never shown
+            Row {   // the tabs' natural width (one line) – only measured, never shown. Measured like the real ones
+                    // (checkable: the lamp takes room) – measured without it, „Note“ wrapped onto the text (Oliver 08.12.)
                 id: ftabsNat
                 visible: false; spacing: 10
                 Repeater { model: tf.friendTabs
-                           Btn { required property var modelData; height: 36; width: Math.max(84, implicitWidth + 18); text: modelData.text } }
+                           Btn { required property var modelData; height: 36; width: Math.max(84, implicitWidth + 18)
+                                 text: modelData.text; checkable: true } }
             }
             Flow {
                 id: ftabs
                 spacing: 10
                 x: fhead.fits ? fwho.width + 20 : 0; y: fhead.fits ? 4 : 44 + 8
-                width: fhead.fits ? ftabsNat.width : friend.width
+                width: fhead.fits ? friend.width - x : friend.width   // beside the name: all the room to the right
                 Repeater {
                     model: tf.friendTabs
                     Btn { required property var modelData
@@ -1228,20 +1253,16 @@ Item {
                         // visible, the full tip of before behind „More about it ›“ – grows upward, in place
                         id: tradeTip
                         objectName: "tradeTip"   // the pictures open it (labs)
-                        property bool open: false
+                        property alias open: tipFold.open
                         x: 14; width: tradeTab.mainW - 28; y: sumBox.y - height - 6; spacing: 2
                         Text {
                             width: parent.width; wrapMode: Text.Wrap; color: T.muted; font.family: T.font; font.pixelSize: 12
-                            textFormat: Text.StyledText; linkColor: T.text
                             text: shell.text("⚠ Trade only with people you know – if you're under 18, talk to your parents first.")
-                                  + " <a href='more'>" + shell.text("More about it") + (tradeTip.open ? " ‹" : " ›") + "</a>"
-                            onLinkActivated: tradeTip.open = !tradeTip.open
-                            HoverHandler { cursorShape: parent.hoveredLink ? Qt.PointingHandCursor : Qt.ArrowCursor }
                         }
-                        Text {
-                            visible: tradeTip.open; width: parent.width
-                            wrapMode: Text.Wrap; color: T.muted; font.family: T.font; font.pixelSize: 12
-                            text: shell.text("Tip: Trade only with people you know and check the value first. Don't give your address to people you only know online. If you're under 18, talk to your parents first.")
+                        MoreFold {   // one fold everywhere (lead 05.12.) – its open state is tradeTip.open (the pictures set it)
+                            id: tipFold
+                            width: parent.width; px: 12
+                            body: shell.text("Tip: Trade only with people you know and check the value first. Don't give your address to people you only know online. If you're under 18, talk to your parents first.")
                         }
                     }
                     Rectangle {

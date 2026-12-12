@@ -135,9 +135,9 @@ class ChipRowPlace(unittest.TestCase):
         import os
         os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
         import shiboken6
-        from PySide6 import QtGui, QtQml, QtQuick
+        from PySide6 import QtGui, QtQml, QtQuick, QtWidgets
         from ui import quickui
-        cls.app = QtGui.QGuiApplication.instance() or QtGui.QGuiApplication([])
+        cls.app = QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
         cls.engine = QtQml.QQmlEngine()
         cls.engine.rootContext().setContextProperty("T", quickui.palette())
         comp = QtQml.QQmlComponent(cls.engine)

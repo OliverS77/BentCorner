@@ -49,7 +49,8 @@ class _Home(unittest.TestCase):
                   mock.patch.object(common, "DATA", self.data),
                   mock.patch.object(undo, "LAST_WRITE", [0.0]),
                   mock.patch.object(tempfile, "gettempdir", lambda: str(self.tmpdir)),
-                  mock.patch.object(autobackup, "restored", False)]   # a restore in one test never blocks the next
+                  mock.patch.object(autobackup, "restored", False),   # a restore in one test never blocks the next
+                  mock.patch.dict(os.environ, {"COMPUTERNAME": "TESTPC"})]   # backups carry the PC name (10.12.)
         for p in self.p:
             p.start()
         self.s = {}
@@ -206,19 +207,19 @@ class RunAndZip(_Home):
         files = []
         for d in range(40):                                    # one backup per day for 40 days (our names: the time)
             ts = now - d * 86400
-            f = folder / time.strftime("BentCorner backup %Y-%m-%d %H-%M.zip", time.localtime(ts))
+            f = folder / time.strftime("BentCorner backup (TESTPC) %Y-%m-%d %H-%M.zip", time.localtime(ts))
             f.write_bytes(b"x")
             os.utime(f, (ts, ts))
             files.append(f)
-        old_part = folder / "x.zip.partial"
+        old_part = folder / time.strftime("BentCorner backup (TESTPC) %Y-%m-%d %H-%M.zip.123.partial")
         old_part.write_bytes(b"x")
         os.utime(old_part, (now - 7200, now - 7200))
-        fresh_part = folder / "y.zip.partial"                  # maybe still being written by another run
+        fresh_part = folder / "BentCorner backup (TESTPC) 2026-01-01 00-00.zip.9.partial"   # maybe still being written
         fresh_part.write_bytes(b"x")
         other = folder / "notes.txt"
         other.write_text("mine")
         autobackup._prune(folder)
-        self.assertEqual(set(folder.glob("BentCorner backup *.zip")), set(files[:5]))
+        self.assertEqual(set(folder.glob("BentCorner backup (TESTPC) *.zip")), set(files[:5]))
         self.assertFalse(old_part.exists())
         self.assertTrue(fresh_part.exists())
         self.assertTrue(other.exists())                        # foreign files are never touched
@@ -230,12 +231,12 @@ class RunAndZip(_Home):
         files = []
         for m in range(0, 10 * 60, 20):                        # every 20 minutes for 10 hours
             ts = hour + 3599 - m * 60
-            f = folder / time.strftime("BentCorner backup %Y-%m-%d %H-%M.zip", time.localtime(ts))
+            f = folder / time.strftime("BentCorner backup (TESTPC) %Y-%m-%d %H-%M.zip", time.localtime(ts))
             f.write_bytes(b"x")
             os.utime(f, (ts, ts))
             files.append(f)
         autobackup._prune(folder)
-        left = sorted(folder.glob("BentCorner backup *.zip"), key=lambda f: f.stat().st_mtime, reverse=True)
+        left = sorted(folder.glob("BentCorner backup (TESTPC) *.zip"), key=lambda f: f.stat().st_mtime, reverse=True)
         self.assertEqual(len(left), autobackup.KEEP)
         self.assertEqual(left[0], files[0])                    # the newest always stays
         slots = {int(f.stat().st_mtime) // 3600 for f in left}

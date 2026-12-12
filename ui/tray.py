@@ -209,7 +209,16 @@ def set_autostart(on):
         return False
 
 
+def lock_menu(ctrl, acts):
+    """Koppeln neu (lead 08.12.): while „removed“ / „deleted on …“ is up, the tray offers only Open and Quit."""
+    from ui import accountlock
+    off = accountlock.locked(ctrl)
+    for a in acts:
+        a.setEnabled(not off)
+
+
 # ---------- notice in the window ----------
+
 class Tray(QtCore.QObject):
     """System tray icon + daily price check + notifications. ctrl: MainWindow."""
 
@@ -239,8 +248,9 @@ class Tray(QtCore.QObject):
             self.icon.setToolTip("Bent°Corner")
             menu = QtWidgets.QMenu()
             menu.addAction(tr("Open Bent°Corner"), self.restore)
-            menu.addAction(tr("Update prices now"), self.ctrl.update_all)
-            menu.addAction(tr("Price alerts …"), self.ctrl.show_alarms)
+            more = [menu.addAction(tr("Update prices now"), self.ctrl.update_all),
+                    menu.addAction(tr("Price alerts …"), self.ctrl.show_alarms)]
+            menu.aboutToShow.connect(lambda acts=more: lock_menu(self.ctrl, acts))
             menu.addSeparator()
             menu.addAction(tr("Quit"), self.quit)
             self.icon.setContextMenu(menu)

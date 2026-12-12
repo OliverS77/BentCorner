@@ -19,10 +19,12 @@ import sys
 import time
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+from tools import realplaces  # noqa: E402
 
 
 def _safe_test_dir(p):
-    p = pathlib.Path(p).resolve()
+    p = realplaces.refuse(p, "<test folder>")   # never real data (tools-runners 08.12.)
     if not p.name.startswith("erststart-test") or len(p.parts) < 3:
         sys.exit(f"refused: {p} is not an erststart-test folder")
     for q in [p] + list(p.parents)[:2]:
@@ -33,7 +35,8 @@ def _safe_test_dir(p):
 
 def main():
     args = sys.argv[1:]
-    test, local, out = _safe_test_dir(args[0]), pathlib.Path(args[1]).resolve(), pathlib.Path(args[2]).resolve()
+    test = _safe_test_dir(args[0])
+    local, out = realplaces.refuse(args[1], "<local copy>"), realplaces.refuse(args[2], "<out>")
     lang = args[args.index("--lang") + 1] if "--lang" in args else "de"
     fill = "--fill" in args
     copies = [a for i, a in enumerate(args) if i and args[i - 1] == "--copies"]

@@ -221,6 +221,7 @@ DOCS = {   # a stored document per kind, as the desktop holds it after reading (
                     "basis": "day", "finish": "any", "base": {"Bolt": 1.5}, "hit": {"Bolt": False}}],
     "devices": {"a1b2": {"name": "Olivers PC", "kind": "pc", "seen": 1793577600000},
                 "c3d4": {"name": "Pixel 8", "kind": "phone", "seen": 1793491200000}},
+    "codeshared": {"me": {"t": 1796700100, "by": "a1b2", "for": {"a1b2": "c2VhbGVkLWZvci1h", "c3d4": "c2VhbGVkLWZvci1j"}}},
     "inbox": [{"id": "n1", "t": 1793600000.5, "title": "Hi", "text": "Welcome", "via": "news", "read": False},
               {"id": "n2", "t": 1793500000.0, "title": "Old", "text": "x", "via": "direct", "read": True}],
 }

@@ -469,7 +469,9 @@ def reconcile(items, hidden, lib, view, logs, card_of=None):
         first = its[0]
         if len(its) > 1:
             n += len(its) - 1
-        upd = {f: want[f] for f in SYNC_FIELDS if fields_of(first).get(f) != want[f]}
+        # a key only a manual line adds to (no log card, no edit) has a count but no fields: the entry keeps its own
+        # (E2E 09.12.2026: KeyError 'id' here broke every sync of a second device with such an entry)
+        upd = {f: want[f] for f in SYNC_FIELDS if f in want and fields_of(first).get(f) != want[f]}
         if int(first.get("count", 1)) != want["count"]:
             upd["count"] = want["count"]
         if int(first.get("trade") or 0) != int(want.get("trade") or 0):

@@ -113,9 +113,16 @@ class Sheets(QtCore.QObject):
 
     @QtCore.Slot(int, int)
     def pick(self, i, idx):
-        """A menu sheet (kind "menu"): entry idx chosen."""
+        """A menu sheet (kind "menu"): entry idx chosen. A single choice runs only after this click has been handled:
+        the entry closes the menu and may open a question (its own event loop) – the menu card fades out and is
+        destroyed meanwhile, and destroying it inside its own QML handler makes Qt abort the app (0xc0000409, deck
+        delete via „⋯“, 10.12.2026; MenuSheet.qml has the same guard since review .101)."""
         if 0 <= i < len(self._open) and getattr(self._open[i], "pick", None):
-            self._open[i].pick(idx)
+            d = self._open[i]
+            if getattr(d, "multi", False):   # stays open, every switch at once
+                d.pick(idx)
+            else:
+                QtCore.QTimer.singleShot(0, lambda: d.pick(idx))
 
     @QtCore.Slot(int, str)
     def text(self, i, t):

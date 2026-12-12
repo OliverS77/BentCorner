@@ -545,6 +545,50 @@ class DeletedAndBackedUpAgain(unittest.TestCase):
         self.assertIsNone(self.vault.deleted, "the new backup made the server forget its note")
         self.assertEqual([i["kind"] for i in self.vault.items], ["snap"])
 
+    def _mark_by(self, by):
+        """The box's delete mark naming a device (deleted_by)."""
+        v = self.vault
+        get = v.get
+        v.get = lambda settings, since: dict(get(settings, since), **({"deleted_by": by} if v.deleted else {}))
+
+    def test_own_mark_never_empties_a_new_account_sends_a_snap_at_once(self):
+        # ports' web finding (lead 10.12., .146): X deletes and creates a new account at once – the box keeps the mark
+        # with deleted_by = X until the next put; X must not read its own mark as „deleted on another device“
+        self.both_synced()
+        self.vault.delete()
+        self._mark_by("dX")
+        self.b.eng.deleted_here()   # account_ctl after its own vault/del
+        self.assertFalse(self.b.eng.on())
+        self.b.eng.switch_on()      # the new account
+        with mock.patch("net.devkeys.mine", return_value={"dev_id": "dX"}):
+            self.b.sync()
+        self.assertIsNone(self.vault.deleted, "the snap cleared the mark")
+        self.assertEqual([i["kind"] for i in self.vault.items], ["snap"])
+        self.assertEqual(sorted(self.b.decks()), ["d1", "d2"], "X keeps its data")
+        self.assertFalse(self.b.eng.meta.get("deleted_off"))
+
+    def test_own_mark_without_deleted_here_is_still_never_a_deletion(self):
+        # e.g. a version before .146 deleted it, or the app ended in between: the mark names this device – no emptying
+        self.both_synced()
+        self.vault.delete()
+        self._mark_by("dX")
+        with mock.patch("net.devkeys.mine", return_value={"dev_id": "dX"}):
+            self.b.sync()
+        self.assertIsNone(self.vault.deleted)
+        self.assertEqual(sorted(self.b.decks()), ["d1", "d2"])
+
+    def test_a_mark_by_another_device_still_empties(self):
+        self.both_synced()
+        self.vault.delete()
+        self._mark_by("dX")
+        with mock.patch("net.devkeys.mine", return_value={"dev_id": "dY"}):
+            with self.assertRaises(syncrun.VaultDeleted) as got:
+                self.b.sync()
+        self.assertEqual(got.exception.by, "dX")
+        with mock.patch("net.devkeys.mine", return_value=None):   # no keys here: not provably ours
+            with self.assertRaises(syncrun.VaultDeleted):
+                self.b.sync()
+
     def test_one_device_backs_up_again_the_other_takes_it_without_asking(self):
         self.both_synced()
         self.vault.items, self.vault.version = [], 0           # emptied without a note (server, test instance)
@@ -588,6 +632,43 @@ class DeletedAndBackedUpAgain(unittest.TestCase):
         self.b.sync()
         self.assertEqual(sorted(self.b.decks()), ["d1", "d2"])
         self.assertIsNone(self.b.eng.meta.get("aside_last"), "only the device list differed")
+
+    def key_moved_while_b_missed_it(self, b_deck=False):
+        """b has the account key entry X; the vault is emptied; a backs up anew with a new key Y (D: after „Remove a
+        device“) – b never saw Y before the new backup."""
+        self.both_synced()
+        x = {"t": 1796700100, "by": "a", "for": {"a": "c2VhbGVkLWE=", "b": "c2VhbGVkLWI="}}
+        y = {"t": 1796703700, "by": "a", "for": {"a": "bmV3LWE=", "b": "bmV3LWI="}}
+        self.assertEqual(self.a.eng.set_code_shared(x["t"], x["by"], x["for"]), 1)
+        self.a.sync()
+        self.b.sync()
+        self.assertEqual(self.b.eng.code_shared(), x)
+        if b_deck:
+            self.tick()
+            self.b.save_decks([deck("d1", "Burn", [("s1", 3)]), deck("d2", "Elves", [("s2", 4)]),
+                               deck("d3", "Mono", [("s3", 1)])])
+            self.b.sync()                                      # d3 in the vault – a doesn't fetch it
+        self.vault.items, self.vault.version = [], 0
+        with self.assertRaises(syncrun.VaultEmptied):
+            self.a.sync()
+        self.a.eng.restore_vault()
+        self.a.eng.set_code_shared(y["t"], y["by"], y["for"])
+        self.a.sync()
+        self.b.sync()
+        self.assertEqual(self.b.eng.code_shared(), y, "b takes the new key")
+
+    def test_only_the_account_key_differs_nothing_aside(self):
+        """ports/performance 09.12. (b7): the account key entry never goes aside, so a new key alone is no reason to
+        set b's data aside – 0.9.13 did („set aside“ line and an aside copy, nothing lost)."""
+        self.key_moved_while_b_missed_it()
+        self.assertEqual(sorted(self.b.decks()), ["d1", "d2"])
+        self.assertIsNone(self.b.eng.meta.get("aside_last"), "only the account key differed")
+
+    def test_a_new_key_does_not_hide_a_real_difference(self):
+        """Counter-check: b's own deck the new backup lacks still sets b's state aside, the new key or not."""
+        self.key_moved_while_b_missed_it(b_deck=True)
+        self.assertEqual(sorted(self.b.decks()), ["d1", "d2"])
+        self.assertEqual(self.b.eng.meta.get("aside_last_why"), "takeover")
 
     def test_both_said_back_it_up_the_second_one_takes_the_first(self):
         self.both_synced()

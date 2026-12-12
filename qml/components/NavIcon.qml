@@ -7,6 +7,8 @@ Canvas {
     property string key
     property color color: "#ededed"
     property real s: 1.0
+    // "heart" (About) is filled red in every look and state (Oliver via Gordon 07.12.2026: the neon red, change it here)
+    readonly property color heartRed: "#ff4d5e"
     implicitWidth: 22 * s
     implicitHeight: 22 * s
     renderStrategy: Canvas.Cooperative
@@ -372,7 +374,8 @@ Canvas {
         } else if (k === "heart") {   // about: heart – beats
             g.scale(1 + 0.14 * b, 1 + 0.14 * b)
             g.beginPath(); g.moveTo(0, 7.5); g.bezierCurveTo(-11, 0, -6, -10, 0, -4)
-            g.bezierCurveTo(6, -10, 11, 0, 0, 7.5); g.stroke()
+            g.bezierCurveTo(6, -10, 11, 0, 0, 7.5); g.closePath()
+            g.fillStyle = c.heartRed; g.strokeStyle = c.heartRed; g.fill(); g.stroke()
         } else if (k === "ticket") {   // trade offers: ticket with notches and a perforation – wobbles
             g.rotate(0.12 * w)
             g.beginPath(); g.moveTo(-9, -5.5); g.lineTo(9, -5.5); g.lineTo(9, -2)

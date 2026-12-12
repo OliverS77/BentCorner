@@ -12,13 +12,16 @@ Rectangle {
     property string showText: "Show"
     property string hideText: "Hide"
     property bool shown: false
+    property bool escapeOut: false   // Esc on an empty field: escaped() instead of only dropping the focus (MenuCard)
     signal edited(string text)
     signal accepted()
     signal upPressed()
     signal downPressed()
+    signal escaped()
     readonly property bool inputFocus: input.activeFocus
     function focusAll() { input.forceActiveFocus(); input.selectAll() }
     function dropFocus() { if (input.activeFocus) input.focus = false }
+    function focusEnd() { input.forceActiveFocus(); input.cursorPosition = input.text.length }   // go on typing
 
     implicitHeight: 36
     opacity: enabled ? 1 : 0.5
@@ -48,7 +51,7 @@ Rectangle {
         onAccepted: f.accepted()
         // a key the owner takes before the field types it (keyHook(event) -> true = taken), e.g. 1–9 picking a row
         Keys.onPressed: function (ev) { if (f.keyHook && f.keyHook(ev)) ev.accepted = true }
-        Keys.onEscapePressed: { if (text !== "") { text = ""; f.edited("") } else focus = false }
+        Keys.onEscapePressed: { if (text !== "") { text = ""; f.edited("") } else if (f.escapeOut) f.escaped(); else focus = false }
         Keys.onUpPressed: f.upPressed()
         Keys.onDownPressed: f.downPressed()
     }

@@ -11,6 +11,7 @@ Item {
     property var d: ({})
     signal open(int half)
     signal builtToggled()
+    signal shareToggled()
     signal menuRequested(real x, real y)
     signal selectToggled()
     property bool selecting: false     // mark mode: click marks instead of opening
@@ -29,18 +30,22 @@ Item {
 
     Item {
         id: card
-        x: 10; y: 12 - 6 * t.hv
+        x: 10; y: 12   // no lift on hover (Oliver 05.12.): the chips must not move under the mouse
         width: t.width - 20; height: t.height - 22
         readonly property real rad: Math.min(18, T.panelRadius)
 
         // ---------- New deck ----------
         Rectangle {
+            id: newBg
             visible: t.isNew
             anchors.fill: parent
             radius: card.rad
-            color: Qt.rgba(0.07, 0.07, 0.08, 0.6 + 0.2 * t.hv)
+            // theme colours (lead 05.12.: in the light look it was a dark grey block, the subtitle unreadable)
+            readonly property color base: Qt.darker(T.surface, 1.05)
+            readonly property color ink: T.text   // T holds strings – as a color it has .r/.g/.b
+            color: Qt.rgba(base.r, base.g, base.b, 0.6 + 0.2 * t.hv)
             border.width: 2
-            border.color: Qt.tint(T.line2, Qt.rgba(1, 1, 1, 0.5 * t.hv))
+            border.color: Qt.tint(T.line2, Qt.rgba(ink.r, ink.g, ink.b, 0.5 * t.hv))
             Column {   // at rest: large plus
                 anchors.centerIn: parent
                 opacity: 1 - t.hv
@@ -63,7 +68,7 @@ Item {
                     width: card.width; height: card.height / t.parts.length
                     opacity: t.hv
                     Rectangle { anchors.fill: parent; anchors.margins: 6; radius: card.rad * 0.7
-                                color: Qt.rgba(1, 1, 1, t.half === index ? 0.08 * t.hv : 0) }
+                                color: Qt.rgba(newBg.ink.r, newBg.ink.g, newBg.ink.b, t.half === index ? 0.08 * t.hv : 0) }
                     Column {
                         anchors.centerIn: parent; spacing: 4
                         NavIcon { anchors.horizontalCenter: parent.horizontalCenter; key: modelData.sym; s: 1.25
@@ -182,22 +187,40 @@ Item {
                 anchors.fill: parent; radius: card.rad; color: "transparent"
                 border.width: 1.3; border.color: Qt.tint(T.line, Qt.rgba(1, 1, 1, 0.35 * t.hv))
             }
-            Rectangle {   // chip BUILT / NOT BUILT
-                id: chip
-                x: 10; y: 10
-                width: chipText.implicitWidth + 18; height: 22; radius: 11
-                color: t.d.built ? (ch.hovered ? "#f5f5f5" : "#e1e1e1") : Qt.rgba(0.04, 0.04, 0.04, 0.78)
-                border.width: 1
-                border.color: t.d.built ? Qt.rgba(0, 0, 0, 0.6) : Qt.rgba(0.78, 0.78, 0.78, ch.hovered ? 0.86 : 0.43)
-                Text {
-                    id: chipText
-                    anchors.centerIn: parent
-                    text: t.d.built ? shell.text("BUILT") : shell.text("NOT BUILT")
-                    color: t.d.built ? T.onHi : Qt.rgba(0.92, 0.92, 0.92, ch.hovered ? 1 : 0.67)
-                    font.family: T.font; font.pixelSize: 11; font.bold: true; font.letterSpacing: 1.2
+            // the chips in the free bottom row, across the full width (Oliver 05.12.: nothing on the picture any more):
+            // BUILT / NOT BUILT on the left (a tap switches), „Shared with friends“ on the right – only shared decks,
+            // display only (switched in the deck). Theme colours, so both looks show them.
+            Item {
+                id: chips
+                x: 14; width: card.width - 28; height: 26
+                y: card.height - height - 12
+                Rectangle {   // chip BUILT / NOT BUILT
+                    id: chip
+                    width: chipText.implicitWidth + 20; height: 26; radius: 13   // tile chips: 13 px, 26 high (Oliver 05.12.)
+                    color: t.d.built ? T.text : (ch.hovered ? Qt.rgba(chip.ink.r, chip.ink.g, chip.ink.b, 0.08) : "transparent")
+                    readonly property color ink: T.text   // T holds strings – as a color it has .r/.g/.b
+                    border.width: 1; border.color: t.d.built ? T.text : (ch.hovered ? T.text2 : T.line2)
+                    Accessible.role: Accessible.Button; Accessible.name: chipText.text
+                    Text {
+                        id: chipText
+                        anchors.centerIn: parent
+                        text: t.d.built ? shell.text("BUILT") : shell.text("NOT BUILT")
+                        color: t.d.built ? T.onHi : (ch.hovered ? T.text : T.muted)
+                        font.family: T.font; font.pixelSize: 13; font.bold: true; font.letterSpacing: 1.2
+                    }
+                    HoverHandler { id: ch; cursorShape: Qt.PointingHandCursor }
+                    TapHandler { onTapped: t.builtToggled() }
                 }
-                HoverHandler { id: ch; cursorShape: Qt.PointingHandCursor }
-                TapHandler { onTapped: t.builtToggled() }
+                Chip {   // Deck teilen (Oliver 05.12.): on every deck in Full Orbit – its own tap area, never opens the deck
+                    id: shareC
+                    objectName: "tileShare"
+                    visible: !!t.d.shareable
+                    anchors.right: parent.right; anchors.verticalCenter: chip.verticalCenter
+                    px: 13; height: 26; lit: !!t.d.shared; fill: true   // shared: filled like BUILT, same 1 px border
+                    text: t.d.shared ? shell.text("Shared with friends") : shell.text("Share with friends")
+                    tip: text
+                    onClicked: t.shareToggled()
+                }
             }
         }
     }
@@ -217,6 +240,10 @@ Item {
         Text { anchors.centerIn: parent; text: "⋯"; color: "#ededed"; font.pixelSize: 16; font.bold: true }
         HoverHandler { id: mdh; cursorShape: Qt.PointingHandCursor }
     }
+    function inChip(p, it) {   // a tap on a chip in the bottom row: the chip handles it, the deck does not open
+        var q = it.mapToItem(t, 0, 0)
+        return p.x >= q.x && p.x <= q.x + it.width && p.y >= q.y && p.y <= q.y + it.height
+    }
     HoverHandler { id: hover; cursorShape: Qt.PointingHandCursor }
     TapHandler {
         acceptedButtons: Qt.LeftButton
@@ -224,7 +251,8 @@ Item {
             var p = ev.position
             if (menuDot.visible && p.x >= menuDot.x && p.x <= menuDot.x + menuDot.width && p.y >= menuDot.y && p.y <= menuDot.y + menuDot.height) {
                 var q = t.mapToItem(null, menuDot.x, menuDot.y + menuDot.height + 4); t.menuRequested(q.x, q.y); return }
-            if (!t.isNew && p.x >= card.x + chip.x && p.x <= card.x + chip.x + chip.width && p.y >= card.y + chip.y && p.y <= card.y + chip.y + chip.height) return
+            if (!t.isNew && t.inChip(p, chip)) return
+            if (!t.isNew && shareC.visible && t.inChip(p, shareC)) return   // the share chip switches itself (Oliver 05.12.)
             if (t.selecting && t.isNew) return
             if (!t.isNew && (t.selecting || (ev.modifiers & Qt.ControlModifier))) { t.selectToggled(); return }
             t.open(t.isNew ? t.parts[Math.max(0, Math.min(t.parts.length - 1, Math.floor(p.y / (t.height / t.parts.length))))].half : -1)

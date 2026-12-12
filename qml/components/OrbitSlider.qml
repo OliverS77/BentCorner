@@ -162,8 +162,9 @@ Item {
         }
         Item {   // leaving Full Orbit: a reserved place of fixed height – the sentence (and the question) only fade
             visible: o.leaveNote !== ""
-            width: parent.width; height: o.confirm ? 70 : 38
             readonly property bool shown: o.leaveNote !== "" && o.shownStop < 2
+            // lead 05.12.: no empty gap while Full Orbit stands – the place opens only when the slider moves below it
+            width: parent.width; height: shown ? (o.confirm ? 70 : 38) : 0
             opacity: shown ? 1 : 0
             Behavior on opacity { NumberAnimation { duration: 200 } }
             Column {
@@ -194,16 +195,14 @@ Item {
                 model: o.syncNotes
                 Text { required property string modelData
                        width: parent.width; wrapMode: Text.Wrap; textFormat: Text.StyledText
-                       text: modelData + (o.syncMore.length && index === o.syncNotes.length - 1
-                             ? "  <a href='more'>" + (o.syncOpen ? o.lessText + " ‹" : o.moreText + " ›") + "</a>" : "")
-                       required property int index
-                       color: activeFocus ? T.text : T.text2; linkColor: T.text; font.family: T.font; font.pixelSize: 13
-                       onLinkActivated: o.syncOpen = !o.syncOpen
-                       // legal 16.11.: „More ›“ reachable by keyboard – Tab to the line, Enter/Space folds it open
-                       activeFocusOnTab: o.syncMore.length > 0 && index === o.syncNotes.length - 1
-                       Keys.onReturnPressed: o.syncOpen = !o.syncOpen
-                       Keys.onSpacePressed: o.syncOpen = !o.syncOpen
-                       HoverHandler { cursorShape: parent.hoveredLink ? Qt.PointingHandCursor : Qt.ArrowCursor } }
+                       text: modelData
+                       color: T.text2; font.family: T.font; font.pixelSize: 13 }
+            }
+            Btn {   // the same fold key as everywhere (lead 05.12.) – keyboard as every Btn (legal 16.11.)
+                visible: o.syncMore.length > 0
+                compact: true; height: 30
+                text: o.moreText + " " + (o.syncOpen ? "▴" : "▾")
+                onClicked: o.syncOpen = !o.syncOpen
             }
             Repeater {
                 model: o.syncOpen ? o.syncMore : []
@@ -222,29 +221,36 @@ Item {
                 property var heights: []
                 Text {
                     required property int index
-                    width: parent.width; horizontalAlignment: Text.AlignLeft; wrapMode: Text.Wrap   // lead 16.11.: left like the backup line
+                    // lead 16.11.: left like the backup line; lead 05.12.: no wider than the switch rows (moretext.TEXT_W)
+                    width: Math.min(parent.width, 600); horizontalAlignment: Text.AlignLeft; wrapMode: Text.Wrap
                     textFormat: Text.StyledText
                     visible: index === Math.max(0, Math.min(o.foots.length - 1, o.shownStop))
-                    text: o.foots[index] + (o.outs.length ? "  <a href='more'>" + (o.more ? o.lessText + " ‹" : o.moreText + " ›") + "</a>" : "")
-                    color: activeFocus ? T.text : T.text2; linkColor: T.text; font.family: T.font; font.pixelSize: 13
-                    onLinkActivated: o.more = !o.more
-                    activeFocusOnTab: visible && o.outs.length > 0   // legal 16.11.: by keyboard too
-                    Keys.onReturnPressed: o.more = !o.more
-                    Keys.onSpacePressed: o.more = !o.more
+                    text: o.foots[index]
+                    color: T.text2; font.family: T.font; font.pixelSize: 13
                     onImplicitHeightChanged: { const h = footRep.heights.slice(); h[index] = implicitHeight; footRep.heights = h }
                     Component.onCompleted: { const h = footRep.heights.slice(); h[index] = implicitHeight; footRep.heights = h }
                     HoverHandler { cursorShape: parent.hoveredLink ? Qt.PointingHandCursor : Qt.ArrowCursor }
                 }
             }
         }
+        Btn {   // one fold key everywhere (lead 05.12.: Oliver wants one part that looks the same) – keyboard as every Btn
+            visible: o.outs.length > 0
+            compact: true; height: 30
+            text: o.moreText + " " + (o.more ? "▴" : "▾")   // the same label open and closed, like moretext
+            onClicked: o.more = !o.more
+        }
         Item {   // the details: exactly what leaves the device per level
-            width: parent.width
-            height: o.more ? details.implicitHeight : 0
+            width: Math.min(parent.width, 624)
+            height: o.more ? details.implicitHeight + 22 : 0
             clip: true
             Behavior on height { enabled: shell.animate; NumberAnimation { duration: 240 * shell.speed; easing.type: Easing.OutCubic } }
+            Rectangle {   // framed like every opened fold (ui/moretext.py, lead 05.12.)
+                anchors.fill: parent; radius: 8
+                color: T.surface2; border.width: 1; border.color: T.line2
+            }
             Column {
                 id: details
-                width: parent.width; spacing: 6
+                x: 12; y: 11; width: parent.width - 24; spacing: 6
                 Text {   // legal 16.11.: the shared line of before, word for word
                     visible: o.footsLong.length > 0
                     width: details.width; wrapMode: Text.Wrap

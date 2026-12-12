@@ -76,6 +76,7 @@ from net.relay_ctl import RelayControl   # APP-SPLIT C: MainWindow mixin
 from net.sync_ctl import SyncControl     # own devices in sync (test build only, collection/syncrun.py)
 from net.poll_ctl import PollControl     # the minute question: sync and mailbox without buttons (07.11.)
 from net.devices_ctl import DevicesControl   # own devices one by one: remove one, join requests (B5)
+from net.account_ctl import AccountControl   # Koppeln neu: one account, one generated code (08.12.2026)
 
 from system.upkeep_ctl import UpkeepControl   # APP-SPLIT C: MainWindow mixin
 
@@ -114,7 +115,7 @@ SETTINGS_PAGES = [("general", "settings", "General", "Game, language, program wi
                   ("collection", "tag", "Collection & prices", "Currency, language, prices and export"),
                   ("display", "display", "Presentation", "How cards and lists look, animations & performance"),
                   ("appearance", "palette", "Skin", "Look, colors, fonts and corners"),
-                  ("backup", "backup", "Backup", "Automatic backup, one-off backup, restore and moving"),
+                  ("backup", "backup", "Backup", "Online and offline backups"),
                   ("privacy", "friends", "Friends & privacy", "What the program shares and sends – every switch is only here"),
                   ("sets", "database", "Card data", "What the program knows: database, languages, images"),
                   ("updates", "update", "Updates", "New versions and patch history"),
@@ -125,9 +126,11 @@ SETTINGS_PAGES = [("general", "settings", "General", "Game, language, program wi
                   ("delete", "trash", "Delete Bent°Corner", "Your data on the server and on this PC")]
 from collection import syncrun as _syncrun   # noqa: E402
 if _syncrun.available():   # own devices in sync: only in a test build (lead 03.11.)
-    SETTINGS_PAGES.insert([k for k, *_ in SETTINGS_PAGES].index("backup") + 1,
-                          ("devices", "swap", "Your devices", "Sync with your other devices"))
-SETTINGS_SECTIONS = {"general": "Everyday", "display": "Looks", "backup": "Your data", "updates": "Advanced"}
+    # Koppeln neu (Oliver 08.12.): „Account“ replaces „Your devices“ and leads the „Your data“ block
+    SETTINGS_PAGES.insert([k for k, *_ in SETTINGS_PAGES].index("backup"),
+                          ("account", "swap", "Account and devices", "Your {key} and your devices"))   # lead 09.12.: tab name
+SETTINGS_SECTIONS = {"general": "Everyday", "display": "Looks", "updates": "Advanced",
+                     ("account" if _syncrun.available() else "backup"): "Your data"}
 LEGAL_TEXT = [
     ("Preise", "Bent°Corner doesn't make its own prices. It shows the guide values of the two big marketplaces: "
                "<b>Cardmarket</b> (Europe, in €, the “trend” price) and <b>TCGplayer</b> (USA, in $, the “market "
@@ -417,7 +420,7 @@ class UndoKeys(QtCore.QObject):
         return True
 
 
-class MainWindow(ScanControl, JobQueue, UpkeepControl, RelayControl, SyncControl, PollControl, DevicesControl, QtCore.QObject):
+class MainWindow(ScanControl, JobQueue, UpkeepControl, RelayControl, SyncControl, PollControl, DevicesControl, AccountControl, QtCore.QObject):
     """Program control (camera, recognition, sessions, sets, collection, settings) – not a window: everything is
     shown by Qt Quick (quickshell)."""
     sess_changed = QtCore.Signal()  # Sessions: table, selection, overview or pack list changed
@@ -641,7 +644,7 @@ class MainWindow(ScanControl, JobQueue, UpkeepControl, RelayControl, SyncControl
 
     def show_settings(self, key):
         """Choose a settings section ("scan", "sessions", "sets" …)."""
-        key = {"overlay": "scan"}.get(key, key)  # stream overlay now lives on the "Scan window" page
+        key = {"overlay": "scan", "devices": "account"}.get(key, key)   # „Your devices“ is in Account now (08.12.)  # stream overlay now lives on the "Scan window" page
         if key not in self.settings_keys:
             return
         self.settings_page = key
@@ -1506,6 +1509,19 @@ class MainWindow(ScanControl, JobQueue, UpkeepControl, RelayControl, SyncControl
         finally:
             common.switch_game(cur)
 
+    def show_log_edit(self, sid):
+        """Logs with this log chosen and its „Details“ already editable („Import and edit“, DEV round 08.12. B3)."""
+        self.stream.show_page("sessions", back=True)
+        try:
+            self.sess_select(sid)
+            b = self.shell.backends.get("sessions") if getattr(self, "shell", None) else None
+            if b is not None:
+                b.edit_log()
+                b.changed.emit()
+                b.detailChanged.emit()
+        except Exception:  # noqa: BLE001
+            log.exception("Showing the log to edit")
+
     def show_trade_session(self, key, sid):
         """"To session" from the receipt: show Sessions and select the trade session (other game: switch first)."""
         def show():
@@ -2177,7 +2193,7 @@ class MainWindow(ScanControl, JobQueue, UpkeepControl, RelayControl, SyncControl
         self.sess_lib = {"text": tr("Add to library"), "tip": "", "enabled": False}
         # "Edit session": draft as data (shown as a form by qsessions)
         self.sess_draft = {"started": time.time(), "type": packtypes.DEFAULT, "mixed": False, "title": "",
-                           "paid": 0.0, "notes": "", "tags": [], "dirty": False}
+                           "paid": 0.0, "extra_cost": 0.0, "notes": "", "tags": [], "dirty": False}
         self._sess_filling = False
         # right: detail view of a card (like in the Library, with comparison), appears when clicked
         self.sess_host = DetailHost(self, self, "sessions", on_close=self.sess_close_card, width_key="sess_card_w")
@@ -2288,15 +2304,35 @@ class MainWindow(ScanControl, JobQueue, UpkeepControl, RelayControl, SyncControl
         if not sid:
             return
         dr = self.sess_draft
+        if dr.get("kind") == "manual":   # „By hand“ (B5): only title, notes, tags – the day, its lines and the collection stay
+            d = sessions.load(sid)
+            d.setdefault("info", {}).update(title=dr["title"].strip(), notes=dr["notes"].strip(), tags=list(dr["tags"]))
+            sessions.save(d)
+            self.refresh_stats()
+            self.sess_clean()
+            return
         ts = float(dr["started"])
         ptype = "_mixed" if dr["mixed"] else dr["type"]
         title, paid, notes = dr["title"].strip(), round(float(dr["paid"]), 2), dr["notes"].strip()
+        extra = round(float(dr.get("extra_cost") or 0), 2)
         tags = list(dr["tags"])
+        origin, boosters = dr.get("origin") or "", dr.get("boosters") or ""
+        scan = dr.get("scan") or ""
+        btype = dr.get("btype") or ""   # the pack type of a log booked as Booster (05.12.)
 
         def apply(sess):
             sess.started = ts
             sess.info.update(title=title, paid=paid, notes=notes, tags=tags)
-            if ptype != "_mixed":  # leaving "mixed" = every pack keeps its type
+            # extra costs (shipping, fees – B4): only in info, so the web sync keeps them; not in the stats for now
+            if extra:
+                sess.info["extra_cost"] = extra
+            else:
+                sess.info.pop("extra_cost", None)
+            if origin:   # an import: Import · Booster – the pack type stays "import" (that is how it is recognised)
+                sessions.set_import_origin(sess.info, origin, boosters, btype)
+            elif scan:   # a scan log of cards: Cards · Booster – kind, pack_type and the pack's type stay
+                sessions.set_scan_origin(sess.info, scan, boosters, btype)
+            elif ptype != "_mixed":  # leaving "mixed" = every pack keeps its type
                 for p in range(len(sess.packs)):
                     sess.set_pack_type(ptype, p)
                 sess.info["pack_type"] = ptype
@@ -2308,8 +2344,9 @@ class MainWindow(ScanControl, JobQueue, UpkeepControl, RelayControl, SyncControl
     def refresh_stats(self):
         self.save_session()
         # empty sessions (also the running one, as long as it has no card yet) don't appear here
-        all_s = [s for s in sessions.load_all()
-                 if s["stats"]["cards"] or (sessions.is_manual(s) and (s.get("packs") or [{}])[0].get("cards"))]
+        # heads only (sessions.load_heads): the list needs no card lines – before, every log was read whole here
+        all_s = [s for s in sessions.load_heads()
+                 if s["stats"]["cards"] or (sessions.is_manual(s) and (s.get("packs") or [{}])[0].get("n"))]
         self.stats_sessions = all_s
         keep = self.selected_session_id() or self.session.id
         rows = []
@@ -2333,29 +2370,45 @@ class MainWindow(ScanControl, JobQueue, UpkeepControl, RelayControl, SyncControl
             profit = tr("–") if st["profit"] is None else signed(st["profit"])
             counts = {}
             for pk in s.get("packs", []):
-                if pk.get("cards"):
+                if pk.get("n"):
                     k = pk.get("type") or packtypes.DEFAULT
                     counts[k] = counts.get(k, 0) + 1
             types = ", ".join(tr(packtypes.name(self.settings, k)) + (f" ×{n}" if n > 1 else "")
                               for k, n in counts.items()) or "–"
             if kind_of(info) == "cards":   # scanning cards: no packs (and no pack types)
                 types = tr("Scan cards")
+            if sessions.is_booster(info):   # booked as Booster: the pack type it holds (05.12.)
+                types = tr(packtypes.name(self.settings, sessions.booster_type(info)))
             tags = ", ".join(info.get("tags") or []) or "–"
-            vals = (date, title, types, tags, str(st["packs"]) if has_packs(info) else "–", str(st["cards"]), eur(st["total"], session_est(s)[0]),
+            booster = sessions.is_booster(info)   # an import or scan log booked as Booster (Oliver/lead 05.12.)
+            packs = (str(st["packs"]) if has_packs(info) else
+                     str(sessions.booster_count(s)) if booster and sessions.booster_count(s) else "–")
+            vals = (date, title, types, tags, packs, str(st["cards"]), eur(st["total"], session_est(s)[0]),
                     money(st["paid"]) if st.get("paid") else "–", profit)
             cells = [{"text": x, "color": "", "tip": ""} for x in vals]
             cells[2]["tip"], cells[3]["tip"] = types, tags
             if st["profit"] is not None:
                 cells[8]["color"] = "#3fbf6f" if st["profit"] >= 0 else "#e05555"
             rows.append({"sid": s["id"], "cells": cells, "imp": sessions.is_import(s), "singles": sessions.is_singles(s),
-                         "kind": kind_of(info)})
+                         "kind": kind_of(info), "booster": booster})
         self.sess_rows = rows
         # nothing chosen (yet): the top entry – the Log opens split right away (review .90)
         self.sess_sel = keep if any(r["sid"] == keep for r in rows) else (rows[0]["sid"] if rows else None)
 
         if self.page_shown("stats"):
-            self.stats_page.set_sessions([x for x in all_s if sessions.counts_in_stats(x)])
+            self.stats_page.set_sessions(self._whole([x for x in all_s if sessions.counts_in_stats(x)]))
         self.show_session_detail()
+
+    @staticmethod
+    def _whole(heads):
+        """The whole logs of these heads (the statistics need their cards)."""
+        out = []
+        for h in heads:
+            try:
+                out.append(sessions.load(h["id"]))
+            except (OSError, ValueError):
+                continue
+        return out
 
     def selected_session_id(self):
         return self.sess_sel
@@ -2372,6 +2425,8 @@ class MainWindow(ScanControl, JobQueue, UpkeepControl, RelayControl, SyncControl
         self.go_export("session_share", sid=sid)
 
     def _manual_title(self, d):
+        if (d.get("info") or {}).get("title"):   # a title of its own (B5: „By hand“ has Details now)
+            return d["info"]["title"]
         mig = (d.get("info") or {}).get("migrated")
         if mig:   # the one-off migration log (logs as the library's source)
             from system import i18n
@@ -2397,12 +2452,12 @@ class MainWindow(ScanControl, JobQueue, UpkeepControl, RelayControl, SyncControl
         last = time.strftime("%H:%M", time.localtime(d.get("ended") or d["started"]))
         plus = sum(int(e.get("delta") or 0) for e in lines if int(e.get("delta") or 0) > 0)
         minus = -sum(int(e.get("delta") or 0) for e in lines if int(e.get("delta") or 0) < 0)
+        value = eur(st["total"], session_est(d)[0])   # Orbit's Core: "" – then no line (a bare „Value“ before, 08.12.)
         self.sess_summary = "<br>".join([
             f"<span style='color:#eef1ff; font-size:14px; font-weight:700'>{self._manual_title(d)}</span>"
             f"&nbsp;&nbsp;<span style='color:#6c7390'>{first} – {last}</span>",
             tr(f"{plus} added · {minus} taken out by hand – already in your collection"),
-            tr(f"Value <b style='color:#f2f2f2'>{eur(st['total'], session_est(d)[0])}</b>"),
-        ])
+        ] + ([tr(f"Value <b style='color:#f2f2f2'>{value}</b>")] if value else []))
         cards = []
         for ci, e in enumerate(lines):
             n = int(e.get("delta") or 0)
@@ -2453,8 +2508,10 @@ class MainWindow(ScanControl, JobQueue, UpkeepControl, RelayControl, SyncControl
             return
         raw = sessions.load(sid) if sid != self.session.id else None
         if raw is not None and sessions.is_manual(raw):
+            info = raw.get("info") or {}   # Details like every log (B5): title, notes, tags
             self.sess_draft = {"sid": sid, "kind": "manual", "started": float(raw["started"]), "mixed": False,
-                               "type": "", "title": "", "paid": 0.0, "notes": "", "tags": [], "dirty": False}
+                               "type": "", "title": info.get("title") or "", "paid": 0.0, "notes": info.get("notes") or "",
+                               "tags": list(info.get("tags") or []), "dirty": False}
             qstate._changed()
             self._manual_detail(raw)
             return
@@ -2469,8 +2526,12 @@ class MainWindow(ScanControl, JobQueue, UpkeepControl, RelayControl, SyncControl
                            "type": next(iter(kinds)) if len(kinds) == 1
                            else (info.get("pack_type") or packtypes.DEFAULT),
                            "title": info.get("title") or "", "paid": float(info.get("paid") or 0),
+                           "extra_cost": float(info.get("extra_cost") or 0),   # shipping, fees (DEV round 08.12. B4)
                            "notes": info.get("notes") or "", "tags": list(info.get("tags") or []), "dirty": False,
-                           "kind": kind_of(info)}
+                           "kind": kind_of(info), "origin": sessions.import_origin(info),   # Import · Booster (05.12.)
+                           "scan": sessions.scan_origin(info),   # a scan log of cards: Cards · Booster (lead 05.12.)
+                           "boosters": str(info.get(sessions.BOOSTERS) or ""),
+                           "btype": sessions.booster_type(info)}
         qstate._changed()
         counts = st["counts"]
         types = {}

@@ -57,7 +57,9 @@ class InFront(unittest.TestCase):
         self.assertEqual(self.build(Win(vis=QtGui.QWindow.Minimized)), [])
         self.assertEqual(self.build(Win(visible=False, vis=QtGui.QWindow.Hidden)), [])
         self.assertEqual(self.build(Win(), active=False), [])                  # another page in front
-        self.assertEqual(self.build(Win()), ["join", "code"])                   # really seen
+        # Koppeln neu (lead 08.12.): the join request and „a protection code was set up on …“ are gone from the PC
+        # pages (the 14-day way) – nothing is noted any more, also when really seen
+        self.assertEqual(self.build(Win()), [])
 
 
 LIST = [{"dev": "me", "me": True, "rid": "R-ME", "n": 1},

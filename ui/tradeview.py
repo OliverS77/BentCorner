@@ -724,7 +724,8 @@ class TradePage(QtCore.QObject):
         return trade.deck_needs(dl, rows, self.owned_names())
 
     def all_wanted(self, any_only=False):
-        """All wants (all wishlists + missing deck cards if enabled), minus what you already have.
+        """All wants (all wishlists), minus what you already have. Missing deck cards no longer count on their own
+        (Oliver 08.12.2026: the deck puts them on a wishlist).
         any_only: only "any version" (pinned ones count separately when trading)."""
         owned = self.owned_names()
         out = {}
@@ -732,12 +733,6 @@ class TradePage(QtCore.QObject):
             if any_only and w.get("set"):
                 continue
             out[w["name"]] = out.get(w["name"], 0) + int(w.get("count", 1))
-        if self.ctrl.settings.get("wish_decks", True):
-            try:
-                for name, d in self.deck_missing().items():
-                    out[name] = max(out.get(name, 0), d["need"])
-            except Exception:
-                pass
         return {n: k - owned.get(n, 0) for n, k in out.items() if k - owned.get(n, 0) > 0}
 
     def friend_rows(self, d, counts=None):

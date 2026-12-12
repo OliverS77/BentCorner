@@ -176,7 +176,7 @@ def invite(settings):
     return {"by": k["dev_id"], "nonce": nonce, "t": t, "sig": sign(f"dev_invite|{code}|{k['dev_id']}|{nonce}|{t}")}
 
 
-def register(settings, invite_=None, guard_code=None, keys=None):
+def register(settings, invite_=None, guard_code=None, keys=None, first=False):
     """/v1/dev/add (box 7fe65d1). invite_: from the pairing payload -> added by that device. guard_code: moving from a
     backup with the protection code -> at once. Neither: as the first device (an empty registry); with devices there the
     box turns it into a join request (202, valid after 14 days unless a device declines).
@@ -186,7 +186,7 @@ def register(settings, invite_=None, guard_code=None, keys=None):
     code, t = vault._me(settings)
     if invite_:
         by, nonce = str(invite_.get("by") or ""), str(invite_.get("nonce") or "")
-    elif guard_code:
+    elif guard_code and not first:
         by, nonce = "", ""
     else:
         by, nonce = me["dev_id"], ""
@@ -198,7 +198,14 @@ def register(settings, invite_=None, guard_code=None, keys=None):
     if guard_code:
         from net import guard
         payload["sig_main"] = guard.sign(guard_code, msg, keys, salt=guard.salt_of(settings) if keys is None else None)
-    d = _post(settings, "/v1/dev/add", payload)
+    try:
+        d = _post(settings, "/v1/dev/add", payload)
+    except vault.VaultError as e:
+        if not (guard_code and not invite_ and e.status == 400 and by == ""):
+            raise
+        # the address has no device yet (Koppeln neu, box 1fb3695 – ports 08.12.): the first one adds itself, with
+        # the code's signature over that message
+        return register(settings, None, guard_code, keys, first=True)
     if d.get("pending"):
         _update(code="", pending=code)
         return {"pending": True, "until": int(d.get("until") or 0)}
@@ -279,6 +286,18 @@ def seal_for(box_pk, data):
     from nacl.public import PublicKey, SealedBox
     raw = json.dumps(data, separators=(",", ":"), sort_keys=True).encode("utf-8")
     return _b64(SealedBox(PublicKey(base64.b64decode(box_pk))).encrypt(raw))
+
+
+def open_sealed(sealed):
+    """What another device sealed for THIS device's box key (seal_for) -> the data, or None (not for this device)."""
+    k = _load(False)
+    if not k or not sealed:
+        return None
+    try:
+        from nacl.public import SealedBox
+        return json.loads(SealedBox(_box(k)).decrypt(base64.b64decode(sealed)))
+    except Exception:  # noqa: BLE001 – not for this device, or damaged
+        return None
 
 
 FWD_V = 3   # the signed letter (review 08.11., S6) – v2 (unsigned) is never accepted

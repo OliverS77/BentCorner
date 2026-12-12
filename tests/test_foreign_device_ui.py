@@ -37,12 +37,11 @@ class ForeignTest(unittest.TestCase):
         p = page(b)
         self.assertEqual([g[1] for g in find(p, "group")], ["Your ID"])
         self.assertNotIn(qsync.SIGN_OUT, texts(p, "button"))
-        self.assertNotIn(qsync.SHOW_CODE, texts(p, "button"))
         press(p, qsync.NEW_ID)
         press(page(b), "Yes")
         groups = [g[1] for g in find(page(b), "group")]
         self.assertIn(qsync.LIST_TITLE, groups)
-        self.assertIn(qsync.ADD_TITLE, groups)
+        self.assertNotIn(qsync.ADD_TITLE, groups)   # D: no pairing box any more
 
     def test_without_code_new_id_asked_once_more(self):
         b, takes, news = foreign()
@@ -65,21 +64,21 @@ class ForeignTest(unittest.TestCase):
         # lead 09.11.: the code only adds this device – no removal promised; the head line without „allow it there“
         b, takes, news = foreign(guarded=True)
         p = page(b)
-        self.assertIn(qsync.FOREIGN_HEAD_CODE, texts(p, "label"))
+        self.assertIn(qsync.accountui.tr(qsync.FOREIGN_HEAD_CODE), texts(p, "label"))
         self.assertNotIn(qsync.FOREIGN_HEAD, texts(p, "label"))
-        self.assertIn(qsync.FOREIGN_CODE, texts(p, "note"))
+        self.assertIn(qsync.accountui.tr(qsync.FOREIGN_CODE), texts(p, "note"))
         self.assertNotIn("removed", qsync.FOREIGN_CODE + qsync.TAKE_DONE)
         self.assertIn(qsync.FOREIGN_OR_NEW, texts(p, "label"))
         press(p, qsync.TAKE_OVER)
         p = page(b)
-        self.assertIn(backupui.GUARD_NEED, texts(p, "label"))                  # the A4 field
+        self.assertIn(backupui.tr(backupui.GUARD_NEED), texts(p, "label"))                  # the A4 field
         find(p, "edit")[0][1][1]("TEST-CODE")
         press(page(b), qsync.TAKE_OVER)
         self.assertEqual(takes, ["TEST-CODE"])
         self.assertEqual(b.__dict__["devices_take_code"].get("code"), "TEST-CODE")   # U2: in RAM while checked
         self.assertIn(qsync.TAKE_BUSY, texts(page(b), "label"))
         b.ctrl.sync_status["add_code"] = "wrong"
-        self.assertIn(backupui.GUARD_WRONG, texts(page(b), "label"))
+        self.assertIn(backupui.tr(backupui.GUARD_WRONG), texts(page(b), "label"))
         b.ctrl.sync_status.update(add_code="wait", guard_wait=30)              # the pause: its line, field still usable
         p = page(b)
         self.assertIn(backupui.wait_line(30), texts(p, "label"))

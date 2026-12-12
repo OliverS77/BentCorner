@@ -125,6 +125,115 @@ def is_import(d):
     return bool(info.get("import")) or info.get("kind") == "import"
 
 
+BOOSTERS = "boosters"   # info: how many boosters a log booked as Booster held (Oliver 05.12.) – may be missing (import) or 0
+
+
+def import_origin(info):
+    """An import's origin: "import" (as imported – not in the stats), "booster" (booked as Booster: counts like
+    scanning cards) – "" for every other log. Recognised by the import's own pack_type "import"."""
+    info = info or {}
+    if info.get("import") or info.get("kind") == "import":
+        return "import"
+    if info.get("pack_type") == "import" and info.get("kind") == "cards":
+        return "booster"
+    return ""
+
+
+def boosters_of(text):
+    """The „Number of boosters“ field -> a count > 0 or None (empty, 0, not a number: none)."""
+    digits = "".join(ch for ch in str(text if text is not None else "") if ch.isdigit())[:6]
+    return int(digits) if digits and int(digits) > 0 else None
+
+
+BOOSTER_TYPE = "booster_type"   # info: the pack type a log booked as Booster holds (05.12.) – missing = "booster"
+DEFAULT_BOOSTER = "booster"      # cards.packtypes.DEFAULT: logs booked before the type (.105/.107) are Booster
+
+
+def _set_booster(info, boosters, btype, keep_zero):
+    """The number and the type of a log booked as Booster – only what differs from the default is written, so saving
+    without a change adds nothing (no needless sync, lead 05.12.)."""
+    n = boosters_of(boosters)
+    if n or keep_zero:
+        info[BOOSTERS] = n or 0
+    else:
+        info.pop(BOOSTERS, None)
+    if btype and btype != DEFAULT_BOOSTER:
+        info[BOOSTER_TYPE] = btype
+    else:
+        info.pop(BOOSTER_TYPE, None)
+
+
+def set_import_origin(info, origin, boosters=None, btype=None):
+    """Switch an import between Import and Booster of a pack type (also back) – only kind / import / pack_type and
+    info["boosters"] / info["booster_type"]. pack_type stays "import": that is how an import is recognised (also the
+    .105 logs). A log that is no import stays as it is. -> True if it changed something."""
+    if not import_origin(info) or origin not in ("import", "booster"):
+        return False
+    before = dict(info)
+    info["pack_type"] = "import"
+    if origin == "import":
+        info.update(kind="import", **{"import": True})
+        info.pop(BOOSTERS, None)
+        info.pop(BOOSTER_TYPE, None)
+    else:
+        info["kind"] = "cards"
+        info.pop("import", None)
+        _set_booster(info, boosters, btype, keep_zero=False)
+    return info != before
+
+
+def scan_origin(info):
+    """A scan log of cards (kind "cards", no import): "cards", or "booster" when booked as Booster (lead 05.12.:
+    the key info["boosters"] is there – 0 = no number given) – "" for every other log. The cards stay one list: which
+    card came from which pack is not known, so it never becomes a pack log."""
+    info = info or {}
+    if import_origin(info) or info.get("kind") != "cards":
+        return ""
+    return "booster" if BOOSTERS in info else "cards"
+
+
+def set_scan_origin(info, origin, boosters=None, btype=None):
+    """Switch a scan log between Cards and Booster of a pack type (also back) – only info["boosters"] (0 = no number)
+    and info["booster_type"]; kind, pack_type and the pack's type stay, so back to Cards is the log as before.
+    -> True if it changed something."""
+    if not scan_origin(info) or origin not in ("cards", "booster"):
+        return False
+    before = dict(info)
+    if origin == "booster":
+        _set_booster(info, boosters, btype, keep_zero=True)
+    else:
+        info.pop(BOOSTERS, None)
+        info.pop(BOOSTER_TYPE, None)
+    return info != before
+
+
+def is_booster(info):
+    """Booked as Booster – an import or a scan log of cards: listed as „Booster“, its number joins Ø per pack."""
+    return import_origin(info) == "booster" or scan_origin(info) == "booster"
+
+
+def booster_type(info):
+    """The pack type of a log booked as Booster ("" for every other log) – without one: Booster (.105/.107)."""
+    return ((info or {}).get(BOOSTER_TYPE) or DEFAULT_BOOSTER) if is_booster(info) else ""
+
+
+def booster_count(d, settings=None, types=None):
+    """Boosters of a log booked as Booster (for Ø per pack: its value / this many) – 0 if none are given. Like real
+    packs: with settings a type that doesn't count as a pack (a Display …) gives 0; with types (the stats filter) only
+    those types count."""
+    info = d.get("info") or {}
+    if not is_booster(info):
+        return 0
+    k = booster_type(info)
+    if types is not None and k not in types:
+        return 0
+    if settings is not None:
+        from cards import packtypes
+        if not packtypes.counts(settings, k):
+            return 0
+    return boosters_of(info.get(BOOSTERS)) or 0
+
+
 def is_manual(d):
     """The day's changes by hand (collection/manual.py)."""
     return (d.get("info") or {}).get("kind") == "manual"
@@ -138,7 +247,7 @@ def is_singles(d):
 def counts_in_stats(d):
     """Counts in the value statistics (value, cards, biggest hit …)? Scanning cards, opening packs, changes by hand –
     not trades and purchases (singles: booked, not gained), not imports (a whole collection at once would swamp the
-    session figures; as before)."""
+    session figures; as before). An import booked as Booster counts – like scanning cards (Oliver 05.12.)."""
     return not is_import(d) and not is_singles(d)
 
 
@@ -184,8 +293,14 @@ def unhide(sid):
 
 
 def hidden_all():
-    """The logs in the trash, newest hidden first."""
-    out = [d for d in load_all(include_hidden=True) if is_hidden(d)]
+    """The logs in the trash, newest hidden first – found by their heads, only these read whole."""
+    out = []
+    for h in load_heads(include_hidden=True):
+        if is_hidden(h):
+            try:
+                out.append(load(h["id"]))
+            except (OSError, ValueError):
+                continue
     out.sort(key=lambda d: (d.get("hidden") or {}).get("at", 0), reverse=True)
     return out
 
@@ -211,6 +326,58 @@ def load_all(include_hidden=False):
         except (OSError, ValueError):
             continue
     out += [_copy(d) for d in pending.values()]   # changed a moment ago, not written yet
+    if not include_hidden:
+        out = [d for d in out if not is_hidden(d)]
+    out.sort(key=lambda s: s.get("started", 0), reverse=True)
+    return out
+
+
+# ---------- heads: the light part of every log (perf 05.12.2026, Oliver via Gordon „damit es nicht lagt") ----------
+# The log list and the trash read every log whole on each change (400 logs, 40 MB: ~0.3 s, twice per click). A head
+# is all they need: id, times, info, stats, hidden – and per pack its type, its number of lines and the ids of its
+# priced lines („≈" is asked now from the price data, legal 14.11.). Kept in memory per file and checked by the
+# file's change time and size: whatever writes a log (save, the background write, the logs sync, a restore) changes
+# them, so the next read takes the new head. Changes not written yet come from _pending, like in load_all.
+HEAD_KEYS = ("id", "started", "ended", "collection", "info", "stats", "hidden")
+_heads = {}                     # file name -> ((mtime_ns, size), head)
+_heads_lock = threading.Lock()
+
+
+def head_of(d):
+    h = {k: d[k] for k in HEAD_KEYS if k in d}
+    h["packs"] = [{"type": p.get("type"), "n": len(p.get("cards") or []),
+                   "priced": sorted({str(e.get("id") or "") for e in p.get("cards") or [] if e.get("price") is not None})}
+                  for p in d.get("packs") or []]
+    h["head"] = True   # not a whole log: no card lines (scanner.core.session_est knows both)
+    return h
+
+
+def load_heads(include_hidden=False):
+    """The heads of all logs, newest first – like load_all, without the card lines."""
+    out = []
+    with _lock:
+        pending = dict(_pending)
+    seen = set()
+    for f in SESSIONS.glob("*.json") if SESSIONS.exists() else []:
+        if f.stem in pending:
+            continue
+        seen.add(f.name)
+        try:
+            st = f.stat()
+            key = (st.st_mtime_ns, st.st_size)
+            with _heads_lock:
+                c = _heads.get(f.name)
+            if c is None or c[0] != key:
+                c = (key, head_of(json.loads(f.read_text("utf-8"))))
+                with _heads_lock:
+                    _heads[f.name] = c
+        except (OSError, ValueError):
+            continue
+        out.append(dict(c[1]))
+    with _heads_lock:
+        for name in [n for n in _heads if n not in seen]:   # deleted (or pending: read again once written)
+            _heads.pop(name, None)
+    out += [head_of(d) for d in pending.values()]
     if not include_hidden:
         out = [d for d in out if not is_hidden(d)]
     out.sort(key=lambda s: s.get("started", 0), reverse=True)

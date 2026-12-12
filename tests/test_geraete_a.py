@@ -86,7 +86,7 @@ class NoCodeNoticeTest(unittest.TestCase):
         from ui import backupui
         c = self.ctrl()
         n = self.due(c)
-        self.assertEqual((n["kind"], n["text"], n["key"]), ("nocode", backupui.NOCODE_HINT, backupui.ADD_SET_UP))
+        self.assertEqual((n["kind"], n["text"], n["key"]), ("nocode", __import__("ui.accountui", fromlist=["x"]).tr(backupui.NOCODE_HINT), "Set up account key"))
         backupui.nocode_notice_closed(c)
         self.assertIsNone(self.due(c))
         self.assertEqual(c.settings["sync_nocode_hint"], 1)
@@ -106,9 +106,10 @@ class NoCodeNoticeTest(unittest.TestCase):
         from ui import backupui
         with mock.patch.object(backupui, "built", lambda: True):
             sw = backupui.setup_sync({}, "full", lambda: None)
-        self.assertIn(backupui.SETUP_NOCODE, sw["notes"])
-        self.assertEqual(de.TEXTS[backupui.SETUP_NOCODE], "Ohne Schutz-Code brauchst du zum Wiederherstellen ein "
-                         "anderes deiner Geräte oder eine Sicherungsdatei.")
+        # lead 08.12.: no „without a code“ line any more – the setup makes the code right after (Koppeln neu)
+        self.assertFalse(hasattr(backupui, "SETUP_NOCODE"))
+        self.assertFalse(any("Without a code" in n for n in sw["notes"]))
+        self.assertNotIn("Without a code you need another of your devices or a backup file to restore.", de.TEXTS)
 
 
 if __name__ == "__main__":

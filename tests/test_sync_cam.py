@@ -87,19 +87,6 @@ class Cam(unittest.TestCase):
 
 
 
-class ScanCamera(unittest.TestCase):
-    def test_the_scan_cameras_name_gives_its_index(self):
-        """The settings keep the scan camera's NAME – „Kugel lesen“ without a device must not crash (07.11. find)."""
-        from net import sync_ctl
-        from scanner import camera
-        ctl = type("C", (), {})()
-        with mock.patch.object(camera, "camera_names", lambda: ["Front", "Integrierte Webcam"]):
-            ctl.settings = {"camera": "Integrierte Webcam"}
-            self.assertEqual(sync_ctl.SyncControl._scan_camera_index(ctl), 1)
-            ctl.settings = {"camera": "gone"}
-            self.assertEqual(sync_ctl.SyncControl._scan_camera_index(ctl), 0)
-            ctl.settings = {}
-            self.assertEqual(sync_ctl.SyncControl._scan_camera_index(ctl), 0)
 
 if __name__ == "__main__":
     unittest.main()

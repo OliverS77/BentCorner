@@ -467,6 +467,25 @@ def _with_host(url, host):
     return urlunparse(urlparse(url)._replace(netloc=host))
 
 
+class BlockedHere(requests.RequestException):
+    """Stopped on this device before anything was sent."""
+
+
+def not_sent(e):
+    """True only when a request surely never reached a server (legal 09.12.: only then may the app say „Nothing
+    changed“): blocked here, name not found, connection refused, connect timeout. A read timeout or a dropped
+    answer may have been carried out -> False."""
+    if getattr(e, "bc_maybe_sent", False):
+        return False
+    if isinstance(e, (BlockedHere, requests.ConnectTimeout)):
+        return True
+    if isinstance(e, requests.ConnectionError):
+        import urllib3.exceptions as ue
+        x = e.args[0] if e.args else None
+        return isinstance(getattr(x, "reason", x), ue.NewConnectionError)
+    return False
+
+
 def _send(method, url, headers=None, **kw):
     """Our own server: under its current name first, the former name only as a fallback (OLD_HOSTS). The first try
     connects with a short timeout (FAILOVER_CONNECT) – a hanging new name must not cost 30 s per request; after a
@@ -482,6 +501,7 @@ def _send(method, url, headers=None, **kw):
             pass   # old name down too: give the new one its chance again
     t = kw.get("timeout", 30)
     first = dict(kw, timeout=t if isinstance(t, tuple) else (min(FAILOVER_CONNECT, t), t))   # read timeout unchanged
+    sent = True   # the first try reached the server (an answer, or it may have): told on with the second try's error
     try:
         r = _send_one(method, new, headers=headers, **first)
         _new_down_until[0] = 0.0
@@ -491,15 +511,21 @@ def _send(method, url, headers=None, **kw):
     except requests.RequestException as e:
         if isinstance(e, (requests.ConnectionError, requests.ConnectTimeout)):
             _new_down_until[0] = time.monotonic() + FAILOVER_REST
+        sent = not not_sent(e)
         log.info("%s not reachable (%s) – trying %s", SERVER_HOST, e.__class__.__name__, _host(old))
-    return _send_one(method, old, headers=headers, **kw)
+    try:
+        return _send_one(method, old, headers=headers, **kw)
+    except requests.RequestException as e:
+        if sent:
+            e.bc_maybe_sent = True
+        raise
 
 
 def _send_one(method, url, headers=None, **kw):
     kw.setdefault("timeout", 30)   # never without: a hanging request would hold a SERIAL host's lock forever
     host = _host(url)
     if _blocked(url, host):
-        raise requests.RequestException(f"{host}: blocked (game unlocked only locally, switched off or withdrawn)")
+        raise BlockedHere(f"{host}: blocked (game unlocked only locally, switched off or withdrawn)")
     mirror = MIRROR.get(host) if method == "GET" else None
     if mirror and not (urlparse(url).path or "/").startswith(MIRROR_PATH.get(host, "/")):
         mirror = None

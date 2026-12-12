@@ -22,9 +22,10 @@ class RowModel(QtCore.QAbstractListModel):
     3000 cards ~1.6 s per click."""
     ROLE = QtCore.Qt.UserRole + 1
 
-    def __init__(self, parent=None):
+    def __init__(self, parent=None, keys=("pi", "ci")):
         super().__init__(parent)
         self._rows = []
+        self._keys = keys   # what makes a row the same row (pack rows: pack + card; the log table: the log's id)
 
     def roleNames(self):
         return {self.ROLE: b"modelData"}
@@ -39,8 +40,7 @@ class RowModel(QtCore.QAbstractListModel):
 
     def set_rows(self, rows):
         old = self._rows
-        if len(rows) != len(old) or any(a.get("pi") != b.get("pi") or a.get("ci") != b.get("ci")
-                                        for a, b in zip(old, rows)):
+        if len(rows) != len(old) or any(any(a.get(k) != b.get(k) for k in self._keys) for a, b in zip(old, rows)):
             self.beginResetModel()
             self._rows = rows
             self.endResetModel()
@@ -82,6 +82,10 @@ class SessionsBackend(QtCore.QObject):
         self._soon = QtCore.QTimer(self, singleShot=True, interval=0, timeout=self._detail)
         self._rows = RowModel(self)
         self.detailChanged.connect(lambda: self._rows.set_rows(self._pack_rows()))
+        # the log table as a model too (perf 05.12.2026): a click changes two rows ("sel") instead of handing QML a
+        # new array – that reset the ListView to the top (400 logs: row 200 clicked → list back at row 1)
+        self._table = RowModel(self, keys=("sid",))
+        self.changed.connect(self._fill_table)
         c.sess_changed.connect(self._kick)
         self._tick = QtCore.QTimer(self, interval=700, timeout=self.form.refresh)
 
@@ -100,48 +104,138 @@ class SessionsBackend(QtCore.QObject):
         if on:
             self.form.refresh()
 
-    # ---------- "Edit session" ----------
+    # ---------- "Details" of a log (Oliver 05.12.: first only shown, „Edit log“ makes it editable) ----------
+    FIELD_W, ROW_H = 340, 32   # one width, one edge; one field height, one line spacing
+
+    def edit_log(self):
+        self._edit_sid = self.ctrl.sess_draft.get("sid")
+        self.form.refresh()
+
+    def cancel_edit(self):
+        """Throw the draft away: the log's saved fields again, typed text forgotten."""
+        c = self.ctrl
+        sid = c.sess_draft.get("sid")
+        self._edit_sid = None
+        for k in [k for k in self.form._drafts if sid and str(k).endswith(str(sid))]:
+            self.form.forget(k)
+        if sid:
+            c.show_session_detail()   # builds the draft anew from the saved log
+        self.form.refresh()
+
+    def save_edit(self):
+        self.ctrl.save_session_edit()
+        self._edit_sid = None
+        self.form.refresh()
+
+    def _shown_fields(self, ui, dr, kind_rows):
+        """The fields as text (not editable) – the same rows and heights as when editing."""
+        from system import i18n
+        loc = QtCore.QLocale("en_US" if i18n.LANG == "en" else "de_DE")
+        when = loc.toString(QtCore.QDateTime.fromSecsSinceEpoch(int(dr["started"])), "ddd, dd.MM.yyyy  ·  HH:mm")
+        paid = f"{float(dr['paid'] or 0):.2f} €".replace(".", ",")
+        extra = float(dr.get("extra_cost") or 0)
+
+        def text(t):
+            return ui.label(t or "–", wrap=False)
+        costs = [] if dr.get("kind") == "manual" else [
+            (tr("Einsatz"), text(paid)), (tr("Extra costs"), text(f"{extra:.2f} €".replace(".", ",") if extra else ""))]
+        return [(tr("Date"), text(when)), *kind_rows, (tr("Title"), text(dr["title"])), *costs,
+                (tr("Notizen"), text(dr["notes"])), (tr("Tags"), text(", ".join(dr["tags"])))]
+
     def _build_form(self, ui):
         from cards import packtypes
         c = self.ctrl
         dr = c.sess_draft
         if not dr.get("sid"):
             return ui.col([])
-        if dr.get("kind") == "manual":   # nothing to edit – each line can be undone in the list below
-            return ui.col([ui.label(tr("Changes by hand"), bold=True),
-                           ui.note(tr("Everything you added or took out by hand on this day (not in a log). "
-                                      "Each line can be undone on its own – the cards are already in your collection."))])
+        # „By hand“ (a day's changes): Details like every log (B5) – the date only shown (the day is the log), no type,
+        # no costs; each line can still be undone in the list below
+        manual = dr.get("kind") == "manual"
+        sid = dr["sid"]
+        editing = getattr(self, "_edit_sid", None) == sid   # another log chosen: shown again
+        H = self.ROW_H
         types = [(t["key"], tr(t["name"])) for t in packtypes.types(c.settings)]
         if dr["mixed"]:
             types = [("_mixed", tr("mixed"))] + types
+        names = dict(types)
 
         def set_type(key):
             c.sess_set(mixed=key == "_mixed", **({} if key == "_mixed" else {"type": key}))
 
         def started(dt):
             c.sess_set(started=float(dt.toSecsSinceEpoch()))
-        sid = dr["sid"]
-        return ui.col([
-            ui.label(tr("Edit log"), bold=True),
-            ui.form([
-                (tr("Date"), ui.datetime(QtCore.QDateTime.fromSecsSinceEpoch(int(dr["started"])), started)),
-                (tr("Type"), ui.label(tr("Scan cards")) if dr.get("kind") == "cards"   # no packs, so no pack type
-                 else ui.row([ui.combo(types, "_mixed" if dr["mixed"] else dr["type"], set_type,
-                                       tip=tr("Pack type of all packs in this log (single packs: right-click in the list)")),
-                              ui.button(tr("Types …"), c.edit_pack_types,
-                                        tip=tr("Which pack types exist and which count as packs in the stats"))])),
-                (tr("Title"), ui.edit(dr["title"], lambda t: c.sess_set(title=t), key=f"title{sid}",
-                                      live=lambda t: c.sess_set(title=t), placeholder=tr("e.g. stream title"))),
+
+        def boosters_row():
+            return (tr("Number of boosters"),
+                    ui.edit(dr.get("boosters") or "", lambda t: c.sess_set(boosters=t), key=f"boosters{sid}",
+                            live=lambda t: c.sess_set(boosters=t), placeholder=tr("optional"))
+                    if editing else ui.label(dr.get("boosters") or "–", wrap=False))
+        origin = dr.get("origin") or ""   # an import: Import · a pack type (Oliver/Gordon 05.12.)
+        scan = dr.get("scan") or ""       # a scan log of cards: Cards · a pack type (lead 05.12.)
+        # booked as Booster: every pack type of the normal list – the cards stay one list (which card came from which
+        # pack is not known), a number only joins Ø per pack
+        arts = [(k, t) for k, t in types if k not in ("_mixed", "import", *packtypes.SINGLES)]   # no trade/purchase
+        btype = dr.get("btype") or "booster"
+        if (origin == "booster" or scan == "booster") and btype not in dict(arts):   # a type this game doesn't list
+            arts.append((btype, tr(packtypes.name(c.settings, btype))))
+
+        def pick_art(field, plain):
+            def f(v):
+                c.sess_set(**({field: plain} if v == plain else {field: "booster", "btype": v}))
+                self.form.refresh()
+            return f
+        if manual:
+            kind_rows = []
+        elif origin or scan:
+            plain = "import" if origin else "cards"
+            choices = [(plain, tr("Import") if origin else tr("Cards"))] + arts
+            cur = plain if (origin or scan) == plain else btype
+            names_ = dict(choices)
+            pick = (ui.combo(choices, cur, pick_art("origin" if origin else "scan", plain), arrow=False) if editing
+                    else ui.label(names_.get(cur, cur), wrap=False, fixed=True))
+            if origin:   # no greyed „Edit cards“ any more (B5): real card editing is in the BACKLOG
+                kind_rows = [(tr("Origin"), pick)]
+            else:
+                kind_rows = [(tr("Type"), pick)]
+            if cur != plain:
+                kind_rows.append(boosters_row())
+        else:
+            cur = "_mixed" if dr["mixed"] else dr["type"]
+            kind_rows = [(tr("Type"), ui.combo(types, cur, set_type, arrow=False,
+                                                tip=tr("Pack type of all packs in this log (single packs: right-click "
+                                                       "in the list)"))
+                          if editing else ui.label(names.get(cur, cur), wrap=False))]
+        if kind_rows:   # every log with a type: „Types …“ in the same place, right under it (B5 – before only packs)
+            kind_rows.insert(1, ("", ui.row([ui.button(tr("Types …"), c.edit_pack_types, h=H,
+                                                       tip=tr("Which pack types exist and which count as packs in the stats")),
+                                             ui.stretch()])))
+        if editing:
+            when = QtCore.QDateTime.fromSecsSinceEpoch(int(dr["started"]))
+            costs = [] if manual else [
                 (tr("Einsatz"), ui.spin(dr["paid"], 0, 1_000_000, lambda v: c.sess_set(paid=v), decimals=2,
                                         suffix=" €", tip=tr("What you paid – used for the balance"))),
+                (tr("Extra costs"), ui.spin(float(dr.get("extra_cost") or 0), 0, 1_000_000,
+                                            lambda v: c.sess_set(extra_cost=v), decimals=2, suffix=" €",
+                                            tip=tr("Shipping, fees … – not in the stats yet")))]
+            rows = [
+                (tr("Date"), self._shown_fields(ui, dr, [])[0][1] if manual else ui.datetime(when, started)),
+                *kind_rows,
+                (tr("Title"), ui.edit(dr["title"], lambda t: c.sess_set(title=t), key=f"title{sid}",
+                                      live=lambda t: c.sess_set(title=t), placeholder=tr("e.g. stream title"))),
+                *costs,
                 (tr("Notizen"), ui.edit(dr["notes"], lambda t: c.sess_set(notes=t), key=f"notes{sid}",
                                         live=lambda t: c.sess_set(notes=t))),
                 (tr("Tags"), ui.tags(dr["tags"], packtypes.all_tags(getattr(c, "stats_sessions", [])),
                                      lambda tags: c.sess_set(tags=tags))),
-            ]),
-            ui.button(tr("Save changes  ●") if dr["dirty"] else tr("Save changes"),
-                      c.save_session_edit, active=dr["dirty"], enabled=dr["dirty"]),
-        ], spacing=10)
+                ("", ui.row([ui.button(tr("Save changes  ●") if dr["dirty"] else tr("Save changes"), self.save_edit,
+                                       active=dr["dirty"], enabled=dr["dirty"], h=H),
+                             ui.stretch(),
+                             ui.button(tr("Cancel"), self.cancel_edit, h=H, tip=tr("Throw the changes away"))])),
+            ]
+        else:
+            rows = [*self._shown_fields(ui, dr, kind_rows),
+                    ("", ui.row([ui.button(tr("Edit log"), self.edit_log, h=H), ui.stretch()]))]
+        return ui.col([ui.label(tr("Details"), bold=True), ui.form(rows, fw=self.FIELD_W, rowh=H)], spacing=10)
 
     # ---------- table ----------
     def _visible_cols(self):
@@ -206,14 +300,36 @@ class SessionsBackend(QtCore.QObject):
         self.ctrl.settings_changed()
         self.changed.emit()
 
-    @QtCore.Property("QVariantList", notify=changed)
-    def rows(self):
+    def table_rows(self):
         cols = [c["i"] for c in self._columns()]
         sel = self.ctrl.sess_sel
         f = self.__dict__.get("_filter", "all")
-        return [{"r": r, "cells": [row["cells"][c] if c != self.KIND else {"text": self._kind_text(row), "color": "", "tip": ""}
-                                   for c in cols], "sel": row["sid"] == sel, "imp": row.get("imp", False)}
+        return [{"r": r, "sid": row["sid"],
+                 "cells": [row["cells"][c] if c != self.KIND else {"text": self._kind_text(row), "color": "", "tip": ""}
+                           for c in cols], "sel": row["sid"] == sel, "imp": row.get("imp", False)}
                 for r, row in enumerate(self.ctrl.sess_rows) if f == "all" or self._cat(row) == f]
+
+    def _fill_table(self):
+        self._table.set_rows(self.table_rows())
+
+    @QtCore.Property(QtCore.QObject, constant=True)
+    def rows(self):
+        """The table's rows as a model (role "modelData") – QML builds only the rows on screen and keeps its place."""
+        self._fill_table()   # first read: the rows as they are now (later: every `changed`)
+        return self._table
+
+    FIT_LONGEST = 4   # the widest cell of a column is among its longest texts (proportional font: a few, not one)
+
+    @QtCore.Property("QVariantList", notify=changed)
+    def fitTexts(self):
+        """Per shown column the few longest texts of all rows – QML measures only these for the column width (before:
+        every cell of every row, 400 logs × 9 columns per change)."""
+        rows = self.table_rows()
+        out = []
+        for i in range(len(self._columns())):
+            texts = {r["cells"][i]["text"] or "" for r in rows}
+            out.append(sorted(texts, key=lambda t: (-len(t), t))[:self.FIT_LONGEST])
+        return out
 
     @staticmethod
     def _cat(row):
@@ -221,6 +337,8 @@ class SessionsBackend(QtCore.QObject):
             return "manual"
         if row.get("imp"):
             return "import"
+        if row.get("booster"):   # an import booked as Booster: listed as Booster (Oliver 05.12.), only the display
+            return "scan"
         if row.get("singles"):
             return "singles"
         return "cards" if row.get("kind") == "cards" else "scan"
@@ -344,14 +462,7 @@ class SessionsBackend(QtCore.QObject):
         if not 0 <= r < len(rows):
             return
         sid = rows[r]["sid"]
-        self.ctrl.sess_select(sid)
-        try:  # import (often hundreds of cards): show collapsed – expand with a click
-            if sid != self.ctrl.session.id and sessions.is_import(sessions.load(sid)):
-                for pk in self.ctrl.sess_packs:
-                    self.ctrl.sess_open.setdefault(pk["pi"], False)
-                self.detailChanged.emit()
-        except (OSError, ValueError):
-            pass
+        self.ctrl.sess_select(sid)   # an import's list open like every log's (B5 – before: collapsed)
         self.changed.emit()
 
     @QtCore.Property(bool, notify=changed)
@@ -393,6 +504,12 @@ class SessionsBackend(QtCore.QObject):
     @QtCore.Property(bool, notify=changed)
     def libEnabled(self):
         return self.ctrl.sess_lib["enabled"]
+
+    @QtCore.Property(bool, notify=changed)
+    def libShown(self):
+        """„in the library“ only where it can do something: a „By hand“ log is always in the collection – the key goes,
+        no grey key (DEV round 08.12. B5, lead)."""
+        return self.ctrl.sess_draft.get("kind") != "manual"
 
     @QtCore.Property(bool, notify=changed)
     def libOn(self):

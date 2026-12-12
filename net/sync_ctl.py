@@ -100,6 +100,30 @@ class SyncControl:
             self._sync_edit_t.stop()
         getattr(self, "poll_setup", lambda: None)()   # in poll mode the minute question takes over from _sync_t
 
+    RETRY_FIRST = 60        # s: own changes not sent after a failed run – tried again then, doubling …
+    RETRY_MAX = 15 * 60     # … up to 15 min (lead 10.12.: before, only the next edit, event or poll change sent them)
+
+    def _sync_retry_later(self):
+        """A run failed (no connection, 5xx, timeout …) while own changes wait in pending: try again by itself with a
+        backoff (60 s, 120 s, … max. 15 min) – also in the tray, the poll's own pace doesn't send them. One timer only:
+        a new failure restarts it; a good run resets the count. Nothing waiting: nothing to do."""
+        e = getattr(self, "sync_engine", None)
+        if e is None or not self.sync_on() or not getattr(e, "pending", None):
+            return
+        n = getattr(self, "_sync_retry_n", 0)
+        self._sync_retry_n = n + 1
+        wait = min(self.RETRY_MAX, self.RETRY_FIRST * 2 ** n)
+        t = getattr(self, "_sync_retry_t", None)
+        if t is None:
+            t = self._sync_retry_t = QtCore.QTimer(self, singleShot=True, timeout=self._sync_retry)
+        log.info("Sync: own changes wait – again in %d s", wait)
+        t.start(int(wait * 1000))
+
+    def _sync_retry(self):
+        e = getattr(self, "sync_engine", None)
+        if e is not None and getattr(e, "pending", None):
+            self.sync_now()
+
     def sync_on(self):
         return getattr(self, "sync_engine", None) is not None and self.sync_engine.on()
 
@@ -123,7 +147,7 @@ class SyncControl:
         return "ask" if e.meta.get("guard") else "delete"
 
     # ---------- one switch „Online-Sicherung und Abgleich“ + „Dieses Gerät abmelden“ (lead/Oliver 07.11.) ----------
-    # A paired device always syncs (pairing switches on – pair_show, join, rescue). The only switch is the online
+    # A paired device always syncs (an account, signing in with its key, rescue). The only switch is the online
     # backup with the sync (sync_backup_set: on, or off = delete it for all); one device leaves by signing itself out
     # (sync_leave).
 
@@ -167,9 +191,11 @@ class SyncControl:
             self._sync_changed()
 
             def work():
+                from net import devkeys
+                if _last_in_registry(s):
+                    return {"last": True}   # nothing changed: the account would be left without any device
                 e.drop_self()
                 e.push()
-                from net import devkeys
                 return {"registry": devkeys.leave(s)}   # B5: out of the server's registry too (own key only)
             s = self.settings
             self._sync_bg("leave", work)
@@ -177,6 +203,14 @@ class SyncControl:
         self._leave_done(None, None)
 
     def _leave_done(self, res, err):
+        if (res or {}).get("last"):
+            # Koppeln neu (Gordon 08.12.): the server lists no other device – signing out would leave an account with
+            # a code but no device (then only the 14-day way). Nothing changed; the page offers „delete account“
+            self._wipe_copy = None   # the safety copy stays as a copy – nothing is emptied
+            self.sync_status.update(busy=False, leave_last=True, text="")
+            self._sync_changed()
+            return
+        self.sync_status.pop("leave_last", None)
         if err is not None:
             log.info("Sync: leaving – the device list could not be told (%s)", err.__class__.__name__)
         if (res or {}).get("registry") or err is not None:
@@ -268,10 +302,29 @@ class SyncControl:
         gen = getattr(self, "_rekey_n", 0)
         engine = self.sync_engine
 
+        s = self.settings
+        # .143 (Gordon's box 10.12.): never fetch a vault this device was dropped from. The list is asked at the first
+        # fetch of a run of the app, when the poll's reg_version moved (vault/del raises it), after a fetch that failed
+        # (no connection) and when the clock jumped more than DEV_RECHECK_S since the last good fetch (sleep) – lead 10.12.
+        ok_rv, rv = getattr(self, "_dev_rv_ok", None), getattr(self, "_dev_rv", None)
+        now = time.time()
+        ask = (ok_rv is None or (rv is not None and rv != ok_rv) or getattr(self, "_dev_fetch_failed", False)
+               or now - getattr(self, "_dev_fetch_ok_at", now) > DEV_RECHECK_S)
+
         def fetch():
             try:
-                return engine.fetch()
+                if ask:
+                    gone, got_rv = _dropped(s)
+                    if gone:
+                        from collection import syncrun
+                        raise syncrun.VaultDeleted(0)
+                    if got_rv is not None:
+                        self._dev_rv_ok = got_rv
+                res = engine.fetch()
+                self._dev_fetch_failed, self._dev_fetch_ok_at = False, time.time()
+                return res
             except Exception as e:  # noqa: BLE001 – started before this device's own key change? (see _sync_done)
+                self._dev_fetch_failed = True   # the next fetch asks the device list first
                 e.sync_rekey_n = gen
                 raise
         self._sync_bg("fetch", fetch)
@@ -312,14 +365,14 @@ class SyncControl:
     def _sync_done(self, step, res, err):
         st = self.sync_status
         self._gate_state()
+        if step.startswith("acct_"):   # Koppeln neu (net/account_ctl.py)
+            return self._acct_done(step, res, err)
         if step in ("dev_add", "dev_list", "dev_decide", "remove_one", "add_code"):   # B5 (net/devices_ctl.py)
             return self._dev_done(step, res, err)
         if step == "leave":   # „Dieses Gerät abmelden“: out of the device list, then off
             return self._leave_done(res, err)
         if step == "poll":   # the minute question (net/poll_ctl.py)
             return self._poll_done(res, err)
-        if step.startswith("pair_"):
-            return self._pair_done(step, res, err)
         if step == "gate":   # the test server's access code exchanged for its token (vault.set_gate)
             st.update(busy=False, ok=None if err is None else False, text="" if err is None else str(err))
             self._sync_changed()
@@ -350,14 +403,6 @@ class SyncControl:
             return self._rescue_done(step, res, err)
         if step == "rekey":
             return self._rekey_done(res, err)
-        if step == "join_take":
-            return self._join_take_done(res, err)
-        if step == "join_guard":
-            return self._join_guard_done(res, err)
-        if step == "join_info":
-            return self._join_info_done(res, err)
-        if step in ("cam_preview", "cam_found", "cam_end"):
-            return self._cam_done(step, res)
         if step == "forget_pending":
             return self._forget_pending_done(res, err)
         if step == "join_leave":
@@ -382,12 +427,14 @@ class SyncControl:
             return
         st["emptied"] = isinstance(err, syncrun.VaultEmptied)   # the settings page asks (SYNC-PLAN §6)
         if isinstance(err, syncrun.VaultDeleted):   # deleted on another device on purpose: off, never "back it up?"
-            self.sync_engine.deleted_elsewhere()
+            self.sync_engine.deleted_elsewhere(getattr(err, "by", ""))
             self.sync_setup()
             # the backup is gone too – Settings → Backup shows it off (Teil-A run 07.11.: it still said „on“ and offered
             # „request a new protection code“); turning it on again is the user's own step
             self.settings.update(sync_backup=False, sync_rescue_ok=False)
             self.settings_changed()
+            if hasattr(self, "gone_empty"):   # Oliver 10.12.: emptied without a question (account_ctl.gone_empty)
+                QtCore.QTimer.singleShot(0, self.gone_empty)
         data410 = (err.data or {}) if isinstance(err, VaultError) and err.status == 410 else {}
         if data410.get("per_device") and not data410.get("gone") and not data410.get("fwd"):
             # B5: this device's own envelope couldn't be fetched (offline, 429, 5xx – review 08.11., M5): nothing is
@@ -396,6 +443,21 @@ class SyncControl:
             log.info("Sync: %s – own envelope not fetched yet, tries again", step)
             self._sync_changed()
             QtCore.QTimer.singleShot(60_000, self.sync_now)
+            return
+        if isinstance(err, VaultError) and err.status == 410 and _account_forgotten(err.data or {}):
+            # .145 (Oliver 10.12.): the account was deleted online on another device (/v1/forget – the uninstaller's tick
+            # or „Delete everything, online too“): like „Delete account online“ – emptied without a question, the copy
+            # first, the note without a name (a 410 has none). relay.moved_away already gave this device a new identity
+            log.info("Sync: %s – 410 gone + forgot: the account was deleted on another device", step)
+            (self.settings.get("relay") or {}).pop("removed_here", None)
+            self.sync_engine.deleted_elsewhere("")
+            self.sync_setup()
+            self.settings.update(sync_backup=False, sync_rescue_ok=False)
+            self.settings_changed()
+            st.update(busy=False, ok=None, text="")
+            self._sync_changed()
+            if hasattr(self, "gone_empty"):
+                QtCore.QTimer.singleShot(0, self.gone_empty)
             return
         if isinstance(err, VaultError) and err.status == 410 and not (err.data or {}).get("fwd"):
             # this device was removed („Gerät entfernen“ elsewhere) or its identity deleted: relay.moved_away gave it
@@ -408,10 +470,14 @@ class SyncControl:
             rel["removed"] = {"by": str(rel.get("removed_by") or ""), "at": time.time()}
             st["removed"] = {"by": rel["removed"]["by"]}
             st.update(busy=False, ok=None, text="")
+            rel.pop("removed_here", None)
+            # Koppeln neu (Oliver 08.12.): no emptying by itself – the app is locked until the answer
+            # (account_ctl.removed_answer: „Ja, stimmt“ empties, „Nein“ signs in with the code). The stored code goes
+            # now – the device learnt it online (legal 08.12.: never „at once“ in the texts)
+            from net import codestore
+            codestore.drop()
             self.settings_changed()
             self._sync_changed()
-            if rel.pop("removed_here", None):   # D: removed from a group that goes on – empty (copy first)
-                self._empty_device(mark={"removed": True})
             return
         if isinstance(err, VaultError) and err.status == 410 and (err.data or {}).get("fwd"):
             # followed the identity to its new address („Neuer Code“, or B5: another device removed one – this one
@@ -437,6 +503,8 @@ class SyncControl:
             st.update(busy=False, ok=False, text=problem_text(err))
             log.info("Sync: %s – %s", step, err)
             self._sync_changed()
+            if not isinstance(err, syncrun.VaultDeleted):   # deleted elsewhere is a final state, not a failed run
+                self._sync_retry_later()
             return
         if step == "fetch":
             meta = self.sync_engine.meta
@@ -465,8 +533,10 @@ class SyncControl:
         elif st.get("join") == "busy":
             st["join"] = "ok"
         st.update(busy=False, ok=True, text="", when=time.time())
+        self._sync_retry_n = 0   # a good run: the next failure starts the backoff anew
         self._sync_changed()
         getattr(self, "_dev_ensure", lambda: None)()   # B5: this device in the server's device registry
+        getattr(self, "_key_after_sync", lambda: None)()   # D: the account key goes along
 
     # ---------- „Gerät entfernen“ / „Neuer Code“ (net/rekey.py, PAIRING.md §3) ----------
     def sync_rekey(self, mode, guard=None):
@@ -517,9 +587,6 @@ class SyncControl:
                 e.drop_other_devices()   # the others must pair again – they leave the list
             e.restore_vault()
         # the code shown earlier went to the old address: no „Coupled ✓“ from it any more (T2 07.11.)
-        if getattr(self, "_pair_t", None) is not None:
-            self._pair_t.stop()
-        self.pair = {"busy": False, "code": "", "until": 0, "fetched": False, "shown": False, "error": ""}
         try:
             self.relay_rekey()
         except Exception:  # noqa: BLE001 – shared again at the next change
@@ -541,232 +608,7 @@ class SyncControl:
                 log.exception("Sharing with a moved friend")
         return now
 
-    # ---------- this PC joins (the code from the phone; PAIRING §2) ----------
-    def sync_join_code(self, code):
-        """The code shown on the other device, typed in here. In the background; sync_status["join"]:
-        busy -> ok | wrong (never why – legal) | choice (both have data: the three buttons) | error."""
-        from collection import syncrun
-        from net import pairing, vault
-        if not syncrun.available():
-            return
-        if not self.sync_orbit_ok():   # joining only in Full Orbit – nothing sent (sync_status["join"] = "orbit")
-            self.sync_status.update(join="orbit")
-            self._sync_changed()
-            return
-        try:
-            pairing.norm_code(code)
-        except pairing.PairError:
-            self.sync_status.update(join="wrong")
-            self._sync_changed()
-            return
-        # bug 4 (Oliver 12.11.): after a removal the new identity sends nothing „until you decide“ – typing a code IS
-        # that decision (before: „Code eingeben“ ran into that wall and nothing happened)
-        rel = self.settings.setdefault("relay", {})
-        for k in ("identity_gone", "removed", "removed_by"):
-            rel.pop(k, None)
-        self.sync_status.pop("removed", None)
-        self.settings.pop("sync_wiped", None)
-        self.sync_status.update(join="busy", text="")
-        self._sync_changed()
-        s = self.settings
-        self._sync_bg("join_take", lambda: vault.pair_take(s, code))
-
-    def _join_take_done(self, res, err):
-        """The identity arrived (the server deleted it on fetching). Before this PC becomes that ID it registers there
-        (dev/add with the invitation). Oliver 13.11. (A2 taken back): only if the ID HAS a protection code does the new
-        device need it – sync_status["join"] = "need_guard", the page asks for it, sync_join_guard(code); without a code
-        it registers at once. Which of the two the server says first (join_info); until then join "busy". The payload
-        stays in memory only until then (closing the app = a new pairing code)."""
-        from net import pairing
-        from net.vault import VaultError
-        st = self.sync_status
-        if err is not None:
-            wrong = isinstance(err, pairing.PairError) or (isinstance(err, VaultError) and err.status == 404)
-            st.update(join="wrong" if wrong else "error", text="" if wrong else problem_text(err))
-            self._sync_changed()
-            return
-        self._join_payload = res
-        st.update(join="busy", text="")
-        # C (lead 12.11.): had this device its own protection code, its pairing step says whose applies from now on
-        from ui import qsync
-        ex = ((res or {}).get("extra") or {}) if isinstance(res, dict) else {}
-        st["join_had_own"] = bool(self.guard_on() or self.settings.get("sync_rescue_ok"))
-        from system import nicknames
-        st["join_from"] = str(ex.get("dev_name") or "") or (nicknames.render(ex.get("dev_nick"), nicknames.lang())
-                                                            or "")
-        for k in ("guard", "guard_wait", "join_request", "join_error"):
-            st.pop(k, None)
-        self._sync_changed()
-        self._join_ask()
-
-    def _join_ask(self):
-        """The ID's state from the server (signed with the arrived seed, nothing written): whether it has a protection
-        code (and its salt, if the payload had none – an older showing device) and whether „code lost“ runs there
-        (library: legal's extra line)."""
-        res = self._join_payload
-        tmp = {"relay": {"seed": res["seed"], "url": (self.settings.get("relay") or {}).get("url")}}
-
-        def info():
-            from net import poll
-            return poll.ask(tmp)
-        self._sync_bg("join_info", info)
-
-    def sync_join_retry(self):
-        """[Try again] after join "error": the same arrived identity once more – first its state, then registering."""
-        if getattr(self, "_join_payload", None) is None or self.sync_status.get("join") == "busy":
-            return
-        st = self.sync_status
-        st.update(join="busy", text="")
-        st.pop("join_error", None)
-        self._sync_changed()
-        self._join_ask()
-
-    def _join_info_done(self, res, err):
-        payload = getattr(self, "_join_payload", None)
-        if payload is None:
-            return   # cancelled meanwhile
-        st = self.sync_status
-        if err is not None or not isinstance(res, dict):
-            # offline / state unknown: nothing written, the payload stays – [Try again] (sync_join_retry)
-            st.update(join="error", text=problem_text(err) if err is not None else "")
-            self._sync_changed()
-            return
-        extra = payload.setdefault("extra", {})
-        salt = (res.get("guard") or {}).get("salt")
-        if salt and not extra.get("guard_salt"):
-            extra["guard_salt"] = salt
-        st["join_request"] = bool(res.get("guard_request"))
-        if res.get("guard"):   # the ID has a protection code: the new device types it (Oliver 13.11. a)
-            st.update(join="need_guard", text="")
-            self._sync_changed()
-            return
-        self._sync_changed()
-        self._join_register(None)   # no code: the invitation is enough
-
-    def sync_join_drop(self):
-        """[Cancel] on the joining device: the arrived identity goes from memory – nothing of it was used; a new try
-        needs a new code from the other device (the server deleted this one when it was fetched)."""
-        self._join_payload = None
-        for k in ("join", "guard", "guard_wait", "join_request", "join_error"):
-            self.sync_status.pop(k, None)
-        self._sync_changed()
-
-    def sync_join_guard(self, code):
-        """The protection code typed on the joining device: register with it (dev/add + the invitation + sig_main) as
-        the ID that arrived – only if the server takes it does this PC become that ID. -> sync_status["join"] busy, then
-        _join_apply; a wrong code: guard "wrong" (join stays "need_guard"), too many: guard "wait" (+ guard_wait)."""
-        if not code or self.sync_status.get("join") == "busy":
-            return
-        self._join_register(code)
-
-    def _join_register(self, code):
-        """dev/add with the invitation as the arrived ID – with the typed protection code (sig_main), or None when the
-        ID has none (Oliver 13.11.)."""
-        from collection import syncrun
-        res = getattr(self, "_join_payload", None)
-        if res is None or not syncrun.available():
-            return
-        st = self.sync_status
-        st.update(join="busy", text="")
-        for k in ("guard", "guard_wait", "join_error"):
-            st.pop(k, None)
-        self._join_typed = bool(code)
-        self._sync_changed()
-        try:   # where this device's key is registered now – a cancel at the table points it back there (U5)
-            from net import devkeys
-            self._join_dk = (devkeys._load(False) or {}).get("code") or ""
-        except Exception:  # noqa: BLE001
-            self._join_dk = ""
-        extra = res.get("extra") or {}
-        tmp = {"relay": {"seed": res["seed"], "url": (self.settings.get("relay") or {}).get("url")}}
-        if extra.get("guard_salt"):
-            tmp["relay"]["guard_salt"] = str(extra["guard_salt"])
-        invite = extra.get("invite") or None
-
-        def work():
-            from net import devkeys
-            return {"reg": devkeys.register(tmp, invite, code), "salt": tmp["relay"].get("guard_salt")}
-        self._sync_bg("join_guard", work)
-
-    def _join_guard_done(self, res, err):
-        from net.relay import RelayError
-        from net.vault import VaultError
-        st = self.sync_status
-        data = getattr(err, "data", None) or {}
-        if isinstance(err, (VaultError, RelayError)) and (data.get("main_required") or data.get("guard_wrong")):
-            st.update(join="need_guard")
-            if getattr(self, "_join_typed", False):   # a typed code was wrong / too many tries
-                st.update(guard="wait" if err.status == 429 else "wrong", guard_wait=int(data.get("retry_after") or 0))
-            # else: the ID got a code meanwhile – the page now asks for it
-            self._sync_changed()
-            return
-        if isinstance(err, (VaultError, RelayError)) and data.get("guard_required"):
-            # an older box (A2, before 13.11.): it still wants a code on the ID first – library shows legal's line
-            st.update(join="error", text="", join_error="guard_required")
-            self._sync_changed()
-            return
-        if err is not None or not isinstance(res, dict) or res.get("reg") != "ok":
-            # a join request (an old server without the A2 rule) or an error: this PC stays what it was
-            st.update(join="error", text=problem_text(err) if err is not None else "")
-            self._sync_changed()
-            return
-        payload, self._join_payload = self._join_payload, None
-        self._join_apply(payload, res.get("salt"))
-
-    def _join_apply(self, res, salt=None):
-        """Registered with the code: this PC is now the same identity (its friends come along), then the first sync –
-        with data on both sides the three buttons (Engine._join_question)."""
-        st = self.sync_status
-        import copy
-        e = getattr(self, "sync_engine", None)
-        # U5 (lead/ports 11.11.): until the user answers at the comparison table, everything this device was stays here
-        # in memory – [Cancel] puts it back and signs the device out of the joined ID (dev/leave)
-        self._join_undo = {"relay": copy.deepcopy(self.settings.get("relay")),
-                           "keys": {k: copy.deepcopy(self.settings[k]) for k in UNDO_KEYS if k in self.settings},
-                           "meta": copy.deepcopy(e.meta) if e is not None else None,
-                           "dk": getattr(self, "_join_dk", ""), "seed": res["seed"]}
-        rel = self.settings.setdefault("relay", {})
-        rel["seed"] = res["seed"]
-        for k in ("registered", "test_registered", "identity_gone", "removed_by"):
-            rel.pop(k, None)
-        if salt:
-            rel["guard_salt"] = salt
-        friends = rel.setdefault("friends", {})
-        for c, f in ((res.get("extra") or {}).get("friends") or {}).items():
-            friends.setdefault(c, f)
-        try:   # this device's number: its name field shows „Device N“ (0: the other side is older – field empty)
-            st["join_n"] = max(2, int((res.get("extra") or {}).get("next_n") or 0))   # never the shower's 1 (ports 12.11.)
-        except (TypeError, ValueError):
-            st["join_n"] = 0
-        name = (res.get("extra") or {}).get("name")
-        if name and not (self.settings.get("profile") or {}).get("name"):
-            self.settings.setdefault("profile", {})["name"] = name
-        self.settings["sync_paired"] = True
-        st.pop("left", None)   # signed out earlier, now back: no „leaves the sync“ line any more (guide run 08.11.)
-        # joined = this PC is in the online backup too (Teil-A run 07.11.: else Settings → Backup showed it off, with
-        # the „turn on backup“ card, and without „code lost?“ / deleting)
-        self.settings.update(sync_backup=True, sync_asked=self.settings.get("sync_asked") or time.time())
-        self.settings_changed()
-        self.sync_setup()
-        e = getattr(self, "sync_engine", None)
-        if e is not None:
-            e.switch_on()
-            with e.lock:
-                other = str((res.get("extra") or {}).get("device") or "phone")   # old web: no field = the phone
-                e.meta["join_other"] = other if other in ("pc", "phone") else "phone"
-                e.meta["join_other_dev"] = str((res.get("extra") or {}).get("dev") or "") or None
-                e.meta["join_n"] = int(st.get("join_n") or 0)   # its number from the pairing (next_n)
-                e.meta.pop("my_n", None)
-                e.meta.pop("my_added", None)
-                e._save()
-            self.sync_setup()
-        # B5 + A2: already registered (sync_join_guard) – with the invitation and the protection code
-        self._join_invite = None
-        st.update(join="busy")
-        self._sync_changed()
-        self.sync_now(manual=True)
-
-    # ---------- the sphere read with the webcam (net/sync_cam.py; library's page) ----------
+    # ---------- this device's name and nickname ----------
     def sync_my_nick(self):
         """This device's nickname (Oliver/lead 12.11.): the one in its list entry, else drawn now – against the joined
         account's list – and kept (meta my_nick) for its first entry. None without the sync."""
@@ -809,71 +651,6 @@ class SyncControl:
         else:
             self.settings.pop("device_name", None)
         self.settings_changed()
-
-    def sync_join_cameras(self):
-        """-> [(index, name)] – the same cameras as for scanning."""
-        from scanner import camera
-        return list(enumerate(camera.camera_names()))
-
-    def sync_join_camera(self, on, device=None):
-        """Read the phone's sphere with the webcam (on) or stop (off – library calls it when the page is left).
-        sync_status["join_cam"] = looking | found | no_camera | stopped; the preview is image://cards/sync_cam,
-        sync_status["join_cam_frame"] counts its frames (memory only). A code read goes on like sync_join_code."""
-        from collection import syncrun
-        cam = getattr(self, "_sphere_cam", None)
-        if cam is not None:
-            self._sphere_cam = None
-            cam.stop()
-        if on and syncrun.available() and not self.sync_orbit_ok():   # no camera outside Full Orbit
-            self.sync_status.update(join="orbit")
-            on = False
-        if not on or not syncrun.available():
-            from ui import quickimages
-            quickimages.drop("sync_cam")
-            if self.sync_status.get("join_cam") == "looking":
-                self.sync_status["join_cam"] = ""
-            self._sync_changed()
-            return
-        from net import sync_cam
-        idx = device if device is not None else self._scan_camera_index()
-        emit = self.bridge.sync_done.emit   # the camera thread hands everything to the main thread
-        self._sphere_cam = sync_cam.SphereCam(idx, lambda g: emit("cam_preview", g, None),
-                                              lambda code: emit("cam_found", code, None),
-                                              lambda why: emit("cam_end", why, None))
-        self.sync_status.update(join_cam="looking", join_cam_frame=0)
-        self._sync_changed()
-        self._sphere_cam.start()
-
-    def _scan_camera_index(self):
-        """The camera chosen for scanning: the settings keep its NAME (scan_ctl.fill_cameras) – its index in the
-        list, else the first one."""
-        from scanner import camera
-        want = self.settings.get("camera")
-        try:
-            names = list(camera.camera_names())
-        except Exception:  # noqa: BLE001
-            names = []
-        return names.index(want) if want in names else 0
-
-    def _cam_done(self, step, res):
-        st = self.sync_status
-        if step == "cam_preview":
-            from PySide6 import QtGui
-            from ui import quickimages
-            h, w = res.shape
-            img = QtGui.QImage(res.data, w, h, w, QtGui.QImage.Format_Grayscale8).copy()   # a copy in memory only
-            quickimages.keep("sync_cam", img)
-            st["join_cam_frame"] = int(st.get("join_cam_frame") or 0) + 1
-        elif step == "cam_found":
-            st["join_cam"] = "found"
-            self.sync_join_code(res)
-        elif step == "cam_end":
-            self._sphere_cam = None
-            if res in ("stopped", "no_camera"):
-                st["join_cam"] = res
-            from ui import quickimages
-            quickimages.drop("sync_cam")
-        self._sync_changed()
 
     # ---------- U5: cancelled at the comparison table (lead/ports 11.11.; the web's syncpair.js leaveJoined) ----------
     def _join_cancel(self, undo):
@@ -1165,173 +942,6 @@ class SyncControl:
             except Exception:  # noqa: BLE001 – shows up at the next reload
                 log.exception("Sync: refresh after writing back")
 
-    # ---------- coupling: this PC shows the code, the other device enters it (PAIRING §2) ----------
-    PAIR_POLL = 3   # s between two "fetched?" questions – only while the code is valid and the page is open
-
-    def pair_show(self, reveal=False):
-        """A new code (replaces an older one on the server): offer in the background, then poll. reveal (Fassung A,
-        Oliver 30.11.): the user tapped the blurred field – the code is made only now and shows at once."""
-        if not self.sync_on() or getattr(self, "pair", {}).get("busy"):
-            return
-        if not self.sync_orbit_ok():   # pairing only in Full Orbit – nothing offered
-            self.pair = {"busy": False, "code": "", "until": 0, "fetched": False, "shown": False, "error": "",
-                         "orbit": True}
-            self._sync_changed()
-            return
-        self._pair_drop_images()
-        if self.sync_status.get("busy"):   # a sync run is on: never two runs side by side (review 08.11.)
-            self.pair = {"busy": False, "code": "", "until": 0, "fetched": False, "shown": False,
-                         "error": tr("Your devices are syncing right now – nothing was changed. Try again in a minute.")}
-            self._sync_changed()
-            return
-        if not self.sync_engine.meta.get("seeded"):
-            # never synced yet (e.g. the test server's access code was missing): nothing to hand over to a new device
-            self.pair = {"busy": False, "code": "", "until": 0, "fetched": False, "shown": False,
-                         "error": tr("Sync once first – then show a code for a new device.")}
-            self._sync_changed()
-            return
-        self.pair = {"busy": True, "code": "", "until": 0, "fetched": False, "shown": bool(reveal), "error": ""}
-        self._sync_changed()
-        s, engine = self.settings, self.sync_engine
-
-        def work():   # first in sync (Oliver/lead T2 07.11., the web the same): the joining device then sees this
-            try:      # device's data in the vault and asks „merge / keep“ – a failure: an error, no code
-                engine.fetch()
-                engine.push()
-            except Exception as e:  # noqa: BLE001
-                e.presync = True
-                raise
-            from net import devkeys
-            return _offer(s, next_number(engine.devices(), engine.meta.get("my_n")), engine.meta.get("dev"), devkeys.invite(s),
-                          dev_nick=engine.meta.get("my_nick"),
-                          sphere=sphere_on(s))
-        self._sync_bg("pair_offer", work)
-
-    def pair_toggle(self):
-        p = getattr(self, "pair", None)
-        if p:
-            p["shown"] = not p["shown"]
-            self._sync_changed()
-
-    def pair_copy(self):
-        p = getattr(self, "pair", None)
-        if p and p.get("code"):
-            from PySide6 import QtGui
-            QtGui.QGuiApplication.clipboard().setText(p["code"])
-            p["copied"] = True
-
-    def pair_left(self):
-        p = getattr(self, "pair", None)
-        return max(0, int(p["until"] - time.time())) if p and p.get("until") else 0
-
-    def _pair_images(self, code, turn=()):
-        """The code as a picture, sharp and smeared (blurred until "Show" – nobody reads along over your shoulder),
-        and the turning sphere (ui/sphere.py: one turn, frames <img>_s0 … – also only a smear until "Show")."""
-        from PySide6 import QtCore as C, QtGui
-        from ui import quickimages
-        self._pair_drop_images()
-        from ui import look
-        # like the app's input fields (lead 06.11.): a little darker than the surface, a thin line, light text
-        img = QtGui.QImage(560, 120, QtGui.QImage.Format_ARGB32_Premultiplied)
-        img.fill(C.Qt.transparent)
-        p = QtGui.QPainter(img)
-        p.setRenderHint(QtGui.QPainter.Antialiasing)
-        p.setPen(QtGui.QPen(QtGui.QColor(look.color("line")), 2))
-        p.setBrush(QtGui.QColor(look.color("surface")).darker(115))
-        p.drawRoundedRect(C.QRectF(1, 1, img.width() - 2, img.height() - 2), 14, 14)
-        f = QtGui.QFont()
-        f.setFamilies(["Cascadia Mono", "Consolas", "Courier New"])   # monospace: 5/S, 2/Z, 8/B, U/V clearly apart
-        f.setStyleHint(QtGui.QFont.Monospace)
-        f.setPixelSize(64)
-        p.setFont(f)
-        p.setPen(QtGui.QColor(look.color("text")))
-        p.drawText(img.rect(), C.Qt.AlignCenter, code)
-        p.end()
-        self._pair_gen = getattr(self, "_pair_gen", 0) + 1   # a new name per code: QML caches images by URL
-        self.pair["img"] = f"paircode{self._pair_gen}"
-        quickimages.keep(self.pair["img"], img)
-        tiny = img.scaled(14, 3, C.Qt.IgnoreAspectRatio, C.Qt.SmoothTransformation)   # nothing readable left
-        quickimages.keep(self.pair["img"] + "_blur", tiny.scaled(img.width(), img.height(), C.Qt.IgnoreAspectRatio,
-                                                                 C.Qt.SmoothTransformation))
-        if turn:   # smeared like the code (6 × 6 and back up), then cut to the circle like the sharp frames
-            import cv2
-            h, w = turn[0].shape
-            smear = cv2.resize(cv2.resize(turn[0], (6, 6), interpolation=cv2.INTER_AREA), (w, h),
-                               interpolation=cv2.INTER_CUBIC)
-            quickimages.keep(self.pair["img"] + "_sblur", _sphere_image(smear))
-        for i, f in enumerate(turn):
-            quickimages.keep(f"{self.pair['img']}_s{i}", _sphere_image(f))
-        self.pair["turn"] = len(turn)
-
-    def _pair_drop_images(self):
-        """The previous code's pictures out of memory (a new code, or this one used up)."""
-        p = getattr(self, "pair", None) or {}
-        img = p.get("img")
-        if not img:
-            return
-        from ui import quickimages
-        for key in [img, img + "_blur", img + "_sblur"] + [f"{img}_s{i}" for i in range(p.get("turn") or 0)]:
-            quickimages.drop(key)
-
-    def _pair_poll(self):
-        p = getattr(self, "pair", None)
-        if not p or p.get("fetched") or p.get("polling") or not self.pair_left():
-            if p and not self.pair_left() and getattr(self, "_pair_t", None):
-                self._pair_t.stop()
-            return
-        if getattr(self, "settings_page", "") != "devices" or not self._sync_visible():
-            return
-        p["polling"] = True
-        s, pid = self.settings, p["pid"]
-        from net import vault
-        self._sync_bg("pair_state", lambda: vault.pair_fetched(s, pid))
-
-    def _pair_done(self, step, res, err):
-        p = getattr(self, "pair", None)
-        if p is None:
-            return
-        if step == "pair_offer":
-            p["busy"] = False
-            if err is not None and getattr(err, "presync", False):   # the web's words (ports, dv_show_nosync)
-                p["error"] = tr("Couldn't sync this device first – no code yet. Try again once you're online.")
-            elif err is not None:
-                p["error"] = problem_text(err)
-            else:
-                code, pid, until, turn = res
-                from net import pairing
-                pretty = pairing.norm_code(code)
-                p.update(code=f"{pretty[:5]}-{pretty[5:]}", pid=pid, until=until)
-                self._pair_images(p["code"], turn)
-                if getattr(self, "_pair_t", None) is None:
-                    self._pair_t = QtCore.QTimer(self, interval=self.PAIR_POLL * 1000, timeout=self._pair_poll)
-                self._pair_t.start()
-        else:   # pair_state
-            p["polling"] = False
-            if err is None and res:
-                p["fetched"] = True
-                self.settings["sync_paired"] = True   # another device has this identity now (delete page asks)
-                self.settings_changed()
-                self._pair_t.stop()
-                self._pair_forget_code()
-                QtCore.QTimer.singleShot(2000, self.sync_now)   # the new device's seed arrives soon
-            elif err is not None and getattr(err, "status", 0) == 404:
-                p["until"] = 0   # expired or replaced
-                self._pair_t.stop()
-        self._sync_changed()
-
-    def _pair_forget_code(self):
-        """Fetched: the code is used up – out of the clipboard if it is still there, and off the page."""
-        p = self.pair
-        try:
-            from PySide6 import QtGui
-            cb = QtGui.QGuiApplication.clipboard()
-            if cb.text().strip().upper() == p["code"].upper():
-                cb.clear()
-        except Exception:  # noqa: BLE001
-            log.exception("Sync: clearing the clipboard")
-        self._pair_drop_images()
-        p.update(code="", shown=False, img="", turn=0)
-
     # ---------- online backup: the switch, the rescue code (library's pages call these – only behind available()) ----------
     def sync_backup_set(self, on, guard=None):
         """„Daten online sichern, verschlüsselt“: on only through sync_rescue_confirm (the code must be confirmed
@@ -1598,7 +1208,7 @@ class SyncControl:
             st.update(rescue="half", text="")
         elif step == "rescue_restore" and (isinstance(err, pairing.PairError)
                                            or (isinstance(err, VaultError) and err.status == 404)):
-            st.update(rescue="wrong", text=tr("This protection code doesn't fit."))
+            st.update(rescue="wrong", text=tr("This code doesn't fit."))
         else:
             st.update(rescue="error", text=problem_text(err))
             log.info("Sync: %s – %s", step, err)
@@ -1627,7 +1237,11 @@ class SyncControl:
         self._sync_bg("vault_delete", lambda: vault.clear(s, guard))
 
     def _sync_changed(self):
-        """The sync row in the settings listens to this (bridge.sync_state)."""
+        """The sync row in the settings listens to this (bridge.sync_state). sync_status["account"] is filled right
+        before – every change of it goes out in this same step (library 08.12.)."""
+        fill = getattr(self, "_account_fill", None)
+        if fill is not None:
+            fill()
         try:
             self.bridge.sync_state.emit()
         except RuntimeError:
@@ -1653,6 +1267,55 @@ def _taken(e):
     return isinstance(e, vault.VaultError) and e.status == 409
 
 
+def _last_in_registry(settings):
+    """True: the server's device list has no device but this one (two last devices signing out at the same moment –
+    Koppeln neu, Gordon 08.12.). Offline or no answer: False (signing out works offline as before)."""
+    from net import devkeys
+    me = (devkeys.mine(create=False) or {}).get("dev_id")
+    try:
+        rows = (devkeys.listing(settings) or {}).get("list")
+    except Exception:  # noqa: BLE001 – offline: as before
+        return False
+    if not isinstance(rows, list) or not me:
+        return False
+    return not [r for r in rows if r.get("dev_id") != me]
+
+
+def _account_forgotten(data):
+    """A 410 that means „the account was deleted on another device“ (/v1/forget, box: {"gone": True, "forgot": True}) –
+    not „this device was removed“ ({"gone", "removed"}, the old {"gone", "by"}, per_device without an envelope), not
+    a moved address, not a plain {"gone"} (.147: no proof). relay.moved_away marks it (account_gone) before it rewrites data."""
+    return bool(data.get("account_gone"))
+
+
+DEV_RECHECK_S = 1800   # s since the last good fetch: the clock jumped (sleep) – ask the device list again (lead 10.12.)
+
+
+def _dropped(settings):
+    """Was this device dropped from its account's device list (Gordon's box 10.12.: „Delete the account online“ takes
+    every other device out of devreg; „Remove a device“ moves the address instead – a 410)? Asked before every fetch:
+    vault/get checks only the ID's signature, so a device that was offline would fetch a NEW account's vault at the same
+    address. True only for a clear answer: registered here, the list came, this device isn't in it. Offline, 410 or
+    anything unclear: False – the fetch itself answers then. -> (dropped, the list's reg_version or None)"""
+    from net import devkeys
+    if not devkeys.registered(settings):
+        return False, None
+    mine = (devkeys.mine(create=False) or {}).get("dev_id")
+    if not mine:
+        return False, None
+    try:
+        d = devkeys.listing(settings) or {}
+    except Exception:  # noqa: BLE001
+        return False, None
+    rows = {r.get("dev_id") for r in d.get("list") or []}
+    if not rows:   # an empty or broken list says nothing
+        return False, None
+    if mine not in rows:
+        log.info("Sync: this device is no longer in the device list – the account was deleted")
+        return True, None
+    return False, d.get("reg_version")
+
+
 def _registered_first(settings, fn):
     """fn(); the box says this device isn't in the registry yet (403 dev_required – a fresh device registers after its
     first good sync run; setting the code right after switching on raced it, desk-geraete3 box run 12.11.): register
@@ -1670,20 +1333,20 @@ def _registered_first(settings, fn):
         return fn()
 
 
-def _put_twice(settings, code, keys, wait):
+def _put_twice(settings, code, keys, wait, main=True):
     from net import vault
     try:
-        return _registered_first(settings, lambda: vault.rescue_put(settings, code, keys=keys))
+        return _registered_first(settings, lambda: vault.rescue_put(settings, code, keys=keys, main=main))
     except vault.VaultError as e:
         if (e.data or {}).get("main_required") or _taken(e):   # nothing to retry
             raise
         time.sleep(wait)
     except Exception:  # noqa: BLE001 – no connection: once more
         time.sleep(wait)
-    return vault.rescue_put(settings, code, keys=keys)
+    return vault.rescue_put(settings, code, keys=keys, main=main)
 
 
-def _guard_and_envelope(settings, code, old, set_guard, wait=1.0):
+def _guard_and_envelope(settings, code, old, set_guard, wait=1.0, main=True):
     """The protection code (if set_guard) and the envelope it opens – one code (lead 07.11.). The envelope is tried twice
     (ports' web the same). A FIRST code (lead 12.11., bug 1): the envelope first, then the code – a 409 (its id taken)
     sets nothing (err.taken). A change (old): the code first (the envelope needs its signature), then the envelope –
@@ -1693,7 +1356,7 @@ def _guard_and_envelope(settings, code, old, set_guard, wait=1.0):
     keys = pairing.code_keys(code, guard.setup_salt(settings))
     if set_guard and not old:
         try:
-            res = _put_twice(settings, code, keys, wait)
+            res = _put_twice(settings, code, keys, wait, main)
         except Exception as e:
             e.taken = _taken(e)
             raise
@@ -1702,7 +1365,7 @@ def _guard_and_envelope(settings, code, old, set_guard, wait=1.0):
     if set_guard:
         _registered_first(settings, lambda: guard.set_code(settings, code, old, keys=keys))
     try:
-        return _put_twice(settings, code, keys, wait)
+        return _put_twice(settings, code, keys, wait, main)
     except Exception as e:
         from net import vault
         if not (isinstance(e, vault.VaultError) and (e.data or {}).get("main_required")):
@@ -1726,35 +1389,3 @@ def next_number(devices, mine=None):
     return max([int(d.get("n") or 0) for d in devices] + [int(mine or 0), 1]) + 1
 
 
-SPHERE = False   # lead/ports 11.11.: the sphere (show and read) behind a switch like PHONE_CAMERA – off; the code stays
-
-
-def sphere_on(_settings=None):
-    """The sphere only with the switch on (a constant in the code, like the web's buildflags.js SPHERE – no setting)."""
-    return SPHERE
-
-
-def _offer(settings, next_n=None, dev=None, invite=None, sphere=False, dev_nick=None):
-    """In the background: a new code on the server, and – with the switch on – the sphere carrying it (one turn, ~2 s
-    of drawing)."""
-    from net import pairing, vault
-    code, pid, until = vault.pair_offer(settings, next_n, dev, invite, dev_nick)
-    if not sphere:
-        return code, pid, until, ()
-    from ui import sphere as sph
-    return code, pid, until, sph.frames(pairing.picture_bytes(code))
-
-
-def _sphere_image(a):
-    """A sphere frame with only the sphere opaque (its outline included, soft edge): around it the card shows through
-    (lead 06.11.: no square behind the sphere)."""
-    import numpy as np
-    from PySide6 import QtGui
-    from ui import sphere
-    h, w = a.shape
-    yy, xx = np.mgrid[0:h, 0:w]
-    d = np.hypot(xx + 0.5 - w / 2, yy + 0.5 - h / 2)
-    r = sphere.outline_radius(w)
-    alpha = (np.clip(r - d + 1.0, 0.0, 1.0) * 255).astype(np.uint8)
-    rgba = np.dstack([a, a, a, alpha])
-    return QtGui.QImage(rgba.tobytes(), w, h, 4 * w, QtGui.QImage.Format_RGBA8888).copy()

@@ -89,11 +89,11 @@ class RestoreFolded(unittest.TestCase):
             c = ctrl()[0]
             c.sync_engine = types.SimpleNamespace(on=lambda: False, meta={})
             t = texts(backupui.settings_items(UI(), c, types.SimpleNamespace(form=None), lambda: None))
-            self.assertIn(backupui.RESTORE_NEW + " ›", t)
+            self.assertIn(backupui.RESTORE_NEW + " ▾", t)
             self.assertNotIn(backupui.RESTORE, t)
             c.settings["sync_backup"] = False
             t = texts(backupui.settings_items(UI(), c, types.SimpleNamespace(form=None), lambda: None))
-            self.assertNotIn(backupui.RESTORE_NEW + " ›", t)
+            self.assertNotIn(backupui.RESTORE_NEW + " ▾", t)
 
     def test_after_deleting_folded(self):
         # lead 08.11. (step 10): after the online backup was deleted, restoring isn't offered open any more
@@ -111,8 +111,8 @@ class RestoreFolded(unittest.TestCase):
             c.sync_status["deleted"] = True
             t = texts(backupui.settings_items(UI(), c, types.SimpleNamespace(form=None), lambda: None))
             self.assertNotIn(backupui.RESTORE, t)
-            self.assertIn(backupui.RESTORE_NEW + " ›", t)
+            self.assertIn(backupui.RESTORE_NEW + " ▾", t)
             c.sync_status.pop("deleted")                       # a device that never had one: open as before
             t = texts(backupui.settings_items(UI(), c, types.SimpleNamespace(form=None), lambda: None))
-            self.assertNotIn(backupui.RESTORE_NEW + " ›", t)
+            self.assertNotIn(backupui.RESTORE_NEW + " ▾", t)
 

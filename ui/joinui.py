@@ -161,8 +161,9 @@ def choice_items(ui, ctrl, refresh, mem=None):
         out.append(ui.label(tr("Another device chose first – please choose again.")))
     elif state == "error":
         out.append(ui.label(st.get("join_text") or tr("Coupling didn't work – try again.")))
-    # folded away quietly: text with › like the other folds, not a second key (lead 30.11.)
-    out.append(ui.row([ui.tag(tr(NO_MERGE) + (" ‹" if mem.get("no") else " ›"), fold, plain=True), ui.stretch()]))
+    # folded away quietly: text, not a second key (lead 30.11. – it folds a choice, not a text); the one arrow (lead 05.12.)
+    from ui import moretext
+    out.append(ui.row([ui.tag(tr(NO_MERGE) + " " + moretext.arrow(mem.get("no")), fold, plain=True), ui.stretch()]))
     if mem.get("no"):
         out += [ui.note(tr(NO_MERGE_LINE)),
                 ui.row([ui.button(tr("Cancel"), lambda: answer("")), ui.stretch()])]
@@ -354,7 +355,7 @@ def aside_items(ui, b, refresh):
 REMOVED = ('This device was removed. Your data on this device has therefore been deleted; a backup of it stays '
            "here for 30 days (Settings → Backup). Wasn't that you? Then a device that isn't yours has taken over"
            ' your ID: restore the backup and save your collection as a file, then start over (“Delete '
-           'Bent°Corner”) and tell your friends to decline the “moved” message from you.')   # legal A6 (protection code model); on the PC only „Delete Bent°Corner“ (lead)
+           'Bent°Corner”) and tell your friends to decline the “moved” message from you.')   # legal A6 (code model); on the PC only „Delete Bent°Corner“ (lead)
 WIPED_WHERE = "You can bring the data back under Settings → Backup for 30 days."   # D (lead 12.11.)
 GONE = ("This backup comes from a removed identity. Your data has been restored; sync starts with a new identity.")
 
@@ -418,167 +419,5 @@ def status_items(ui, b, refresh):
     return out
 
 
-# ---------- this PC joins the phone (Paket 2c, lead/performance 07.11.): the phone shows code + sphere, the PC reads ----------
-#   ctrl.sync_join_code(code)             typed; sync_status["join"]: busy | ok | wrong (never why – legal) | error | choice
-#   ctrl.sync_join_camera(on, device)     the webcam reads the sphere (only in memory – performance, tested before the
-#   ctrl.sync_join_cameras()              camera line goes live); sync_status["join_cam"]: looking | found | no_camera |
-#   "image://cards/sync_cam"              stopped; the preview. Found -> the same as a typed code.
-JOIN_HOW = ("On your phone: profile symbol at the top right → Devices → “Show a code for a new device”. Hold the turning "
-            "sphere up to the webcam – or type the code below it.")
-JOIN_HOW_CODE = "On your other device: Your devices → “Show a code”. Type that code here."   # SPHERE off (11.11.)
-# legal 16.11. evening: device-neutral, the same words in the web
-JOIN_SAFE = ("Only enter a code one of your own devices is showing right now – never one someone sends you. This device then "
-             "gets access to your whole online backup and your friends, and its data is synced with your other devices.")
-CAM_LOCAL = "The camera image is only read on this PC – nothing is stored or sent."
-
-
-def _cam_off(ctrl):
-    if hasattr(ctrl, "sync_join_camera"):
-        try:
-            ctrl.sync_join_camera(False)
-        except Exception:  # noqa: BLE001 – stopping must never take the page down
-            pass
-
-
-def _watch_page(ctrl, st):
-    """Leaving „Your devices“ for another settings page: the camera goes off (performance stops it after 3 min anyway)."""
-    if st.get("watching") or not hasattr(ctrl, "settings_listeners"):
-        return
-    st["watching"] = True
-
-    def changed(key):
-        if key != "devices" and st.get("cam"):
-            st["cam"] = False
-            _cam_off(ctrl)
-    ctrl.settings_listeners.append(changed)
-
-
-# the protection code on the joining device (Oliver 08.11., legal 08.11.)
-JOIN_CODE = ("Enter the protection code of your other devices. If this device had its own before, it no longer applies "
-             "afterwards.")
-JOIN_FROM = "From now on, the protection code of {device} applies to all devices."   # C (lead 12.11.)
-JOIN_FROM_OTHER = "From now on, the protection code of your other device applies to all devices."
-JOIN_CODE_REQ = "If a request for a new code is running, that's still the old one until the set date."
-JOIN_CODE_CANCEL = "If you cancel here, you need a new code from your other device."
-
-
-def _join_guard_items(ui, b, refresh):
-    """The A4 field after the accepted pairing code (performance: join "need_guard", ctrl.sync_join_guard(code), then
-    the known guard states). The pairing parcel waits in memory only – cancelling needs a new code."""
-    from ui import backupui
-    ctrl = b.ctrl
-    st = getattr(ctrl, "sync_status", None) or {}
-    g = st.get("guard")
-    state = g if g in ("wrong", "wait") else "need"
-
-    def cancel():
-        ctrl.sync_join_drop()   # the parcel leaves memory; join/guard/guard_wait/join_request are gone
-        _ui_state(b).clear()
-        b.__dict__.pop("join_guard_code", None)   # nothing typed stays behind
-        refresh()
-    out = [ui.label(tr(JOIN_CODE), bold=True)]
-    if st.get("join_had_own"):   # C: this device had its own code – whose applies now
-        out.append(ui.note(tr(JOIN_FROM).format(device=st["join_from"]) if st.get("join_from") else tr(JOIN_FROM_OTHER)))
-    if st.get("join_request"):   # a request for a new code runs on the other devices
-        out.append(ui.note(tr(JOIN_CODE_REQ)))
-    out += backupui.guard_items(ui, state, st.get("guard_wait"), b.__dict__.setdefault("join_guard_code", {}),
-                                "Add device", ctrl.sync_join_guard, cancel, getattr(b, "form", None))[1:]   # own line above
-    out.append(ui.note(tr(JOIN_CODE_CANCEL)))
-    return out
-
-
-def join_items(ui, b, refresh, ready=True, box=False):
-    """„Couple with your phone“: read the phone's sphere with the webcam or type its code. [] without the sync.
-    ready (Fassung A, Oliver 30.11.): False while the Full Orbit line above isn't ticked – the field stays dimmed and
-    nothing starts (legal 29.11.). With ready the code goes off by itself at 10 letters and digits – no [Next].
-    box: inside „Add a device“ (its own heading says what to type) – without the how-to line."""
-    ctrl = b.ctrl
-    if not built() or not hasattr(ctrl, "sync_join_code"):
-        return []
-    st = _ui_state(b)
-    _watch_page(ctrl, st)
-    sstat = getattr(ctrl, "sync_status", {}) or {}
-    state, cam = sstat.get("join"), sstat.get("join_cam")
-    busy = state == "busy"
-    if state == "need_guard":   # Oliver 08.11.: the protection code on the NEW device, after the pairing code
-        return _join_guard_items(ui, b, refresh)
-    from net import sync_ctl
-    sphere = sync_ctl.sphere_on(getattr(ctrl, "settings", None))   # lead/ports 11.11.: behind its switch, off by default
-    out = [] if box and not sphere else [ui.note(tr(JOIN_HOW if sphere else JOIN_HOW_CODE))]
-    if state == "ok" and really_coupled(ctrl):
-        return out[:0] + [ui.label(f"<b>{tr('Coupled ✓')}</b>", rich=True)]
-
-    def camera(on):
-        def f():
-            st["cam"] = on
-            st["err"] = ""
-            if on:
-                ctrl.sync_join_camera(True, st.get("device"))
-            else:
-                _cam_off(ctrl)
-            refresh()
-        return f
-
-    def pick_cam(v):
-        st["device"] = v
-        if st.get("cam"):
-            ctrl.sync_join_camera(True, v)
-        refresh()
-
-    cams = []
-    try:
-        cams = list(ctrl.sync_join_cameras() or []) if hasattr(ctrl, "sync_join_cameras") else []
-    except Exception:  # noqa: BLE001
-        cams = []
-    reading = st.get("cam") and cam in (None, "looking", "found")
-    # Cancel is never the first key (lead 07.11.): while reading it sits under the preview
-    row = [] if reading or not sphere else [ui.button(tr("Read the sphere"), camera(True), enabled=not busy)]
-    if len(cams) > 1 and sphere:
-        row.append(ui.combo([(i, n) for i, n in cams], st.get("device", cams[0][0]), pick_cam, enabled=not busy))
-    if row:
-        out.append(ui.row(row + [ui.stretch()]))
-    if reading:
-        out += [ui.row([ui.live("sync_cam", 320, 240), ui.stretch()]),
-                ui.note(tr("Hold the whole sphere in the picture – it takes about one turn.")),
-                ui.note(tr(CAM_LOCAL)),
-                ui.row([ui.button(tr("Cancel"), camera(False), enabled=not busy), ui.stretch()])]
-    elif st.get("cam") and cam == "no_camera":
-        out.append(ui.label(tr("No camera found – type the code instead.")))
-    elif st.get("cam") and cam == "stopped":
-        out.append(ui.label(tr("The camera is off – read the sphere again or type the code.")))
-
-    def go(text=None):
-        code = "".join(ch for ch in str(text if text is not None else st.get("code", "")).upper() if ch.isalnum())
-        if len(code) != 10:
-            st["err"] = tr("The code has 10 letters and digits.")
-            refresh()
-            return
-        st["err"] = ""
-        st.pop("code", None)   # read once – the field and its draft empty again (lead 08.11., desk-codefields)
-        form = getattr(b, "form", None)
-        if form is not None and hasattr(form, "forget"):
-            form.forget("join_code")
-        ctrl.sync_join_code(code)
-        refresh()
-    def typed(t):
-        st["code"] = t
-        if ready and not busy and sum(ch.isalnum() for ch in str(t)) == 10:   # complete: off it goes (no [Next])
-            go(t)
-    out.append(ui.form([(tr("Code"), ui.edit(st.get("code", ""), go if ready else (lambda _t: None), live=typed,
-                                                key="join_code", placeholder="XXXXX XXXXX", enabled=ready and not busy,
-                                                focus=ready))]))
-    if busy:
-        out.append(ui.label(tr("Coupling … (a few seconds)")))
-    elif st.get("err"):
-        out.append(ui.label(st["err"]))
-    elif st.get("cam") and cam in ("looking", "found"):
-        pass   # reading the sphere again: the last typed code's answer no longer applies (performance' pictures)
-    elif state == "wrong":
-        out.append(ui.label(tr("The code doesn't fit or has expired – show a new one on your phone.")))
-    elif state == "error":
-        out.append(ui.label(sstat.get("join_text") or sstat.get("text") or tr("No connection – try again in a moment.")))
-        if getattr(ctrl, "_join_payload", None) is not None and hasattr(ctrl, "sync_join_retry"):
-            # performance 13.11.: the ID's state couldn't be asked (offline / an older server) – the same identity again
-            out.append(ui.row([ui.button(tr("Try again"), ctrl.sync_join_retry, primary=True), ui.stretch()]))
-    out.append(ui.note(tr(JOIN_SAFE)))
-    return out
+# The pairing code (this PC joins with a code / the sphere) is gone with D (Oliver/legal 09.12.: one account key for
+# everything – a new device signs in with the key, accountui.signin_items).

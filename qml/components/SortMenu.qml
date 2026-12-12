@@ -1,5 +1,6 @@
 // A light dropdown to switch and sort things (the look of the ☰ section menu in the detail view): lit = shown,
-// dimmed = hidden (no ticks), a click switches; drag the grip to sort (the owner moves its things at the same time).
+// a tick box switches (Oliver 08.12.2026: tick instead of a click on the row); drag the dotted grip left of it to sort
+// (the owner moves its things at the same time).
 // Keyboard: ↑↓ choose, Space/Enter switch, Ctrl+↑↓ move, Esc closes. No veil – a click beside it closes.
 //   openAt(key)   drops down right below key, its right edge on the key's right edge
 //   model: [{text, shown, fixed}] (fixed = always shown: dimmed grip-less switch); toggled(i) / moved(from, to)
@@ -56,7 +57,7 @@ Item {
         Keys.onEscapePressed: menu.open = false
         // how it works (Oliver: switching off wasn't recognizable): lit = shown, dimmed = hidden
         Text { id: foot; x: 14; anchors.bottom: parent.bottom; anchors.bottomMargin: 10; width: parent.width - 28
-               wrapMode: Text.Wrap; text: shell.text("Click = show/hide · drag the grip = sort")
+               wrapMode: Text.Wrap; text: shell.text("Tick = show · drag the dots = sort")
                color: T.dim; font.family: T.font; font.pixelSize: 12 }
         Text { id: ttl; x: 14; y: 12; height: 28; verticalAlignment: Text.AlignVCenter; text: menu.title
                color: T.text2; font.family: T.font; font.pixelSize: 13; font.bold: true }
@@ -84,16 +85,16 @@ Item {
                                 color: menu.dragFrom === r.index ? T.button
                                        : menu.cur === r.index || rh.hovered ? Qt.rgba(r.ink.r, r.ink.g, r.ink.b, 0.08) : "transparent" }
                     HoverHandler { id: rh; onHoveredChanged: if (hovered) menu.cur = r.index }
-                    Text { x: 34; anchors.verticalCenter: parent.verticalCenter; width: parent.width - 44; elide: Text.ElideRight
+                    TickBox { x: 22; anchors.verticalCenter: parent.verticalCenter
+                              checked: r.modelData.shown; fixed: !!r.modelData.fixed
+                              onTapped: { menu.cur = r.index; mcard.toggle(r.index) } }
+                    Text { x: 54; anchors.verticalCenter: parent.verticalCenter; width: parent.width - 64; elide: Text.ElideRight
                            text: r.modelData.text; color: T.text; font.family: T.font; font.pixelSize: 14
                            opacity: r.modelData.shown ? (r.modelData.fixed ? 0.75 : 1) : (rh.hovered || menu.cur === r.index ? 0.8 : 0.5) }
-                    TapHandler { gesturePolicy: TapHandler.ReleaseWithinBounds; grabPermissions: PointerHandler.TakeOverForbidden
-                                 onTapped: { menu.cur = r.index; mcard.toggle(r.index) } }
-                    Item {   // grip
-                        x: 4; anchors.verticalCenter: parent.verticalCenter
-                        width: 24; height: 28
-                        Column { anchors.centerIn: parent; spacing: 3
-                                 Repeater { model: 2; Rectangle { width: 12; height: 1.6; radius: 0.8; color: mg.active || mh.hovered ? T.text : T.text2 } } }
+                    Item {   // grip, left of the tick
+                        x: 2; anchors.verticalCenter: parent.verticalCenter
+                        width: 20; height: 28
+                        GripDots { anchors.centerIn: parent; lit: mg.active || mh.hovered }
                         HoverHandler { id: mh; cursorShape: mg.active ? Qt.ClosedHandCursor : Qt.OpenHandCursor }
                         DragHandler {
                             id: mg

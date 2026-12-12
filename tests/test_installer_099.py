@@ -102,16 +102,29 @@ class Script(unittest.TestCase):
         self.assertNotIn("ServerBox.Checked := True;", self.s)
 
     def test_legal_texts_verbatim(self):
-        self.assertIn("de.ForgetGuard=Du hast einen Schutz-Code. Deine Daten auf dem Server löschst du in der App mit "
-                      "„Alles löschen, auch online“ – vor dem Deinstallieren.", self.s)
-        self.assertIn("Nutzt du sie nicht mehr, löschen wir die Online-Sicherung nach 183 Tagen und die ID nach 365 Tagen.",
+        # legal 10.12. (D): a device that isn't enrolled can't delete online at all (box _need_device) – so „on one of
+        # your enrolled devices“, not „in the app“
+        self.assertIn("de.ForgetGuard=Du hast ein Konto. Deine Daten auf dem Server löschst du auf einem deiner "
+                      "eingetragenen Geräte mit „Alles löschen, auch online“ – vor dem Deinstallieren.", self.s)
+        self.assertIn("en.ForgetGuard=You have an account. Delete your data on the server on one of your signed-in "
+                      "devices with "
+                      "“Delete everything, online too” – before uninstalling.", self.s)
+        self.assertIn("auch nicht mit dem Konto-Schlüssel. Ausnahmen", self.s)
+        self.assertIn("not even with the account key. Exceptions", self.s)
+        for old in ("Schutz-Code", "protection code"):
+            self.assertNotIn(old, self.s)
+        self.assertIn("Nutzt du sie nicht mehr, löschen wir die Online-Sicherung nach 6 Monaten (183 Tagen) und die ID nach einem Jahr (365 Tagen).",
                       self.s)
-        self.assertIn("Sofort und für alle deine Geräte.", self.s)
+        # .145 (Oliver 10.12., legal word for word): one tick, the other devices emptied
+        self.assertIn("de.ForgetB=Auch mein Konto online löschen", self.s)
+        self.assertIn("en.ForgetB=Also delete my account online", self.s)
+        self.assertIn("und auf deinen anderen Geräten, sobald sie online sind. Dort bleibt 30 Tage eine Kopie.", self.s)
+        self.assertIn("and on your other devices as soon as they're online. A copy stays there for 30 days.", self.s)
         self.assertIn("else if Mode = 12 then", self.s)
 
 
 class Check(unittest.TestCase):
-    """`BentCorner.exe --forget-server --check`: 12 when a protection code is set (the uninstaller has no code)."""
+    """`BentCorner.exe --forget-server --check`: 12 when an account key is set and this device isn't enrolled."""
 
     def run_check(self, settings, full=True, meta=None):
         with tempfile.TemporaryDirectory() as tmp:
@@ -138,6 +151,44 @@ class Check(unittest.TestCase):
         self.assertEqual(self.run_check(ident, meta={"guard": True}), forget.CHECK_GUARD)   # only the sync state knows it
         self.assertEqual(self.run_check(guarded, full=False), forget.CHECK_SHARED)   # old box: lists and binders only
         self.assertEqual(forget.CHECK_GUARD, 12)
+
+    def test_enrolled_device_gets_the_checkbox(self):
+        """D (legal 10.12.): the box lets an enrolled device delete without the account key – then 10 (checkbox), 12
+        only when a key is set and this device isn't enrolled."""
+        ident = {"relay": {"seed": "AAAA", "registered": "https://bentcorner.app", "guard_salt": "S" * 24}}
+        with mock.patch("net.devkeys.registered", lambda s: True):
+            self.assertEqual(self.run_check(ident), forget.CHECK_FULL)
+            self.assertEqual(self.run_check(ident, full=False), forget.CHECK_SHARED)
+        with mock.patch("net.devkeys.registered", lambda s: False):
+            self.assertEqual(self.run_check(ident), forget.CHECK_GUARD)
+        with mock.patch("net.devkeys.registered", lambda s: 1 / 0):   # an unreadable key file: not enrolled
+            self.assertEqual(self.run_check(ident), forget.CHECK_GUARD)
+
+
+def _names(var_block):
+    """The variable names of a Pascal `var` block (lines `A, B: Type;`, comments after // ignored)."""
+    out = set()
+    for line in var_block.splitlines():
+        line = line.split("//")[0]
+        if ":" in line:
+            out |= {n.strip() for n in line.split(":")[0].split(",") if n.strip()}
+    return out
+
+
+class NoShadowedGlobals(unittest.TestCase):
+    """10.12.2026: a local Friends in InitializeUninstall hid the global one – ServerBoxClick saw nil, so the tick never
+    swapped legal's "Without the tick ..." line for the friends line (sandbox pictures, desk-uninst-friends)."""
+
+    def test_no_local_hides_a_global(self):
+        code = ISS.read_text("utf-8-sig").replace("\r\n", "\n").split("[Code]", 1)[1]
+        first = re.search(r"^(function|procedure|\{) ", code, re.M).start()
+        globals_ = _names(code[:first].split("var", 1)[1])
+        self.assertIn("Friends", globals_)
+        self.assertIn("Stay", globals_)
+        blocks = re.findall(r"^(?:function|procedure) (\w+)[^\n]*\nvar\n(.*?)\nbegin", code, re.M | re.S)
+        self.assertTrue(any(name == "InitializeUninstall" for name, _ in blocks))
+        for name, body in blocks:
+            self.assertFalse(_names(body) & globals_, f"{name} hides {_names(body) & globals_}")
 
 
 if __name__ == "__main__":

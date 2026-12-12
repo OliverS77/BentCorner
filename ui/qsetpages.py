@@ -73,7 +73,8 @@ def _fold(ui, b, key, title, items, *, note="", start=False):
     def toggle():
         opened[key] = not on
         b.form.soon()
-    head = ui.row([ui.button(("▾  " if on else "▸  ") + title, toggle), ui.note(note) if note else None, ui.stretch()])
+    from ui import moretext   # one arrow everywhere, behind the title (lead 05.12.)
+    head = ui.row([ui.button(title + " " + moretext.arrow(on), toggle), ui.note(note) if note else None, ui.stretch()])
     return ui.col([head] + (items if on else []), spacing=10)
 
 
@@ -184,14 +185,25 @@ def page_scan(ui, b):
 
 def _scan_data_group(ui, ctrl):
     from scanner import scandata
+    from ui import moretext
+
+    def refresh():
+        sb = getattr(getattr(ctrl, "shell", None), "backends", {}).get("settings")
+        if sb is not None:
+            sb.form.soon()
+    # lead 05.12. (Oliver: „nicht wie AGBs“): one short line, the full text of before behind „More about it ▾“
     return ui.group(tr("Scan data – to make recognition better"), [
-        ui.note(tr("When you correct a misrecognized card, only the crop of that card is saved (no camera image) plus a line saying what was recognized and what is right. At most 20 MB – stays on this computer until you click “Send”.")),
         _check(ui, ctrl, "Collect misrecognized cards", "scan_data"),
-        ui.row([ui.label(ctrl.scandata_info.text()),
+        moretext.more(ui, ctrl.__dict__.setdefault("scan_more", {}), "scandata",
+                      tr("Only the crop of a corrected card, no camera image. Stays on this PC until you click “Send”."),
+                      tr("When you correct a misrecognized card, only the crop of that card is saved (no camera image) plus a line saying what was recognized and what is right. At most 20 MB – stays on this computer until you click “Send”."),
+                      refresh),
+        # the buttons right next to the count, on the left (lead 05.12.) – not pushed to the far right
+        ui.row([ui.label(ctrl.scandata_info.text(), fixed=True),
                 ui.button(tr("View"), lambda: _open_folder(scandata.DIR), tip=tr("Open the folder with the crops")),
                 ui.button(tr("Send …"), ctrl.scandata_zip,
                           tip=tr("For now: save as a ZIP file and pass it on yourself (later directly to Bent°Corner)")),
-                ui.button(tr("Delete"), ctrl.scandata_clear, tip=tr("Delete all collected scan data"))]),
+                ui.button(tr("Delete"), ctrl.scandata_clear, tip=tr("Delete all collected scan data")), ui.stretch()]),
     ])
 
 
@@ -899,6 +911,7 @@ def page_general(ui, b):
 # ============================================================================================================= Profile
 # =============================================================================================================== Legal
 from system.contacts import SITE   # noqa: E402  (our website)
+from ui.textsafe import WEB_ARROW   # noqa: E402  (" ↗" on everything that opens the browser, Oliver 10.12.)
 from urllib.parse import urlparse   # noqa: E402
 
 
@@ -939,7 +952,7 @@ def _updates_group(ui, ctrl, b):
         if u.manual and u.entry and u.state == "available":   # portable folder: never replaces itself
             rows.append(_more(ui, b, "portable", tr("Portable copy: download the new version and unpack it over this folder – your data stays."),
                               tr("This is a portable copy: Bent°Corner doesn't replace itself here. Download the new version and unpack it over this folder – your data next to it stays.")))
-            btns.append(ui.button(tr("Download"), lambda: _web(u.download_url()), active=True))
+            btns.append(ui.button(tr("Download") + WEB_ARROW, lambda: _web(u.download_url()), active=True))
         elif u.state in ("available", "paused", "error") and u.entry:
             btns.append(ui.button(tr("Resume download") if u.state == "paused" else tr("Load"), u.download))
         if u.state == "ready":
@@ -1058,7 +1071,7 @@ def page_privacy(ui, b):
     # "Leave Full Orbit? [Stay] [Leave]" sits in the slider's reserved place under the columns (nothing jumps)
     joining = getattr(b, "orbit_join", False) and orbit.level(s) != "full"
     orbit_items = [ui.orbit(orbit.LEVELS.index(leave) if leave else (2 if joining else orbit.index(s)), pick, compact=True,
-                            leave=tr(orbit.LEAVE) if orbit.level(s) == "full" else "", decide=decide)]
+                            leave=leave_note(ctrl) if orbit.level(s) == "full" else "", decide=decide)]
     # the age line (legal 03.11.): once for those already in Full Orbit without the answer
     ask_age = orbit.level(s) == "full" and not orbit.age_ok(s)
     # the terms right above it (legal 04.11., § 305 (2) BGB): at every turning on – also back to Full Orbit with the
@@ -1081,14 +1094,18 @@ def page_privacy(ui, b):
     elif turned_on:
         orbit_items.append(ui.note(terms))
     if orbit.level(s) == "full" and not ask_age:   # legal 30.11.: in Full Orbit the sentence stays, grey, no switch –
-        orbit_items.append(ui.note(tr(orbit.SEE)))   # not twice: where a block with a switch carries it, not here
-    if orbit.level(s) != "core":   # Commander Spellbook + EDHTop16: from Near Orbit on, own switch (legal 16.11.2026)
-        orbit_items.append(ui.check(tr("Combos and tournament data (Commander Spellbook, EDHTop16)"), s.get("spellbook", True) is not False,
-                                    lambda v: (s.update(spellbook=bool(v)), ctrl.settings_changed()),
-                                    tip=tr("When you open or edit a Commander deck, its card list (names and counts) goes to commanderspellbook.com to find combos and estimate the bracket, and the commander's name to edhtop16.com for tournament numbers. Off: combos only from a small list in the app, no tournament numbers. Also for decks your friends share with you.")))   # Deck teilen (legal 04.12.)
+        orbit_items.append(ui.note(tr(orbit.SEE), maxw=TEXT_W))   # not twice: where a block with a switch carries it
     orbit_group = ui.group(tr("Bent°Corner Orbit"), orbit_items)
+    # „Online lookups“ (lead 05.12., Gordon's name): its own small box – the Spellbook switch (from Near Orbit on, legal
+    # 16.11.2026) with one short sentence, then the line legal wrote with its text behind „More about it ▾“
+    lookups = [ui.check(tr("Combos and tournament data (Commander Spellbook, EDHTop16)"), s.get("spellbook", True) is not False,
+                        lambda v: (s.update(spellbook=bool(v)), ctrl.settings_changed()),
+                        tip=tr("When you open or edit a Commander deck, its card list (names and counts) goes to commanderspellbook.com to find combos and estimate the bracket, and the commander's name to edhtop16.com for tournament numbers. Off: combos only from a small list in the app, no tournament numbers. Also for decks your friends share with you.")),   # Deck teilen (legal 04.12.)
+               ui.note(tr(SPELLBOOK_LINE), maxw=TEXT_W)] if orbit.level(s) != "core" else []
+    lookups.append(_more(ui, b, "lookups", tr(LOOKUPS_LINE), tr(LOOKUPS_MORE)))
+    lookup_group = ui.group(tr("Online lookups"), lookups)
     friends = ui.group(tr("Friends"), [
-        ui.check(tr("Share library with friends – your friends see your whole library (all cards and counts)"),
+        ui.check(tr("Share my whole library with friends (all cards and counts)"),
                  s.get("share_library") is True,
                  lambda v: (s.update(share_library=bool(v), share_library_confirmed=True), ctrl.settings_changed(),
                             relay.enabled(s) and (ctrl.relay_send_lists(quiet=True) if v else ctrl.relay_share_library_off())),
@@ -1101,7 +1118,8 @@ def page_privacy(ui, b):
                  s.get("team_messages", True) is not False,
                  lambda v: (s.update(team_messages=bool(v)), ctrl.settings_changed()),
                  tip=tr("Read only – you can't reply. They are genuine only with the team's signature.")),
-    ] + ([] if full else [ui.note(tr("Only in Full Orbit – the exchange with friends runs through the Bent°Corner mailbox."))]))
+    ] + ([] if full else [ui.note(tr("Only in Full Orbit – the exchange with friends runs through the Bent°Corner mailbox."),
+                                  maxw=TEXT_W)]))
     numbers = ui.group(tr("Numbers"), [
         # only in Full Orbit (Oliver via Gordon, legal 14.11.): outside dimmed with the addition, showing the stored
         # choice – back in Full Orbit an earlier yes counts again (nothing is reset here)
@@ -1111,11 +1129,36 @@ def page_privacy(ui, b):
                  tip=tr("Which games, and on how many days you use which parts of the app, plus rough amounts – no ID, no name, no cards."),
                  enabled=full),
     ])
-    return ui.col([orbit_group, friends, _scan_data_group(ui, ctrl), numbers,
-                   # Weniger Text Runde 2 (legal 29.11., EN.md Nr. 3): the line legal wrote, the full text of before behind it
-                   _more(ui, b, "lookups", tr("Online lookups name only the cards or decks you look up – no identifier."),
-                         tr("Online lookups (Scryfall …) contain only the cards you look up – no identifier. Commander Spellbook and EDHTop16 only from Near Orbit on and with their switch on: to Spellbook the card list of the Commander deck you open or edit (or the link you load), to EDHTop16 only the commander's name. There is no tracking."))],
-                  spacing=12)
+    return _readable(ui.col([orbit_group, lookup_group, friends, _scan_data_group(ui, ctrl), numbers], spacing=12))
+
+
+READ_PX = 15   # Friends & privacy: the plain texts a little bigger …
+
+
+def _readable(node):
+    """Friends & privacy (Oliver 08.12.2026): the texts bigger and brighter – every plain label (not a title, not with
+    its own size) gets READ_PX, one step brighter each: grey -> "soft" (T.text2), normal -> "bright" (T.text) in
+    MirrorNode. Walks the tree."""
+    if isinstance(node, dict):
+        if node.get("t") == "label" and not node.get("big") and not node.get("bold") and not node.get("px"):
+            node["px"] = READ_PX
+            node["color"] = {"gray": "soft", "": "bright"}.get(node.get("color") or "", node.get("color"))
+        for v in node.values():
+            if isinstance(v, (dict, list)):
+                _readable(v)
+    elif isinstance(node, list):
+        for v in node:
+            _readable(v)
+    return node
+
+
+# „Online lookups“ (lead 05.12.; legal 29.11. wrote LOOKUPS_LINE – EN.md Nr. 3): the text behind the key said again, short
+# (Oliver: „versteh ich nicht“; legal 05.12. word for word – „online“, not „Scryfall“: only Magic goes straight there); the
+# switch's own sentence – who gets what – is SPELLBOOK_LINE; the link case (a deck by link) stays in the tooltip (legal)
+TEXT_W = 600   # = ui/moretext.TEXT_W: lines about as wide as the switch rows (lead 05.12.)
+SPELLBOOK_LINE = "For Commander decks: the deck list goes to Spellbook, the commander's name to EDHTop16."
+LOOKUPS_LINE = "Online lookups name only the cards or decks you look up – no identifier."
+LOOKUPS_MORE = "When you look up a card, Bent°Corner asks online – for that card only, with no identifier. No tracking."
 
 
 # Weniger Text Runde 2 (legal 29.11.: „Netz“, not „WLAN“ – also true by cable): the line on Settings and on the scan page
@@ -1160,23 +1203,6 @@ def phone_camera_group(ui, ctrl):
     return ui.group(tr("Phone as camera"), items)
 
 
-# legal 07.11.: with the online backup running AND a way back to it (another coupled device or a protection code) –
-# without either, a PC that breaks can't reach it, so the old sentence stays
-RISK_ONLINE = ("If the computer breaks, you get your data back from the online backup – through another coupled device or "
-               "with your protection code; a backup file is a second way back. The lamp goes off then.")
-
-
-def _online_way_back(ctrl):
-    eng = getattr(ctrl, "sync_engine", None)
-    if eng is None or not eng.on():
-        return False
-    try:
-        others = getattr(ctrl, "sync_switch_plan", lambda: "")() == "leave"   # performance: other devices are coupled
-        return bool(others or getattr(ctrl, "guard_on", lambda: False)())
-    except Exception:  # noqa: BLE001 – a tooltip is never worth an error
-        return False
-
-
 def auto_backup_group(ui, ctrl, refresh):
     """Automatic backup as its own box (the setup and older callers) – Settings → Backup puts the items into
     „Offline backups“ (PLAN-EINFACH C)."""
@@ -1210,20 +1236,14 @@ def auto_backup_items(ui, ctrl, refresh):
         autobackup.remove_target(s, path)
         save()
 
-    def risk(on):
-        if on:
-            s["backup_risk_ok"] = True
-        else:
-            s.pop("backup_risk_ok", None)
-        save()
     kinds = {"cloud": tr("cloud folder"), "other": tr("other drive"), "same": tr("same disk as your data")}
-    warn = autobackup.attention(s)
+    # legal 08.12. via lead: the bold „no automatic backup yet“ line and „I'm aware of the risks“ are gone
     items = []
-    if warn:
-        items.append(ui.label(f"<b>{tr(warn)}</b>", rich=True))
     items.append(ui.row([ui.check(tr("On"), c["on"], lambda v: (c.update(on=bool(v)), save())),
                          _choice(ui, [(k, tr(n)) for k, n in autobackup.EVERY_NAMES], c["every"],
                                   lambda v: (c.update(every=v), save())), ui.stretch()]))
+    if c["on"] and not c["targets"]:   # lead/legal 09.12.: „On“ without a place backs up nothing – say so, quietly
+        items.append(ui.label(tr(AUTO_NO_PLACE), color=__import__("ui.accountui", fromlist=["x"]).RED_COLOR))
     for t in c["targets"]:
         when = time.strftime("%d.%m.%Y %H:%M", time.localtime(t["ok"])) if t.get("ok") else tr("never")
         state = tr(f"last {when}") + (f" · {tr(t['error'])}" if t.get("error") else "")
@@ -1239,41 +1259,128 @@ def auto_backup_items(ui, ctrl, refresh):
                                tr("Ideally two places: a USB stick and a cloud folder."),
                                tr("Up to three places – ideally two: e.g. a USB stick and a cloud folder (OneDrive, Google Drive, Dropbox). Everything personal of all games is saved as one ZIP file in the folder “BentCorner backups” – only when something has changed. Bent°Corner keeps your last 5 backups, at most one per hour. If the stick isn't plugged in, Bent°Corner catches up later."),
                                refresh))
-    if not c["targets"]:
-        if s.get("backup_risk_ok"):
-            items.append(ui.row([ui.note(tr("You're continuing without a backup – the lamp is off.")), ui.stretch(),
-                                 ui.button(tr("Remind me again"), lambda: risk(False))]))
-        else:
-            items.append(ui.row([ui.stretch(), ui.button(tr("I'm aware of the risks"),   # (wording: Oliver, review .101)
-                                                        
-                                                         lambda: risk(True),
-                                                         tip=tr(RISK_ONLINE if _online_way_back(ctrl) else
-                                                                "If the computer breaks, everything is gone – you'd have to scan everything again. The lamp goes off then."))]))
     return items
+
+
+def auto_dest_items(ui, ctrl, refresh):
+    """Settings → Backup, automatic backup (P4, Oliver/legal 10.12.): the destinations first, then one row
+    [On] [how often] [Back up now] – only usable once there is a destination. The setup keeps auto_backup_items."""
+    import html
+    import time
+    from system import autobackup
+    from ui import qdialogs
+    s = ctrl.settings
+    c = autobackup.cfg(s)
+    has = bool(c["targets"])
+
+    def save():
+        ctrl.settings_changed()
+        ctrl.autobackup_badge()
+        refresh()
+
+    def add():
+        folder = qdialogs.get_dir(tr("Where should automatic backups go? (stick, drive, cloud folder)"), "")
+        if folder and autobackup.add_target(s, folder):
+            s.pop("backup_risk_ok", None)   # now there is a target: reminders apply again
+            c.pop("lost", None)
+            save()
+            ctrl.autobackup_check(force=True)
+
+    def remove(path):
+        autobackup.remove_target(s, path)
+        if not c["targets"]:
+            c["lost"] = True   # „On“, but the last destination gone: legal's line instead of the quiet hint
+        save()
+
+    kinds = {"cloud": tr("cloud folder"), "other": tr("other drive"), "same": tr("same disk as your data")}
+    items = []
+    for t in c["targets"]:
+        when = time.strftime("%d.%m.%Y %H:%M", time.localtime(t["ok"])) if t.get("ok") else tr("never")
+        state = tr(f"last {when}") + (f" · {tr(t['error'])}" if t.get("error") else "")
+        items.append(ui.row([ui.label(f"<b>{html.escape(t['path'])}</b><br><span style='color:gray'>"
+                                      f"{kinds[autobackup.kind(t['path'])]} · {state}</span>", rich=True),
+                             ui.stretch(), ui.button(tr("Remove"), lambda p=t["path"]: remove(p))]))
+    items.append(ui.row([ui.button(tr(ADD_DEST), add, primary=not has,
+                                   enabled=len(c["targets"]) < autobackup.MAX_TARGETS), ui.stretch()]))
+    # a narrow dropdown (Oliver 10.12.): the short name in the list, the explanation in the tooltip
+    names = [(k, tr(n)) for k, n in autobackup.EVERY_NAMES]
+    items.append(ui.row([ui.check(tr("On"), c["on"] and has, lambda v: (c.update(on=bool(v)), save()), enabled=has),
+                         ui.combo([(k, n.split(" (")[0]) for k, n in names], c["every"],
+                                  lambda v: (c.update(every=v), save()), enabled=has,
+                                  tip=chr(10).join(n for _, n in names if " (" in n)),
+                         ui.button(tr("Back up now"), lambda: ctrl.autobackup_check(force=True), enabled=has),
+                         ui.stretch()]))
+    if not has:   # „On“ but the last destination removed: legal's line (09.12.) – else the quiet hint (P4)
+        items.append(ui.label(tr(AUTO_NO_PLACE), color=__import__("ui.accountui", fromlist=["x"]).RED_COLOR)
+                     if c["on"] and c.get("lost") else ui.label(tr(DEST_FIRST), color="gray"))
+    return items
+
+
+def server_items(ui):
+    """„What is on the server“ (Oliver 10.12.): two columns without lines, the left bold; then the key line and the
+    privacy policy (an outside link: ↗)."""
+    from ui import accountui
+    cells = []
+    for left, right in SERVER_ROWS:
+        cells += [ui.label(accountui.acc(left), bold=True, fixed=True), ui.label(accountui.acc(right))]
+    return [ui.col([ui.col([ui.grid(cells, 2)], maxw=520), ui.label(tr(SERVER_E2E), bold=True), ui.label(accountui.acc(SERVER_KEY)),
+                    ui.row([ui.tag(tr(SERVER_MORE) + WEB_ARROW, lambda: _web(SITE + "/datenschutz.html"), plain=True),
+                            ui.stretch()])], spacing=10)]
 
 
 # Einfach für Endnutzer (lead/Oliver 07.11., PLAN-EINFACH C; legal 07.11.)
 # „What is on the server“ (legal 07.11.): one of the two per switch state; the device sentence only with B5 (the device
 # list on the server) – B5 waits for Oliver's decision
-SERVER_OFF = ("If “Online backup and sync” is off, only what you share is stored there – never your collection, logs, "
-              "decks, private lists or settings.")
-SERVER_ON = ("If “Online backup and sync” is on, your online backup is stored there too: your collection with logs, decks, "
+# legal 08.12. (Koppeln neu): with or without an account instead of the old switch; deleting = the account online
+SERVER_OFF = ("Without an account, only what you share is stored there – never your collection, logs, decks, private "
+              "lists or settings.")
+SERVER_ON = ("With an account, your online backup is stored there too: your collection with logs, decks, "
              "lists, binders, price alerts, trade offers, friends and your profile – end-to-end encrypted, we can't read "
-             "it.{devices} Settings stay on the device. If you turn the switch off, we delete the online backup; the same "
-             "happens if none of your devices accesses it for 183 days.")
+             "it.{devices} Settings stay on the device. If you delete your account online, we delete the online backup at once "
+             "(our server's backup copies: up to 4 weeks); the same happens if none of your devices accesses it for 6 months (183 days).")
 SERVER_DEVICES = "Plus, per device, a random device ID and its public keys, no names."
 B5_DEVICES = True   # B5 decided (Oliver 07.11.) and built: the device list is on the server
+# Oliver via lead 09.12., legal 09.12. (2026-12-09-server-text-ein-code.md, first two lines corrected the same day):
+# „What is on the server“ in the sync build – one thing per line; replaces the shared/SERVER_ON/ID texts there (those
+# stay only in a build without the sync, where there is no account). The line „Besides that …“ must not go (legal).
+# Oliver 10.12. (DEV .136): two columns without lines, the left bold; legal 10.12.: the account row stays (Near Orbit
+# with an account still has the backup) and the bold line says „Content“ (size and time aren't encrypted) – then the
+# technical line may go (it is in the privacy policy); „Only the friends …“ went
+SERVER_ROWS = (("In Core and Near Orbit", "nothing of yours"),
+               ("In Full Orbit", "a random ID, no name, no cards"),
+               ("If you share with friends", "only what you share"),
+               ("With an {acc}", "your online backup as well"))
+SERVER_E2E = "Content is end-to-end encrypted. We can't read it."
+SERVER_KEY = "With your {key} you get your backup back or sign in more devices."
+SERVER_MORE = "Details are in the privacy policy"   # + ↗ (an outside link, lead 10.12.)
+WEB_ARROW = " ↗"
+# Oliver 10.12.: one short text over everything (labs/_library/acc-0914/p4-texte.md, legal 10.12.: line 3 word for word)
+BACKUP_INTRO = ("Backups protect your collection.", "Best in more than one place – e.g. a USB stick and a cloud folder.",
+                "The online backup helps, but it is no guarantee.", "So make a backup of your own as well.")
+HINT_ORANGE = "#ffa24a"   # the notification orange (Btn.qml badge, Lamp.qml) – legal 10.12.: the key line in it
+ADD_DEST = "Add destination – up to 3 different"
+DEST_FIRST = "Choose a destination first."
+MANUAL = "Manual backup"
+MANUAL_LAST = "Last manual backup: {when}"
+# legal 10.12. (Oliver on DEV .138): say what it does – a backup holds the ID's key, and the online backup's key is
+# derived from it (net/pairing.vault_key), so a backup reads the online backup too
+BACKUP_ID_KEY = ("Whoever has a backup can read your collection – your online backup too – and act as you. Don't pass "
+                 "backups on.")
 OFFLINE_GROUP = "Offline backups"
-CRASH_TITLE = "Crash backup"   # was „Silent backups“
-# legal 07.11. (new: the old one was wrong in Full Orbit and said „below“; the numbers = autobackup.KEEP/_prune)
-WHY = ("Your collection is stored on this computer. If it breaks, gets lost or is set up anew, it is gone without a backup "
-       "– we don't have a copy we could read. The crash backup only helps after a crash. That's why: a place outside – a "
-       "USB stick, an external drive or a cloud folder. Bent°Corner backs up there by itself, as often as you set it above, "
-       "keeps your last 5 backups (at most one per hour) and catches up as soon as the stick is back. In Full Orbit the "
-       "online backup also helps – but you can only get to it through another of your devices or with your protection "
-       "code. Treat every backup file like a key.")
-CRASH_LINE = ("Bent°Corner also keeps a copy in its data folder at every start (at most every 6 hours, the last 7). It "
-              "helps after a crash – not if the computer breaks.")
+
+
+# legal 08.12. via lead: leaving Full Orbit never deletes the online backup on the PC – it says so (web follows)
+LEAVE_BACKUP = ("Your online backup stays. Without access it is deleted after 6 months (183 days).",
+                "To delete it: Settings → Account and devices.")   # the tab's name (lead 09.12.)
+
+
+def leave_note(ctrl):
+    from system import orbit
+    from ui import backupui, accountui
+    lines = [tr(orbit.LEAVE)]
+    if backupui.built():
+        lines += [accountui.acc(x) for x in LEAVE_BACKUP]
+    return chr(10).join(lines)
 
 
 def page_backup(ui, b):
@@ -1288,43 +1395,133 @@ def page_backup(ui, b):
     from ui import backupui
     folds = b.__dict__.setdefault("backup_folds", {})
     ip = ctrl.import_page   # logic of the one-off backup (importview.ImportPage) – shown only here
-    info, silent = ip.backup_info()
     from system import orbit   # legal 07.11.: the server's content per switch state – only ONE of the two
-    online_on = orbit.level(ctrl.settings) == "full" and ctrl.settings.get("sync_backup") is True
-    server = backupui.fold(ui, folds, "server", tr("What is on the server"), [ui.note(tr(
+    # legal 08.12. (Koppeln neu): the two texts say „with / without an account“ – so the account decides, not the old switch
+    from ui import accountui
+    online_on = accountui.state(ctrl) == "on"
+    if backupui.built():
+        server = backupui.fold(ui, folds, "server", tr("What is on the server"), server_items(ui), refresh)
+    else:
+        server = backupui.fold(ui, folds, "server", tr("What is on the server"), [ui.note(tr(
             "Only what you share with friends: shared lists, your library (if you share it) and shared binders – encrypted, only your friends can read it. It stays for 6 months after you last shared it (while you use the app, it re-shares regularly); if you take something back, it's gone at once.")),
             ui.note(tr(SERVER_ON).format(devices=" " + tr(SERVER_DEVICES) if B5_DEVICES else "") if online_on
                     else tr(SERVER_OFF)), ui.note(tr(
             "Your ID is like an address: anyone who knows it can send you a friend request, but can't read anything – so it's fine to pass it on. The key to your ID lives in your settings and therefore in every backup. Without a backup a new installation gets a new ID: your friends have to add you again, and what you shared before expires after 6 months."))], refresh)
     moving = backupui.fold(ui, folds, "moving", tr("Moving to another PC"), [ui.note(tr(
             "Restore a backup on the new PC (Settings → Backup) – then everything is back, including your ID and your friends. Two PCs at the same time with the same backup doesn't work: both would have the same ID and overwrite each other's shared lists. If your data folder is in a cloud folder you can use it on two PCs – but only one at a time, never open on both at once."))], refresh)
-    online = backupui.settings_items(ui, ctrl, b, refresh, more=server + moving)
-    if not online:   # without the sync built in: the two folded parts in a box of their own
-        online = [ui.group(tr("What is on the server"), server + moving)]
-    why = backupui.fold(ui, folds, "why", tr("Why is this important?"), [ui.note(tr(WHY))], refresh)
+    if backupui.built():   # Koppeln neu (Oliver 08.12., lead): the online backup is the account's – Backup keeps offline
+        online = [ui.group(tr("Online backup"), glance_items(ui, ctrl, b, refresh) + server,
+                           air=accountui.AIR, textw=accountui.TEXTW)]   # moving: on Account
+    else:   # without the sync built in: the two folded parts in a box of their own
+        online = [ui.group(tr("What is on the server"), [ui.label(tr(NO_SYNC_BUILD[0]), bold=True),
+                                                         ui.label(tr(NO_SYNC_BUILD[1]))] + server + moving,
+                           air=accountui.AIR, textw=accountui.TEXTW)]
+    # Oliver 10.12. (P4, legal 10.12.): one intro over everything; „Why“, „More about it“ and the crash backup's
+    # display are gone (the crash backup itself stays, quietly); fixed levels: page / section / sub-heading
+    intro = ui.col([ui.label(tr(x)) for x in BACKUP_INTRO], spacing=2)
     offline = ui.group(tr(OFFLINE_GROUP), [
         ui.label(f"<b>{tr("Automatic backup")}</b>", rich=True),
-        *auto_backup_items(ui, ctrl, refresh),
+        *auto_dest_items(ui, ctrl, refresh),
         ui.line(),
-        ui.label(f"<b>{tr("Back up once, by hand")}</b>", rich=True),
-        __import__("ui.moretext", fromlist=["x"]).more(ui, folds, "byhand", tr("Everything personal in one backup – handy before moving to a new PC."),
-                      tr("A backup contains everything personal: collection, logs, decks, friends, lists and settings. Card images and card data are downloaded again when needed – they don't need to come along. Handy before moving to a new PC: just restore it there."),
-                      refresh),
-        ui.label(info),
+        ui.label(f"<b>{tr(MANUAL)}</b>", rich=True),
+        ui.label(hand_line(ctrl)),
         ui.row([ui.button(tr("Create backup …"), lambda: (ip.make_backup(), ctrl.autobackup_badge(), refresh()),
                           tip=tr("Choose a folder, e.g. a USB stick – a folder “BentCorner backup <date>” is created there")),
                 ui.button(tr("Restore backup …"), lambda: (ip.restore_backup(), refresh()),
                           tip=tr("Bring back a backup – your current state is saved automatically first")),
                 ui.button(tr("Open data folder"), lambda: _open_folder(datastore.DATA)), ui.stretch()]),
+        ui.label(tr(BACKUP_ID_KEY), color=HINT_ORANGE),
         ui.note(ip.bk_msg) if ip.bk_msg else None,
         *backupui.removed_items(ui, ctrl, b.__dict__.setdefault("removed_back", {}), refresh),   # D (lead 12.11.)
-        ui.line(),
-        ui.label(f"<b>{tr(CRASH_TITLE)}</b><br>" + tr(CRASH_LINE), rich=True),
-        ui.note(silent),
-        ui.line(),
-        *why,
-    ], lamp=autobackup.lamp(ctrl.settings))
-    return ui.col(online + [offline], spacing=12)
+    ], lamp=None if backupui.built() else autobackup.lamp(ctrl.settings),   # quiet backup (Oliver 08.12.)
+        air=accountui.AIR, textw=accountui.TEXTW)
+    return ui.col([intro] + online + [offline], spacing=16)
+
+
+
+# lead 09.12. (Oliver on DEV .121), legal 09.12.: the online state and the code at a glance, open – not folded.
+# legal's condition: green „Backed up online“ only after a proven sync (the engine's vault_seen, with its time) –
+# otherwise „Online backup is on“ and what is missing.
+GLANCE_OFF = "Not backed up online"
+GLANCE_OFF_LINE = "You don't have an {acc} yet."
+GLANCE_OFF_KEY = ("With an {acc} you get an {key}.", "It opens your online backup.")
+GLANCE_ON = "Backed up online"
+GLANCE_IS_ON = "Online backup is on"
+GLANCE_LAST = "Last synced: {when}"
+GLANCE_NOTHING = "Nothing uploaded yet."
+GLANCE_PAUSED = "Sync is paused."
+GLANCE_GRAY = "#9e9e9e"
+GLANCE_NO_CODE = "Online backup without an {key}"   # legal 09.12.
+GLANCE_GREEN = "#4caf50"
+GLANCE_SYNC = ("Sync between your devices needs an {acc}.", "Offline backups work without one.")
+NO_SYNC_BUILD = ("This version has no account and no online backup.", "Offline backups work as usual.")
+AUTO_NO_PLACE = "No place chosen yet – nothing is backed up automatically."   # legal 09.12.
+HAND_LAST = MANUAL_LAST
+HAND_NEVER = "none yet"
+
+
+def hand_line(ctrl):
+    last = ctrl.settings.get("last_backup")
+    when = time.strftime("%d.%m.%Y %H:%M", time.localtime(last)) if last else tr(HAND_NEVER)
+    return tr(HAND_LAST).format(when=when)
+
+
+def online_state(ui, ctrl, head):
+    """Green only after a proven sync (legal 09.12.): this device reached the online backup (vault_seen), the sync runs
+    (not paused outside Full Orbit), the last run had no error and no expiry warning stands. Else „on“ + what is missing."""
+    ss = getattr(ctrl, "sync_status", None) or {}
+    e = getattr(ctrl, "sync_engine", None)
+    meta = getattr(e, "meta", None) or {}
+    seen = meta.get("vault_seen") if meta.get("seeded") else None
+    paused = ss.get("paused") or not getattr(ctrl, "sync_orbit_ok", lambda: True)()
+    when = time.strftime("%d.%m.%Y %H:%M", time.localtime(int(seen) / 1000)) if seen else ""
+    if seen and not paused and ss.get("ok") is not False and not ss.get("expiry"):
+        return [head(GLANCE_ON, GLANCE_GREEN), ui.label(tr(GLANCE_LAST).format(when=when))]
+    why = GLANCE_PAUSED if paused else (GLANCE_NOTHING if not seen else None)
+    return [head(GLANCE_IS_ON, GLANCE_GRAY),
+            ui.label(tr(why) if why else tr(GLANCE_LAST).format(when=when))]
+
+
+def glance_items(ui, ctrl, b, refresh):
+    """The top of „Online backup“: one state line, then the code or the way to it (lead/legal 09.12.)."""
+    from ui import accountui as A
+    ss = A.status(ctrl)
+    st = A.state(ctrl)
+    mem = b.__dict__.setdefault("glance_ui", {})
+    go = ui.row([ui.tag(acc_go(), lambda: ctrl.show_settings("account"), plain=True), ui.stretch()])
+
+    def head(text, color):
+        return ui.label(f"<span style='color:{color}'>●</span>&nbsp; <b>{A.tr(text)}</b>", rich=True)   # a sub-heading (Oliver 10.12.)
+    if st != "on":
+        def create():
+            if not A.joined(ctrl):   # legal 12.12.: outside Full Orbit the account page's view „Full Orbit“ first
+                A.to_orbit(b)
+                return ctrl.show_settings("account")
+            b.__dict__.setdefault("account_ui", {})["setup"] = {}
+            A._call(ctrl, "account_create")
+            ctrl.show_settings("account")
+        return [head(GLANCE_OFF, A.RED_COLOR), ui.label(A.acc(GLANCE_OFF_LINE)),
+                *[ui.label(A.acc(x)) for x in GLANCE_OFF_KEY],
+                ui.row([ui.button(A.acc(A.CREATE), create, primary=True), ui.stretch()]),
+                ui.note(A.acc(GLANCE_SYNC[0]) + chr(10) + tr(GLANCE_SYNC[1]))]
+    if ss.get("account_no_code"):
+        def make():
+            b.__dict__.setdefault("account_ui", {})["setup"] = {}
+            A._call(ctrl, "account_new_code")
+            ctrl.show_settings("account")
+        return [head(GLANCE_NO_CODE, A.RED_COLOR), ui.label(A.tr(A.NO_CODE[1])),
+                ui.row([ui.button(A.tr(A.NO_CODE_BTN), make, primary=True), ui.stretch()])]
+    # Oliver 10.12. (DEV .136): only the state and the last sync here – the key is on the Account page
+    del mem
+    return online_state(ui, ctrl, head) + [go]
+
+
+def acc_go():
+    from ui import accountui
+    return accountui.acc(GO_ACCOUNT)
+
+
+GO_ACCOUNT = "Go to {acc} ›"
 
 
 LICENSE_FILES = ("THIRD_PARTY_NOTICES.md", "LICENSE", "LICENSE-ASSETS.md")   # bundled next to the program (build.ps1)
@@ -1410,9 +1607,9 @@ def page_legal(ui, b):
              for title, text in legal_entries()]
     return ui.col([
         gpl_notice(ui),
-        ui.row([ui.button(tr("Legal notice"), lambda: _web(SITE + "/impressum.html")),
-                ui.button(tr("Privacy"), lambda: _web(SITE + "/datenschutz.html")),
-                ui.button(tr("Terms of use"), lambda: _web(SITE + "/nutzung.html")),
+        ui.row([ui.button(tr("Legal notice") + WEB_ARROW, lambda: _web(SITE + "/impressum.html")),
+                ui.button(tr("Privacy") + WEB_ARROW, lambda: _web(SITE + "/datenschutz.html")),
+                ui.button(tr("Terms of use") + WEB_ARROW, lambda: _web(SITE + "/nutzung.html")),
                 ui.button(tr("Third-party notices"), _third_party_notices), ui.stretch()]),
         ui.group(tr("Legal"), legal),
     ], spacing=12)
@@ -1453,7 +1650,7 @@ def page_about(ui, b):
             ui.label(tr("Bent°Corner is free – no ads, no subscription – and it's meant to stay that way. It still costs money: the server, the signing certificate for the Windows app and the domain. If you like, you can chip in with a coffee – voluntary, nothing in return. Thank you!")),
             coffee_link(ui),
             ui.note(tr(f"Version {version.VERSION}")),
-            ui.row([ui.button(tr("Website"), lambda: _web(SITE + "/")),
+            ui.row([ui.button(tr("Website") + WEB_ARROW, lambda: _web(SITE + "/")),
                     ui.button(tr("Legal & sources …"), lambda: b.ctrl.stream.show_page("settings", tab="legal")),
                     ui.stretch()]),
         ]),
@@ -1482,4 +1679,4 @@ PAGES = {"scan": page_scan, "collection": page_collection, "sets": page_sets, "d
          "appearance": page_appearance, "offline": page_sets, "general": page_general,
          "updates": page_updates, "privacy": page_privacy, "legal": page_legal, "game": page_game,
          "about": page_about, "delete": lambda ui, b: __import__("ui.qforget", fromlist=["page"]).page(ui, b),
-         "devices": lambda ui, b: __import__("ui.qsync", fromlist=["page"]).page(ui, b)}
+         "account": lambda ui, b: __import__("ui.accountui", fromlist=["page"]).page(ui, b)}

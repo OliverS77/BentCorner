@@ -30,28 +30,28 @@ class GuardSetLineTest(unittest.TestCase):
     def test_line_above_lost(self):
         c = ctrl()[0]
         t = self.page(c)
-        self.assertIn(backupui.GUARD_SET, t)
-        self.assertLess(t.index(backupui.GUARD_SET), t.index(backupui.LOST))
+        self.assertIn(backupui.tr(backupui.GUARD_SET), t)
+        self.assertLess(t.index(backupui.tr(backupui.GUARD_SET)), t.index(backupui.tr(backupui.LOST)))
 
     def test_also_while_a_request_runs(self):
         c = ctrl(info={"until": 1, "id": "x"}, mine=True)[0]
-        self.assertIn(backupui.GUARD_SET, self.page(c))
+        self.assertIn(backupui.tr(backupui.GUARD_SET), self.page(c))
 
     def test_not_without_a_code(self):
         c = ctrl()[0]
         c.guard_on = lambda: False
         t = self.page(c)
-        self.assertNotIn(backupui.GUARD_SET, t)
+        self.assertNotIn(backupui.tr(backupui.GUARD_SET), t)
         self.assertIn(backupui.ADD_SET_UP, t)
 
     def test_not_while_deleting_is_asked(self):
         c = ctrl()[0]
         c.sync_status["delete_guard"] = "need"
-        self.assertNotIn(backupui.GUARD_SET, self.page(c))
+        self.assertNotIn(backupui.tr(backupui.GUARD_SET), self.page(c))
 
     def test_german(self):
         from locales import de
-        self.assertEqual(de.TEXTS[backupui.GUARD_SET], "Ein Schutz-Code ist gesetzt.")
+        self.assertEqual(de.TEXTS[backupui.GUARD_SET], "Ein {key} ist gesetzt.")   # the name: lead 09.12.
 
 
 if __name__ == "__main__":
@@ -79,15 +79,15 @@ class RequestNeverFoldedTest(unittest.TestCase):
         c = ctrl(info={"since": until - 600, "until": until}, mine=True)[0]
         c.settings["sync_guard_mine"] = {"until": until}
         t = texts(self.page(c))
-        self.assertIn(backupui.REQ_MINE.format(date=backupui.fmt_when(until)), t)
-        self.assertNotIn(backupui.CODE_TROUBLE + " ›", t)
+        self.assertIn(backupui.tr(backupui.REQ_MINE).format(date=backupui.fmt_when(until)), t)
+        self.assertNotIn(backupui.tr(backupui.CODE_TROUBLE) + " ▾", t)
 
     def test_other_device_open_in_its_frame(self):
         until = 1_800_000_000
         c = ctrl(info={"since": until - 600, "until": until})[0]
         t = texts(self.page(c))
-        self.assertIn(backupui.REQ_OTHER.format(date=backupui.fmt_when(until)), t)
-        self.assertNotIn(backupui.CODE_TROUBLE + " ›", t)
+        self.assertIn(backupui.tr(backupui.REQ_OTHER).format(date=backupui.fmt_when(until)), t)
+        self.assertNotIn(backupui.tr(backupui.CODE_TROUBLE) + " ▾", t)
 
 
 class ChangeCodeTest(unittest.TestCase):
@@ -113,9 +113,9 @@ class ChangeCodeTest(unittest.TestCase):
 
         def press(label):
             [n for n in flat(page()) if n[0] == "button" and n[1][0] == label][0][1][1]()
-        press(backupui.CHANGE_CODE)
+        press(backupui.tr(backupui.CHANGE_CODE))
         p = page()
-        self.assertIn(backupui.CHANGE_OLD, texts(p))
+        self.assertIn(backupui.tr(backupui.CHANGE_OLD), texts(p))
         [n for n in flat(p) if n[0] == "edit"][0][2]["live"]("OLD-TEST")
         press(backupui.CODE_NEXT_OWN)
         self.assertIn("change_old", forgot)                                  # the draft dropped at once
@@ -131,7 +131,7 @@ class ChangeCodeTest(unittest.TestCase):
         page()
         self.assertEqual(b.backup_ui["rescue"].get("change"), "old")
         self.assertNotIn("old", b.backup_ui["rescue"])
-        self.assertIn(backupui.GUARD_WRONG, texts(page()))
+        self.assertIn(backupui.tr(backupui.GUARD_WRONG), texts(page()))
 
     def test_line_after_a_change_only(self):
         # legal 07.11.: after a change the old code is void – one line; not after a first code
@@ -143,7 +143,7 @@ class ChangeCodeTest(unittest.TestCase):
 
         def press(label):
             [n for n in flat(page()) if n[0] == "button" and n[1][0] == label][0][1][1]()
-        press(backupui.CHANGE_CODE)
+        press(backupui.tr(backupui.CHANGE_CODE))
         [n for n in flat(page()) if n[0] == "edit"][0][2]["live"]("OLD-TEST")
         press(backupui.CODE_NEXT_OWN)
         press(backupui.OFFER_GEN)
@@ -152,7 +152,7 @@ class ChangeCodeTest(unittest.TestCase):
         [n for n in flat(page()) if n[0] == "edit"][0][1][1](backupui.last5(code))
         press(backupui.CODE_NEXT)
         page()                                                               # ok: the page closes
-        self.assertIn(backupui.CODE_CHANGED, texts(page()))
+        self.assertIn(backupui.tr(backupui.CODE_CHANGED), texts(page()))
         b.backup_ui.pop("code_changed")
-        self.assertNotIn(backupui.CODE_CHANGED, texts(page()))
+        self.assertNotIn(backupui.tr(backupui.CODE_CHANGED), texts(page()))
 

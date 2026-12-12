@@ -176,10 +176,10 @@ class PruneTest(_Home):
         folder = self.stick / autobackup.FOLDER
         folder.mkdir()
         for y in range(5):                                                     # planted, „from 2099“
-            f = folder / f"BentCorner backup 209{y}-01-01 00-00.zip"
+            f = folder / f"BentCorner backup (TESTPC) 209{y}-01-01 00-00.zip"
             f.write_bytes(b"x")
             os.utime(f, (4102444800 + y, 4102444800 + y))
-        new = folder / time.strftime("BentCorner backup %Y-%m-%d %H-%M.zip")
+        new = folder / time.strftime("BentCorner backup (TESTPC) %Y-%m-%d %H-%M.zip")
         new.write_bytes(b"x")
         autobackup._prune(folder)
         self.assertTrue(new.exists())

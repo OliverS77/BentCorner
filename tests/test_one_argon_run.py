@@ -16,18 +16,6 @@ SEED = base64.b64encode(b"\x11" * 32).decode()
 
 
 class OneRun(unittest.TestCase):
-    def test_pair_put_and_get(self):
-        real = pairing._slow
-        with mock.patch.object(pairing, "_slow", side_effect=real) as slow, \
-                mock.patch.object(vault, "_post", return_value={"until": 1}) as post, \
-                mock.patch("net.devkeys.attach", lambda s, p, m: p):
-            code = vault.pair_offer({"relay": {"seed": SEED}})[0]
-            self.assertEqual(slow.call_count, 1, "pair/put: one Argon2id run")
-            data = post.call_args_list[-1].args[2]["data"]
-            slow.reset_mock()
-            post.return_value = {"data": data}
-            self.assertEqual(vault.pair_take({}, code)["seed"], SEED)
-            self.assertEqual(slow.call_count, 1, "pair/get: one Argon2id run")
 
     def test_rescue_fetch(self):
         code = pairing.new_rescue_code()

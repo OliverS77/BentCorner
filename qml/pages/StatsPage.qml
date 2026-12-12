@@ -42,9 +42,30 @@ Item {
             onClicked: page.sp.toggleFilter()
         }
     }
+    // „Counts as pack: …“ (DEV round 2, D5 – Oliver 08.12.): which pack types count in Ø per pack, pack values and
+    // the number of packs – one line at the top (before a switch per type in „Pack types …“ of every log)
+    Flow {
+        id: countRow
+        objectName: "countRow"
+        x: 20; y: bar.y + bar.height + (shown ? 10 : 0)
+        width: page.width - 40
+        readonly property bool shown: page.sp.filterShown && page.sp.hasPacks && page.sp.countTypes.length > 0
+        height: shown ? implicitHeight : 0
+        visible: shown
+        spacing: 6
+        Text { height: 30; verticalAlignment: Text.AlignVCenter; rightPadding: 4
+               text: shell.text("Counts as pack:")
+               color: T.text2; font.family: T.font; font.pixelSize: 13; font.bold: true }
+        Repeater {
+            model: page.sp.countTypes
+            Btn { required property var modelData
+                  height: 30; compact: true; led: true; text: modelData.text; active: modelData.on
+                  onClicked: page.sp.setCounts(modelData.key, !modelData.on) }
+        }
+    }
     Rectangle {
         id: filt
-        x: 20; y: bar.y + bar.height + (shown ? 10 : 0)
+        x: 20; y: countRow.y + countRow.height + (shown ? 10 : 0)
         width: page.width - 40
         readonly property bool shown: page.sp.filterOpen && page.sp.filterShown
         height: shown && fm.item ? fm.item.height + 22 : 0
