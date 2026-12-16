@@ -6,8 +6,9 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import * as G from "../logic/grouping.js";
+import { noEstimates } from "./estimates.js";   // z18: the desktop's est/day fields, while off
 
-const FIX = JSON.parse(readFileSync(new URL("./grouping.fixture.json", import.meta.url), "utf8"));
+const FIX = noEstimates(JSON.parse(readFileSync(new URL("./grouping.fixture.json", import.meta.url), "utf8")));
 
 // same shape, numbers within rounding (the desktop's SQL sums in another order than we do)
 function close(got, want, at) {

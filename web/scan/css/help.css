@@ -38,3 +38,5 @@
 #page-help .hlp-licfull pre { margin-top: 10px; white-space: pre-wrap; overflow-wrap: anywhere; font: 11.5px/1.5 var(--mono);
                               color: var(--text2); }
 #page-help .hlp-gpl { white-space: pre-wrap; font: 11px/1.5 var(--mono); color: var(--text2); margin-top: 12px; overflow-wrap: anywhere; }
+/* z14: a source switched off – brighter than the quiet notes, no colour of its own */
+#page-help .hlp-off { color: var(--text); font-weight: 500; }

@@ -1096,3 +1096,8 @@ own list
 triggered
 new – not saved yet
 Price alert for this card
+# z14 off-switches per source (legal 16.12.2026)
+Prices for {game} are off for now.
+New data from {source} is off for now. You see the last state.
+{source} is off for now.
+switched off for now

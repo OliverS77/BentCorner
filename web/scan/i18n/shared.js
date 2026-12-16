@@ -3888,5 +3888,21 @@ export default {
  "Price alert for this card": [
   "Price alert for this card",
   "Preisalarm für diese Karte"
+ ],
+ "Prices for {game} are off for now.": [
+  "Prices for {game} are off for now.",
+  "Preise für {game} sind gerade aus."
+ ],
+ "New data from {source} is off for now. You see the last state.": [
+  "New data from {source} is off for now. You see the last state.",
+  "Neue Daten von {source} sind gerade aus. Du siehst den letzten Stand."
+ ],
+ "{source} is off for now.": [
+  "{source} is off for now.",
+  "{source} ist gerade aus."
+ ],
+ "switched off for now": [
+  "switched off for now",
+  "vorübergehend aus"
  ]
 };

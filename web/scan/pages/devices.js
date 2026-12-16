@@ -137,10 +137,16 @@ async function offDo(del, code, { wipe = false } = {}) {
     await S.setSync(false);
     if (wipe) {   // D: the copy (30 days, no codes/keys), then the data goes; the page starts fresh with legal's line
       try {
-        await (await import("../logic/removal.js")).wipeHere({ S, G: G(), kind: "off" });
+        // z17 (16.12.2026, offshots 1 of 20): an exchange still running wrote its sync settings (sync_fetched_at …) into
+        // the FRESH database after the wipe – the next sign-in saw „the online backup is empty“. So: no new exchange,
+        // and the wipe waits for running jobs (exchange, minute question – also in other tabs) under the ID switch lock
         R.stop();
-        history.replaceState(null, "", location.pathname + location.search + "#/devices");
-        location.reload();
+        const RM = await import("../logic/removal.js");
+        await (await import("../logic/idlock.js")).idSwitch(async () => {
+          await RM.wipeHere({ S, G: G(), kind: "off" });
+          history.replaceState(null, "", location.pathname + location.search + "#/devices");
+          location.reload();
+        });
         return;
       } catch (e) {   // signed out, the data kept: the earlier line (legal 07.11.), never „deleted“
         console.warn("sign out: the copy failed – nothing deleted", e?.message || e);
@@ -320,8 +326,13 @@ async function offStart() {
   draw();
 }
 
+// z17 (16.12.2026): draws overtake each other (a sync tick, the language, a tap) – only the newest writes the page,
+// like settings.js accDrawGuard
+let devDraw = 0;
+export const devDrawGuard = () => { const n = ++devDraw; return () => n === devDraw; };
 async function draw() {
   if (!root) return;
+  const latest = devDrawGuard();
   if (!SYNC) { root.innerHTML = why(t("dv_unavailable")); return; }
   const [R, S] = await Promise.all([import("../logic/syncrunner.js"), import("../store.js")]);
   const on = (await G().get("settings", "sync_on").catch(() => null))?.v === true;
@@ -369,6 +380,7 @@ async function draw() {
     const hasCode = (await G().get("settings", "sync_guard").catch(() => null))?.v?.set === true;
     html += FX.frameHtml(fx, { hasCode });
     if (on && full && gate.need) html += gateHtml();
+    if (!latest()) return;
     root.innerHTML = `<div class="dv">${html}</div>`;
     FX.wireFrame(root, fx, { redraw: draw, take: fxTake, newId: fxNew,
       onLost: async () => (await import("./guardreq.js")).askRequest(h => ctx.nav.go(h)) });
@@ -460,6 +472,7 @@ async function draw() {
     html += why(t("dv_aside_where", { wipe: t("st_wipe") }));
   }
   if (done) html += why(done);
+  if (!latest()) return;
   root.innerHTML = `<div class="dv">${html}</div>`;
   // the code-set note was drawn: seen (never again – also not after a restart); the profile button stops pulsing
   wire();

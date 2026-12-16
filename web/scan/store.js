@@ -410,6 +410,16 @@ export async function restore(file, { withIdentity = false } = {}) {
   const { write, n } = (await import("./logic/backupplan.js")).plan(file, have, { withIdentity, ageHere });
   const touched = new Set(write.map(d => `${d.g}|${d.c}`));
   if (write.length) await run("readwrite", s => Promise.all(write.map(d => req(s.put(d)))));
+  // bib-teilen (legal 16.12.): a file is an existing user's – a first install's untouched library default (orbit.js
+  // NEW_USER_LIBRARY, marked "auto") gives way to the file's choice: on only if the file says on, else off (PC: the
+  // backup's settings.json replaces the settings – missing = off). Never switched on over a choice made here.
+  const g = store(GLOBAL);
+  if ((await g.get("settings", "share_library_auto").catch(() => null))?.v === true) {
+    const { libraryFromFile } = await import("./logic/backupplan.js");
+    await g.put("settings", { id: "share_library", v: libraryFromFile(file) });
+    await g.del("settings", "share_library_auto");
+    touched.add(`${GLOBAL}|settings`);
+  }
   Undo.clear();   // the data changed beneath the history: nothing of it fits any more
   for (const k of touched) { const [g, c] = k.split("|"); changed(g, c); }
   return n;

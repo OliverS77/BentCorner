@@ -27,6 +27,7 @@ let prof = null, blk = null, age = null, focusName = false, syncOn = false;
 // people blocked through the mailbox (relay.blockedList) and the row being asked about / its error (lead 08.11.)
 let rblk = [], rAsk = "", rErr = null, rBusy = false;   // rErr: {code, text} – the failed row's line      // the profile and blocked friends records
 let ageTick = false, understood = false, flashAge = false, flashOk = false, okSeen = false;   // this visit's switches (Full Orbit)
+let libOn = false;   // bib-teilen: the library goes to friends – legal's sentence at the Full Orbit choice (orb_lib)
 let joined = false;   // switched on to Full Orbit on this visit: the terms line stays under the slider (legal 04.11.)
 let inBack = false;                                                    // #/profile/back: the card back editor is shown
 let leaveNote = false;   // an old case caught up (logic/sharing.js leftOrbit): legal's one-time line under the Orbit heading
@@ -76,6 +77,7 @@ async function loadAll() {
   let on;
   [rec, prof, blk, age, on] = await Promise.all([load(), load("profile"), load("friends_blocked"), load("orbit_age"), load("sync_on")]);
   syncOn = on?.v === true;
+  libOn = await orbit.libSharedNow(ctx.store.global).catch(() => false);
   try {
     const R = await import("../logic/relay.js");
     [rblk, leaveNote] = await Promise.all([R.blockedList({ G: ctx.store.global }), R.leaveNote({ G: ctx.store.global })]);
@@ -158,7 +160,7 @@ function draw() {
   okSeen = joining;
   // under the tiles (orbitslider.js wayUpHtml – every state tested there): the way up (variant B, Oliver 30.11.), already
   // Full without the age answered (the sentence + 13+, stores the Yes only), already Full with it (the sentence, grey)
-  const ageRow = wayUpHtml({ page: "profile", cur, pick, ageOk: orbit.ageOk(age), ageTick, understood,
+  const ageRow = wayUpHtml({ page: "profile", cur, pick, ageOk: orbit.ageOk(age), ageTick, understood, lib: libOn,
                              flashAge: flashAge || first, flashOk: flashOk || first }).html;
   flashAge = flashOk = false;
   const blocked = F.blocked(blk);

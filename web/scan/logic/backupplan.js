@@ -82,6 +82,10 @@ export function identityOf(file) {
 export const orbitFromFile = (d, ageHere) =>
   !ageHere && d.g === "*" && d.c === "settings" && d._k === "orbit" && d.level === "full" ? { ...d, level: "near" } : d;
 
+// bib-teilen: the library switch a backup file holds (store.restore, over a first install's untouched default) – on only
+// if the file says on; an older file without the record = off (as it was for that user)
+export const libraryFromFile = file => (file?.docs || []).some(d => d && d.g === "*" && d.c === "settings" && d._k === "share_library" && d.v === true);
+
 // have: Map "g|c|k" -> _t of what this device holds; ageHere: this device has its own age answer (orbit_age ok)
 export function plan(file, have, { withIdentity = false, now = Date.now(), ageHere = false } = {}) {
   const n = { added: 0, updated: 0, kept: 0, skipped: 0 };

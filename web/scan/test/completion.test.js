@@ -6,8 +6,9 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import * as C from "../logic/completion.js";
+import { noEstimates } from "./estimates.js";   // z18: the desktop's est/day fields, while off
 
-const FIX = JSON.parse(readFileSync(new URL("./completion.fixture.json", import.meta.url), "utf8"));
+const FIX = noEstimates(JSON.parse(readFileSync(new URL("./completion.fixture.json", import.meta.url), "utf8")));
 const price = r => r.eur;
 const strip = s => ({ ...Object.fromEntries(Object.entries(s).filter(([k]) => k !== "missing" && k !== "sets")), missing: s.missing.map(m => m.id) });
 const stripFam = f => ({ ...strip(f), missing: f.missing.map(m => [m.id, m._set]), sets: f.sets.map(strip) });

@@ -7,6 +7,7 @@
 // Nothing is fetched from others – the texts are in i18n/help.js; the licenses page reads our own LICENSES.txt.
 import { esc, tr, addShared, OUT, outLinks } from "../i18n.js";
 import shared from "../i18n/shared.js";   // "License" (the GPL notice, 230) from the desktop
+import { sourceOff, sources as allSources } from "../logic/off.js";
 addShared(shared);
 
 let ctx = null, root = null, params = { path: [], query: {} };
@@ -16,8 +17,19 @@ const sec = k => `<h3 class="sec">${esc(t(k))}</h3>`;
 // a fact: a quiet label over its text (the text may hold our own links, from i18n/help.js only)
 const fact = (label, html) => `<div class="hlp-fact"><b>${esc(t(label))}</b><p>${html}</p></div>`;
 const ext = (href, label) => `<a href="${href}" target="_blank" rel="noopener">${esc(label)}${OUT}</a>`;
+// z14: a source that is switched off says so at its line (legal 16.12.2026: „vorübergehend aus“) – items [name, href,
+// what, source key of games/sources.json]
+const offMark = key => (key && sourceOff(key) ? ` · <b class="hlp-off">${esc(tr("switched off for now"))}</b>` : "");
 const thanks = (title, items) => `<div class="hlp-group"><h4>${esc(title)}</h4><ul>` +
-  items.map(([name, href, what]) => `<li>${href ? ext(href, name) : esc(name)} – ${esc(t(what))}</li>`).join("") + `</ul></div>`;
+  items.map(([name, href, what, key]) => `<li>${href ? ext(href, name) : esc(name)} – ${esc(t(what))}${offMark(key)}</li>`).join("") + `</ul></div>`;
+// the sources that are off right now, in legal's sentences: a data source keeps the last state, the others are just off
+function offNotes() {
+  const S = allSources();
+  const rows = Object.keys(S).filter(sourceOff).map(k => (Object.values(S[k].games).some(kinds => kinds.includes("data"))
+    ? tr("New data from {source} is off for now. You see the last state.", { source: S[k].name })
+    : tr("{source} is off for now.", { source: S[k].name })));
+  return rows.map(r => `<p class="hlp-note hlp-off">${esc(r)}</p>`).join("");
+}
 const site = (path, label) => `<a class="lrow" href="${path}" target="_blank" rel="noopener"><span>${esc(t(label))}</span><b class="chev">↗</b></a>`;
 
 export default {
@@ -54,28 +66,28 @@ function list() {
 
 function sources() {
   return `<h2 class="hlp-h">${esc(t("help_sources"))}</h2><p class="hlp-lead">${esc(t("hlp_intro"))}</p>` +
-    sec("hlp_sec_web") + `<p class="hlp-note">${esc(t("hlp_web_now"))}</p>` +
+    sec("hlp_sec_web") + `<p class="hlp-note">${esc(t("hlp_web_now"))}</p>` + offNotes() +
     fact("hlp_data", t("hlp_data_v")) + fact("hlp_images", t("hlp_images_v")) +
     fact("hlp_prices", t("hlp_prices_v")) +
     fact("hlp_recog", t("hlp_recog_v") + ` <a href="#/help/licenses" data-go="#/help/licenses">${esc(t("licenses"))}</a>`) +
     sec("hlp_sec_thanks") +
     thanks(t("hlp_general"), [
-      ["Cardmarket", "https://www.cardmarket.com", "hlp_t_cardmarket"],
-      ["TCGCSV", "https://tcgcsv.com", "hlp_t_tcgcsv"],
+      ["Cardmarket", "https://www.cardmarket.com", "hlp_t_cardmarket", "cardmarket"],
+      ["TCGCSV", "https://tcgcsv.com", "hlp_t_tcgcsv", "tcgcsv"],
       ["PICO-8", "https://www.lexaloffle.com/pico-8.php", "hlp_t_pico"],
       ["Inter & Barlow", "", "hlp_t_fonts"]]) +
     thanks("Magic: The Gathering", [
-      ["Scryfall", "https://scryfall.com", "hlp_t_scryfall"],
-      ["MTGJSON", "https://mtgjson.com", "hlp_t_mtgjson"],
-      ["EDHREC", "https://edhrec.com", "hlp_t_edhrec"],
-      ["Commander Spellbook", "https://commanderspellbook.com", "hlp_t_spellbook"],
-      ["EDHTop16", "https://edhtop16.com", "hlp_t_edhtop"]]) +
-    thanks("Pokémon TCG", [["TCGdex", "https://tcgdex.dev", "hlp_t_tcgdex"],
-                           ["pokemontcg.io", "https://pokemontcg.io", "hlp_t_ptcgio"]]) +   // legal 02.11.
+      ["Scryfall", "https://scryfall.com", "hlp_t_scryfall", "scryfall"],
+      ["MTGJSON", "https://mtgjson.com", "hlp_t_mtgjson", "mtgjson"],
+      ["EDHREC", "https://edhrec.com", "hlp_t_edhrec", "edhrec"],
+      ["Commander Spellbook", "https://commanderspellbook.com", "hlp_t_spellbook", "spellbook"],
+      ["EDHTop16", "https://edhtop16.com", "hlp_t_edhtop", "edhtop16"]]) +
+    thanks("Pokémon TCG", [["TCGdex", "https://tcgdex.dev", "hlp_t_tcgdex", "tcgdex"],
+                           ["pokemontcg.io", "https://pokemontcg.io", "hlp_t_ptcgio", "pokemontcg"]]) +   // legal 02.11.
     thanks("Yu-Gi-Oh! TCG", [
-      ["YGOPRODeck", "https://ygoprodeck.com", "hlp_t_ygo"],
-      ["YGOJSON · Yugipedia", "https://github.com/iconmaster5326/YGOJSON", "hlp_t_ygojson"],   // names-es/-ja … (CC BY-SA 4.0)
-      ["TCGCSV", "https://tcgcsv.com", "hlp_t_ygo_tcgcsv"]]) +
+      ["YGOPRODeck", "https://ygoprodeck.com", "hlp_t_ygo", "ygoprodeck"],
+      ["YGOJSON · Yugipedia", "https://github.com/iconmaster5326/YGOJSON", "hlp_t_ygojson", "ygojson"],   // names-es/-ja … (CC BY-SA 4.0)
+      ["TCGCSV", "https://tcgcsv.com", "hlp_t_ygo_tcgcsv", "tcgcsv"]]) +
     sec("hlp_sec_legal") +
     `<p class="hlp-note">${esc(t("hlp_l_general"))}</p>` +
     `<div class="hlp-group"><h4>Magic: The Gathering</h4><p class="hlp-note">${t("hlp_l_mtg")}</p>` +

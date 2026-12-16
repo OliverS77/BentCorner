@@ -942,6 +942,14 @@ body.strip-on:has(#age-strip:not([hidden])):has(.screen:not([hidden]) .orb-pause
 /* L4b: the storage waits for another tab – at the top, above the veil and every sheet; „Reload“ right beside (app.js dbWaitLine) */
 .dbwait { top: calc(var(--safe-t, 0px) + 8px); bottom: auto; z-index: 9; justify-content: space-between; }
 .dbwait-go { flex: none; min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--line2); color: var(--hi); font-weight: 600; white-space: nowrap; }
+/* z17: a part of the app didn't load (logic/loadfail.js) – a band in the flow right under the game bar: the screens start
+   below it (--tabs grows by its height), nothing floats over the page, no shadow; „Reload“ beside (.dbwait-go) */
+.loadfail { position: fixed; left: 0; right: 0; top: calc(var(--safe-t) + var(--gbar)); z-index: 3; display: flex; align-items: center;
+  justify-content: space-between; gap: 10px; padding: 8px 16px; background: var(--bg); border-bottom: 1px solid var(--line2);
+  color: var(--text); font-size: 14px; line-height: 1.35; }
+.loadfail[hidden] { display: none; }
+.loadfail span { flex: 1; min-width: 0; }
+body.loadfail-on { --tabs: calc(var(--safe-t) + var(--gbar) + var(--lf, 0px)); }
 .orb-consent .orb-paused:first-child { margin-top: 0; }
 .orb-paused { color: var(--text); font-size: 14px; line-height: 1.5; font-weight: 600; margin: 0 0 6px; }   /* legal 12.12.2026: sync is paused until the age is answered */
 .orb-sw { display: flex; align-items: center; gap: 12px; min-height: 48px; cursor: pointer; color: var(--hi); font-size: 15px;

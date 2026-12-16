@@ -6,8 +6,9 @@ import fs from "node:fs";
 import { Collection, scryfallId, groupsOf } from "../logic/collection.js";
 import * as conditions from "../logic/conditions.js";
 import { memStore } from "./fakes.js";
+import { noEstimates } from "./estimates.js";   // z18: the desktop's est/day fields, while off
 
-const RUNS = JSON.parse(fs.readFileSync(new URL("./collection.fixture.json", import.meta.url), "utf8"));
+const RUNS = noEstimates(JSON.parse(fs.readFileSync(new URL("./collection.fixture.json", import.meta.url), "utf8")));
 conditions.bind({});
 
 for (const run of RUNS) {

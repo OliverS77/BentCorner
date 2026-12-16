@@ -10,8 +10,9 @@ import { Collection } from "../logic/collection.js";
 import { save, loadAll } from "../logic/sessions.js";
 import * as conditions from "../logic/conditions.js";
 import { memStore } from "./fakes.js";
+import { noEstimates } from "./estimates.js";   // z18: the desktop's est/day fields, while off
 
-const FIX = JSON.parse(fs.readFileSync(new URL("./logs.fixture.json", import.meta.url), "utf8"));
+const FIX = noEstimates(JSON.parse(fs.readFileSync(new URL("./logs.fixture.json", import.meta.url), "utf8")));
 conditions.bind({});
 const clone = x => JSON.parse(JSON.stringify(x));
 const strip = list => list.map(d => { const { _t, _k, ...rest } = d; return rest; });

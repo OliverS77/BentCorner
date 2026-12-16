@@ -10,6 +10,7 @@ import BUILT from "./pages/index.js";
 import * as Games from "./gamedata.js";
 import * as Undo from "./logic/undo.js";
 import { gameOrder, moveGame, ready } from "./logic/gameorder.js";
+import { isLoadFail, loadFailLine } from "./logic/loadfail.js";
 import { store } from "./store.js";
 import { updateReady, onUpdate, check, version, shortVersion } from "./update.js";
 import { BETA } from "./logic/version.js";
@@ -110,7 +111,8 @@ export function showScreen(name, key = name, fill = null) {
     vt = document.startViewTransition(async () => { swap(); if (fill) await fill(); });
     // a transition skipped by the next one (two page changes at once) rejects ready – no error, the page is right
     vt.ready.catch(() => {});
-    const drawn = vt.updateCallbackDone ? vt.updateCallbackDone.catch(() => {}) : Promise.resolve();
+    // z17: a page whose module didn't load says so (the line + „Reload“) – any other error stays quiet here as before
+    const drawn = vt.updateCallbackDone ? vt.updateCallbackDone.catch(e => { loadFailed(e); }) : Promise.resolve();
     vt.finished.catch(() => {}).finally(() => { if (document.documentElement.dataset.vt === kind) delete document.documentElement.dataset.vt; zt?.classList.remove("zoomsrc"); vt = null; });
     return drawn;
   }
@@ -130,6 +132,15 @@ document.addEventListener("animationend", e => {
 });
 
 // ---------- the router's other end ----------
+// z17 (16.12.2026): a module that didn't load (a dead spot on the phone) left the page empty without a word – now the quiet
+// line at the top with „Reload“ (logic/loadfail.js). -> true when it was such a failure
+function loadFailed(e) {
+  if (!isLoadFail(e)) return false;
+  console.error("a part of the app didn't load:", e?.message || e);
+  loadFailLine(document, t, esc);
+  return true;
+}
+const routeSafe = r => route(r).catch(e => { if (!loadFailed(e)) throw e; });
 let prevKey = null;
 async function route(r) {
   const key = r.key;
@@ -530,7 +541,9 @@ export function initShell(h, fallback) {
     addEventListener("resize", measureNav);
   }
   apply($("nav"));
-  startRouter(route, fallback);
+  startRouter(routeSafe, fallback);
+  // z17: a module loaded later (a key, a sheet) that didn't come: the same line – the error itself stays in the console
+  addEventListener("unhandledrejection", e => { loadFailed(e.reason); });
   PM.mountButton();
   // the online backup's expiry warning at the start (legal/lead 07.11.): a closable notice at the top, not on Scan;
   // in the same place, before it, „Go back to before the update?“ (0.9.15 d) – that one also without the sync

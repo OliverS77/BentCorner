@@ -13,7 +13,7 @@ test("every promise of a started view transition is caught (ready, updateCallbac
   assert.ok(at > 0, "the transition is started in shell.js");
   const near = src.slice(at, at + 700);
   assert.match(near, /vt\.ready\.catch\(\(\) => \{\}\)/);
-  assert.match(near, /vt\.updateCallbackDone(\?\.catch| \? vt\.updateCallbackDone\.catch)\(\(\) => \{\}\)/);
+  assert.match(near, /vt\.updateCallbackDone(\?\.catch| \? vt\.updateCallbackDone\.catch)\((\(\) => \{\}|e => \{ loadFailed\(e\); \})\)/);   // z17: a module that didn't load shows the line
   assert.match(near, /vt\.finished\.catch\(\(\) => \{\}\)\.finally\(/);
 });
 

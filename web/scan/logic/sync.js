@@ -216,7 +216,7 @@ export async function exchange({ G, net, seed, dev, now = () => Date.now(), trie
     }
     if (takeOut) {   // „keep this device's state“: everything here goes up as ONE snap with takeover
       const vaultSt = st, mine = new State();
-      if (seedNow) await seedNow(mine);   // against nothing: every entry here is a create
+      if (seedNow) await seedNow(mine, { ver });   // against nothing: every entry here is a create
       if (logsNow) await logsNow(mine);
       if (deviceNow) await deviceNow(mine);   // its number from sync_my_n (syncdevices.record)
       const pend = await G.all(OPS);
@@ -243,7 +243,7 @@ export async function exchange({ G, net, seed, dev, now = () => Date.now(), trie
     }
     // the first exchange after switching on: what was here before becomes ops now – only what the vault (st, just
     // fetched) doesn't know (store.syncSeedFrom; performance's seed_ops). Once – the store's flag says when it's done.
-    if (seedNow) await seedNow(st);
+    if (seedNow) await seedNow(st, { ver });   // ver: the vault's version as fetched (> 0: an account with data)
     // the collection: the first run of a game seeds it against the vault, later its changes since the shadow → ops
     if (logsNow) await logsNow(st);
     // this device in the device list (*/devices): name/kind when changed, "seen" at most once a day (syncdevices.js)

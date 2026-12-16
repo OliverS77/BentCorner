@@ -63,6 +63,8 @@ const TEXTS = {
   db_wait_tab: ["Bent°Corner is still open in another tab.", "Bent°Corner ist noch in einem anderen Tab offen."],
   db_wait_close: ["Close it, then reload.", "Schließ ihn, dann neu laden."],
   db_reload: ["Reload", "Neu laden"],
+  // z17: a part of the app didn't load (a dead spot) – the quiet line at the top, „Reload“ beside (logic/loadfail.js)
+  load_part_failed: ["Part of the app didn't load – check the connection, then reload.", "Ein Teil der App hat nicht geladen – Verbindung prüfen, dann neu laden."],
   load_failed: ["Loading failed – check the connection and try again.", "Laden fehlgeschlagen – Verbindung prüfen und nochmal versuchen."],
   // a failed download names its step (err.step of scanner.js)
   err_files: ["Couldn't fetch the file list – check the connection and try again.",

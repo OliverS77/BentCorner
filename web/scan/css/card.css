@@ -194,3 +194,35 @@ html.calm .cl-chev { transition: none; }
 .cd-links .cd-lk a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
 /* this game's images are switched off: the reason under the placeholder - small, quiet (as on the PC) */
 .cd-imgnote { margin: 6px 16px 0; text-align: center; font: 12px/1.35 "Inter", system-ui, sans-serif; color: var(--muted, #8e8e8e); }
+
+/* the price history in the "Prices" fold (pages/pricechart.js) – the desktop's PriceChart.qml: TCGplayer dashed, normal
+   in the text colour, foil gold, the other finish dimmed; legend and 30 d / 90 d on top. Selection = brightness. */
+#page-card { --ph-gold: #d9b46a; }
+:root[data-theme="light"] #page-card { --ph-gold: #9a7428; }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) #page-card { --ph-gold: #9a7428; } }
+.ph-box { margin: 10px 0 0; }
+.ph-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 6px 12px; }
+.ph-legs { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.ph-leg { display: inline-flex; align-items: center; gap: 6px; background: none; border: 0; padding: 2px 0; color: var(--text2);
+          font: inherit; font-size: 11px; cursor: pointer; text-align: left; }
+.ph-leg.dim { color: var(--muted); }
+.ph-leg.off { opacity: .35; }
+.ph-ranges { display: flex; gap: 6px; margin-left: auto; }
+.ph-plot { margin-top: 6px; touch-action: pan-y; }
+.ph-svg { display: block; max-width: 100%; height: auto; overflow: visible; }
+.ph-svg text { font-size: 10px; font-family: inherit; }
+.ph-dimt { fill: var(--dim); }
+.ph-label { fill: var(--text); font-size: 11px !important; }
+.ph-grid { stroke: var(--line); stroke-width: 1; }
+.ph-grid.base { stroke: var(--line2); }
+.ph-line { fill: none; stroke: var(--text); stroke-width: 2; stroke-linejoin: round; stroke-dasharray: 5 4; }
+.ph-leg .ph-line { stroke-dasharray: 3 2; }
+.ph-line.foil { stroke: var(--ph-gold); }
+.ph-line.dim { stroke-width: 1.4; opacity: .45; }
+.ph-cursor { stroke: var(--line2); stroke-width: 1; }
+.ph-dot { fill: var(--text); }
+.ph-dot.foil { fill: var(--ph-gold); }
+.ph-none, .ph-wait { margin-top: 10px; }
+.ph-src { margin-top: 4px; }
+/* z14: prices switched off – legal's sentence where the price stands, plain and whole (no capitals, wraps) */
+.cd-priceoff { flex: 1 1 100%; font: 15px/1.4 "Inter", system-ui, sans-serif; color: var(--text2, #b8b8b8); }

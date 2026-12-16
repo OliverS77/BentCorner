@@ -97,3 +97,36 @@ export function choose(rec, lv) {
   if (!LEVELS.includes(lv)) return null;
   return { ...(rec || {}), id: "orbit", level: lv, asked: true };
 }
+
+// ---------- bib-teilen (Oliver 16.12.2026 via Gordon, legal 16.12. Nachtrag; PC system/orbit.py NEW_USER_LIBRARY) ----------
+// A NEW user shares the library with the friends they accept: the setup's real first install (setup.firstInstall)
+// stores these once – never over a stored share_library (also not over "off"; no record = off, as before). "auto" marks
+// the default until someone touches the switch (logic/sharing.js setItem/answer) or the device joins an account
+// (libraryJoin, logic/syncrunner.js). The sentence at the Full Orbit choice (orb_lib) only while the library is shared.
+export const NEW_USER_LIBRARY = { share_library: true, share_library_confirmed: true, share_library_auto: true };
+const libGet = async (G, id) => (await G.get("settings", id).catch(() => null))?.v;
+// -> true if stored now (a first install without any library record)
+export async function newUserLibrary(G) {
+  if ((await G.get("settings", "share_library").catch(() => null)) != null) return false;
+  for (const [id, v] of Object.entries(NEW_USER_LIBRARY)) await G.put("settings", { id, v });
+  return true;
+}
+// the first exchange of this device: the account's first device keeps the default; joining an account that already has
+// data (an existing user, whose choice isn't known here) switches the untouched default off – never on. -> changed?
+export async function libraryJoin(G, existing) {
+  if ((await libGet(G, "share_library_auto")) !== true) return false;
+  if (G.del) await G.del("settings", "share_library_auto"); else await G.put("settings", { id: "share_library_auto", v: false });
+  if (existing) await G.put("settings", { id: "share_library", v: false });
+  return true;
+}
+// the hook in the exchange (logic/syncrunner.js seedNow / takeAll): only before this device's first seed (sync_seeded);
+// ver = the vault's version as fetched – > 0: the account had data before this device came
+export async function libraryOnSeed(G, ver) {
+  if ((await G.get("settings", "sync_seeded").catch(() => null))?.v === true) return false;
+  return libraryJoin(G, Number(ver) > 0);
+}
+// the library goes to friends (the same rule as the parcel, sharing.contents): the records' values
+export const libShared = (lib, paused) => lib === true && !paused;
+export async function libSharedNow(G) {
+  return libShared(await libGet(G, "share_library"), await libGet(G, "share_library_paused"));
+}

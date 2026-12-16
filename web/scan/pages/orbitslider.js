@@ -247,6 +247,9 @@ export const termsLine = () => `<p class="orb-note orb-terms">${link(TERMS_LINE,
 // legal 05.12.: without „Keep in mind:“ / „Bedenke:“ in front (Oliver: short), the rest word for word – PC orbit.SEE
 addTexts({ orb_see: ["Friends see your name, your card back and the names of your lists, binders and decks – and can report them to us.",
                      "Freunde sehen deinen Namen, deine Kartenrückseite und die Namen deiner Listen, Binder und Decks – und können sie uns melden."],
+           // bib-teilen (legal 16.12.2026, word for word; PC orbit.LIB_SEE): after orb_see while the library is shared
+           orb_lib: ["Friends you accept see your library. You can turn that off per friend.",
+                     "Freunde, die du annimmst, sehen deine Bibliothek. Das kannst du je Freund abschalten."],
            orb_ok_key: ["Understood", "Verstanden"],   // legal: „Verstanden“, not „Einverstanden“
            // legal 30.11.2026: on the profile the switches turn Full Orbit on themselves – the grey line under the block says so
            orb_join_hint: ["This switches on Full Orbit.", "Damit schaltest du den Ganzen Orbit ein."],
@@ -257,6 +260,8 @@ addTexts({ orb_see: ["Friends see your name, your card back and the names of you
            // (Oliver). {a}…{/a} is the link: (a) not in Full Orbit, (b) in Full Orbit without the age answer
            gate_orbit: ["This needs {a}Full Orbit{/a}.", "Dafür brauchst du den {a}Ganzen Orbit{/a}."],
            gate_age: ["Confirm {a}your age{/a} first.", "Bestätige dafür erst {a}dein Alter{/a}."] });
+// legal's sentence above a Full Orbit choice (PC orbit.see): orb_see – plus orb_lib while the library goes to friends
+export const seeText = (lib = false) => esc(t("orb_see")) + (lib ? " " + esc(t("orb_lib")) : "");
 // the one place for „tap → hint“: state "age" (Full Orbit, the age answer missing) or "orbit" (not in Full Orbit)
 export const gateHint = state => esc(t(state === "age" ? "gate_age" : "gate_orbit"))
   .replace("{a}", `<a href="${state === "age" ? orbit.AGE_PAGE : orbit.FULL_ORBIT_PAGE}">`).replace("{/a}", "</a>");
@@ -268,9 +273,9 @@ export const pausedStrip = () => `<span>${esc(t("orb_paused"))}</span><b>${esc(t
 // Already in Full Orbit without an age answer on this device (someone from before the question – the PC asks them once,
 // app.py orbit_once): legal's sentence and the 13+ block, never on beforehand – no „Understood“, no terms line (the step
 // was taken before); the switch only stores the Yes, the level stays (lead/legal 30.11.2026; up to 152 the profile asked)
-export function ageLaterHtml({ ageTick = false, flash = false, attr = "data-act" }) {
+export function ageLaterHtml({ ageTick = false, flash = false, attr = "data-act", lib = false }) {
   return `<div class="orb-consent orb-age13 orb-later${flash ? " flash" : ""}"><p class="orb-paused">${esc(t("orb_paused"))}</p>` +
-    `<p class="orb-see">${esc(t("orb_see"))}</p>` +
+    `<p class="orb-see">${seeText(lib)}</p>` +
     `<label class="orb-sw"><input type="checkbox" role="switch" ${attr}="age"${ageTick ? " checked" : ""}><i aria-hidden="true"></i>` +
     `<span>${esc(tr(orbit.AGE))}</span></label><p class="orb-note orb-agenote">${esc(tr(orbit.AGE_NOTE))}</p></div>`;
 }
@@ -282,21 +287,23 @@ export function ageLaterHtml({ ageTick = false, flash = false, attr = "data-act"
 //                word for word, never twice – not where it already stands in a block with a switch)
 //   kind "none"  anything else (Core/Near; the setup outside the way up – it never is in Full Orbit before „Next“)
 export function wayUpHtml({ page = "profile", cur, pick = null, ageOk = false, ageTick = false, understood = false,
-                            flashAge = false, flashOk = false, attr = page === "setup" ? "data-su" : "data-act" }) {
+                            flashAge = false, flashOk = false, attr = page === "setup" ? "data-su" : "data-act", lib = false }) {
   const joining = pick === "full" && cur !== "full";
-  if (joining) return { kind: "join", html: joinHtml({ askAge: !ageOk || ageTick, ageTick, understood, flashAge, flashOk, attr, hint: page === "profile" }) };
+  if (joining) return { kind: "join", html: joinHtml({ askAge: !ageOk || ageTick, ageTick, understood, flashAge, flashOk, attr, hint: page === "profile", lib }) };
   const idle = !pick || pick === cur;
   if (page !== "profile" || !idle || cur !== "full") return { kind: "none", html: "" };
   if (!ageOk) return { kind: "later", html: pausedLine() };   // the 13+ block lives only on the Orbit page (Oliver 12.12.2026)
-  return { kind: "note", html: `<p class="orb-note orb-seenote">${esc(t("orb_see"))}</p>` };
+  return { kind: "note", html: `<p class="orb-note orb-seenote">${seeText(lib)}</p>` };
 }
 
-export function joinHtml({ askAge, ageTick = false, understood = false, flashAge = false, flashOk = false, attr = "data-act", hint = false }) {
+// lib: the library sentence too (only the Orbit choice passes it – not linking/the account page, where joining an account
+// switches an untouched default off: orbit.libraryJoin)
+export function joinHtml({ askAge, ageTick = false, understood = false, flashAge = false, flashOk = false, attr = "data-act", hint = false, lib = false }) {
   const sw = (k, on, text) => `<label class="orb-sw"><input type="checkbox" role="switch" ${attr}="${k}"${on ? " checked" : ""}>` +
     `<i aria-hidden="true"></i><span>${text}</span></label>`;
   return (askAge ? `<div class="orb-consent orb-age13${flashAge ? " flash" : ""}">${termsLine()}${sw("age", ageTick, esc(tr(orbit.AGE)))}` +
       `<p class="orb-note orb-agenote">${esc(tr(orbit.AGE_NOTE))}</p></div>` : "") +
-    `<div class="orb-consent orb-ok${flashOk ? " flash" : ""}">${askAge ? "" : termsLine()}<p class="orb-see">${esc(t("orb_see"))}</p>` +
+    `<div class="orb-consent orb-ok${flashOk ? " flash" : ""}">${askAge ? "" : termsLine()}<p class="orb-see">${seeText(lib)}</p>` +
     sw("ok", understood, esc(t("orb_ok_key"))) + (hint ? `<p class="orb-note orb-joinhint">${esc(t("orb_join_hint"))}</p>` : "") + `</div>`;
 }
 

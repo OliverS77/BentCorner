@@ -60,7 +60,7 @@ test("never a source we mirror, whatever the lists say (legal G18)", () => {
 test("a new list replaces the kept one and is kept itself; images_off for Magic too; the old file form still reads", () => {
   Off.set({ games_off: {}, images_off: { mtg: { de: "x", en: "y" } } });
   assert.equal(Off.gate(SCRY), "");
-  assert.deepEqual(JSON.parse(kept.get("bc-off")), { games_off: {}, images_off: { mtg: { de: "x", en: "y" } } });
+  assert.deepEqual(JSON.parse(kept.get("bc-off")), { games_off: {}, images_off: { mtg: { de: "x", en: "y" } }, prices_off: {}, sources_off: {} });
   Off.set({ lorcana: { de: "a", en: "b" } });   // the file as it is live today: flat, the games that are off
   assert.equal(Off.gameOff("lorcana"), true);
   assert.equal(Off.imagesOff("mtg"), false);
@@ -73,9 +73,9 @@ test("a new list replaces the kept one and is kept itself; images_off for Magic 
   assert.deepEqual(Off.blocked().sort(), ["lorcana", "pokemon"]);
   let told = null; const stop = Off.onChange(s => { told = s; });
   Off.set({ games_off: {}, images_off: {} });
-  assert.deepEqual(told, { games: {}, images: {} });
+  assert.deepEqual(told, { games: {}, images: {}, prices: {}, sources: {} });
   stop();
-  for (const bad of [null, 5, "x", []]) assert.deepEqual(Off.parse(bad), { games: {}, images: {} });
+  for (const bad of [null, 5, "x", []]) assert.deepEqual(Off.parse(bad), { games: {}, images: {}, prices: {}, sources: {} });
 });
 
 test("wired: every way to a card image asks logic/off.js; no TCGdex default; an unreadable list changes nothing", () => {
@@ -83,7 +83,7 @@ test("wired: every way to a card image asks logic/off.js; no TCGdex default; an 
   assert.match(gd, /if \(!r\.ok\) return;\s+const j = await r\.json\(\);\s+if \(Off\.isList\(j\)\) set\(j\);/, "only a list that was read replaces the kept state");
   assert.match(gd, /readOff\("\/dl\/games-off\.json", Off\.set\), readOff\("\/dl\/games-off-web\.json", Off\.setWeb\)/, "both files, each on its own");
   assert.doesNotMatch(gd, /\boff = \{\}|off = o &&/, "no reset to \"everything on\"");
-  assert.match(gd, /postMessage\(\{ off: Off\.blocked\(\) \}\)/, "the service worker is told");
+  assert.match(gd, /postMessage\(\{ off: Off\.blocked\(\), hosts: Off\.blockedHosts\(\), paths: Off\.blockedPaths\(\) \}\)/, "the service worker is told (z14: + the sources' hosts and paths)");
   assert.match(gd, /return Off\.gate\(c\.img\)/);
   assert.match(src("cards.js"), /return gate\(url\);/);
   assert.match(src("ui.js"), /url = gate\(url\);/);
@@ -136,11 +136,11 @@ test("service worker: a game's images off – 410 from the worker itself, nothin
   assert.equal((await w.ask(SCRY)).status, 410, "Magic off: Scryfall is not asked either");
   assert.equal((await w.ask(YGO)).status, 200, "another game is untouched");
   assert.deepEqual(w.net, [YGO], "nothing left the phone for the games that are off");
-  assert.ok(w.store.get("bc-scan-img").has(MIRROR), "blocked, not deleted");
+  assert.ok(!w.store.get("bc-scan-img").has(MIRROR), "deleted from the phone, not only blocked (Oliver 16.12.2026)");
   await w.tell({ off: [] });
   w.net.length = 0;
-  assert.equal((await w.ask(MIRROR)).status, 200, "on again: there again (from the cache)");
-  assert.deepEqual(w.net, []);
+  assert.equal((await w.ask(MIRROR)).status, 200, "on again: fetched again from the mirror");
+  assert.deepEqual(w.net, [MIRROR]);
   assert.equal(await w.ask(SCRY), undefined, "Scryfall: left to the browser as before");
 });
 
@@ -196,8 +196,9 @@ test("web switch: both lists count together – the web file switches off more, 
   assert.deepEqual(O.blocked().sort(), ["lorcana", "pokemon", "yugioh"], "the service worker gets both lists");
   assert.equal(O.why("yugioh").en, "web only");
   // each list kept on its own; the shared one exactly as before (an older web version reads it unchanged)
-  assert.deepEqual(JSON.parse(m.get("bc-off")), { games_off: { lorcana: WHY("a", "b") }, images_off: {} });
-  assert.deepEqual(JSON.parse(m.get("bc-off-web")), { games_off: { yugioh: WHY("nur Web", "web only") }, images_off: { pokemon: WHY("Bilder Web", "images web") } });
+  const NEW = { prices_off: {}, sources_off: {} };   // z14's two fields, kept on the device (never in an old version's way)
+  assert.deepEqual(JSON.parse(m.get("bc-off")), { games_off: { lorcana: WHY("a", "b") }, images_off: {}, ...NEW });
+  assert.deepEqual(JSON.parse(m.get("bc-off-web")), { games_off: { yugioh: WHY("nur Web", "web only") }, images_off: { pokemon: WHY("Bilder Web", "images web") }, ...NEW });
   done();
 });
 
@@ -236,11 +237,11 @@ test("web switch: the kept web state counts from the start; listeners hear both 
 test("web switch: an old web version (shared file only) notices nothing – the shared file's form and key are unchanged", () => {
   const off = src("logic/off.js");
   assert.match(off, /const KEY = "bc-off", KEY_WEB = "bc-off-web";/);
-  assert.match(off, /k !== "images_off" && v && typeof v === "object"/, "parse() as before: every other key of the shared file is a game");
+  assert.match(off, /!FIELDS\.includes\(k\) && v && typeof v === "object"/, "parse() as before: every other key of the flat shared file is a game (z14: the new fields aside)");
   assert.doesNotMatch(off, /games-off\.json[^\n]*web_off|"web"\s*in o/, "no field for the web inside the shared file");
   // what an old version does with today's shared file: the same parse, the same result as before this change
   assert.deepEqual(Off.parse({ lorcana: WHY("a", "b"), images_off: { pokemon: WHY("c", "d") } }),
-    { games: { lorcana: WHY("a", "b") }, images: { pokemon: WHY("c", "d") } });
+    { games: { lorcana: WHY("a", "b") }, images: { pokemon: WHY("c", "d") }, prices: {}, sources: {} });
 });
 
 // gamedata.js's readOff, run as it stands (cut out of the file – the module itself needs the browser's storage)
@@ -301,7 +302,7 @@ test("410 without a list: the game is off for this session – not kept, no reas
   assert.equal(O.allowed("https://bentcorner.app/dl/tcgdex/en/sv/sv01/001/low.jpg"), false);
   assert.deepEqual(O.blocked(), ["pokemon"], "the service worker is told");
   assert.equal(O.why("pokemon"), null, "no words of its own – those come only with a list (legal)");
-  assert.deepEqual(O.state(), { games: {}, images: {} }, "the lists' state is untouched");
+  assert.deepEqual(O.state(), { games: {}, images: {}, prices: {}, sources: {} }, "the lists' state is untouched");
   assert.equal(m.size, 0, "nothing kept on the device: the next start asks the server again");
   O.set({});   // a list read later that names nothing doesn't switch it on in this session
   assert.equal(O.gameOff("pokemon"), true);

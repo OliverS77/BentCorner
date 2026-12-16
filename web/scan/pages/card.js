@@ -15,7 +15,7 @@
 // opens with the comparison to it (CF.compareHtml) – the desktop opens it beside; ✕ in the bar unpins.
 // Every change goes through logic/copies.js (a line in the logs, the library stays the sum of its logs). Orbit Core
 // (scanner/legal): no price, no shops, no "Prices" fold – the Orbit sentence instead. Redraws on bc-prefs/bc-prices.
-import { imagesOff, why as offWhy } from "../logic/off.js";
+import { imagesOff, why as offWhy, gameOff, imagesSource, sourceName, pricesWhy, sourceOff } from "../logic/off.js";
 import * as Copies from "../logic/copies.js";
 import * as Conditions from "../logic/conditions.js";
 import { forGame } from "../logic/finishes.js";
@@ -25,6 +25,8 @@ import * as LO from "../logic/listops.js";
 import { listsHtml, listsSub, wireLists } from "./cardlists.js";
 import * as Alerts from "./trade-alerts.js";   // the bell: price alert for this card (qdetail.alarmForCard)
 import * as CF from "./cardfacts.js";
+import * as Chart from "./pricechart.js";   // the price history in the "Prices" fold – fetched only when it opens
+import { histAllowed, histOff } from "../logic/pricehist.js";
 import { GROUP_GAMES } from "../logic/grouping.js";
 import { searchArtist, cardNext } from "../lib.js";
 import { marketLinks, shopNote } from "../logic/shoplinks.js";
@@ -55,6 +57,7 @@ const FOLD_KEYS = ["text", "prices", "card", "legal", "print", "altarts", "ids",
 let layout = { order: [...FOLD_KEYS], hidden: [] }, layOpen = false;
 const mergedOrder = order => [...(order || []).filter(k => FOLD_KEYS.includes(k)), ...FOLD_KEYS.filter(k => !(order || []).includes(k))];
 async function saveLayout() { await ctx.store.global.put("settings", { id: "detail_layout", v: { order: layout.order, hidden: layout.hidden } }); }
+let phDays = 90;                // the price chart's time range (the desktop keeps ph_range; here: this session)
 let sameSet = false;            // "Same set" next to All prints: only this set's prints (qdetail.sameSet, this session)
 
 const t = (k, v) => ctx.t(k, v);
@@ -176,6 +179,8 @@ async function draw() {
   // main shop first, switched-off shops out (Settings → Shops) – the desktop's market_links(settings)
   // Orbit Core: no prices, no marketplaces (the Orbit sentence) – instead of them that sentence, once
   const priced = pricesOn(await ctx.store.global.get("settings", "orbit").catch(() => null));
+  // z14 prices_off / its price sources off: legal's sentence where the price stands (no pop-up); shops stay (only links)
+  const pOff = priced ? pricesWhy(game()) : null;
   const links = priced ? marketLinks(card || base, { settings: ctx.prefs, appLang: ctx.lang(), game: game() }) : [];
   const note = shopNote(card || base, links);
   const back = card && ctx.cards.get(String(cardId).replace(/_0$/, "_1"));   // a back face: the card can be turned
@@ -207,6 +212,8 @@ async function draw() {
     `<div class="cd-pic"></div><i class="cd-sweep" aria-hidden="true"></i></div>` +
     // this game's images are switched off (logic/off.js): why the placeholder – once, small, the list's own words (as on the PC)
     (imagesOff(game()) && offWhy(game())?.[ctx.lang() === "de" ? "de" : "en"] ? `<p class="cd-imgnote">${esc(offWhy(game())[ctx.lang() === "de" ? "de" : "en"])}</p>` : "") +
+    // z14: the images are off because their source is (sources_off) – legal's sentence, the source's name
+    (imagesOff(game()) && imagesSource(game()) ? `<p class="cd-imgnote">${esc(tr("{source} is off for now.", { source: sourceName(imagesSource(game())) }))}</p>` : "") +
     // under the card: the languages this print exists in; right: Foil (the view), ★ (on a list – a tap: My lists), ⟲
     (`<div class="cd-under">` +
       (langs.length > 1 ? `<div class="cd-langs">` + langs.map(l => pill(langShort(l), (view.lang || base.lang || "en") === l, `data-vlang="${esc(l)}"`)).join("") + `</div>` : `<span></span>`) +
@@ -222,7 +229,8 @@ async function draw() {
   // ---------- the facts ----------
   html += `<div class="cd-facts"><div class="cd-set"><b>${esc((base.set || "").toUpperCase())}</b> · ${esc(base.number || "")}` +
     `${card?.set_name ? " · " + esc(card.set_name) : ""}${card?.rarity ? " · " + esc(card.rarity) : ""}</div>` +
-    (priced ? `<div class="cd-priceline"><span class="cd-price">${esc(price || "–")}</span>` +
+    (priced ? `<div class="cd-priceline">` + (pOff ? `<span class="cd-priceoff">${esc(tr("Prices for {game} are off for now.", { game: ctx.game?.name || "" }))}</span>`
+      : `<span class="cd-price">${esc(price || "–")}</span>`) +
       `<span class="cd-shops">${links.map(l => `<a class="key small" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)}${OUT}</a>`).join("")}</span></div>` +
       // legal 02.11.: the note on the shop links stands where the links are (not only in the closed "Prices" fold)
       (note ? `<p class="cd-fine">${esc(tr(note))}</p>` : "")
@@ -253,9 +261,9 @@ async function draw() {
     finishName: k => fin.options(base).find(o => o.key === k)?.label || CF.pretty(k) });
 
   // ---------- the folds (desktop order) ----------
-  const subPrice = priced && price ? price : "";
+  const subPrice = !pOff && priced && price ? price : "";   // (z14: prices off – an empty field, the sentence stands above)
   const alts = allItems.filter(x => x.name === base.name && (x.altart || x.card?.altart));
-  const webLinks = cardLinks(shown || base, game());
+  const webLinks = cardLinks(shown || base, game(), sourceOff);   // z14 N2: a pure link source that is off loses its link
   const FOLD = {
     text: () => foldHtml("text", t("soon_text"), "", !!folds.text),
     prices: () => (priced ? foldHtml("prices", t("soon_prices"), subPrice, !!folds.prices) : ""),
@@ -304,7 +312,16 @@ async function draw() {
       const src = [["Cardmarket", ["eur", "eur_foil"]], ["TCGplayer", ["usd", "usd_foil", "usd_1st"]]]
         .filter(([, cols]) => cols.some(c => all[c] != null)).map(([n]) => n);
       const line = tr("Prices are estimates from daily market data (Cardmarket, TCGplayer) – no guarantee. The shop has the final price.");
-      body.insertAdjacentHTML("beforeend", `<p class="cd-fine">${esc(src.length ? line.replace("Cardmarket, TCGplayer", src.join(", ")) : line)}</p>`);
+      // the price history (Oliver 16.12.2026): only now, with the fold open – one set file, then a day from the device
+      body.insertAdjacentHTML("beforeend", `<div class="ph-box" data-phbox></div>` +
+        `<p class="cd-fine">${esc(src.length ? line.replace("Cardmarket, TCGplayer", src.join(", ")) : line)}</p>`);
+      const c = card || base, g = game(), foilWord = GROUP_GAMES[g]?.foilWord || "Foil";
+      Chart.fill(body.querySelector("[data-phbox]"), {
+        game: g, cardId, set: c.set_code || c.set, foil: !!view.shownFoil, de: ctx.lang() === "de", t,
+        names: { n: "TCGplayer", f: `TCGplayer ${foilWord}` }, days: phDays, onDays: d => { phDays = d; },
+        allowed: histAllowed({ priced, game: g, gameOff: gameOff(g) }),
+        offText: priced && !gameOff(g) && histOff(g) ? tr("Prices for {game} are off for now.", { game: ctx.game?.name || "" }) : "",   // z14
+      }).catch(e => console.warn("price history:", e));
     }
   });
   for (const key of ["text", "prices", "legal"]) if (folds[key]) root.querySelector(`[data-fold="${key}"] .fold-h`)?.dispatchEvent(new Event("bc-open"));

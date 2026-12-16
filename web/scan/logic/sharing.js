@@ -454,6 +454,7 @@ export async function setItem(ctx, kind, key, game, on) {
     await putS(G, "share_library", !!on);
     await putS(G, "share_library_confirmed", true);   // a choice under the new rules: no card afterwards
     await G.del?.("settings", "share_library_paused");
+    await G.del?.("settings", "share_library_auto");   // touched: no longer a first install's default (orbit.libraryJoin)
     if (on) await sendLists(ctx); else await libraryOff(ctx);
   } else if (kind === "wish" || kind === "have") {
     const { trade } = await gameData(ctx, ctx.game);
@@ -485,6 +486,7 @@ export async function setItem(ctx, kind, key, game, on) {
 export async function answer(ctx, keep) {
   const G = ctx.G;
   await putS(G, "share_library_confirmed", true);
+  await G.del?.("settings", "share_library_auto");   // answered: a choice (orbit.libraryJoin)
   const held = await getS(G, "share_library_paused");
   await G.del?.("settings", "share_library_paused");
   if (!keep) {

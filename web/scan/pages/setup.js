@@ -64,6 +64,7 @@ let entry = "new", haveFull = false, havePrev = null, otherOpen = false;
 const COLL = "settings";
 let ctx = null, root = null, step = "lang", pick = null;
 let rec = null, prof = null, age = null;
+let libOn = false;   // bib-teilen: the library goes to friends – legal's sentence at the Full Orbit choice (orb_lib)
 // the way up to Full Orbit (variant B, Oliver 30.11.2026 – as on the profile): this visit's two switches, the blocks' flash
 let ageTick = false, understood = false, flashAge = false, flashOk = false, okSeen = false;
 let skip = [];            // steps left out on this device (home)
@@ -124,7 +125,11 @@ export default {
     if (S.firstInstall(setup, prof, (await personal().catch(() => ({ any: true }))).any)) {
       prof = F.newUser();
       await g.put(COLL, prof);
+      // bib-teilen (Oliver 16.12.2026, legal 16.12.): a new user shares the library with the friends they accept – only
+      // here, never over a stored value (orbit.newUserLibrary)
+      await orbit.newUserLibrary(g).catch(e => console.warn("library default:", e));
     }
+    libOn = await orbit.libSharedNow(g).catch(() => false);
     if (!S.stepOf(setup)) await g.put(COLL, S.withStep(step));   // started: from now on the next start comes back here
     // back after a reload past the games step: the download goes on (what arrived is in the cache – quick)
     if (dl.state === "idle" && S.gamesOk(picked) && S.STEPS.indexOf(step) > S.STEPS.indexOf("games")) startDownload();
@@ -246,7 +251,7 @@ function orbitHtml() {
   const joining = lv === "full" && orbit.level(rec) !== "full";
   const first = joining && !okSeen;
   okSeen = joining;
-  const ageRow = wayUpHtml({ page: "setup", cur: orbit.level(rec), pick: lv, ageOk: orbit.ageOk(age), ageTick, understood,
+  const ageRow = wayUpHtml({ page: "setup", cur: orbit.level(rec), pick: lv, ageOk: orbit.ageOk(age), ageTick, understood, lib: libOn,
                              flashAge: flashAge || first, flashOk: flashOk || first }).html;
   flashAge = flashOk = false;
   if (acc.open) return `<h2>${esc(ACC.a("ac_title"))}</h2><div class="su-acc st-account"></div>`;   // filled by drawAcc()

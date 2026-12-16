@@ -26,10 +26,13 @@ export const DEFAULT = "mtg";
 let active = DEFAULT;
 
 // ---------- active game ----------
+// z14 stage 2 (Oliver 16.12.2026): every game can be switched off, Magic too – the fallback is the first game that is
+// on (the picker's order); none on: the key stays, its status is "off" and nothing of it is fetched (loadCards)
+const firstOn = (cur = DEFAULT) => GAMES.find(g => !g.hidden && usable(g.key))?.key || cur;
 export async function loadActive() {
   const s = await store(GLOBAL).get("settings", "game");
   const k = s?.key;
-  active = GAMES.some(g => g.key === k) && usable(k) ? k : DEFAULT;
+  active = GAMES.some(g => g.key === k) && usable(k) ? k : firstOn();
   return active;
 }
 export const activeGame = () => game(active);
@@ -59,7 +62,8 @@ const usable = key => game(key)?.status === "ready";
 // (no answer = nothing switched off); the server also says 410 for an off game's data
 // (16.11., Oliver via Gordon/lead) + images_off, and the last state read stays (logic/off.js keeps it on the device): a
 // list that can't be read changes nothing – off stays off. The service worker is told the same state.
-const tellWorker = () => { try { navigator.serviceWorker?.controller?.postMessage({ off: Off.blocked() }); } catch (e) { /* no worker */ } };
+// (z14: + the hosts and our mirror's paths of the sources that are off – an older worker reads only "off")
+const tellWorker = () => { try { navigator.serviceWorker?.controller?.postMessage({ off: Off.blocked(), hosts: Off.blockedHosts(), paths: Off.blockedPaths() }); } catch (e) { /* no worker */ } };
 if (typeof navigator !== "undefined") navigator.serviceWorker?.addEventListener?.("controllerchange", tellWorker);
 // + the web's own switch /dl/games-off-web.json (Oliver 12.12.2026, logic/off.js): read on its own – missing, broken or
 // offline keeps ITS last state; both lists count together, so it can never switch on what the shared file switches off
@@ -82,8 +86,17 @@ function goneOff(game, e) {
 export async function checkOff() {
   await Promise.all([readOff("/dl/games-off.json", Off.set), readOff("/dl/games-off-web.json", Off.setWeb)]);
   tellWorker();
-  if (Off.gameOff(active)) { active = DEFAULT; }
+  if (Off.gameOff(active)) { const was = active; active = firstOn(active); if (active !== was) { cards = null; prices = null; details = null; } }
+  dropPrices();
   return Off.state().games;
+}
+// prices switched off while they are in memory (prices_off / sources_off): gone right away, the pages draw again
+function dropPrices() {
+  if (!prices || !Off.pricesOff(prices.game)) return;
+  const game = prices.game;
+  prices = null;
+  cards?.data?.cache.clear();
+  if (typeof dispatchEvent === "function") dispatchEvent(new CustomEvent("bc-prices", { detail: { game, day: null } }));
 }
 
 // ---------- card data of the active game ----------
@@ -114,11 +127,19 @@ function loadManifests() {
 async function fileOf(name, webOnly = false) {
   const [web, page] = await loadManifests();
   const w = web?.files?.[key(name)];
-  if (w && isData(key(name), w, active)) return { ...w, url: new URL(w.path, new URL("/dl/web/", location.href)).href };
+  if (w && isData(key(name), w, active)) {
+    const f = { ...w, url: new URL(w.path, new URL("/dl/web/", location.href)).href };
+    // a data source off (z14): only what this phone already holds – never a request for it
+    if (Off.dataHeld(active) && !(await onDevice([w]))) return null;
+    return f;
+  }
   if (webOnly) return null;
   const f = page?.files?.[key(name)] || (active === "mtg" ? page?.files?.[name] : null);
   if (!f) return null;
-  return { ...f, url: new URL(f.path, location.href).href };
+  const url = new URL(f.path, location.href).href;
+  // (z14: the page's own copy too – only when this phone already has it)
+  if (Off.dataHeld(active) && typeof caches !== "undefined" && !(await caches.match(url).catch(() => null))) return null;
+  return { ...f, url };
 }
 // sets released in the last 14 days (98's carddata job: manifest "new_sets" {game: [{code, name, date}]}) – [] without
 export async function newSets(gameKey) { const [web] = await loadManifests(); return web?.new_sets?.[gameKey] || []; }
@@ -131,7 +152,10 @@ export async function imagePatterns() {
 }
 // SCAN°'s files for a game (Scanner.init manifest): all games' card data from /dl/web (logic/scanfiles.js; Magic since
 // 21.11.2026, null = the page's own Magic data as a fallback) – a game missing there: the scanner says "missing" (no reset)
-export async function scanManifest(key) { const [web, page] = await loadManifests(); return scanPick(key, web, page); }
+export async function scanManifest(key) {
+  if (Off.gameOff(key)) return null;   // z14: a game that is off (Magic too) – SCAN° fetches nothing of it
+  const [web, page] = await loadManifests(); return scanPick(key, web, page);
+}
 // setup 0.9.8 (lead 13.11.): the files of the games picked – fetched one after another in the background (logic/prefetch)
 export async function downloadPlans(keys) {
   const [web, page] = await loadManifests(), P = await import("./logic/prefetch.js");
@@ -152,6 +176,16 @@ async function onDevice(entries) {
 function tellKeep(paths) { try { navigator.serviceWorker?.controller?.postMessage({ keep: paths }); } catch (e) { /* no worker */ } }
 const putHeld = files => store(GLOBAL).put("settings", { id: "cards_held", v: { files } });
 const changed = was => { if (was !== JSON.stringify(pend)) dispatchEvent(new Event("bc-cardsauto")); };
+// z14 sources_off: a game whose data source is off gets no new card data – its files stay what this phone holds
+// (nothing new, nothing more: a file it never held is not fetched); back on, the server's list counts again
+function holdData(files, held) {
+  const out = { ...(files || {}) };
+  const games = new Set(Object.keys(out).concat(Object.keys(held || {})).map(Auto.gameOf).filter(g => Off.dataHeld(g)));
+  if (!games.size) return out;
+  for (const k of Object.keys(out)) if (games.has(Auto.gameOf(k))) delete out[k];
+  for (const [k, e] of Object.entries(held || {})) if (games.has(Auto.gameOf(k))) out[k] = e;
+  return out;
+}
 async function applyAuto(web) {
   try {
     rawFiles = web?.files || null;
@@ -159,6 +193,8 @@ async function applyAuto(web) {
     const [a, h] = await Promise.all(["cards_auto", "cards_held"].map(k => store(GLOBAL).get("settings", k).catch(() => null)));
     autoOn = Auto.isOn(a);
     let held = h?.v?.files || null;
+    rawFiles = holdData(rawFiles, held);
+    web = { ...web, files: rawFiles };
     const was = JSON.stringify(pend);
     // ON holds too on mobile data / with data saver when more than 20 MB would load (cardsauto.js thrifty/holds)
     const thr = Auto.thrifty(globalThis.navigator?.connection);
@@ -248,6 +284,12 @@ if (typeof addEventListener === "function") addEventListener("bc-packload", () =
 function loadCards() {
   if (cards) return cards.ready;
   const game = active;
+  // z14: the active game is off (no game is on – Magic can be off too): nothing is fetched, the collection stays
+  if (Off.gameOff(game)) {
+    cards = { data: new Cards(game, null, { cards: [] }), ready: Promise.resolve() };
+    setPack("off", "");
+    return cards.ready;
+  }
   cards = { data: null };
   setPack("loading");
   cards.ready = (async () => {
@@ -260,7 +302,8 @@ function loadCards() {
     cards.data = d;
     cards.sha = pack?.sha256 || null;
     // no pack: the manifest could not be read (offline / failed) – or it has none for this game
-    setPack(data ? "ok" : web ? "none" : "failed", data || web ? "" : packWhy());
+    const held = !data && Off.dataHeld(game);   // z14: its data source is off and nothing is held here
+    setPack(data ? "ok" : held ? "held" : web ? "none" : "failed", held ? Off.sourceName(held) : data || web ? "" : packWhy());
     loadPrices(game, cards.sha).catch(e => { console.warn("prices:", e); goneOff(game, e); });
   })();
   cards.ready.catch(e => { cards = null; if (game === active) setPack("failed", packWhy(e)); goneOff(game, e); });   // a tap tries again
@@ -280,7 +323,7 @@ store(GLOBAL).on("settings", async () => {
 
 // the day's prices: /dl/web/prices.json once per start; only used when made for exactly these cards ("for")
 async function loadPrices(game, sha) {
-  if (!sha || !(await orbitPrices())) return;
+  if (!sha || Off.pricesOff(game) || !(await orbitPrices())) return;   // z14 prices_off / its price sources off: nothing is fetched
   const r = await fetch("/dl/web/prices.json", { cache: "no-cache", credentials: "same-origin" });
   if (!r.ok) return;
   const j = await r.json();
@@ -289,7 +332,7 @@ async function loadPrices(game, sha) {
   // prices.json itself isn't signed (the server writes it every day) – prices are prices, never cards or code
   if (!g?.path || g.for !== sha || !pathOk(g.path, game)) return;
   const file = await fetchJson({ path: g.path, sha256: g.sha256, url: new URL(g.path, new URL("/dl/web/", location.href)).href });
-  if (file.for !== sha || game !== active || !(await orbitPrices())) return;   // Core chosen meanwhile
+  if (file.for !== sha || game !== active || Off.pricesOff(game) || !(await orbitPrices())) return;   // Core chosen meanwhile
   prices = { game, cols: file.cols, p: file.p, day: file.day };
   cards?.data?.cache.clear();
   // the day's prices came after the first drawing: pages that show prices draw again (lead 03.11., legal's library)
@@ -320,8 +363,8 @@ function priceOf(id) {
   if (!prices || prices.game !== active || !d?.pack) return null;
   const at = d.byId.get(id);
   if (!at) return null;
-  const out = {};
-  prices.cols.forEach((c, k) => { out[c] = prices.p[k]?.[at[0]] ?? null; });
+  const out = {}, shown = new Set(Off.priceCols(active, prices.cols));   // z14: a column of a source that is off goes
+  prices.cols.forEach((c, k) => { out[c] = shown.has(c) ? prices.p[k]?.[at[0]] ?? null : null; });
   return out;
 }
 
@@ -372,7 +415,11 @@ export const cardsApi = {
   // the Cards object of the active game (or null) – for logic that reads the whole pack (importresolve, importguard)
   raw() { return cards?.data || null; },
 };
+// z14: the lists changed while the app is open – prices of a game switched off go right away, the worker is told
+Off.onChange(() => { dropPrices(); cards?.data?.cache.clear(); tellWorker(); });
 export const pricesApi = {
+  // why this game's prices are off ({kind: "game" | "prices" | "source", source}) – null while they are on
+  off(game = active) { return Off.pricesWhy(game); },
   get(id, finish = "nonfoil") {
     const p = priceOf(id);
     if (!p) return null;

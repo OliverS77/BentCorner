@@ -32,7 +32,10 @@ describe("card data note + „Load card data“ (⑧)", () => {
   });
 
   test("why: failed (offline / busy / error) vs. no pack on the server (then no key)", () => {
-    assert.match(gd, /setPack\(data \? "ok" : web \? "none" : "failed", data \|\| web \? "" : packWhy\(\)\);/);
+    assert.match(gd, /setPack\(data \? "ok" : held \? "held" : web \? "none" : "failed", held \? Off\.sourceName\(held\) : data \|\| web \? "" : packWhy\(\)\);/);
+    // z14: a data source off / the game off – a note without a key (nothing to load)
+    assert.match(note, /if \(s\.state === "held"\) return `<div class="packnote\$\{cls\}"><p>\$\{esc\(tr\("New data from \{source\} is off for now\. You see the last state\."/);
+    assert.match(note, /if \(s\.state === "off"\) return/);
     assert.match(gd, /cards\.ready\.catch\(e => \{ cards = null; if \(game === active\) setPack\("failed", packWhy\(e\)\); goneOff\(game, e\); \}\);/);   // + a 410: off (pokemon-410)
     assert.match(note, /if \(s\.state === "none"\) return `<div class="packnote\$\{cls\}"><p>\$\{esc\(t\("pack_none"\)\)\}<\/p><\/div>`;/);
     assert.match(note, /disabled aria-busy/);   // while loading: the key says so and can't be tapped twice

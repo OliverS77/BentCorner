@@ -117,7 +117,13 @@ export async function boot() {
     if (await waitingDevice(G, seed.v)) { tell({ busy: false, error: "" }); return {}; }
     try {
       const io = S.logsIo();
-      const r = await exchange({ G, net, seed: seed.v, dev: d, storeOf: S.store, seedNow: S.syncSeedFrom,
+      // bib-teilen: the first seed decides a first install's untouched library default (orbit.libraryJoin, PC syncrun
+      // _library_mark) – an account with data already (ver > 0): off; the account's first device: stays on
+      const seedNow = async (st, { ver = 0 } = {}) => {
+        await (await import("./orbit.js")).libraryOnSeed(G, ver).catch(e => console.warn("library default:", e));
+        return S.syncSeedFrom(st);
+      };
+      const r = await exchange({ G, net, seed: seed.v, dev: d, storeOf: S.store, seedNow,
         logsNow: async st => LR.beforeSend(io, LR.gamesOf(await S.logGames(), st), st, { dev: d }),
         logsBack: async (view, st) => LR.afterExchange(io, LR.gamesOf(await S.logGames(), st), view, { cardOf: g => cardOf(GD, g) }),
         deviceNow: async st => {
@@ -128,6 +134,8 @@ export async function boot() {
         },
         // another device kept its state (takeover) or this one was out of sync too long: own data aside, then 1:1
         takeAll: async (st, why) => {
+          // joined by taking an account's state (not yet seeded): an account with data
+          await (await import("./orbit.js")).libraryOnSeed(G, 1).catch(e => console.warn("library default:", e));
           await S.setAside();
           await S.dropSynced((await import("./synclog.js")).watches);   // friend data too: the vault's (lead 07.11.)
           await G.put("settings", { id: "sync_seeded", v: true });   // nothing here is seeded: the taken state is the whole truth

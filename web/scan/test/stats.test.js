@@ -4,8 +4,9 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { filterSessions, summarize, histogram, PACK_EDGES, collectionTab, detail } from "../logic/stats.js";
+import { noEstimates } from "./estimates.js";   // z18: the desktop's est/day fields, while off
 
-const CASES = JSON.parse(fs.readFileSync(new URL("./stats.fixture.json", import.meta.url), "utf8"));
+const CASES = noEstimates(JSON.parse(fs.readFileSync(new URL("./stats.fixture.json", import.meta.url), "utf8")));
 const near = (a, b, what) => assert.ok(Math.abs(a - b) < 1e-9, `${what}: ${a} vs ${b}`);
 
 test("filter_sessions: same logs, spend only when whole, same stats", () => {

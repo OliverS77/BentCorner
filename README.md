@@ -122,10 +122,11 @@ What is not in this repository:
 | SCAN° model, card index, OCR data | the Bent°Corner server, downloaded by the app (not under the GPL, only for use with Bent°Corner) |
 | Card data and images | the Bent°Corner server and the sources in web/scan/LICENSES.txt |
 | ONNX Runtime Web 1.30.0 | npm (`onnxruntime-web@1.30.0`, MIT) – notices in web/scan/LICENSES.txt |
-| Packaging for the server | a private tool for now (see below) |
+| Packaging for the server | `node web/pack.mjs` – see below |
 
-The packaged web app is built from this folder plus the files above. A public build script is not part of this
-release yet; the code you see here is the code that runs.
+The packaged web app is built from this folder plus the files above: `node web/pack.mjs --out <new folder>`
+(Node only; `--help` lists the options). Without the SCAN° data the app runs, but card recognition does not.
+The code you see here is the code that runs.
 Packaging stamps logic/version.js and turns on sync and friends in logic/buildflags.js (server https://bentcorner.app).
 
 ## Forks and own builds

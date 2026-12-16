@@ -1,6 +1,13 @@
 // Texts of the card page (pages/card.js) – [EN, DE], the desktop's words (locales/de.py) where it has them
 export default {
   cd_title: ["Card", "Karte"],
+  // the price history in the "Prices" fold (pages/pricechart.js, preisverlauf-web.md) – the desktop's words where it has them
+  ph_loading: ["Loading price history …", "Preisverlauf lädt …"],
+  ph_none: ["No price history for this card yet – it builds up with the daily prices.", "Noch kein Preisverlauf für diese Karte – er entsteht mit den täglichen Preisen."],
+  ph_error: ["The price history couldn't be loaded. Open the prices again later.", "Der Preisverlauf ließ sich nicht laden. Öffne die Preise später noch einmal."],
+  ph_nofin: ["No history for this finish", "Kein Verlauf für diese Ausführung"],
+  ph_days: ["{n} d", "{n} T"],
+  ph_src: ["Price history: TCGplayer market price in US$, last 90 days – estimates, no guarantee.", "Preisverlauf: TCGplayer-Marktpreis in US-$, letzte 90 Tage – Richtwerte, ohne Gewähr."],
   // the sections "Card", "Print", "IDs" and the comparison of two prints (pages/cardfacts.js; librarycore.FOLDS' names)
   cd_star: ["My lists: wish, trade and own lists of this card", "Meine Listen: Wunsch-, Tausch- und eigene Listen dieser Karte"],
   cd_star_on: ["My lists: on a list – tap: go to the section", "Meine Listen: auf einer Liste – tippen: zum Abschnitt"],
