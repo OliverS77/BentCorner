@@ -12,7 +12,7 @@ import * as orbit from "../logic/orbit.js";
 export const FAST_FOR = 5 * 60_000;
 export const AUTO_LISTS = 5 * 60_000;   // shared lists: the changes go out at most this often (desktop LISTS_EVERY)
 let ctx = null, takt = null, fastUntil = 0, wired = false, lastAuto = 0;
-const ui = { add: false, err: "", busy: false, moveNote: "" };
+const ui = { add: false, err: "", busy: false, moveNote: "", addShare: true };   // addShare: z8, the switch under the ID field
 // a friend has moved (rekey, PAIRING §3 – legal's wording 07.11.2026, the desktop's FriendsMenu)
 const MOVED = "{name} has moved (new device or set up again). Only accept if you're sure it comes from {name} – ask them if in doubt.";
 const NO_OLD = "Declined. Sharing with {name} stays at the old address.";
@@ -70,8 +70,9 @@ export async function requestsHtml() {
     `<button type="button" class="key${ui.add ? " on" : ""}" data-rl="add" aria-expanded="${ui.add}">${esc(tr("Add friend"))}</button></div>`;
   if (ui.add)
     h += `<div class="rl-add"><input class="search rl-in" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" ` +
-      `enterkeyhint="send" maxlength="24" placeholder="${esc(tr("ID, e.g. 7F3A-21C9-0B44-E1D2"))}" aria-label="${esc(tr("Add friend"))}">` +
+      `enterkeyhint="send" maxlength="24" value="${esc(ui.draft || "")}" placeholder="${esc(tr("ID, e.g. 7F3A-21C9-0B44-E1D2"))}" aria-label="${esc(tr("Add friend"))}">` +
       `<p class="why">${esc(tr("Whoever gets your request sees your name and your card back."))}</p>` +
+      await shareRow("", ui.addShare, `data-rl="add-share"`) +
       (ui.err ? `<p class="tr-imp bad" role="status">${esc(ui.err)}</p>` : "") +
       `<div class="tr-fkeys"><button type="button" class="key" data-rl="add-cancel">${esc(tr("Cancel"))}</button>` +
       `<button type="button" class="key on" data-rl="add-ok"${ui.busy ? " disabled" : ""}>${esc(ui.busy ? tr("Sending …") : tr("OK"))}</button></div></div>`;
@@ -81,15 +82,32 @@ export async function requestsHtml() {
       `<div class="tr-fkeys rl-keys2"><button type="button" class="key" data-rl="move-yes" data-code="${esc(f.code)}">${esc(tr("Accept"))}</button>` +
       `<button type="button" class="key" data-rl="move-no" data-code="${esc(f.code)}">${esc(tr("Decline"))}</button></div></div>`;
   if (ui.moveNote) h += `<p class="why" role="status">${esc(ui.moveNote)}</p>`;
+  const reqShare = f => shareRow(f.name || R.pretty(f.code), R.pendingShare(f), `data-rl="req-share" data-code="${esc(f.code)}"`);
   for (const f of inc)
     h += `<div class="rl-req">${ava(f)}<span class="rl-who"><b>${esc(f.name || R.pretty(f.code))}</b><small>${esc(tr("wants to be your friend"))}</small></span>` +
-      `<div class="tr-fkeys"><button type="button" class="key on" data-rl="accept" data-code="${esc(f.code)}">${esc(tr("Accept"))}</button>` +
+      await reqShare(f) +
+      `<div class="tr-fkeys"><button type="button" class="key" data-rl="accept" data-code="${esc(f.code)}">${esc(tr("Accept"))}</button>` +
       `<button type="button" class="key" data-rl="decline" data-code="${esc(f.code)}">${esc(tr("Decline"))}</button></div></div>`;
-  if (out.length)
-    h += `<p class="rl-head">${esc(tr("SENT REQUESTS"))}</p>` + out.map(f =>
-      `<div class="rl-req">${ava(f)}<span class="rl-who"><b>${esc(f.name || R.pretty(f.code))}</b><small>${esc(tr("waiting for an answer"))}</small></span>` +
-      `<div class="tr-fkeys"><button type="button" class="key" data-rl="withdraw" data-code="${esc(f.code)}">${esc(tr("Withdraw request"))}</button></div></div>`).join("");
+  if (out.length) {
+    h += `<p class="rl-head">${esc(tr("SENT REQUESTS"))}</p>`;
+    for (const f of out)
+      h += `<div class="rl-req">${ava(f)}<span class="rl-who"><b>${esc(f.name || R.pretty(f.code))}</b><small>${esc(tr("waiting for an answer"))}</small></span>` +
+        `<div class="tr-fkeys"><button type="button" class="key" data-rl="withdraw" data-code="${esc(f.code)}">${esc(tr("Withdraw request"))}</button></div>` +
+        await reqShare(f) + `</div>`;
+  }
   return h + `</div>`;
+}
+
+// z8 (Oliver/legal 16.12.2026): what a new friend gets, with a plain switch – in every request row and under the ID
+// field, before anything goes out (no pop-up, no highlighted „Yes“; desktop FriendRequests.qml ShareLine)
+async function shareRow(name, on, attrs) {
+  let line = "";
+  try { line = await (await import("../logic/sharing.js")).pairLine(await shareCtx(), name, on); }
+  catch (e) { console.info("relay: share line", e?.kind || e); }
+  return `<div class="rl-share"><p class="why">${esc(line)}</p>` +
+    `<label class="rl-share-sw"><button type="button" class="sh-sw${on ? " on" : ""}" role="switch" aria-checked="${on}" ` +
+    `title="${esc(tr("Gets everything you share – or nothing but your name and card back"))}" ${attrs}><i aria-hidden="true"></i></button>` +
+    `<span>${esc(tr("Share"))}</span></label></div>`;
 }
 
 export function wireRequests(root, redraw) {
@@ -99,8 +117,8 @@ export function wireRequests(root, redraw) {
     const R = await lib(), code = R.pretty(await myCode());
     try { await navigator.clipboard.writeText(code); ctx.ui.toast(tr("ID copied")); } catch (e) { /* no clipboard: the ID is on screen */ }
   });
-  on("add", () => { ui.add = !ui.add; ui.err = ""; redraw(); });
-  on("add-cancel", () => { ui.add = false; ui.err = ""; redraw(); });
+  on("add", () => { ui.add = !ui.add; ui.err = ""; ui.draft = ""; redraw(); });
+  on("add-cancel", () => { ui.add = false; ui.err = ""; ui.draft = ""; redraw(); });
   const input = root.querySelector(".rl-in");
   const send = async () => {
     if (ui.busy) return;
@@ -108,8 +126,8 @@ export function wireRequests(root, redraw) {
     if (!code) { ui.err = tr("That doesn't look like an ID (e.g. 7F3A-21C9-0B44-E1D2)."); redraw(); return; }
     ui.busy = true; ui.err = ""; redraw();
     try {
-      await R.request({ G: G(), net: await net(), code });
-      ui.add = false;
+      await R.request({ G: G(), net: await net(), code, share: ui.addShare });
+      ui.add = false; ui.addShare = true; ui.draft = "";   // the next request starts on again
       ctx.ui.toast(tr("Request sent – once your friend accepts, you'll exchange lists."));
       fast();
     } catch (e) { ui.err = tr("Request not sent: {err}", { err: errText(e) }); }
@@ -120,10 +138,15 @@ export function wireRequests(root, redraw) {
   input?.focus();
   const answer = accept => async b => {
     const R = await lib();
-    try { await R.answer({ G: G(), net: await net(), code: b.dataset.code, accept, storeOf: await storesOf() }); fast(); }
+    let res = null;
+    try { res = await R.answer({ G: G(), net: await net(), code: b.dataset.code, accept, storeOf: await storesOf() }); fast(); }
     catch (e) { ctx.ui.toast(tr("Answer not sent: {err}", { err: errText(e) })); }
+    if (res?.shared) await newFriend();   // z8: switched on in the row – everything I share, with a new key
     redraw();
   };
+  // z8: the switch in a request row / under the ID field – nothing goes out yet
+  on("req-share", async b => { await (await lib()).setPendingShare({ G: G(), code: b.dataset.code, on: b.getAttribute("aria-checked") !== "true" }); redraw(); });
+  on("add-share", () => { ui.addShare = !ui.addShare; ui.draft = input?.value || ""; redraw(); });   // the typed ID stays
   // a friend has moved: accept = their entry moves along, then my shared things go out with a new key to the new
   // address (sharing.rekey – ports); decline = legal's line, depending on whether the old address is gone
   const move = accept => async b => {
@@ -181,6 +204,12 @@ async function afterCut(plan) {
     await R.cutOff({ G: c.G, net: c.net }, plan).catch(e => console.info("relay: gone", e?.kind));
     await SH.recut(c);   // new key; what can't be posted anew comes off – not through: every round again (markCut)
   } catch (e) { console.warn("relay: after removing a friend", e); }
+}
+
+// z8: new friends switched on at pairing – what I share goes out anew (sharing.newFriend)
+async function newFriend() {
+  try { await (await import("../logic/sharing.js")).newFriend(await shareCtx()); }
+  catch (e) { console.warn("relay: sharing with a new friend", e); }
 }
 
 // what sharing.js needs to post anew – with the shared decks' set + number (sendDecks)
@@ -251,6 +280,7 @@ async function run() {
   try { events = await R.poll({ G: G(), net: R.relayClient(), storeOf: await storesOf() }); }
   finally { if (Date.now() < fastUntil) takt?.changed(); }
   for (const ev of events) await tell(ev);
+  if (events.some(ev => ev.kind === "friend_ok" && ev.share)) await newFriend();   // z8: they accepted, switch was on
   // what I share: changes out every 5 minutes, the full state once a day (sharing.autoLists – desktop relay_auto_lists)
   if (Date.now() - lastAuto >= AUTO_LISTS) {
     lastAuto = Date.now();
@@ -287,7 +317,7 @@ async function tell(ev) {
   else if (ev.kind === "friend_ok") say(tr("{name} accepted your request", { name }));
   else if (ev.kind === "friend_no") say(tr("{name} declined", { name }));
   else if (listNews(ev)) say(listNews(ev));
-  else if (ev.kind === "board_key" && String(ev.slot || "").startsWith("binder-")) say(tr("{name} posted a binder for you – see Profile", { name }));
+  else if (ev.kind === "board_key" && String(ev.slot || "").startsWith("binder-")) say(tr("{name} posted a binder for you – see Orbit", { name }));
   // the sharing ended (legal 04.12.2026: two neutral sentences instead of „their lists“ put in; decks: no line – DECKS
   // says „Isn't sharing a deck with you right now.“, PC = web)
   else if (ev.kind === "board_gone" && ev.slot !== "decks")

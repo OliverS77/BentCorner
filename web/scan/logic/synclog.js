@@ -23,8 +23,10 @@ export const STORE = {
 // store.global "settings" records {id, v}: only these travel (everything in LOCAL_SETTINGS stays on the device).
 // Paket 2 (performance desk-units ab499707): the mailbox state "relay" carries the friends and their board keys –
 // only its "friends" part travels (GLOBAL_DOC), the rest (registered, posted, audience …) stays on the device
+// Price alerts (web-preisalarme 16.12.2026): the desktop's settings price_alarms / list_alarms, the same shape here –
+// they travel like on the PC (its syncrun: "price_alarms" -> alarms, "list_alarms" -> listalarms)
 export const GLOBAL = { profile: ["profile"], friend_notes: ["friendnotes"], friend_folders: ["friendfolders"],
-  relay: ["friends", "friendboards"] };
+  relay: ["friends", "friendboards"], price_alarms: ["alarms"], list_alarms: ["listalarms"] };
 const GLOBAL_DOC = { relay: v => v?.friends ?? null };
 const settingsDoc = key => rec => (rec ? (GLOBAL_DOC[key] ? GLOBAL_DOC[key](rec.v) : rec.v ?? null) : null);
 // store.global collections whose documents belong to a game (Weg a): each trade in progress "offers" (its game), each

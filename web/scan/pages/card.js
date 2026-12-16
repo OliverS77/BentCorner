@@ -23,6 +23,7 @@ import { Collection, langShort, gameLangs } from "../logic/collection.js";
 import { fillMore, prefetchMore } from "../cardmore.js";
 import * as LO from "../logic/listops.js";
 import { listsHtml, listsSub, wireLists } from "./cardlists.js";
+import * as Alerts from "./trade-alerts.js";   // the bell: price alert for this card (qdetail.alarmForCard)
 import * as CF from "./cardfacts.js";
 import { GROUP_GAMES } from "../logic/grouping.js";
 import { searchArtist, cardNext } from "../lib.js";
@@ -42,6 +43,8 @@ let openPick = null;         // the row whose choice is open: "<group key>:<fiel
 let cmp = { id: null, swapped: false };   // a print tapped in the strip: compared below it (DetailView's compare)
 let pinned = null;                        // the pinned card's id (stays while the page changes cards)
 const EDGE = 24;                          // px at both sides where no swipe starts (iOS back swipe)
+// NavIcon.qml "bell" on the 24 grid (the Lists home's box)
+const BELL_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16.5v-5C6 7.5 8.5 5.5 12 5.5s6 2 6 6v5M4 16.5h16M12 5.5v-2"/><circle cx="12" cy="19.3" r="1.6" fill="currentColor" stroke="none"/></svg>`;
 const PIN_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6l-1 6 3 3H7l3-3-1-6zM12 13v7"/></svg>`;
 let view = { lang: null, back: false, flown: "", foil: null };   // what the big card shows: language, back face, foil (null =
                                                                  // as owned); flown = id that flew in
@@ -184,6 +187,9 @@ async function draw() {
   const prints = card ? stripPrints(card) : [];
   const lists = card ? await LO.listsFor(ctx.store, card).catch(e => { console.warn("lists:", e); return null; }) : null;
   const onList = !!lists?.sections.some(s => s.lists.some(x => x.entries.length > 0));   // librarycore.update_star
+  // the bell (the desktop's detail view): an alert for exactly this print? bright = yes (qdetail.alarm); only with prices
+  if (card && priced) Alerts.initAlerts(ctx);
+  const belled = card && priced ? await Alerts.hasAlarm(card).catch(() => false) : null;
 
   // ---------- the pinned card, small at the top (another card is shown) ----------
   const pin = pinned && pinned !== cardId ? ctx.cards.get(pinned) : null;
@@ -207,6 +213,7 @@ async function draw() {
       `<div class="cd-tools">` + ctagHtml(groups) +
       (hasFoil ? pill(GROUP_GAMES[game()]?.foilWord || "Foil", foilView, `data-foilview aria-pressed="${foilView}"`) : "") +
       (lists ? `<button type="button" class="key small cd-star${onList ? " on" : ""}" data-star aria-pressed="${onList}" aria-label="${esc(t(onList ? "cd_star_on" : "cd_star"))}">★</button>` : "") +
+      (belled !== null ? `<button type="button" class="key small cd-bell${belled ? " on" : ""}" data-bell aria-pressed="${belled}" aria-label="${esc(tr("Price alert for this card"))}" title="${esc(tr("Price alert for this card"))}">${BELL_SVG}</button>` : "") +
       (card ? `<button type="button" class="key small cd-pin${pinned === cardId ? " on" : ""}" data-pin aria-pressed="${pinned === cardId}" aria-label="${esc(t(pinned === cardId ? "cd_unpin" : "cd_pin"))}" title="${esc(t(pinned === cardId ? "cd_unpin" : "cd_pin"))}">${PIN_SVG}</button>` : "") +
       (back ? `<button type="button" class="key small cd-flip${view.back ? " on" : ""}" data-flip aria-label="${esc(t("cd_flip"))}">⟲</button>` : "") +
     `</div></div>`);
@@ -410,6 +417,14 @@ function wire(groups, card, fin, langList) {
     root.querySelector('[data-fold="mylists"]')?.scrollIntoView({ block: "start", behavior: "smooth" });
   });
   if (root.querySelector("[data-flip]")) root.querySelector(".cd-hero").addEventListener("click", flip);
+  // the bell: Lists → Price alerts with this card's editor open – exactly this print, foil when foil is shown and the
+  // print has more than one finish (qdetail.alarmForCard)
+  root.querySelector("[data-bell]")?.addEventListener("click", async () => {
+    const { card } = await cardData(cardId);
+    if (!card) return;
+    Alerts.openFor(card, !!view.shownFoil && F().options(card).length > 1);
+    ctx.nav.go("#/trade/alerts");
+  });
   root.querySelector(".cd-same")?.addEventListener("click", () => { sameSet = !sameSet; draw(); });
   // a print in the strip: compared below it (a second tap on it closes); "Open this print" in the comparison changes the page
   root.querySelectorAll("[data-print]").forEach(b => b.addEventListener("click", () => {

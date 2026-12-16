@@ -260,7 +260,34 @@ export async function friends({ G }) {
   return Object.entries(st.friends).map(([code, f]) => ({ code, ...f }));
 }
 
-export async function request({ G, net, code }) {
+// z8 (Oliver/legal 16.12.2026, "alle an"): the switch on an open request – what a NEW friend gets once paired, shown
+// with what goes out right above "Accept" and under the ID field. A received request is on; a sent one from before the
+// switch existed is off (nobody saw a line then – nothing is switched on silently). As the desktop (relay.pending_share).
+export function pendingShare(f) {
+  if (f && "share" in f) return f.share === true;
+  return f?.status === "in";
+}
+export async function setPendingShare({ G, code, on }) {
+  const st = await load(G);
+  const f = st.friends[norm(code)];
+  if (!f || !["in", "out"].includes(f.status)) return null;
+  f.share = !!on;
+  await save(G, st);
+  return { code: norm(code), ...f };
+}
+// a request turned into a friendship: switched on, the friend joins the audience – before any parcel goes out
+function paired(st, code, f) {
+  const on = pendingShare(f);
+  delete f.share;
+  if (on) {
+    const codes = (st.audience?.codes || []).filter(c => c !== code);
+    codes.push(code);
+    st.audience = { mode: "only", codes };
+  }
+  return on;
+}
+
+export async function request({ G, net, code, share = false }) {
   code = norm(code);
   if (!code) throw new RelayError("invalid", "not a valid ID");
   if (code === await myCode({ G })) throw new RelayError("self", "that's your own ID");
@@ -268,26 +295,31 @@ export async function request({ G, net, code }) {
   await send({ G, net }, code, "friend", await me(G), { signPk: pk });
   const st = await load(G);
   const f = st.friends[code] ||= {};
-  if (f.status !== "ok") Object.assign(f, { status: "out", sign_pk: pk, t: Date.now() / 1000 });
+  if (f.status !== "ok") Object.assign(f, { status: "out", sign_pk: pk, t: Date.now() / 1000, share: !!share });
   await save(G, st);
   return { code, ...f };
 }
 
-export async function answer({ G, net, code, accept, storeOf = null }) {
+// share: the switch of the request row (null = as it stands on the request). Accepted and on: in the audience at once,
+// {shared: true} for the caller (it posts anew – sharing.rekey).
+export async function answer({ G, net, code, accept, storeOf = null, share = null }) {
   code = norm(code);
   const st = await load(G);
   const f = st.friends[code];
   if (!f) return null;
+  let shared = false;
   if (accept) {
+    f.share = share === null ? pendingShare(f) : !!share;   // read while it is still a request
     await send({ G, net }, code, "friend_ok", await me(G), { signPk: f.sign_pk });
     Object.assign(f, { status: "ok", t: Date.now() / 1000 });
+    shared = paired(st, code, f);
   } else {
     try { await send({ G, net }, code, "friend_no", {}, { signPk: f.sign_pk }); } catch (e) { /* no answer needed */ }
     if (accept === null) { await save(G, st); return block({ G, net, code, storeOf }); }
     Object.assign(f, { status: "no", t: Date.now() / 1000 });
   }
   await save(G, st);
-  return { code, ...f };
+  return { code, ...f, shared };
 }
 
 export async function remove({ G, code, storeOf = null }) {
@@ -1017,8 +1049,9 @@ export async function apply({ G, net = null }, env, { oldGone = false } = {}) {
   if (kind === "friend") {
     const person = keepPid(st, code, cleanPerson(body));
     if (f && (f.status === "ok" || f.status === "out")) {
+      const wasOut = f.status === "out";
       Object.assign(f, person, { status: "ok", sign_pk: env._sign_pk, t: Date.now() / 1000 });
-      return done({ kind: "friend_ok", code, name: person.name });
+      return done({ kind: "friend_ok", code, name: person.name, share: wasOut ? paired(st, code, f) : false });
     }
     if (f?.status === "no" && Date.now() / 1000 - (Number(f.t) || 0) < NO_WAIT) return null;   // H2-6: asked again too soon
     if (f?.status !== "in") {   // H2-6: a new open request – the oldest go beyond MAX_IN
@@ -1035,8 +1068,9 @@ export async function apply({ G, net = null }, env, { oldGone = false } = {}) {
   }
   if (!f) return null;
   if (kind === "friend_ok" && (f.status === "out" || f.status === "ok")) {
+    const wasOut = f.status === "out";
     Object.assign(f, keepPid(st, code, cleanPerson(body)), { status: "ok", t: Date.now() / 1000 });
-    return done({ kind: "friend_ok", code, name: f.name });
+    return done({ kind: "friend_ok", code, name: f.name, share: wasOut ? paired(st, code, f) : false });
   }
   // they removed or blocked me: all of theirs goes here, quietly, like removing them (ok, out or in; blocked: above)
   if (kind === FRIEND_GONE && ["ok", "out", "in"].includes(f.status)) return { kind: FRIEND_GONE, code, name: f.name };

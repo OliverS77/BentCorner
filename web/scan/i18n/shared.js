@@ -3181,9 +3181,9 @@ export default {
   "{name} is sharing their collection with you – see Orbit",
   "{name} teilt die eigene Sammlung mit dir – siehe Orbit"
  ],
- "{name} posted a binder for you – see Profile": [
-  "{name} posted a binder for you – see Profile",
-  "{name} hat einen Binder für dich ausgelegt – siehe Profil"
+ "{name} posted a binder for you – see Orbit": [
+  "{name} posted a binder for you – see Orbit",
+  "{name} hat einen Binder für dich ausgelegt – siehe Orbit"
  ],
  "{name} no longer shares {what} in {game} with you – that's why it disappeared on your side.": [
   "{name} no longer shares {what} in {game} with you – that's why it disappeared on your side.",
@@ -3716,5 +3716,177 @@ export default {
  "Doesn't share a profile via the server – only the trade file.": [
   "Doesn't share a profile via the server – only the trade file.",
   "Kein Profil über den Server geteilt – nur die Tausch-Datei."
+ ],
+ "your library (cards, counts)": [
+  "your library (cards, counts)",
+  "deine Bibliothek (Karten, Anzahlen)"
+ ],
+ "your name": [
+  "your name",
+  "deinen Namen"
+ ],
+ "your card back": [
+  "your card back",
+  "deinen Kartenrücken"
+ ],
+ "You share with {name}: {what}.": [
+  "You share with {name}: {what}.",
+  "Du teilst mit {name}: {what}."
+ ],
+ "If the person accepts, you share: {what}.": [
+  "If the person accepts, you share: {what}.",
+  "Nimmt die Person an, teilst du: {what}."
+ ],
+ "{name} only sees your name and your card back.": [
+  "{name} only sees your name and your card back.",
+  "{name} sieht nur deinen Namen und deinen Kartenrücken."
+ ],
+ "They only see your name and your card back.": [
+  "They only see your name and your card back.",
+  "Die Person sieht nur deinen Namen und deinen Kartenrücken."
+ ],
+ "Estimated value: {value} (guide value from {source}, fetched once a day. No guarantee – the shop shows the current price.)": [
+  "Estimated value: {value} (guide value from {source}, fetched once a day. No guarantee – the shop shows the current price.)",
+  "Geschätzter Gegenwert: {value} (Richtwert von {source}, einmal am Tag geholt. Ohne Gewähr – den aktuellen Preis zeigt der Shop.)"
+ ],
+ "Share": [
+  "Share",
+  "Teilen"
+ ],
+ "Price alerts": [
+  "Price alerts",
+  "Preisalarme"
+ ],
+ "Alert for a card …": [
+  "Alert for a card …",
+  "Preisalarm für eine Karte …"
+ ],
+ "Alert for a list …": [
+  "Alert for a list …",
+  "Preisalarm für eine Liste …"
+ ],
+ "Card name – e.g. Sol Ring": [
+  "Card name – e.g. Sol Ring",
+  "Kartenname – z. B. Sol Ring"
+ ],
+ "All lists already have an alert.": [
+  "All lists already have an alert.",
+  "Alle Listen haben schon einen Preisalarm."
+ ],
+ "Search alerts …": [
+  "Search alerts …",
+  "Alarme durchsuchen …"
+ ],
+ "triggered first": [
+  "triggered first",
+  "ausgelöste zuerst"
+ ],
+ "Card / list": [
+  "Card / list",
+  "Karte / Liste"
+ ],
+ "Now": [
+  "Now",
+  "Jetzt"
+ ],
+ "Alert": [
+  "Alert",
+  "Preisalarm"
+ ],
+ "Delete alert": [
+  "Delete alert",
+  "Preisalarm löschen"
+ ],
+ "WHAT": [
+  "WHAT",
+  "WAS"
+ ],
+ "cheapest printing": [
+  "cheapest printing",
+  "günstigster Druck"
+ ],
+ "one exact printing": [
+  "one exact printing",
+  "genau ein Druck"
+ ],
+ "Your copy": [
+  "Your copy",
+  "Dein Exemplar"
+ ],
+ "Chosen": [
+  "Chosen",
+  "Gewählt"
+ ],
+ "Cheapest right now": [
+  "Cheapest right now",
+  "Gerade am günstigsten"
+ ],
+ "WHICH PRICE": [
+  "WHICH PRICE",
+  "WELCHER PREIS"
+ ],
+ "Platform": [
+  "Platform",
+  "Plattform"
+ ],
+ "Price type": [
+  "Price type",
+  "Preisart"
+ ],
+ "ALERT WHEN": [
+  "ALERT WHEN",
+  "MELDEN, WENN"
+ ],
+ "Whole lists": [
+  "Whole lists",
+  "Ganze Listen"
+ ],
+ "Every card on the list reports when it drops or rises by this much": [
+  "Every card on the list reports when it drops or rises by this much",
+  "Jede Karte der Liste meldet sich, wenn sie um so viel fällt oder steigt"
+ ],
+ "Wish cards": [
+  "Wish cards",
+  "Wunschkarten"
+ ],
+ "Cheapest printing – any one": [
+  "Cheapest printing – any one",
+  "Günstigster Druck – egal welcher"
+ ],
+ "Exactly your copy": [
+  "Exactly your copy",
+  "Genau dein Exemplar"
+ ],
+ "drops below": [
+  "drops below",
+  "fällt unter"
+ ],
+ "rises above": [
+  "rises above",
+  "steigt über"
+ ],
+ "a card drops by": [
+  "a card drops by",
+  "eine Karte fällt um"
+ ],
+ "a card rises by": [
+  "a card rises by",
+  "eine Karte steigt um"
+ ],
+ "own list": [
+  "own list",
+  "eigene Liste"
+ ],
+ "triggered": [
+  "triggered",
+  "ausgelöst"
+ ],
+ "new – not saved yet": [
+  "new – not saved yet",
+  "neu – noch nicht gespeichert"
+ ],
+ "Price alert for this card": [
+  "Price alert for this card",
+  "Preisalarm für diese Karte"
  ]
 };

@@ -899,7 +899,7 @@ Friend request from {name} – see Orbit
 {name} declined
 New lists from {name}
 {name} is sharing their collection with you – see Orbit
-{name} posted a binder for you – see Profile
+{name} posted a binder for you – see Orbit
 {name} no longer shares {what} in {game} with you – that's why it disappeared on your side.
 Trade offer from {name} received – Lists & Orbit → Trade offers
 {name} accepted – book it under Trade offers
@@ -1051,3 +1051,48 @@ This binder isn't posted (anymore).
 To share, first turn on the exchange in your profile and add friends.
 Their shared binders – from all games
 Doesn't share a profile via the server – only the trade file.
+your library (cards, counts)
+your name
+your card back
+You share with {name}: {what}.
+If the person accepts, you share: {what}.
+{name} only sees your name and your card back.
+They only see your name and your card back.
+Estimated value: {value} (guide value from {source}, fetched once a day. No guarantee – the shop shows the current price.)
+Share
+
+# --- Price alerts (collection/alarms.py, TradePage.qml, AlarmEditor.qml – pages/trade-alerts.js, web-preisalarme 16.12.2026)
+Price alerts
+Alert for a card …
+Alert for a list …
+Card name – e.g. Sol Ring
+All lists already have an alert.
+Search alerts …
+triggered first
+Card / list
+Now
+Alert
+Delete alert
+WHAT
+cheapest printing
+one exact printing
+Your copy
+Chosen
+Cheapest right now
+WHICH PRICE
+Platform
+Price type
+ALERT WHEN
+Whole lists
+Every card on the list reports when it drops or rises by this much
+Wish cards
+Cheapest printing – any one
+Exactly your copy
+drops below
+rises above
+a card drops by
+a card rises by
+own list
+triggered
+new – not saved yet
+Price alert for this card

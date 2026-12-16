@@ -7,5 +7,5 @@
  "compare_not": ["devices", "codeshared", "friends", "friendlibs", "friendnotes", "friendfolders", "friendboards", "inbox"],
  "ticket_keep": ["id", "partner", "give", "get", "money", "t"],
  "sync_after_restore": {"sync_on": false, "keeps_identity": true},
- "web_keeps_not": ["price_alarms", "list_alarms"]
+ "web_keeps_not": []
 }

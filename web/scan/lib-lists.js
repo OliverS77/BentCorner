@@ -6,7 +6,7 @@
 //   count (and value – only with prices, never in Core Orbit); "+ New list" per section (name field in place), and per
 //   list (⋯): rename in place, up / down, delete – the row stays grey with ↺ for a moment (like the filter chips);
 //   on wishlists "Remove automatically when scanning" (wishhit, per list, default on – bright = on, dim = off, like
-//   the desktop's menu entry); "private / shared" and "Price alert" are left out (no friends and no price alerts on the web yet; nothing "coming
+//   the desktop's menu entry); "private / shared" and "Price alert" are left out (no friends here; a list's price alert is made in Lists → Price alerts; nothing "coming
 //   soon" – WEB-KEINE-PLATZHALTER; own lists always stay private, trade.SHAREABLE). No darkening behind it.
 // - a tap on a list: the library shows only its cards (pick_list: wishlists under "All cards" – also the cards you don't
 //   own, dimmed –, trade lists and own lists you own under "My collection"), the tiles with the count ON THE LIST, the
@@ -71,6 +71,8 @@ export function itemsChanged() { if (trade) { trade.ruleCache.clear(); ver++; } 
 export const listSel = () => (sel && trade ? sel : null);
 export const listKey = () => (listSel() ? `${sel.kind}|${sel.lid}|${ver}` : "");
 export const listTrade = () => trade;
+export const listItems = () => (api ? api.items() : []);   // the library's copies (price alerts on trade lists: your own copy)
+export const listsReady = () => loaded;
 export const listName = () => { const x = sel && trade?.lists(sel.kind).find(y => y.id === sel.lid); return x ? LO.shownName(x, tr) : ""; };
 export function listValue() {   // the picked list's value (only with prices)
   if (!listSel()) return null;

@@ -27,6 +27,7 @@ test("every web document maps onto the shared names: what comes back, what is on
     [["*", "settings", "profile"], "profile"], [["*", "pending_trades", "t1"], "pending"], [["*", "settings", "relay"], "relay"],
     [["*", "settings", "friend_notes"], "friendnotes"], [["*", "settings", "friend_folders"], "friendfolders"],
     [["mtg", "friends", "p1"], "friendlibs"],
+    [["*", "settings", "price_alarms"], "price_alarms"], [["*", "settings", "list_alarms"], "list_alarms"],   // web-preisalarme 16.12.
   ];
   for (const [[g, c, k], name] of cases) {
     assert.equal(Ax.kindOf(g, c, k), name, `${g}/${c}/${k}`);

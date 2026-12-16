@@ -410,7 +410,10 @@ async function draw() {
   // code] while this device syncs with others and the ID has no code; the key opens the known offer
   // Fassung A (A-10): the grey no-code line under the list is gone – the tip comes ONCE as the notice at the top
   // (pages/expirynote.js nocodeDue, like the online backup's expiry notice)
-  if (on && !full) html += why(t("dv_orbit_paused"));
+  // the box rests (PC accountui.paused_line, Fassungen gleich): outside Full Orbit legal 07.11.'s line, in Full Orbit
+  // without the age answer legal 13.12.'s (PC boxbase.AGE_PAUSED_183) – scanner 13.12.: the age case had no line
+  const ageOk = (await import("../logic/orbit.js")).ageOk(await G().get("settings", "orbit_age").catch(() => null));
+  if (on && (!full || !ageOk)) html += why(t(full ? "dv_age_paused" : "dv_orbit_paused"));
   if (on && full && !gate.need) {
     const row = st.busy ? t("dv_busy") : st.newer ? t("dv_e_newer") : st.closed ? t("dv_e_closed")
       : st.error ? t("dv_e_" + (["net", "busy", "conflict"].includes(st.error) ? st.error : "other")) : "";
@@ -423,7 +426,6 @@ async function draw() {
   // With an account: the new device signs in with the account key – one line. Without one: this device joins an
   // account – the Full Orbit switches first (13+ and „Understood“, never on beforehand – legal 29./30.11.), then the key
   // legal 12.12.: Full Orbit alone is not enough – the age answered too (scanner 12.12.: Full without it let „Sign in“ through)
-  const ageOk = (await import("../logic/orbit.js")).ageOk(await G().get("settings", "orbit_age").catch(() => null));
   addAllowed = (full && ageOk) || addOk;
   const ACC = await import("./account-ui.js");
   if (backupOn) html += sec(t("dl_add")) + why(ACC.a("ac_move1"));

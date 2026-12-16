@@ -19,7 +19,8 @@ function sortDeep(v) {
 
 // which web document carries which kinds (outer first) – the counterpart of synclog.STORE
 const LISTDOCS = [["lists", ["lists", "havecards"]], ["wishlist", ["wishcards"]], ["binders", ["binders", "binderslots"]]];
-const SETTINGS = { profile: "profile", friendnotes: "friend_notes", friendfolders: "friend_folders" };
+const SETTINGS = { profile: "profile", friendnotes: "friend_notes", friendfolders: "friend_folders",
+                   alarms: "price_alarms", listalarms: "list_alarms" };   // price alerts (web-preisalarme 16.12.2026)
 // Weg (a) / Paket 2 (performance desk-units ab499707): store.global collections per game, and the mailbox state's friends
 const GCOLL = { offers: { coll: "offers", list: "offers", idOf: x => x.id },
                 pending: { coll: "pending_trades", list: "pending", idOf: x => String(x?.ticket?.id || "") } };

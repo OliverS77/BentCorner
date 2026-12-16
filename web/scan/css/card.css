@@ -54,6 +54,9 @@ html.calm [data-swipe] > * { animation: none; }
 .cd-tools .pill { height: 44px; padding: 0 12px; font-size: 12px; }
 .cd-star { font-size: 17px; color: var(--dim); }   /* on a list: bright (selection is brightness) */
 .cd-star.on { color: var(--hi); }
+.cd-bell { color: var(--dim); }   /* a price alert for this print: bright (pages/trade-alerts.js) */
+.cd-bell.on { color: var(--hi); }
+.cd-bell svg { display: block; }
 
 /* the facts */
 .cd-facts { margin-top: 14px; display: flex; flex-direction: column; gap: 10px; }

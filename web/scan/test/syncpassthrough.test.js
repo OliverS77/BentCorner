@@ -1,5 +1,5 @@
-// lead 07.11.: the web doesn't know price alarms (alarms, listalarms) or team messages (inbox) yet – the PC's data must
-// never get lost through the phone. (2) A snap made by the phone carries those kinds on (it is built from the whole
+// lead 07.11.: the web doesn't know team messages (inbox) yet – the PC's data must never get lost through the phone.
+// Price alarms (alarms, listalarms) live on the web since web-preisalarme (16.12.2026): a takeover keeps this device's. (2) A snap made by the phone carries those kinds on (it is built from the whole
 // State, which holds every kind the vault had). (1) „Stand von diesem Gerät behalten“ on the phone: the snap of this
 // device's state takes the vault's entries of the kinds the web doesn't keep along (sync.takeoverState).
 import { test } from "node:test";
@@ -51,7 +51,7 @@ test("(2) a snap from the phone keeps the PC's alarms, list alarms and team mess
   assert.equal(st.value("*/inbox", "n1").title, "Hallo");
 });
 
-test("(1) „keep this device's data“ on the phone: the kinds the web doesn't keep come from the vault, never emptied", async () => {
+test("(1) „keep this device's data“ on the phone: the kinds the web doesn't keep come from the vault, never emptied; its alarms are its own", async () => {
   const vaultSt = new State();
   for (const o of pcOps()) vaultSt.apply(o);
   const mine = new State();   // the phone's own state: only what the phone keeps (here its profile)
@@ -59,8 +59,8 @@ test("(1) „keep this device's data“ on the phone: the kinds the web doesn't 
   mine.apply(op(new Clock("phph", 0, 0, () => (t += 1000)), "*/profile", "me", { s: { name: "Olli", back: null, id: "p1" }, create: true }));
   const take = S.takeoverState(mine, vaultSt);
   assert.equal(take.value("*/profile", "me").name, "Olli", "the phone's state wins where it keeps the kind");
-  assert.equal(take.value("*/alarms", "mtg|card|Bolt|m10|s1|0|").below, 150);
-  assert.equal(take.value("*/listalarms", "mtg|have|trade").drop, 1000);
+  assert.equal(take.value("*/alarms", "mtg|card|Bolt|m10|s1|0|"), null, "the web keeps alarms now: this device's state counts");
+  assert.equal(take.value("*/listalarms", "mtg|have|trade"), null);
   assert.equal(take.value("*/inbox", "n1").text, "Team");
-  assert.deepEqual(S.WEB_KEEPS_NOT, ["alarms", "listalarms", "inbox"]);
+  assert.deepEqual(S.WEB_KEEPS_NOT, ["inbox"]);
 });

@@ -100,6 +100,12 @@ export function swap({ items, wishes, friend, myHave, priceOf = () => null, item
 
 // update_trade_sum: {kind: "none"} when nothing matches at all; with prices {kind: "eur", gs, vs, money, diff, bal:
 // "even" | "get" | "give"}; Core {kind: "count", ng, nv} (cards only – no € anywhere in Core, lead 02.11.)
+// z8 (legal 16.12.2026, word for word): a fixed line under the trade sum – the estimated value of what you get, only
+// the source that fits the game. The web's euros: Magic = Cardmarket (Scryfall's daily data); Pokémon and Yu-Gi-Oh!
+// carry TCGplayer values only (server prices/webprices.py). Desktop: tradelib.price_sources / value_note.
+export const VALUE_NOTE = "Estimated value: {value} (guide value from {source}, fetched once a day. No guarantee – the shop shows the current price.)";
+export const priceSource = game => (game === "mtg" ? "Cardmarket" : "TCGplayer");
+
 export function balance(get, give, money = 0, prices = true) {
   if (!get.length && !give.length) return { kind: "none" };
   const g = get.filter(r => r.checked), v = give.filter(r => r.checked);

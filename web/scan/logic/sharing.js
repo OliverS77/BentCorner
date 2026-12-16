@@ -36,7 +36,8 @@ const changed = what => { for (const fn of [...listeners]) { try { fn(what); } c
 const getS = async (G, id, dflt = null) => (await G.get("settings", id).catch(() => null))?.v ?? dflt;
 const putS = (G, id, v) => G.put("settings", { id, v });
 const nowS = ctx => (ctx.now ? ctx.now() : Date.now()) / 1000;
-const plain = ctx => ({ tr: ctx.tr || (s => s), t: ctx.t || ((k, v = {}) => Object.entries(v).reduce((s, [a, b]) => s.replaceAll(`{${a}}`, b), DEFAULT_T[k] || k)) });
+const fill = (s, v = {}) => Object.entries(v).reduce((x, [a, b]) => x.replaceAll(`{${a}}`, b), s);
+const plain = ctx => ({ tr: ctx.tr || fill, t: ctx.t || ((k, v = {}) => Object.entries(v).reduce((s, [a, b]) => s.replaceAll(`{${a}}`, b), DEFAULT_T[k] || k)) });
 // English of the composed texts (i18n.js has the same keys with German – the desktop's RULES in de.py)
 export const DEFAULT_T = {
   sh_lists: "{n} lists", sh_binders: "{n} binders",
@@ -266,6 +267,16 @@ export async function rekey(ctx) {
   if (others.length) await R.retire({ G: ctx.G, net: ctx.net }, others);
 }
 
+// z8: new friends switched on at pairing are in the audience already (relay.answer/apply) – everything I share goes
+// out anew with a new key, as when a friend is switched on (shareFriend). Nothing posted yet: the regular post.
+// (Before z8 a new friend got nothing until the next full post – deltas came without a key.)
+export async function newFriend(ctx) {
+  if (!(await enabled(ctx))) return false;
+  if (await R.slotsUsed(ctx)) await rekey(ctx);
+  else await autoLists(ctx);
+  return true;
+}
+
 // leaving Full Orbit (lead/legal 04.12.2026, the desktop's relay_ctl withdraw_all): what I shared – lists, binders and
 // decks of every game – comes off the server, and the friends get "gone" and drop their copy. No question, no text.
 // Runs when the level changes (bc-orbit) and at every start (pages/relay-ui.js): below Full Orbit with something still
@@ -485,11 +496,31 @@ export async function answer(ctx, keep) {
   changed("answer");
 }
 
-const things = (T, nLists, nBinders, nDecks = 0) => [
+const thingItems = (T, nLists, nBinders, nDecks = 0) => [
   ...(nLists ? [nLists === 1 ? T.tr("1 list") : T.t("sh_lists", { n: nLists })] : []),
   ...(nBinders ? [nBinders === 1 ? T.tr("1 binder") : T.t("sh_binders", { n: nBinders })] : []),
   ...(nDecks ? [nDecks === 1 ? T.t("ds_n_decks1") : T.t("ds_n_decks", { n: nDecks })] : []),
-].join(T.tr(" and "));
+];
+const things = (T, nLists, nBinders, nDecks = 0) => thingItems(T, nLists, nBinders, nDecks).join(T.tr(" and "));
+
+// z8 (Oliver/legal 16.12.2026): what a NEW friend gets – the line in a request row and under the ID field, with the
+// switch, before anything goes out (desktop qshared.pair_what / pair_line). Same source as the parcel: the library
+// only when its switch is on. Name and card back always (part of the request), named first (legal's wording 16.12.).
+export async function pairWhat(ctx) {
+  const T = plain(ctx);
+  const c = await contents(ctx);
+  let nDecks = 0;
+  for (const g of gamesOf(ctx)) for (const d of await Decks.load(ctx.storeOf(g)).catch(() => [])) if (d?.shared) nDecks++;
+  const parts = [T.tr("your name"), T.tr("your card back"), ...(c.library ? [T.tr("your library (cards, counts)")] : []),
+    ...thingItems(T, c.lists.length, c.binders.length, nDecks)];
+  return parts.slice(0, -1).join(", ") + T.tr(" and ") + parts.at(-1);
+}
+export async function pairLine(ctx, name, on) {
+  const T = plain(ctx);
+  if (!on) return name ? T.tr("{name} only sees your name and your card back.", { name }) : T.tr("They only see your name and your card back.");
+  const what = await pairWhat(ctx);
+  return name ? T.tr("You share with {name}: {what}.", { name, what }) : T.tr("If the person accepts, you share: {what}.", { what });
+}
 
 // the whole page as one object (qshared.overview) – items carry "count" (cards in it; binders: filled pockets)
 export async function overview(ctx) {

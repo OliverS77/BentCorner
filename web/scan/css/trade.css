@@ -200,6 +200,10 @@ html.calm :is(#page-trade, #page-orbit) .tr-qa.new, html.calm :is(#page-trade, #
 :is(#page-trade, #page-orbit) .rl-req { display: grid; grid-template-columns: 44px 1fr; gap: 6px 12px; align-items: center; }
 :is(#page-trade, #page-orbit) .rl-req .tr-fkeys { grid-column: 1 / -1; }
 :is(#page-trade, #page-orbit) .rl-who { display: grid; min-width: 0; }
+/* z8: what a new friend gets + its switch (request rows, under the ID field) */
+:is(#page-trade, #page-orbit) .rl-share { grid-column: 1 / -1; display: grid; gap: 2px; }
+:is(#page-trade, #page-orbit) .rl-share .why { margin: 0; }
+:is(#page-trade, #page-orbit) .rl-share-sw { display: inline-flex; align-items: center; gap: 4px; color: var(--text2); font-size: 14px; margin-left: -8px; }
 :is(#page-trade, #page-orbit) .rl-who b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 :is(#page-trade, #page-orbit) .rl-who small { color: var(--text2); font-size: 13px; }
 :is(#page-trade, #page-orbit) .tr-mail { margin: 6px 0 0; }
@@ -257,8 +261,6 @@ html.calm :is(#page-trade, #page-orbit) .tr-qa.new, html.calm :is(#page-trade, #
                           stroke-linecap: round; stroke-linejoin: round; color: var(--text2); }
 #page-trade .tr-box b { font: 600 16px "Barlow"; letter-spacing: .02em; }
 #page-trade .tr-box small { font: 11px var(--mono); color: var(--dim); letter-spacing: .04em; margin-top: -2px; }
-#page-trade .tr-box.off { opacity: .38; background: none; box-shadow: inset 0 0 0 1px var(--line2); }
-#page-trade .tr-box.off { pointer-events: none; }   /* a picture, nothing to tap (logic/tradehome.js ALERTS_BOX) */
 /* Lists, folder "Binders" (29.11.2026): the profile's grid without its heading (the folder names it) */
 #page-trade .tr-binders > h3.sec { display: none; }
 #page-trade .tr-binders .pf-binders { margin-top: 14px; }
@@ -274,3 +276,61 @@ html.calm :is(#page-trade, #page-orbit) .tr-qa.new, html.calm :is(#page-trade, #
 :is(#page-trade, #page-orbit) .tr-fbinder.ds-frow { flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; padding: 8px 0; }
 :is(#page-trade, #page-orbit) .tr-fbinder.ds-frow span { max-width: 100%; }
 :is(#page-trade, #page-orbit) .ds-fhead { margin: 16px 0 6px; font: 600 11px var(--mono); letter-spacing: .12em; color: var(--muted); }
+/* Lists, folder "Price alerts" (pages/trade-alerts.js, web-preisalarme 16.12.2026): the PC's table as rows for the phone –
+   picture, name, what, now, the rule (● triggered), ✎ and the bin; the editor opens in the row as one light box */
+#page-trade .al { display: flex; flex-direction: column; flex: none; margin-top: 14px; }
+#page-trade .al-add { display: flex; gap: 8px; flex-wrap: wrap; }
+#page-trade .al-addb { flex: 1 1 auto; min-height: 44px; height: auto; padding: 0 14px; font-size: 14px; }
+#page-trade .al-addb.act { color: var(--hi); box-shadow: 0 0 0 1px var(--line2); }
+#page-trade .al-add .key:not(.al-addb) { height: 44px; padding: 0 14px; }
+#page-trade .al-sugg { display: flex; flex-direction: column; margin-top: 4px; }
+#page-trade .al-sg { text-align: left; min-height: 40px; padding: 0 12px; color: var(--text); border-bottom: 1px solid var(--line); }
+#page-trade .al-sg:active { color: var(--hi); }
+#page-trade .al-err { color: var(--warn, #d48a8a); margin-top: 8px; }
+#page-trade .al-lpick { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+#page-trade .al-filter { display: flex; gap: 8px; align-items: center; margin-top: 14px; }
+#page-trade .al-filter .pill { flex: none; height: 44px; }
+#page-trade .al-sort { margin-top: 10px; overflow-x: auto; scrollbar-width: none; }
+#page-trade .al-sort button { flex: 1 0 auto; padding: 0 10px; white-space: nowrap; letter-spacing: .06em; }
+#page-trade .al-empty { margin-top: 14px; }
+#page-trade .al-sec { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px; margin: 20px 0 6px; padding-top: 10px; border-top: 1px solid var(--line);
+                      font: 600 15px "Inter", system-ui, sans-serif; color: var(--text); letter-spacing: normal; text-transform: none; }
+#page-trade .al-sec span { color: var(--text2); }
+#page-trade .al-sec small { font-size: 12px; font-weight: 400; color: var(--dim); }
+#page-trade .al-row { border-radius: 12px; margin: 2px 0; }
+#page-trade .al-row.hit { box-shadow: inset 0 0 0 1px var(--text2); }
+#page-trade .al-row.open { background: var(--surface); box-shadow: inset 0 0 0 1px var(--line2); padding-bottom: 10px; }
+#page-trade .al-line { display: flex; align-items: center; gap: 4px; padding-right: 4px; }
+#page-trade .al-main { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 6px 8px; text-align: left; color: var(--text);
+                       -webkit-tap-highlight-color: transparent; }
+#page-trade .al-img { width: 36px; height: 50px; border-radius: 3px; display: grid; place-items: center; color: var(--line2); font-size: 18px; }
+#page-trade .al-t { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+#page-trade .al-t b { font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#page-trade .al-t small { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#page-trade .al-rule { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#page-trade .al-row.hit .al-rule { color: var(--text); }
+#page-trade .al-row.draft .al-rule { color: var(--dim); font-style: italic; }
+#page-trade .al-now { flex: none; font: 600 13px var(--mono); color: var(--text2); }
+#page-trade .al-line .key.small { min-width: 40px; height: 40px; }
+#page-trade .al-ek.on { color: var(--hi); }
+#page-trade .al-dk svg { width: 18px; height: 18px; }
+#page-trade .al-ed { padding: 4px 12px 0; display: flex; flex-direction: column; gap: 8px; }
+#page-trade .al-ed h4 { margin: 10px 0 0; font: 600 11px var(--mono); letter-spacing: .12em; color: var(--muted); }
+#page-trade .al-shown { margin: 0; font-size: 13px; color: var(--text2); }
+#page-trade .al-prints { display: flex; flex-wrap: wrap; gap: 6px; max-height: 132px; overflow-y: auto; }
+#page-trade .al-prow { display: flex; align-items: center; gap: 10px; }
+#page-trade .al-prow > span { flex: none; width: 82px; font-size: 13px; color: var(--muted); }
+#page-trade .al-seg { flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+#page-trade .al-seg button { flex: 1 0 auto; white-space: nowrap; letter-spacing: .04em; padding: 0 10px; }
+#page-trade .al-fin { flex-direction: column; align-items: stretch; gap: 6px; }
+#page-trade .al-fin > span { width: auto; }
+#page-trade .al-fin .al-seg button { flex: 1 1 0; min-width: 0; white-space: normal; line-height: 1.2; min-height: 44px; height: auto; padding: 4px 6px; }
+#page-trade .al-lim { display: flex; align-items: center; gap: 8px; }
+#page-trade .al-lim .pill { flex: none; height: 44px; min-width: 132px; }
+#page-trade .al-num { flex: 1; min-width: 0; text-align: right; }
+#page-trade .al-num:disabled { opacity: .45; }
+#page-trade .al-unit { flex: none; width: 16px; color: var(--muted); }
+#page-trade .al-note { margin: 0; }
+#page-trade .al-keys { flex-wrap: wrap; }
+#page-trade .al-keys .key { height: 44px; padding: 0 16px; }
+#page-trade .al-keys .al-delk { margin-right: auto; color: var(--text2); }

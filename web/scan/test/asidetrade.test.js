@@ -33,11 +33,11 @@ test("offers and list alarms go aside unchanged (they come back like decks)", ()
   assert.deepEqual(Ax.ownOnly([offer, alarms]), [offer, alarms]);
 });
 
-test("bringing back: never a ticket; offers yes; list alarms – the web doesn't keep them (aside-kinds web_keeps_not)", () => {
+test("bringing back: never a ticket; offers yes; list alarms yes (the web keeps them since web-preisalarme 16.12.)", () => {
   const r = Ax.restorable(() => true);
   assert.equal(r("*", "pending_trades", "T1"), false);
   assert.equal(r("*", "offers", "O1"), true);
-  assert.equal(r("*", "settings", "list_alarms"), false, "no such document on the web");
+  assert.equal(r("*", "settings", "list_alarms"), true, "like the PC: they come back");
   assert.equal(r("*", "settings", "relay"), false, "the mailbox state stays as before");
 });
 

@@ -36,10 +36,11 @@ function device(dev) {
 }
 const decks = async G => Object.keys((await S.loadState(G)).view("mtg/decks")).sort();
 
-test("„keep mine“ on the phone: one snap with takeover – its decks, the PC's alarms passed through; the PC takes it 1:1", async () => {
+test("„keep mine“ on the phone: one snap with takeover – its decks and alarms, the PC's team messages passed through; the PC takes it 1:1", async () => {
   const seed = await newSeed(), net = vault(), PC = device("pcpc"), PH = device("phph");
   await PC.own("mtg/decks", "pc-deck", { name: "PC" });
   await PC.own("*/alarms", "mtg|card|Bolt|m10|s1|0|", { below: 150, src: "cm", basis: "trend" });
+  await PC.own("*/inbox", "n1", { t: 1793600000000, title: "Hallo", text: "Team", via: "news", read: false });
   await PC.ex(net, seed);
   // the phone chose „keep this device's state“: its documents are seeded against nothing at the first exchange
   await PH.G.put("settings", { id: "sync_takeover_out", v: { at: T, device: "phone" } });
@@ -50,7 +51,8 @@ test("„keep mine“ on the phone: one snap with takeover – its decks, the PC
   assert.equal(snap.takeover.dev, "phph");
   assert.equal(snap.takeover.device, "phone");
   assert.deepEqual(Object.keys(snap.kinds["mtg/decks"]), ["phone-deck"], "only the phone's decks");
-  assert.ok(snap.kinds["*/alarms"]["mtg|card|Bolt|m10|s1|0|"], "the PC's alarm passed through");
+  assert.ok(snap.kinds["*/inbox"]["n1"], "the PC's team message passed through (the web keeps no inbox)");
+  assert.equal(snap.kinds["*/alarms"]?.["mtg|card|Bolt|m10|s1|0|"], undefined, "alarms: the phone's own state (web-preisalarme 16.12.)");
   assert.equal(await PH.G.get("settings", "sync_takeover_out"), null);
   // the PC: an unsent change of its own, then it sees the takeover -> own aside, the vault 1:1, its change dropped
   await PC.own("mtg/decks", "pc-deck-2", { name: "PC 2" });

@@ -2,7 +2,7 @@
 // Part 1 (ports, lead 02.11.2026): the Orbit line at the top (where your data travels now, "Change ›" → the levels under
 // Profile), the folders Wishlists · Trade lists · Own lists as a segment, their lists as tiles – a tap opens the list in
 // the library (lib-lists.js openList), "+ New list" turns into a name field like the desktop's tile. Friends, offers,
-// binders and price alerts follow with their parts (hidden until then, never "soon").
+// binders follow with their parts (hidden until then, never "soon"). Price alerts: a folder of Lists (pages/trade-alerts.js).
 // F1 (ports 02.11.2026): friends from files above the folders – strip, import, your trade file (pages/trade-friends.js).
 // The lists' data comes from lib-lists.js (listsOverview / onLists, library) – this page only shows and creates.
 // Several games (qtrade_lists.listGames / newListFull, lead 03.11.): the new list's tile has the games you keep data for
@@ -19,6 +19,8 @@ import { initFriends, friendsHtml, friendPageHtml, wireFriends, reset as resetFr
 import { editOffer } from "./trade-swap.js";
 import { initOffers, offersHtml, wireOffers, openCount, resetOffers } from "./trade-offers.js";
 import { initShared, sharedHtml, wireShared, sharedCount, resetShared } from "./trade-shared.js";   // „Shared with friends“ (lead 07.11.)
+// Lists, folder "Price alerts" (BACKLOG, Oliver 29.11.2026: like the PC's lists side bar) – web-preisalarme 16.12.2026
+import { initAlerts, alertsHtml, wireAlerts, resetAlerts, boxCount, checkSoon } from "./trade-alerts.js";
 import * as Games from "../gamedata.js";
 import { counts } from "../store.js";
 import { sideScroll } from "../ui.js";
@@ -74,6 +76,7 @@ const page = (m, key, title, nav) => ({
     initOffers(ctx);
     initShared(ctx, () => { if (shown()) draw(); });
     initBinders(ctx);
+    initAlerts(ctx);
     addTexts(profileTexts);
     if (!document.querySelector('link[data-page="profile"]'))   // the binder tiles' styles (css/profile.css)
       document.head.insertAdjacentHTML("beforeend", '<link rel="stylesheet" href="./css/profile.css" data-page="profile">');
@@ -81,19 +84,21 @@ const page = (m, key, title, nav) => ({
   async show(el, r) {
     mode = m;
     root = el;
-    if (m === "lists") folders.lists = ["wish", "have", "custom", "binders"].includes(r?.path?.[0]) ? r.path[0] : null;
+    if (m === "lists") folders.lists = ["wish", "have", "custom", "alerts", "binders"].includes(r?.path?.[0]) ? r.path[0] : null;
     adding = false; newGame = null; waiting = "";
     resetFriends();
     resetOffers();
     resetShared();
+    resetAlerts();
     rec = await loadOrbit();
     off?.();
     off = onLists(() => { if (shown()) draw(); });
     addEventListener("bc-relay", relayed);   // the mailbox brought something (pages/relay-ui.js)
+    addEventListener("bc-prices", relayed);   // the day's prices came (price alerts: now, checking)
     if (mode === "lists") listenBinders(() => { if (shown()) draw(); });
     await draw();
   },
-  hide() { off?.(); off = null; adding = false; removeEventListener("bc-relay", relayed); if (mode === "lists") stopBinders(); },
+  hide() { off?.(); off = null; adding = false; removeEventListener("bc-relay", relayed); removeEventListener("bc-prices", relayed); if (mode === "lists") stopBinders(); },
   onLang() { if (shown()) draw(); },
 });
 export default page("lists", "trade", "pg_trade", "trade");   // "Lists" (Oliver 29.11.2026; was "Lists & Orbit")
@@ -124,7 +129,12 @@ async function draw() {
   // Orbit (Oliver 29.11.2026): two tabs – "Friends" (the friends, loading a ticket, the trade offers below) and "Shared by
   // you" (what you share – later binders, lists, decks, the library); no count on "Friends"
   const nBinders = mode === "lists" ? (await binderTiles(ctx).catch(() => [])).length : 0;
-  const ov = mode === "lists" ? [...ov0, { kind: "binders", title: t("bnd_title"), lists: { length: nBinders } }] : [{ kind: "friends", title: t("orb_friends"), lists: { length: null } },
+  // price alerts (the desktop's folder between the lists and the binders): checked once per new day's prices, the box
+  // counts "triggered/all" like the PC's side bar
+  if (mode === "lists" && orbit.pricesOn(rec)) await checkSoon(() => draw()).catch(e => console.warn("alarms check:", e));
+  const nAlerts = mode === "lists" ? await boxCount().catch(() => "0/0") : "";
+  const ov = mode === "lists" ? [...ov0, { kind: "alerts", title: t("tr_alerts"), lists: { length: null }, count: nAlerts },
+                                 { kind: "binders", title: t("bnd_title"), lists: { length: nBinders } }] : [{ kind: "friends", title: t("orb_friends"), lists: { length: null } },
               { kind: "shared", title: t("orb_shared"), lists: { length: nShared } }];
   const friendsOn = orbit.friendsShown(rec);   // Web-B (Oliver 06.11.): friends and trade tickets only in Full Orbit
   const page = mode === "orbit" && friendsOn ? await friendPageHtml() : null;   // a friend picked: their tabs (lead 02.11.)
@@ -151,11 +161,13 @@ async function draw() {
       `<div class="tr-keys"><button type="button" class="key" data-act="cancel">${esc(tr("Cancel"))}</button>` +
       `<button type="button" class="key on" data-act="ok">${esc(tr("Create"))}</button></div></div>`
     : `<button type="button" class="tr-tile tr-new" data-act="new"><span class="tr-plus" aria-hidden="true">+</span><b>${esc(tr("New list"))}</b></button>`;
-  if (home) {   // the boxes: your lists' folders, then the ones still to come grey (price alerts – nothing to tap)
-    root.innerHTML = homeHtml(ov, { icons: BOX_ICON, esc, num, alertsTitle: t("tr_alerts") });   // the grey box: logic/tradehome.js ALERTS_BOX
+  if (home) {   // the boxes: your lists' folders, the price alerts, the binders
+    root.innerHTML = homeHtml(ov, { icons: BOX_ICON, esc, num });
     for (const b of root.querySelectorAll("[data-open]")) b.addEventListener("click", () => ctx.nav.go("#/trade/" + b.dataset.open));
     return;
   }
+  const alerts = mode === "lists" && sec.kind === "alerts" ? await alertsHtml(rec, ov0) : "";
+  if (my !== drawing || !root) return;
   root.innerHTML = (mode === "orbit" ?   // the Orbit line, the backup card and the friends: the Orbit page only
     `<a class="tr-orbit" href="#/profile">${ICON}<span>${esc(`${tr(orbit.NAMES[lv])} · ${tr(REST[lv])}`)}</span><b>${esc(tr("Change ›"))}</b></a>` +
     `<div class="tr-backup"></div>` : "") +   // existing users in Full Orbit: the online backup's card (rescue-ui.js)
@@ -165,9 +177,10 @@ async function draw() {
       `${esc(s.title)}${s.lists.length == null ? "" : ` <small>${num(s.lists.length)}</small>`}</button>`).join("")}</div>`) +
     // the wishlist outside Full Orbit: no line ("What you're looking for." said nothing new – Oliver 16.11.2026); with
     // friends on the full sentence stays (it says who sees the list)
-    (sec.kind === "shared" || sec.kind === "friends" || sec.kind === "binders" || (sec.kind === "wish" && !friendsOn) ? "" : `<p class="why tr-why">${esc(tr(FOLDERS[sec.kind]))}</p>`) +
+    (sec.kind === "shared" || sec.kind === "friends" || sec.kind === "binders" || sec.kind === "alerts" || (sec.kind === "wish" && !friendsOn) ? "" : `<p class="why tr-why">${esc(tr(FOLDERS[sec.kind]))}</p>`) +
     // no switch „Missing cards of my decks count as wishes“ any more – only the lists count (Oliver 08.12.2026, A6)
     (sec.kind === "binders" ? `<div class="tr-binders">${await bindersHtml()}</div>` :
+     sec.kind === "alerts" ? `<div class="al">${alerts}</div>` :
      sec.kind === "shared" ? (friendsOn ? await sharedHtml() : veilHtml(FRIENDS_NOTE)) :
      sec.kind === "friends" ? `<div class="tr-friends">${friendsOn ? fr : veilHtml(TRADE_NOTE)}</div>` +
        // the trade offers under the friends: a heading, its line, the tickets (they are trades with friends); outside
@@ -185,6 +198,7 @@ async function draw() {
   sideScroll(seg);   // also with a mouse (29.11.)
   if (seg && on) { const r = seg.getBoundingClientRect(), o = on.getBoundingClientRect(); seg.scrollLeft += (o.left - r.left) - (r.width - o.width) / 2; }
   if (sec.kind === "binders") wireBinders(root.querySelector(".tr-binders"), () => draw());
+  if (sec.kind === "alerts") wireAlerts(root, () => draw());
   if (sec.kind === "shared" && friendsOn) wireShared(root);
   if (sec.kind === "friends" && friendsOn) wireOffers(root, () => draw(), (fid, o, myId) => { pickFriend(fid); editOffer(o, myId); draw(); });
   if (friendsOn && sec.kind === "friends") wireFriends(root);

@@ -25,8 +25,8 @@ export function ticketOnly(d) {
 }
 //
 // „Web = Desktop“ (lead 07.11., docs/web/aside-kinds.json – one list for both, tested on both sides): what comes back
-// (RESTORE: decks, lists, wishlist, binders, the collection with its logs, bookings, trade offers, profile – price and
-// list alerts the web doesn't keep), what is only looked at (VIEW_ONLY: open tickets), what never goes aside nor comes
+// (RESTORE: decks, lists, wishlist, binders, the collection with its logs, bookings, trade offers, profile, price and
+// list alerts – on the web since web-preisalarme 16.12.2026), what is only looked at (VIEW_ONLY: open tickets), what never goes aside nor comes
 // back (NEVER: friend data of every kind – shared, imported, notes, folders –, the mailbox state, devices, inbox).
 // kindOf maps the web's documents onto those names; anything not named goes aside as before and stays as it is.
 export const RESTORE = new Set(["decks", "lists", "wishlist", "binders", "collection", "logs", "bookings", "offers", "profile",
@@ -35,7 +35,8 @@ export const VIEW_ONLY = new Set(["pending"]);
 export const NEVER = new Set(["friends_shared", "friendboards", "friendlibs", "friendnotes", "friendfolders", "relay", "devices", "inbox"]);
 const LISTS = { lists: "lists", wishlist: "wishlist", binders: "binders" };
 const GAME_COLL = { decks: "decks", items: "collection", hidden: "collection", sessions: "logs", bookings: "bookings" };
-const GLOBAL_SETTINGS = { profile: "profile", relay: "relay", friend_notes: "friendnotes", friend_folders: "friendfolders" };
+const GLOBAL_SETTINGS = { profile: "profile", relay: "relay", friend_notes: "friendnotes", friend_folders: "friendfolders",
+  price_alarms: "price_alarms", list_alarms: "list_alarms" };
 export function kindOf(g, c, k, d = null) {
   if (g === "*") {
     if (c === "offers") return "offers";

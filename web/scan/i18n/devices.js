@@ -53,6 +53,9 @@ export default {
   // coupled, outside Full Orbit (lead/legal 07.11., the PC's desk-fullorbit word for word – with legal's 183-day add-on)
   dv_orbit_paused: ["Sync is paused until you're back in Full Orbit. Your online backup stays; if none of your devices accesses it for 6 months (183 days), it is deleted.",
                     "Der Abgleich pausiert, bis du wieder im Ganzen Orbit bist. Deine Online-Sicherung bleibt; greift 6 Monate (183 Tage) lang keines deiner Geräte darauf zu, wird sie gelöscht."],   // the collection (like the desktop's line)
+  // coupled, in Full Orbit without the age answer (legal 13.12.2026, word for word – PC net/boxbase.py AGE_PAUSED_183)
+  dv_age_paused: ["Sync is paused until you confirm your age. Your online backup stays; if none of your devices accesses it for 6 months (183 days), it is deleted.",
+                  "Der Abgleich pausiert, bis du dein Alter bestätigt hast. Deine Online-Sicherung bleibt; greift 6 Monate (183 Tage) lang keines deiner Geräte darauf zu, wird sie gelöscht."],
   dv_and: [" and ", " und "],
   dv_coupling: ["Coupling … (a few seconds)", "Koppeln … (ein paar Sekunden)"],
   dv_err_gone: ["The code doesn't fit or has expired – show a new one on your PC.", "Der Code passt nicht oder ist abgelaufen – zeig am PC einen neuen."],

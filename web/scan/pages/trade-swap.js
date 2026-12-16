@@ -46,6 +46,8 @@ const eur = v => (v == null ? "–" : fmt(v, "EUR"));
 // minors" trading tip (legal 2026-11-03, Oliver"s OK): always there, a grey line under the trade – no one-time hint
 const TIP = "Tip: Trade only with people you know and check the value first. Don't give your address to people you only know online. If you're under 18, talk to your parents first.";
 const minorsTip = () => `<p class="why tr-tip">${esc(tr(TIP))}</p>`;
+// z8 (legal 16.12.2026): the fixed price line under the sum (logic/tradeswap.js VALUE_NOTE)
+const valueNote = (v, game) => tr(S.VALUE_NOTE, { value: eur(v), source: S.priceSource(game) });
 
 function cardOf(row) {   // [set, number, lang, foil, count, name] -> the card in the pack (with today's price) or null
   const raw = ctx.cards.raw?.();
@@ -105,6 +107,7 @@ function line(b) {
 function barHtml(b) {
   const any = sw.get.some(r => r.checked) || sw.give.some(r => r.checked);
   let h = `<p class="tr-sum">${line(b)}</p>`;
+  if (sw.prices && b.kind !== "none" && b.kind !== "count") h += `<p class="why tr-value">${esc(valueNote(b.gs, ctx.game.key))}</p>`;
   if (sw.prices && sw.cash) {
     const pay = sw.money >= 0;
     h += `<div class="tr-cash"><div class="seg" role="group"><button type="button" data-pay="1" class="${pay ? "on" : ""}">${esc(tr("you pay"))}</button>` +

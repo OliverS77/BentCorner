@@ -54,8 +54,9 @@ async function snapDue(G, ops, nowMs) {
 
 // kinds the web doesn't keep yet (lead 07.11.: the PC's data must never get lost through the phone). A normal snap is
 // built from the whole State and carries them on anyway; „Stand von diesem Gerät behalten“ (a takeover snap of this
-// device's own state) must take them from the vault – takeoverState() does that.
-export const WEB_KEEPS_NOT = ["alarms", "listalarms", "inbox"];
+// device's own state) must take them from the vault – takeoverState() does that. The price alerts (alarms, listalarms)
+// live on the web since web-preisalarme (16.12.2026): this device's own ones count, like every other kind.
+export const WEB_KEEPS_NOT = ["inbox"];
 const base = c => c.slice(c.indexOf("/") + 1);
 // this device's state for a takeover snap, with the vault's entries of the kinds the web doesn't keep (as they are –
 // clocks and all – so nothing of the PC's goes); everything else is this device's
@@ -114,6 +115,9 @@ export async function noteGuard(G, r) {
 }
 
 const TAKE_OUT = "sync_takeover_out", TAKE_SEEN = "sync_takeover_seen", FETCHED = "sync_fetched_at";
+// web-preisalarme (16.12.2026): the price alerts this device's State already held before the web kept them are written
+// into its documents once (afterwards only when they change) – this device's mark that it happened (stays here)
+export const ALARMS_IN = "sync_alarms_in";
 const newerTake = (a, b) => !!a && (!b || Number(a.at || 0) > Number(b.at || 0) || (Number(a.at || 0) === Number(b.at || 0) && String(a.dev) > String(b.dev || "")));
 
 // -> {got, sent, snap, heal, newer, every, closed, deleted, emptied, aside, asideFirst, again, changed: [kinds]}; throws
@@ -133,6 +137,10 @@ export async function exchange({ G, net, seed, dev, now = () => Date.now(), trie
   let wantSnap = false, restoring = (await G.get("settings", RESTORE))?.v === true;
   const restored = async () => { restoring = false; await G.del("settings", RESTORE); };
   const finish = async () => {
+    if (storeOf && !rep.deleted && !rep.emptied && !rep.newer && (await G.get("settings", ALARMS_IN))?.v !== true) {
+      for (const k of ["*/alarms", "*/listalarms"]) if (st.kinds[k] && Object.keys(st.view(k)).length) rep.changed.add(k);
+      await G.put("settings", { id: ALARMS_IN, v: true });
+    }
     const out = done(rep, onChanged);
     if (storeOf && out.changed.length) {
       for (const d of await G.all(OPS)) if (d.op) st.apply(d.op);   // changes made meanwhile win over nothing
