@@ -1,0 +1,79 @@
+/* Settings (pages/settings.js) – rows with a short explanation under the label, everything in the page */
+#page-settings .st-row { flex-wrap: wrap; gap: 8px 12px; }
+#page-settings .st-row > span:first-child { flex: 1 1 160px; min-width: 0; }
+#page-settings .st-row small { display: block; margin-top: 3px; color: var(--muted); font-size: 12.5px; line-height: 1.4; }
+#page-settings .st-row .seg { flex-wrap: wrap; }
+#page-settings .st-shops { display: flex; flex-wrap: wrap; gap: 6px; flex-basis: 100%; }   /* a row of chips under the text (lead) */
+#page-settings .st-shop { height: auto; min-height: 44px; padding: 6px 12px; opacity: .45; }   /* 44 like the card page's shop links (lead 03.11.) */
+#page-settings .st-shop.on { opacity: 1; }
+#page-settings .st-why { padding: 10px 0; margin: 0; }
+/* Friends & privacy (Oliver 08.12.2026, DEV round A9, PC 33bbba21): the plain texts 15 px and one step brighter */
+#page-settings [data-fold="privacy"] .why { font-size: 15px; line-height: 1.45; color: var(--text2); }
+#page-settings .st-storage .key { margin-top: 10px; }
+#page-settings .pbody { scrollbar-width: none; }
+#page-settings .pbody::-webkit-scrollbar { display: none; }
+#page-settings .st-num { display: inline-flex; align-items: center; gap: 6px; }
+#page-settings .st-num input { width: 6.5em; font: inherit; font-size: 16px; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line, #8884); background: transparent; color: inherit; text-align: right; }
+/* 0.9.15 l (Oliver 11.12.2026): a phone menu – the list (st-l1) and the section's page (st-l2) are two layers with fixed
+   places, each its own scroller; the page slides in from the right, the list stays where it was. overflow: clip – nothing
+   (not even a script's scrollIntoView) can shift the page sideways. html.calm / reduced motion: ui.css drops the slide. */
+#page-settings .pbody { position: relative; overflow: clip; padding: 0; }
+#page-settings .st-l1, #page-settings .st-l2 { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain;
+  padding: 4px 10px 24px; scrollbar-width: none; background: var(--bg); }
+#page-settings .st-l1::-webkit-scrollbar, #page-settings .st-l2::-webkit-scrollbar { display: none; }
+#page-settings .st-l1 { transition: transform .3s var(--ease), opacity .3s var(--ease), visibility 0s; }
+#page-settings .st-l2 { transform: translateX(100%); visibility: hidden; box-shadow: -14px 0 28px rgba(0,0,0,.35);
+  transition: transform .3s var(--ease), visibility 0s .3s; }
+#page-settings .st-in .st-l1 { transform: translateX(-25%); opacity: 0; visibility: hidden;
+  transition: transform .3s var(--ease), opacity .3s var(--ease), visibility 0s .3s; }
+#page-settings .st-in .st-l2 { transform: none; visibility: visible; transition: transform .3s var(--ease), visibility 0s; }
+#page-settings .st-now .st-l1, #page-settings .st-now .st-l2 { transition: none; }   /* arriving from another page: at once */
+/* the list: name, grey short line, › – as high as a settings row; the section's name in the head: one size smaller, at
+   most two lines in the head's 44 px (like a card's long name) – the head never grows */
+#page-settings .st-mrow { width: 100%; min-height: 60px; display: flex; align-items: center; gap: 12px; padding: 8px 2px;
+  border-bottom: 1px solid var(--line); text-align: left; color: var(--text); }
+#page-settings .st-mx { flex: 1; min-width: 0; }
+#page-settings .st-mt { display: block; font-size: 16px; }
+#page-settings .st-ms { display: block; margin-top: 2px; font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#page-settings .st-mrow .chev { flex: none; font-size: 16px; color: var(--muted); }
+#page-settings .head h1.st-subh { font-size: 19px; line-height: 1.18; letter-spacing: .05em; min-width: 0;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
+#page-settings .st-sub > .list { padding-top: 2px; }
+/* the search (qsettings.py): the field above the list; hits = path key + the real row */
+#page-settings .st-find { display: flex; padding: 2px 0 10px; }
+#page-settings .st-fhead { margin: 2px 0 6px; }
+#page-settings .st-hits + .st-hits { border-top: 1px solid var(--line2); margin-top: 6px; padding-top: 6px; }   /* between sections a line */
+#page-settings .st-hit { padding: 6px 0 8px; }
+#page-settings .st-path { min-height: 44px; height: auto; max-width: 100%; }
+#page-settings .st-hit .list > .lrow:first-child { border-top: 0; }
+/* a jumped-to part: a frame inside it for a moment, nothing dims, nothing moves */
+#page-settings .st-flash { position: relative; }
+#page-settings .pbody { margin-inline: -10px; }   /* the layers reach into the page padding (their own 10 px): room for that frame, content stays put */
+#page-settings .st-flash::after { content: ""; position: absolute; inset: -2px -10px; border-radius: 10px; pointer-events: none;
+  box-shadow: inset 0 0 0 2px var(--text); animation: st-flash 2.6s ease-out forwards; }
+@keyframes st-flash { 0%, 70% { opacity: 1; } 100% { opacity: 0; } }
+html.calm #page-settings .st-flash::after { animation: none; }
+/* the donation paragraph (qsetpages.page_about): a plain text link in the text colour, underlined like the desktop's
+   label links – no logo, no button look (docs/entscheidungen/spenden.md) */
+#page-settings .st-coffee { padding: 10px 0 16px; }
+#page-settings .st-coffee .why { margin: 0 0 8px; }
+#page-settings .st-coffee-a { display: inline-block; padding: 6px 0; color: var(--text); text-decoration: underline;
+  text-decoration-color: var(--line2); text-underline-offset: 3px; }
+#page-settings .st-coffee-a:hover { text-decoration-color: var(--text); }
+/* the backup lamp (logic/backup.js): a dot after the list's name "Data", the reason bright under "Save backup" */
+#page-settings .st-mrow.st-lamp .st-mt::after { content: ""; display: inline-block; width: 7px; height: 7px; margin-left: 8px; vertical-align: middle;
+  border-radius: 50%; background: var(--lamp, #ffa24a); box-shadow: 0 0 8px color-mix(in srgb, var(--lamp, #ffa24a) 70%, transparent); }   /* orange like the PC (30.11.2026) */
+#page-settings .st-bkp.lit { color: var(--text); }
+#page-settings .st-riskrow { display: flex; align-items: center; min-height: 52px; }   /* key or "Remind me again": nothing jumps */
+#page-settings .st-riskrow .key { flex: none; }   /* as wide as its text, like the fold's other keys (lead 03.11.) */
+#page-settings .st-remind { font-size: 13px; color: var(--text2); text-decoration: underline; text-decoration-color: var(--line2);
+  text-underline-offset: 3px; padding: 10px 0; }
+/* the GPL notices (logic/source.js – only with a source address) */
+#page-settings .st-gpl { padding-bottom: 10px; }
+#page-settings .st-gpl p { margin-top: 6px; font-size: 13px; line-height: 1.5; color: var(--text2); }
+#page-settings .st-gpl .st-gpl-h { color: var(--text); font-size: 14px; }
+#page-settings .st-gpl a { color: var(--text); text-decoration: underline; text-decoration-color: var(--line2); word-break: break-all; }
+/* legal 10.12.: the backup file's warning – orange, never folded (PC #ffa24a); darker on light for contrast */
+#page-settings .st-bkwarn { color: #ffa24a; }
+:root[data-theme="light"] #page-settings .st-bkwarn { color: #b85c00; }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) #page-settings .st-bkwarn { color: #b85c00; } }

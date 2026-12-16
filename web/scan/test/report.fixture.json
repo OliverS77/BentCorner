@@ -1,0 +1,55 @@
+[
+ {
+  "reason": "illegal",
+  "note": "",
+  "content": {
+   "name": "Jörg Ümlaut",
+   "back": "",
+   "shared": []
+  },
+  "raw": "{\"name\":\"Jörg Ümlaut\",\"back\":\"\",\"shared\":[]}",
+  "digest": "37da776bf8509e79a1e34c0551b82ecdba6b96661e614b99b031056d90a2514c"
+ },
+ {
+  "reason": "hate",
+  "note": "Notiz mit „Anführungszeichen“, \"quotes\", Backslash \\ und Zeilen\numbruch\tTab",
+  "content": {
+   "name": "Kim 🐉✨",
+   "back": "v3:14x20:abc",
+   "shared": [
+    "Wünsche 💎",
+    "Tausch – Binder",
+    "日本語"
+   ],
+   "n": 3,
+   "f": 1.5,
+   "z": 0,
+   "e": null,
+   "neg": -7,
+   "big": 12345678901234
+  },
+  "raw": "{\"name\":\"Kim 🐉✨\",\"back\":\"v3:14x20:abc\",\"shared\":[\"Wünsche 💎\",\"Tausch – Binder\",\"日本語\"],\"n\":3,\"f\":1.5,\"z\":0,\"e\":null,\"neg\":-7,\"big\":12345678901234}",
+  "digest": "8c13c3b2ee298b101e03606101050eed9abf677caea61ae741f54c602e19518b"
+ },
+ {
+  "reason": "other",
+  "note": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "content": {},
+  "raw": "{}",
+  "digest": "ab8312fe190f60d151ec2500ebdbbebdeeebcd7fd50da4a5fb12e77ad2744392"
+ },
+ {
+  "reason": "sexual",
+  "note": "  line sep and é and control \u0001",
+  "content": {
+   "name": "",
+   "back": "",
+   "shared": [
+    ""
+   ],
+   "back_png": "iVBORw0KGgo="
+  },
+  "raw": "{\"name\":\"\",\"back\":\"\",\"shared\":[\"\"],\"back_png\":\"iVBORw0KGgo=\"}",
+  "digest": "bdb19b1b7a39a953adc8779e354e407ea88b85cc5b2bae52a95f86a110d92a9b"
+ }
+]

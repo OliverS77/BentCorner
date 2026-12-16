@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#141416">
+<meta name="color-scheme" content="dark">
+<!-- started from the home screen: no browser bars (the manifest says standalone; these lines are for older iOS) -->
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Bent°Corner Scan</title>
+<link rel="manifest" href="./manifest.webmanifest" crossorigin="use-credentials">
+<link rel="icon" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="stylesheet" href="./ui.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+
+<!-- the game bar (shell.js, Oliver 29.11.2026): the open game at the very top of every screen; a tap folds the list of
+     games open under it (like the desktop's game switch) -->
+<header class="gbar" id="gbar">
+  <i class="gbar-veil" id="gbar-veil" aria-hidden="true"></i>
+  <button type="button" id="gbar-b" aria-expanded="false" aria-controls="gbar-list"><span id="gbar-name"></span><i class="gbar-ch" aria-hidden="true"></i></button>
+  <div class="gbar-fold" id="gbar-fold"><div class="gbar-in"><div class="list" id="gbar-list"></div></div></div>
+</header>
+
+<!-- the bottom nav (shell.js): the main areas in the PC's order (Oliver 02.11.: Scan · Library · Decks · Orbit · More),
+     Scan as the big key, the rest under "More"; the lit key is the bright one, the lamp (the ° of Bent°Corner) wanders to it -->
+<nav class="nav" id="nav">
+  <!-- v2 (Oliver 16.11.2026): Library · Decks · Scan · Lists | Orbit · More – the Scan key in the middle -->
+  <button data-nav="lib"><span data-t="tab_lib"></span></button>
+  <button data-nav="decks"><span data-t="nav_decks"></span></button>
+  <button data-nav="scan" class="big"><span data-t="scan"></span></button>
+  <button data-nav="trade"><span data-t="nav_trade"></span></button>
+  <button data-nav="more"><span data-t="nav_more"></span><i class="upddot" aria-hidden="true"></i></button>
+  <i class="navdot off" id="nav-dot"></i>
+</nav>
+
+<!-- home: what's on this phone (download, sizes), the app's basics; "Scan" opens the camera -->
+<section id="start" class="screen">
+  <div class="lang" id="lang"><button data-lang="de">DE</button><button data-lang="en">EN</button></div>
+  <div class="start">
+    <!-- the card of the long logo version, its paths 1:1 from icons/lockup-karte-*.svg (assets/logo); the viewBox is the
+         card's own box 50 × 70 widened to the 64 × 86 px of the old drawn mark – same place, same height, nothing moves -->
+    <svg class="logo" aria-hidden="true" viewBox="23.955 15 52.09 70"><g transform="rotate(-7 50 50)"><path class="c" d="M30 15 H54 L75 36 V80 Q75 85 70 85 H30 Q25 85 25 80 V20 Q25 15 30 15 Z"/><path class="b" d="M54 15 L75 36 H59 Q54 36 54 31 Z"/></g></svg>
+    <h1 data-t="title"></h1>
+    <p data-t="intro"></p>
+    <div class="bar" hidden><i id="bar"></i></div>
+    <p class="hint" id="size-hint"></p>
+    <!-- Oliver 16.11.2026 ("too much to read"): the technical rows wait behind "Details â€º" â€“ the size line and the key stay -->
+    <details class="rs-fold" id="start-details"><summary data-t="start_details"></summary>
+      <h2 class="sec" data-t="sec_phone"></h2>
+      <div class="spec" id="spec"></div>
+      <h2 class="sec" data-t="sec_app"></h2>
+      <div class="spec" id="info"></div>
+    </details>
+    <p class="err" id="start-err" hidden></p>
+    <p class="hint" id="start-note" data-t="restarted" hidden></p>
+    <div class="go"><button class="key big" id="go" data-t="download"></button></div>
+  </div>
+</section>
+
+<!-- scanning -->
+<section id="scan" class="screen" hidden>
+  <video id="video" playsinline muted autoplay></video>
+  <!-- the card as the scanner found it (r.quad, video pixels → screen), faint – the frame below is never drawn: where the
+       card lies doesn't matter (quad.js finds it anywhere); it only marks the part read when no card edge is found -->
+  <svg class="quad off" id="quad" aria-hidden="true"><polygon id="quad-p" points=""/><polyline id="quad-top" points=""/></svg>
+  <div class="frame" id="frame"></div>
+  <div class="chip" id="chip" hidden></div>
+  <div class="top">
+    <!-- „Ton“ (0.9.9, lead 14.11.): the volume 0–10 of the scan sounds – a tap lets the key grow into a vertical slider -->
+    <div class="sndk" id="sound"><button class="key" id="sound-key" aria-label="Sound" aria-expanded="false">
+      <svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="w1" d="M16 9.5a3.5 3.5 0 0 1 0 5"/><path class="w2" d="M18.5 7a7 7 0 0 1 0 10"/></svg>
+      <b id="sound-n"></b></button>
+      <div class="sndcol" id="sound-col" hidden><input type="range" id="sound-r" min="0" max="10" step="1" aria-label="Sound"><small id="sound-off"></small></div></div>
+    <!-- Pause/Resume (the desktop's bar: Space; paused = red like there) – SCAN° stops, the camera keeps running -->
+    <button class="key" id="pause" aria-label="Pause"><svg viewBox="0 0 24 24"><path class="ps" d="M9 6v12M15 6v12"/>
+      <path class="pl" d="M8 5.5v13l10.5-6.5z"/></svg></button>
+    <button class="key" id="log-set" aria-label="Log settings"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
+    <button class="key" id="torch" hidden aria-label="Torch"><span class="ld"></span>
+      <svg viewBox="0 0 24 24"><path d="M9 3h6l-1 7h4l-8 11 1-8H7z"/></svg></button>
+  </div>
+  <!-- debug display: a tap on the status bar opens it, a tap on it copies the numbers -->
+  <div class="diag" id="diag" hidden></div>
+  <div class="bottom">
+    <!-- the status bar (logic/stagebar.js, as the desktop's status tile): SCAN°'s real steps, the current one with a
+         running light, and what it is doing – always this height, it never pushes anything -->
+    <div class="stagebar" id="status" role="button" tabindex="0">
+      <div class="chain" id="chain" aria-hidden="true"></div>
+      <div class="line"><span class="lamp" id="lamp"></span><span id="how" class="how"></span><span class="tms" id="ms"></span></div>
+    </div>
+    <!-- questions and settings (scanpanel.js): they grow here and the camera frame makes room – nothing dims -->
+    <div class="spanel" id="panel" hidden></div>
+    <!-- the log's biggest hit (ScanTiles "Biggest hit"): its place is there from the start while prices are on – it never
+         pushes the camera frame -->
+    <button class="tophit" id="tophit" hidden><span class="lb" data-t="top_hit"></span><div class="thumb none" id="tophit-img"></div>
+      <span class="nm" id="tophit-name"></span><span class="pr" id="tophit-price"></span></button>
+    <div class="last" id="last">
+      <button class="lastcard" id="last-card"><div class="thumb none" id="last-img"></div>
+      <div class="meta empty"><div class="nm" id="last-name"></div><div class="sub" id="last-sub"></div></div></button>
+      <button class="fchip" id="last-fin" hidden aria-label="Finish"></button>
+      <div class="count"><div class="num" id="count">0</div><div class="lb" id="count-lb" data-t="cards"></div><div class="val" id="count-val"></div></div>
+    </div>
+    <div class="row">
+      <button class="key wide" id="open-list" data-t="list"></button>
+      <button class="key wide" id="end-log" data-t="p_end_log"></button>
+      <button class="key sq" id="hand-search" aria-label="Search card">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg></button>
+      <button class="key sq" id="undo" aria-label="Undo" disabled>
+        <svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2-5M5 4v4h4"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<!-- list of this session -->
+<section id="list" class="screen" hidden>
+  <div class="page">
+    <div class="head">
+      <button class="key" id="close-list" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <h1 data-t="list"></h1>
+      <div class="tot" id="tot"></div>
+    </div>
+    <div class="rule"></div>
+    <div class="rows" id="rows"></div>
+    <p class="empty-list" id="empty-list" data-t="list_empty"></p>
+  </div>
+  <div class="listfoot">
+    <div class="note"><span data-t="only_here"></span> · <a class="lic" href="#/help/licenses" data-t="licenses"></a></div>
+    <div class="row">
+      <button class="key wide" id="share" data-t="share"></button>
+      <button class="key wide" id="clear" data-t="p_end_log"></button>
+    </div>
+  </div>
+</section>
+
+<!-- library: lib.js draws its own page into this box (search, sort, groups, lists, binders …) -->
+<section id="lib" class="screen" hidden></section>
+
+<!-- the pages (shell.js) are put in before this mark -->
+<i id="pages-end" hidden></i>
+
+
+<!-- switch game (shell.js): the games that are ready can be picked, the others say why not -->
+<section id="games" class="screen" hidden>
+  <div class="page">
+    <div class="head">
+      <button class="key" id="games-back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <h1 data-t="pg_games"></h1>
+    </div>
+    <p class="why" data-t="ph_games"></p>
+    <div class="rule"></div>
+    <div class="phbody" id="games-body"></div>
+  </div>
+</section>
+
+<!-- sheets (always inside the page, no pop-ups) -->
+<div class="sheet more" id="more" hidden>
+  <div class="grab"></div>
+  <h2 data-t="nav_more"></h2>
+  <div class="morelist" id="more-list"></div>
+</div>
+<div class="veil" id="veil" hidden></div>
+<div class="sheet" id="ask" hidden>
+  <div class="grab"></div>
+  <h2 id="ask-h" data-t="which_print"></h2>
+  <div class="why" id="ask-why" data-t="which_print_why"></div>
+  <div class="tiles" id="tiles"></div>
+  <div class="row">
+    <button class="key wide" id="ask-none" data-t="none_of_these"></button>
+    <button class="key wide" id="ask-skip" data-t="skip"></button>
+  </div>
+</div>
+<!-- the same state in the library (lead / legal 12.12.2026): a narrow strip above the nav, a link to the 13+ block – it
+     stays until the age is answered; no pop-up, nothing darkens. app.js ageHint() -->
+<a class="agestrip" id="age-strip" href="#/settings/full-orbit/age" hidden></a>
+<div class="agestrip gatehint" id="gate-hint" role="status" hidden></div>
+<div class="toast" id="toast" hidden></div>
+</body>
+</html>

@@ -1,0 +1,24 @@
+/* the decks' part of Import/Export (pages/deckio.js) – inside ports' Import page; loaded by deckio.js itself */
+.di { display: flex; flex-direction: column; gap: 10px; }
+.di-note { color: var(--text2); font-size: 14px; line-height: 1.5; margin: 0; }
+.di-info { color: var(--hi); font-size: 13px; margin: 0; }
+.di-q { min-height: 44px; }
+.di-list { max-height: 46dvh; overflow-y: auto; }
+.di-deck { min-height: 52px; text-align: left; }
+.di-deck .lamp { flex: none; }
+.di-name { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; color: var(--text2); font-size: 15px; }
+.di-deck.on .di-name { color: var(--hi); }
+.di-name small { font: 10.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.di-keys { display: flex; flex-wrap: wrap; gap: 8px; }
+.di-keys .key { min-height: 52px; flex: 1 1 auto; width: auto; padding: 0 16px; }
+.di-keys .key[disabled] { opacity: .4; }
+.di-field { display: flex; flex-direction: column; gap: 6px; }
+.di-field span { font: 10.5px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.di-field .search { min-height: 44px; }
+.di-cover { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; color: var(--text2); font-size: 13.5px; }
+.di-cover span { flex: 1 1 200px; }
+.di-cover .key { min-height: 44px; width: auto; padding: 0 14px; }
+.di-covers { max-height: 32dvh; overflow-y: auto; }
+.di-covers .lrow { min-height: 44px; text-align: left; }
+.di-img { width: 100%; border-radius: 10px; box-shadow: 0 0 0 1px var(--line); display: block; }
+.di-img.wait { aspect-ratio: 16 / 9; background: var(--surface); }

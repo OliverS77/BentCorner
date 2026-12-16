@@ -1,1 +1,5 @@
 docs/web/identity-vectors.json:generic-api-key:78
+web/scan/test/identity.fixture.json:generic-api-key:78
+web/scan/test/pairing.fixture.json:generic-api-key:8
+web/scan/test/pairing.fixture.json:generic-api-key:16
+web/scan/vendor/sodium-sumo-0.7.15.mjs:generic-api-key:13

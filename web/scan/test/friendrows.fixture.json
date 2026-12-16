@@ -1,0 +1,12817 @@
+{
+"friends": [
+{
+"items": [
+{
+"name": "Card 18",
+"count": 4
+},
+{
+"name": "Card 15",
+"count": 2
+},
+{
+"name": "Card 6",
+"count": 4
+},
+{
+"name": "Card 21",
+"count": 2
+},
+{
+"name": "Card 4",
+"count": 4
+},
+{
+"name": "Card 10",
+"count": 2
+},
+{
+"name": "Card 3",
+"count": 1
+}
+],
+"tradeable": [
+[
+{
+"name": "Card 15",
+"count": 2
+},
+2
+],
+[
+{
+"name": "Card 4",
+"count": 4
+},
+1
+],
+[
+{
+"name": "Card 3",
+"count": 1
+},
+1
+]
+],
+"owned": {
+"Card 18": 4,
+"Card 15": 2,
+"Card 6": 4,
+"Card 21": 2,
+"Card 4": 4,
+"Card 10": 2,
+"Card 3": 1
+},
+"missing": {
+"Card 8": 2,
+"Card 20": 2,
+"Card 1": 2
+},
+"friends": [
+{
+"id": "f0_0",
+"name": "Anna",
+"cards": [
+[
+"mh2",
+"266",
+"en",
+false,
+2,
+"Card 16"
+],
+[
+"mh2",
+"3",
+"en",
+false,
+2,
+"Card 21"
+],
+[
+"mh2",
+"143",
+"en",
+false,
+3,
+"Card 3"
+]
+],
+"wants": [
+[
+"Card 9",
+2
+],
+[
+"Card 8",
+3
+],
+[
+"Card 10",
+1
+],
+[
+"Card 3",
+3
+],
+[
+"Card 4",
+2
+]
+]
+},
+{
+"id": "f0_1",
+"name": "Anna",
+"cards": [
+[
+"mh2",
+"198",
+"en",
+true,
+1,
+"Card 22"
+],
+[
+"mh2",
+"1",
+"en",
+false,
+1,
+"Card 16"
+],
+[
+"mh2",
+"193",
+"en",
+false,
+2,
+"Card 14"
+],
+[
+"mh2",
+"38",
+"en",
+false,
+1,
+"Card 22"
+]
+],
+"wants": [
+[
+"Card 11",
+1
+],
+[
+"Card 10",
+2
+]
+]
+},
+{
+"id": "f0_2",
+"name": "Ben",
+"cards": [
+[
+"mh2",
+"61",
+"en",
+true,
+3,
+"Card 4"
+],
+[
+"mh2",
+"6",
+"en",
+true,
+2,
+"Card 6"
+],
+[
+"mh2",
+"287",
+"en",
+true,
+3,
+"Card 7"
+],
+[
+"mh2",
+"68",
+"en",
+false,
+2,
+"Card 4"
+],
+[
+"mh2",
+"203",
+"en",
+false,
+1,
+"Card 1"
+],
+[
+"mh2",
+"139",
+"en",
+false,
+3,
+"Card 10"
+]
+],
+"wants": []
+},
+{
+"id": "f0_3",
+"name": "Anna",
+"cards": [
+[
+"mh2",
+"202",
+"en",
+false,
+3,
+"Card 21"
+],
+[
+"mh2",
+"296",
+"en",
+true,
+1,
+"Card 7"
+]
+],
+"wants": [
+[
+"Card 9",
+1
+],
+[
+"Card 20",
+2
+],
+[
+"Card 10",
+2
+]
+]
+}
+],
+"prices": {
+"Card 1": 0.5,
+"Card 2": 0.5,
+"Card 3": 1.25,
+"Card 4": 3.0,
+"Card 5": 12.5,
+"Card 6": 12.5,
+"Card 7": 3.0,
+"Card 8": 0.5,
+"Card 9": 0.5,
+"Card 11": 0.5,
+"Card 12": 12.5,
+"Card 13": 3.0,
+"Card 15": 3.0,
+"Card 16": 0.1,
+"Card 17": 1.25,
+"Card 18": 3.0,
+"Card 19": 12.5,
+"Card 20": 12.5,
+"Card 21": 0.1,
+"Card 22": 3.0,
+"Card 23": 12.5,
+"Card 24": 1.25
+},
+"rows": [
+{
+"name": "Ben",
+"getSum": 0.5,
+"getN": 1,
+"giveSum": 0,
+"giveN": 0
+},
+{
+"name": "Anna",
+"getSum": 0,
+"getN": 0,
+"giveSum": 4.25,
+"giveN": 2
+}
+]
+},
+{
+"items": [
+{
+"name": "Card 7",
+"count": 1
+},
+{
+"name": "Card 3",
+"count": 3
+},
+{
+"name": "Card 14",
+"count": 4
+}
+],
+"tradeable": [
+[
+{
+"name": "Card 7",
+"count": 1
+},
+1
+],
+[
+{
+"name": "Card 3",
+"count": 3
+},
+2
+]
+],
+"owned": {
+"Card 7": 1,
+"Card 3": 3,
+"Card 14": 4
+},
+"missing": {
+"Card 3": 1,
+"Card 12": 2
+},
+"friends": [
+{
+"id": "f1_0",
+"name": "Anna",
+"cards": [
+[
+"mh2",
+"268",
+"en",
+false,
+1,
+"Card 19"
+],
+[
+"mh2",
+"18",
+"en",
+false,
+2,
+"Card 12"
+],
+[
+"mh2",
+"160",
+"en",
+false,
+1,
+"Card 20"
+],
+[
+"mh2",
+"39",
+"en",
+false,
+3,
+"Card 10"
+],
+[
+"mh2",
+"164",
+"en",
+true,
+1,
+"Card 3"
+],
+[
+"mh2",
+"232",
+"en",
+false,
+3,
+"Card 2"
+],
+[
+"mh2",
+"67",
+"en",
+false,
+2,
+"Card 12"
+],
+[
+"mh2",
+"44",
+"en",
+false,
+1,
+"Card 14"
+],
+[
+"mh2",
+"16",
+"en",
+false,
+3,
+"Card 1"
+],
+[
+"mh2",
+"196",
+"en",
+false,
+1,
+"Card 20"
+]
+],
+"wants": []
+},
+{
+"id": "f1_1",
+"name": "Dan",
+"cards": [
+[
+"mh2",
+"60",
+"en",
+false,
+2,
+"Card 24"
+]
+],
+"wants": [
+[
+"Card 13",
+3
+],
+[
+"Card 23",
+3
+]
+]
+}
+],
+"prices": {
+"Card 1": 12.5,
+"Card 2": 12.5,
+"Card 3": 12.5,
+"Card 4": 0.1,
+"Card 5": 0.1,
+"Card 6": 12.5,
+"Card 7": 3.0,
+"Card 8": 0.1,
+"Card 9": 0.5,
+"Card 10": 0.5,
+"Card 11": 1.25,
+"Card 12": 3.0,
+"Card 13": 0.5,
+"Card 14": 1.25,
+"Card 15": 3.0,
+"Card 18": 0.5,
+"Card 19": 12.5,
+"Card 21": 0.5,
+"Card 22": 0.1
+},
+"rows": [
+{
+"name": "Anna",
+"getSum": 18.5,
+"getN": 3,
+"giveSum": 0,
+"giveN": 0
+}
+]
+},
+{
+"items": [
+{
+"name": "Card 6",
+"count": 1
+},
+{
+"name": "Card 15",
+"count": 4
+},
+{
+"name": "Card 9",
+"count": 2
+},
+{
+"name": "Card 14",
+"count": 4
+}
+],
+"tradeable": [
+[
+{
+"name": "Card 15",
+"count": 4
+},
+3
+]
+],
+"owned": {
+"Card 6": 1,
+"Card 15": 4,
+"Card 9": 2,
+"Card 14": 4
+},
+"missing": {
+"Card 11": 3,
+"Card 3": 2,
+"Card 2": 2,
+"Card 9": 3,
+"Card 20": 3,
+"Card 22": 1,
+"Card 21": 3
+},
+"friends": [
+{
+"id": "f2_0",
+"name": "Ben",
+"cards": [
+[
+"mh2",
+"233",
+"en",
+true,
+2,
+"Card 8"
+],
+[
+"mh2",
+"73",
+"en",
+false,
+3,
+"Card 4"
+],
+[
+"mh2",
+"229",
+"en",
+true,
+3,
+"Card 21"
+],
+[
+"mh2",
+"189",
+"en",
+false,
+3,
+"Card 7"
+],
+[
+"mh2",
+"103",
+"en",
+false,
+2,
+"Card 6"
+],
+[
+"mh2",
+"6",
+"en",
+false,
+3,
+"Card 23"
+]
+],
+"wants": []
+}
+],
+"prices": {
+"Card 1": 1.25,
+"Card 2": 12.5,
+"Card 3": 0.5,
+"Card 4": 0.5,
+"Card 5": 3.0,
+"Card 6": 3.0,
+"Card 7": 0.1,
+"Card 8": 12.5,
+"Card 9": 12.5,
+"Card 12": 0.5,
+"Card 13": 0.1,
+"Card 14": 3.0,
+"Card 17": 1.25,
+"Card 18": 0.1,
+"Card 19": 0.1,
+"Card 20": 1.25,
+"Card 21": 1.25,
+"Card 22": 0.1,
+"Card 23": 0.1,
+"Card 24": 0.1
+},
+"rows": [
+{
+"name": "Ben",
+"getSum": 3.75,
+"getN": 3,
+"giveSum": 0,
+"giveN": 0
+}
+]
+},
+{
+"items": [
+{
+"name": "Card 18",
+"count": 3
+},
+{
+"name": "Card 22",
+"count": 2
+}
+],
+"tradeable": [
+[
+{
+"name": "Card 18",
+"count": 3
+},
+3
+]
+],
+"owned": {
+"Card 18": 3,
+"Card 22": 2
+},
+"missing": {
+"Card 22": 3,
+"Card 23": 3,
+"Card 15": 2,
+"Card 16": 3,
+"Card 19": 3,
+"Card 3": 3,
+"Card 8": 1,
+"Card 24": 3
+},
+"friends": [
+{
+"id": "f3_0",
+"name": "Ben",
+"cards": [
+[
+"mh2",
+"132",
+"en",
+false,
+2,
+"Card 20"
+],
+[
+"mh2",
+"107",
+"en",
+false,
+1,
+"Card 18"
+],
+[
+"mh2",
+"269",
+"en",
+false,
+2,
+"Card 7"
+],
+[
+"mh2",
+"211",
+"en",
+false,
+3,
+"Card 1"
+],
+[
+"mh2",
+"194",
+"en",
+true,
+1,
+"Card 17"
+],
+[
+"mh2",
+"206",
+"en",
+false,
+3,
+"Card 4"
+],
+[
+"mh2",
+"252",
+"en",
+true,
+1,
+"Card 3"
+],
+[
+"mh2",
+"276",
+"en",
+false,
+2,
+"Card 9"
+]
+],
+"wants": [
+[
+"Card 16",
+2
+]
+]
+},
+{
+"id": "f3_1",
+"name": "Dan",
+"cards": [
+[
+"mh2",
+"223",
+"en",
+false,
+2,
+"Card 17"
+],
+[
+"mh2",
+"163",
+"en",
+true,
+2,
+"Card 20"
+],
+[
+"mh2",
+"16",
+"en",
+false,
+1,
+"Card 23"
+],
+[
+"mh2",
+"12",
+"en",
+true,
+1,
+"Card 8"
+],
+[
+"mh2",
+"7",
+"en",
+false,
+2,
+"Card 24"
+]
+],
+"wants": [
+[
+"Card 8",
+3
+],
+[
+"Card 16",
+1
+]
+]
+},
+{
+"id": "f3_2",
+"name": "Cleo",
+"cards": [
+[
+"mh2",
+"63",
+"en",
+false,
+3,
+"Card 9"
+],
+[
+"mh2",
+"102",
+"en",
+false,
+2,
+"Card 1"
+],
+[
+"mh2",
+"193",
+"en",
+false,
+3,
+"Card 20"
+],
+[
+"mh2",
+"82",
+"en",
+false,
+3,
+"Card 18"
+],
+[
+"mh2",
+"112",
+"en",
+false,
+3,
+"Card 20"
+],
+[
+"mh2",
+"70",
+"en",
+false,
+3,
+"Card 21"
+],
+[
+"mh2",
+"178",
+"en",
+false,
+2,
+"Card 20"
+],
+[
+"mh2",
+"162",
+"en",
+false,
+1,
+"Card 7"
+],
+[
+"mh2",
+"100",
+"en",
+false,
+1,
+"Card 8"
+]
+],
+"wants": [
+[
+"Card 24",
+1
+]
+]
+},
+{
+"id": "f3_3",
+"name": "Anna",
+"cards": [
+[
+"mh2",
+"50",
+"en",
+false,
+2,
+"Card 18"
+],
+[
+"mh2",
+"65",
+"en",
+false,
+3,
+"Card 22"
+],
+[
+"mh2",
+"10",
+"en",
+true,
+3,
+"Card 22"
+],
+[
+"mh2",
+"184",
+"en",
+false,
+2,
+"Card 4"
+],
+[
+"mh2",
+"259",
+"en",
+false,
+2,
+"Card 17"
+],
+[
+"mh2",
+"97",
+"en",
+false,
+2,
+"Card 4"
+]
+],
+"wants": []
+}
+],
+"prices": {
+"Card 2": 12.5,
+"Card 3": 0.5,
+"Card 4": 0.5,
+"Card 5": 0.5,
+"Card 8": 0.1,
+"Card 9": 3.0,
+"Card 10": 0.1,
+"Card 11": 3.0,
+"Card 12": 1.25,
+"Card 13": 12.5,
+"Card 14": 0.1,
+"Card 16": 3.0,
+"Card 17": 1.25,
+"Card 18": 0.5,
+"Card 19": 0.1,
+"Card 20": 0.1,
+"Card 21": 0.1
+},
+"rows": [
+{
+"name": "Ben",
+"getSum": 0.5,
+"getN": 1,
+"giveSum": 0,
+"giveN": 0
+},
+{
+"name": "Dan",
+"getSum": 0.1,
+"getN": 4,
+"giveSum": 0,
+"giveN": 0
+},
+{
+"name": "Cleo",
+"getSum": 0.1,
+"getN": 1,
+"giveSum": 0,
+"giveN": 0
+},
+{
+"name": "Anna",
+"getSum": 0,
+"getN": 3,
+"giveSum": 0,
+"giveN": 0
+}
+]
+},
+{
+"items": [
+{
+"name": "Card 13",
+"count": 2
+},
+{
+"name": "Card 17",
+"count": 3
+},
+{
+"name": "Card 9",
+"count": 3
+},
+{
+"name": "Card 4",
+"count": 2
+},
+{
+"name": "Card 13",
+"count": 2
+},
+{
+"name": "Card 11",
+"count": 3
+},
+{
+"name": "Card 14",
+"count": 2
+},
+{
+"name": "Card 13",
+"count": 2
+},
+{
+"name": "Card 24",
+"count": 2
+},
+{
+"name": "Card 3",
+"count": 3
+}
+],
+"tradeable": [
+[
+{
+"name": "Card 13",
+"count": 2
+},
+1
+],
+[
+{
+"name": "Card 17",
+"count": 3
+},
+2
+],
+[
+{
+"name": "Card 13",
+"count": 2
+},
+2
+],
+[
+{
+"name": "Card 13",
+"count": 2
+},
+2
+]
+],
+"owned": {
+"Card 13": 6,
+"Card 17": 3,
+"Card 9": 3,
+"Card 4": 2,
+"Card 11": 3,
+"Card 14": 2,
+"Card 24": 2,
+"Card 3": 3
+},
+"missing": {
+"Card 17": 3,
+"Card 16": 1,
+"Card 21": 1,
+"Card 7": 3,
+"Card 4": 1,
+"Card 13": 3
+},
+"friends": [
+{
+"id": "f4_0",
+"name": "Eve",
+"cards": [
+[
+"mh2",
+"228",
+"en",
+false,
+1,
+"Card 7"
+],
+[
+"mh2",
+"193",
+"en",
+true,
+2,
+"Card 9"
+],
+[
+"mh2",
+"142",
+"en",
+false,
+3,
+"Card 18"
+],
+[
+"mh2",
+"261",
+"en",
+false,
+3,
+"Card 19"
+]
+],
+"wants": []
+}
+],
+"prices": {
+"Card 1": 0.1,
+"Card 2": 0.1,
+"Card 3": 0.5,
+"Card 4": 0.5,
+"Card 6": 12.5,
+"Card 7": 3.0,
+"Card 8": 12.5,
+"Card 9": 1.25,
+"Card 10": 1.25,
+"Card 11": 1.25,
+"Card 12": 1.25,
+"Card 13": 1.25,
+"Card 14": 0.5,
+"Card 15": 0.5,
+"Card 16": 3.0,
+"Card 17": 1.25,
+"Card 19": 1.25,
+"Card 20": 0.5,
+"Card 21": 3.0,
+"Card 22": 0.5,
+"Card 23": 0.1
+},
+"rows": [
+{
+"name": "Eve",
+"getSum": 3.0,
+"getN": 1,
+"giveSum": 0,
+"giveN": 0
+}
+]
+},
+{
+"items": [
+{
+"name": "Card 15",
+"count": 2
+},
+{
+"name": "Card 8",
+"count": 1
+},
+{
+"name": "Card 2",
+"count": 4
+},
+{
+"name": "Card 15",
+"count": 1
+},
+{
+"name": "Card 7",
+"count": 1
+},
+{
+"name": "Card 12",
+"count": 2
+},
+{
+"name": "Card 4",
+"count": 3
+},
+{
+"name": "Card 15",
+"count": 2
+},
+{
+"name": "Card 22",
+"count": 4
+},
+{
+"name": "Card 15",
+"count": 3
+},
+{
+"name": "Card 21",
+"count": 4
+}
+],
+"tradeable": [
+[
+{
+"name": "Card 15",
+"count": 2
+},
+1
+],
+[
+{
+"name": "Card 15",
+"count": 1
+},
+1
+],
+[
+{
+"name": "Card 12",
+"count": 2
+},
+2
+],
+[
+{
+"name": "Card 4",
+"count": 3
+},
+3
+]
+],
+"owned": {
+"Card 15": 8,
+"Card 8": 1,
+"Card 2": 4,
+"Card 7": 1,
+"Card 12": 2,
+"Card 4": 3,
+"Card 22": 4,
+"Card 21": 4
+},
+"missing": {
+"Card 7": 3,
+"Card 8": 1,
+"Card 17": 3
+},
+"friends": [],
+"prices": {
+"Card 1": 0.1,
+"Card 2": 3.0,
+"Card 3": 0.1,
+"Card 4": 12.5,
+"Card 5": 0.1,
+"Card 7": 0.5,
+"Card 8": 1.25,
+"Card 9": 1.25,
+"Card 10": 1.25,
+"Card 11": 0.5,
+"Card 13": 0.1,
+"Card 14": 12.5,
+"Card 17": 1.25,
+"Card 18": 0.5,
+"Card 19": 12.5,
+"Card 20": 12.5,
+"Card 23": 1.25,
+"Card 24": 3.0
+},
+"rows": []
+},
+{
+"items": [
+{
+"name": "Card 3",
+"count": 1
+},
+{
+"name": "Card 14",
+"count": 4
+},
+{
+"name": "Card 22",
+"count": 4
+},
+{
+"name": "Card 10",
+"count": 1
+},
+{
+"name": "Card 3",
+"count": 3
+}
+],
+"tradeable": [
+[
+{
+"name": "Card 3",
+"count": 1
+},
+1
+],
+[
+{
+"name": "Card 22",
+"count": 4
+},
+3
+],
+[
+{
+"name": "Card 10",
+"count": 1
+},
+1
+],
+[
+{
+"name": "Card 3",
+"count": 3
+},
+3
+]
+],
+"owned": {
+"Card 3": 4,
+"Card 14": 4,
+"Card 22": 4,
+"Card 10": 1
+},
+"missing": {
+"Card 12": 3,
+"Card 4": 3,
+"Card 11": 3,
+"Card 23": 2,
+"Card 15": 2
+},
+"friends": [
+{
+"id": "f6_0",
+"name": "",
+"cards": [
+[
+"mh2",
+"235",
+"en",
+false,
+2,
+"Card 24"
+],
+[
+"mh2",
+"265",
+"en",
+false,
+2,
+"Card 12"
+],
+[
+"mh2",
+"13",
+"en",
+false,
+2,
+"Card 19"
+],
+[
+"mh2",
+"199",
+"en",
+false,
+3,
+"Card 19"
+]
+],
+"wants": [
+[
+"Card 13",
+3
+],
+[
+"Card 5",
+3
+]
+]
+},
+{
+"id": "f6_1",
+"name": "Anna",
+"cards": [
+[
+"mh2",
+"91",
+"en",
+true,
+2,
+"Card 10"
+],
+[
+"mh2",
+"12",
+"en",
+false,
+1,
+"Card 18"
+]
+],
+"wants": [
+[
+"Card 19",
+2
+]
+]
+},
+{
+"id": "f6_2",
+"name": "Anna",
+"cards": [
+[
+"mh2",
+"217",
+"en",
+true,
+3,
+"Card 10"
+],
+[
+"mh2",
+"280",
+"en",
+true,
+1,
+"Card 9"
+],
+[
+"mh2",
+"54",
+"en",
+false,
+1,
+"Card 1"
+],
+[
+"mh2",
+"74",
+"en",
+true,
+3,
+"Card 14"
+],
+[
+"mh2",
+"126",
+"en",
+false,
+2,
+"Card 17"
+],
+[
+"mh2",
+"174",
+"en",
+false,
+2,
+"Card 12"
+],
+[
+"mh2",
+"173",
+"en",
+false,
+2,
+"Card 22"
+],
+[
+"mh2",
+"70",
+"en",
+false,
+3,
+"Card 24"
+],
+[
+"mh2",
+"38",
+"en",
+false,
+1,
+"Card 14"
+],
+[
+"mh2",
+"179",
+"en",
+false,
+2,
+"Card 3"
+]
+],
+"wants": [
+[
+"Card 18",
+3
+],
+[
+"Card 1",
+3
+],
+[
+"Card 12",
+3
+]
+]
+},
+{
+"id": "f6_3",
+"name": "Cleo",
+"cards": [
+[
+"mh2",
+"216",
+"en",
+false,
+1,
+"Card 8"
+]
+],
+"wants": [
+[
+"Card 6",
+3
+],
+[
+"Card 13",
+3
+],
+[
+"Card 6",
+2
+],
+[
+"Card 7",
+2
+],
+[
+"Card 14",
+3
+]
+]
+}
+],
+"prices": {
+"Card 1": 0.1,
+"Card 2": 0.1,
+"Card 3": 0.5,
+"Card 5": 0.1,
+"Card 7": 3.0,
+"Card 9": 0.1,
+"Card 10": 1.25,
+"Card 11": 0.5,
+"Card 12": 3.0,
+"Card 13": 0.5,
+"Card 14": 1.25,
+"Card 15": 1.25,
+"Card 16": 12.5,
+"Card 17": 1.25,
+"Card 18": 3.0,
+"Card 20": 12.5,
+"Card 22": 0.5,
+"Card 23": 0.5
+},
+"rows": [
+{
+"name": "?",
+"getSum": 6.0,
+"getN": 2,
+"giveSum": 0,
+"giveN": 0
+},
+{
+"name": "Anna",
+"getSum": 6.0,
+"getN": 2,
+"giveSum": 0,
+"giveN": 0
+}
+]
+},
+{
+"items": [
+{
+"name": "Card 13",
+"count": 3
+},
+{
+"name": "Card 2",
+"count": 2
+},
+{
+"name": "Card 1",
+"count": 4
+},
+{
+"name": "Card 12",
+"count": 4
+},
+{
+"name": "Card 8",
+"count": 4
+},
+{
+"name": "Card 20",
+"count": 2
+},
+{
+"name": "Card 14",
+"count": 2
+},
+{
+"name": "Card 11",
+"count": 2
+},
+{
+"name": "Card 9",
+"count": 2
+},
+{
+"name": "Card 21",
+"count": 3
+},
+{
+"name": "Card 17",
+"count": 1
+},
+{
+"name": "Card 5",
+"count": 2
+}
+],
+"tradeable": [
+[
+{
+"name": "Card 13",
+"count": 3
+},
+1
+],
+[
+{
+"name": "Card 1",
+"count": 4
+},
+3
+],
+[
+{
+"name": "Card 11",
+"count": 2
+},
+2
+],
+[
+{
+"name": "Card 9",
+"count": 2
+},
+1
+],
+[
+{
+"name": "Card 21",
+"count": 3
+},
+3
+],
+[
+{
+"name": "Card 17",
+"count": 1
+},
+1
+],
+[
+{
+"name": "Card 5",
+"count": 2
+},
+2
+]
+],
+"owned": {
+"Card 13": 3,
+"Card 2": 2,
+"Card 1": 4,
+"Card 12": 4,
+"Card 8": 4,
+"Card 20": 2,
+"Card 14": 2,
+"Card 11": 2,
+"Card 9": 2,
+"Card 21": 3,
+"Card 17": 1,
+"Card 5": 2
+},
+"missing": {
+"Card 16": 2,
+"Card 6": 3,
+"Card 10": 3,
+"Card 11": 1,
+"Card 22": 2,
+"Card 13": 1,
+"Card 3": 3,
+"Card 20": 1
+},
+"friends": [],
+"prices": {
+"Card 1": 3.0,
+"Card 4": 3.0,
+"Card 5": 3.0,
+"Card 7": 1.25,
+"Card 8": 3.0,
+"Card 14": 3.0,
+"Card 19": 0.1,
+"Card 20": 0.5,
+"Card 21": 0.1,
+"Card 22": 1.25,
+"Card 23": 1.25,
+"Card 24": 3.0
+},
+"rows": []
+},
+{
+"items": [
+{
+"name": "Card 4",
+"count": 2
+}
+],
+"tradeable": [],
+"owned": {
+"Card 4": 2
+},
+"missing": {
+"Card 22": 3,
+"Card 21": 1
+},
+"friends": [
+{
+"id": "f8_0",
+"name": "Dan",
+"cards": [
+[
+"mh2",
+"206",
+"en",
+true,
+2,
+"Card 19"
+],
+[
+"mh2",
+"47",
+"en",
+true,
+1,
+"Card 6"
+],
+[
+"mh2",
+"64",
+"en",
+false,
+1,
+"Card 11"
+]
+],
+"wants": [
+[
+"Card 17",
+1
+],
+[
+"Card 21",
+1
+],
+[
+"Card 5",
+3
+]
+]
+}
+],
+"prices": {
+"Card 1": 3.0,
+"Card 2": 3.0,
+"Card 3": 1.25,
+"Card 6": 12.5,
+"Card 7": 1.25,
+"Card 8": 1.25,
+"Card 9": 3.0,
+"Card 10": 3.0,
+"Card 11": 1.25,
+"Card 14": 0.5,
+"Card 15": 12.5,
+"Card 17": 1.25,
+"Card 18": 12.5,
+"Card 19": 0.5,
+"Card 21": 0.5,
+"Card 22": 0.1,
+"Card 23": 0.5
+},
+"rows": []
+},
+{
+"items": [
+{
+"name": "Card 8",
+"count": 4
+},
+{
+"name": "Card 19",
+"count": 4
+}
+],
+"tradeable": [
+[
+{
+"name": "Card 19",
+"count": 4
+},
+3
+]
+],
+"owned": {
+"Card 8": 4,
+"Card 19": 4
+},
+"missing": {
+"Card 15": 1,
+"Card 4": 3,
+"Card 24": 3,
+"Card 5": 3
+},
+"friends": [
+{
+"id": "f9_0",
+"name": "Cleo",
+"cards": [
+[
+"mh2",
+"287",
+"en",
+false,
+1,
+"Card 24"
+]
+],
+"wants": [
+[
+"Card 20",
+1
+],
+[
+"Card 4",
+1
+]
+]
+},
+{
+"id": "f9_1",
+"name": "Eve",
+"cards": [
+[
+"mh2",
+"187",
+"en",
+false,
+3,
+"Card 12"
+],
+[
+"mh2",
+"85",
+"en",
+true,
+3,
+"Card 3"
+],
+[
+"mh2",
+"233",
+"en",
+true,
+1,
+"Card 22"
+],
+[
+"mh2",
+"71",
+"en",
+false,
+3,
+"Card 24"
+],
+[
+"mh2",
+"196",
+"en",
+false,
+3,
+"Card 1"
+],
+[
+"mh2",
+"82",
+"en",
+true,
+2,
+"Card 2"
+],
+[
+"mh2",
+"74",
+"en",
+false,
+1,
+"Card 19"
+],
+[
+"mh2",
+"208",
+"en",
+true,
+3,
+"Card 5"
+],
+[
+"mh2",
+"135",
+"en",
+false,
+2,
+"Card 2"
+],
+[
+"mh2",
+"20",
+"en",
+false,
+1,
+"Card 13"
+]
+],
+"wants": [
+[
+"Card 20",
+1
+],
+[
+"Card 16",
+2
+],
+[
+"Card 14",
+3
+]
+]
+},
+{
+"id": "f9_2",
+"name": "",
+"cards": [
+[
+"mh2",
+"209",
+"en",
+false,
+2,
+"Card 15"
+],
+[
+"mh2",
+"210",
+"en",
+false,
+1,
+"Card 19"
+],
+[
+"mh2",
+"59",
+"en",
+false,
+3,
+"Card 11"
+],
+[
+"mh2",
+"269",
+"en",
+false,
+2,
+"Card 1"
+],
+[
+"mh2",
+"165",
+"en",
+false,
+2,
+"Card 24"
+],
+[
+"mh2",
+"222",
+"en",
+false,
+3,
+"Card 11"
+],
+[
+"mh2",
+"157",
+"en",
+false,
+1,
+"Card 8"
+],
+[
+"mh2",
+"64",
+"en",
+false,
+1,
+"Card 17"
+],
+[
+"mh2",
+"204",
+"en",
+false,
+2,
+"Card 23"
+]
+],
+"wants": []
+},
+{
+"id": "f9_3",
+"name": "Eve",
+"cards": [
+[
+"mh2",
+"280",
+"en",
+false,
+2,
+"Card 8"
+],
+[
+"mh2",
+"36",
+"en",
+false,
+3,
+"Card 22"
+],
+[
+"mh2",
+"189",
+"en",
+false,
+2,
+"Card 19"
+]
+],
+"wants": [
+[
+"Card 8",
+3
+]
+]
+}
+],
+"prices": {
+"Card 1": 0.1,
+"Card 3": 0.5,
+"Card 4": 12.5,
+"Card 5": 3.0,
+"Card 6": 0.5,
+"Card 8": 0.5,
+"Card 9": 3.0,
+"Card 11": 1.25,
+"Card 12": 0.5,
+"Card 13": 0.1,
+"Card 14": 1.25,
+"Card 15": 3.0,
+"Card 16": 3.0,
+"Card 18": 0.1,
+"Card 19": 1.25,
+"Card 21": 12.5,
+"Card 22": 0.5,
+"Card 23": 0.1,
+"Card 24": 1.25
+},
+"rows": [
+{
+"name": "Eve",
+"getSum": 12.75,
+"getN": 6,
+"giveSum": 0,
+"giveN": 0
+},
+{
+"name": "?",
+"getSum": 5.5,
+"getN": 3,
+"giveSum": 0,
+"giveN": 0
+},
+{
+"name": "Cleo",
+"getSum": 1.25,
+"getN": 1,
+"giveSum": 0,
+"giveN": 0
+}
+]
+},
+{
+"items": [
+{
+"name": "Card 11",
+"count": 3
+},
+{
+"name": "Card 14",
+"count": 2
+},
+{
+"name": "Card 11",
+"count": 4
+},
+{
+"name": "Card 14",
+"count": 1
+},
+{
+"name": "Card 6",
+"count": 2
+},
+{
+"name": "Card 10",
+"count": 1
+},
+{
+"name": "Card 23",
+"count": 2
+},
+{
+"name": "Card 9",
+"count": 2
+},
+{
+"name": "Card 24",
+"count": 2
+},
+{
+"name": "Card 17",
+"count": 3
+},
+{
+"name": "Card 9",
+"count": 3
+}
+],
+"tradeable": [
+[
+{
+"name": "Card 11",
+"count": 4
+},
+2
+],
+[
+{
+"name": "Card 10",
+"count": 1
+},
+1
+],
+[
+{
+"name": "Card 23",
+"count": 2
+},
+1
+],
+[
+{
+"name": "Card 9",
+"count": 2
+},
+1
+],
+[
+{
+"name": "Card 24",
+"count": 2
+},
+1
+],
+[
+{
+"name": "Card 9",
+"count": 3
+},
+3
+]
+],
+"owned": {
+"Card 11": 7,
+"Card 14": 3,
+"Card 6": 2,
+"Card 10": 1,
+"Card 23": 2,
+"Card 9": 5,
+"Card 24": 2,
+"Card 17": 3
+},
+"missing": {
+"Card 18": 1,
+"Card 9": 1,
+"Card 14": 2,
+"Card 19": 1
+},
+"friends": [
+{
+"id": "f10_0",
+"name": "Anna",
+"cards": [
+[
+"mh2",
+"143",
+"en",
+false,
+1,
+"Card 6"
+],
+[
+"mh2",
+"78",
+"en",
+false,
+1,
+"Card 20"
+]
+],
+"wants": [
+[
+"Card 19",
+2
+],
+[
+"Card 1",
+2
+],
+[
+"Card 2",
+1
+]
+]
+}
+],
+"prices": {
+"Card 1": 1.25,
+"Card 2": 3.0,
+"Card 4": 12.5,
+"Card 6": 12.5,
+"Card 8": 12.5,
+"Card 10": 12.5,
+"Card 11": 3.0,
+"Card 12": 1.25,
+"Card 15": 3.0,
+"Card 16": 12.5,
+"Card 17": 1.25,
+"Card 18": 12.5,
+"Card 20": 3.0,
+"Card 22": 0.5,
+"Card 23": 12.5,
+"Card 24": 3.0
+},
+"rows": []
+},
+{
+"items": [
+{
+"name": "Card 15",
+"count": 3
+},
+{
+"name": "Card 1",
+"count": 1
+},
+{
+"name": "Card 4",
+"count": 2
+},
+{
+"name": "Card 19",
+"count": 2
+},
+{
+"name": "Card 20",
+"count": 2
+},
+{
+"name": "Card 2",
+"count": 3
+},
+{
+"name": "Card 14",
+"count": 1
+},
+{
+"name": "Card 23",
+"count": 3
+}
+],
+"tradeable": [
+[
+{
+"name": "Card 20",
+"count": 2
+},
+1
+],
+[
+{
+"name": "Card 2",
+"count": 3
+},
+1
+],
+[
+{
+"name": "Card 14",
+"count": 1
+},
+1
+],
+[
+{
+"name": "Card 23",
+"count": 3
+},
+2
+]
+],
+"owned": {
+"Card 15": 3,
+"Card 1": 1,
+"Card 4": 2,
+"Card 19": 2,
+"Card 20": 2,
+"Card 2": 3,
+"Card 14": 1,
+"Card 23": 3
+},
+"missing": {
+"Card 12": 1,
+"Card 23": 3,
+"Card 7": 2,
+"Card 2": 3,
+"Card 5": 3,
+"Card 16": 1,
+"Card 20": 1
+},
+"friends": [
+{
+"id": "f11_0",
+"name": "Eve",
+"cards": [
+[
+"mh2",
+"270",
+"en",
+true,
+2,
+"Card 18"
+],
+[
+"mh2",
+"153",
+"en",
+false,
+1,
+"Card 2"
+],
+[
+"mh2",
+"118",
+"en",
+false,
+1,
+"Card 18"
+],
+[
+"mh2",
+"124",
+"en",
+false,
+1,
+"Card 8"
+],
+[
+"mh2",
+"187",
+"en",
+false,
+3,
+"Card 7"
+],
+[
+"mh2",
+"21",
+"en",
+true,
+3,
+"Card 21"
+]
+],
+"wants": []
+}
+],
+"prices": {
+"Card 1": 12.5,
+"Card 3": 3.0,
+"Card 5": 3.0,
+"Card 7": 1.25,
+"Card 8": 12.5,
+"Card 10": 3.0,
+"Card 11": 3.0,
+"Card 13": 3.0,
+"Card 15": 3.0,
+"Card 16": 3.0,
+"Card 17": 0.1,
+"Card 18": 1.25,
+"Card 20": 12.5,
+"Card 21": 1.25,
+"Card 22": 12.5
+},
+"rows": [
+{
+"name": "Eve",
+"getSum": 2.5,
+"getN": 3,
+"giveSum": 0,
+"giveN": 0
+}
+]
+},
+{
+"items": [
+{
+"name": "Card 4",
+"count": 3
+},
+{
+"name": "Card 2",
+"count": 2
+},
+{
+"name": "Card 24",
+"count": 3
+},
+{
+"name": "Card 5",
+"count": 2
+}
+],
+"tradeable": [
+[
+{
+"name": "Card 24",
+"count": 3
+},
+2
+]
+],
+"owned": {
+"Card 4": 3,
+"Card 2": 2,
+"Card 24": 3,
+"Card 5": 2
+},
+"missing": {
+"Card 3": 2,
+"Card 13": 3,
+"Card 11": 1,
+"Card 9": 2,
+"Card 17": 1,
+"Card 2": 1,
+"Card 10": 1
+},
+"friends": [
+{
+"id": "f12_0",
+"name": "Eve",
+"cards": [
+[
+"mh2",
+"66",
+"en",
+true,
+2,
+"Card 14"
+],
+[
+"mh2",
+"218",
+"en",
+false,
+3,
+"Card 5"
+],
+[
+"mh2",
+"265",
+"en",
+false,
+2,
+"Card 11"
+],
+[
+"mh2",
+"232",
+"en",
+false,
+1,
+"Card 7"
+],
+[
+"mh2",
+"144",
+"en",
+false,
+2,
+"Card 13"
+],
+[
+"mh2",
+"70",
+"en",
+false,
+2,
+"Card 8"
+],
+[
+"mh2",
+"53",
+"en",
+false,
+2,
+"Card 20"
+],
+[
+"mh2",
+"111",
+"en",
+true,
+1,
+"Card 24"
+],
+[
+"mh2",
+"248",
+"en",
+false,
+3,
+"Card 10"
+]
+],
+"wants": [
+[
+"Card 22",
+1
+],
+[
+"Card 7",
+3
+],
+[
+"Card 23",
+2
+],
+[
+"Card 22",
+1
+],
+[
+"Card 12",
+1
+]
+]
+},
+{
+"id": "f12_1",
+"name": "Eve",
+"cards": [
+[
+"mh2",
+"47",
+"en",
+false,
+1,
+"Card 13"
+],
+[
+"mh2",
+"253",
+"en",
+true,
+2,
+"Card 11"
+],
+[
+"mh2",
+"146",
+"en",
+false,
+2,
+"Card 8"
+],
+[
+"mh2",
+"82",
+"en",
+false,
+1,
+"Card 16"
+]
+],
+"wants": [
+[
+"Card 12",
+3
+]
+]
+},
+{
+"id": "f12_2",
+"name": "Cleo",
+"cards": [
+[
+"mh2",
+"267",
+"en",
+true,
+2,
+"Card 14"
+],
+[
+"mh2",
+"78",
+"en",
+false,
+2,
+"Card 23"
+],
+[
+"mh2",
+"284",
+"en",
+false,
+1,
+"Card 13"
+]
+],
+"wants": []
+},
+{
+"id": "f12_3",
+"name": "Cleo",
+"cards": [
+[
+"mh2",
+"208",
+"en",
+false,
+2,
+"Card 16"
+]
+],
+"wants": [
+[
+"Card 10",
+2
+],
+[
+"Card 24",
+2
+],
+[
+"Card 9",
+1
+],
+[
+"Card 1",
+1
+]
+]
+}
+],
+"prices": {
+"Card 1": 1.25,
+"Card 2": 1.25,
+"Card 5": 3.0,
+"Card 6": 1.25,
+"Card 7": 0.5,
+"Card 9": 12.5,
+"Card 10": 12.5,
+"Card 11": 1.25,
+"Card 12": 3.0,
+"Card 14": 3.0,
+"Card 15": 0.5,
+"Card 16": 1.25,
+"Card 17": 1.25,
+"Card 18": 0.1,
+"Card 19": 0.5,
+"Card 20": 1.25,
+"Card 21": 0.5,
+"Card 22": 12.5,
+"Card 24": 12.5
+},
+"rows": [
+{
+"name": "Eve",
+"getSum": 13.75,
+"getN": 4,
+"giveSum": 0,
+"giveN": 0
+},
+{
+"name": "Eve",
+"getSum": 1.25,
+"getN": 2,
+"giveSum": 0,
+"giveN": 0
+},
+{
+"name": "Cleo",
+"getSum": 0,
+"getN": 1,
+"giveSum": 0,
+"giveN": 0
+},
+{
+"name": "Cleo",
+"getSum": 0,
+"getN": 0,
+"giveSum": 25.0,
+"giveN": 2
+}
+]
+},
+{
+"items": [
+{
+"name": "Card 21",
+"count": 1
+},
+{
+"name": "Card 20",
+"count": 3
+},
+{
+"name": "Card 9",
+"count": 3
+},
+{
+"name": "Card 4",
+"count": 1
+},
+{
+"name": "Card 11",
+"count": 2
+},
+{
+"name": "Card 23",
+"count": 4
+},
+{
+"name": "Card 22",
+"count": 2
+}
+],
+"tradeable": [
+[
+{
+"name": "Card 9",
+"count": 3
+},
+3
+],
+[
+{
+"name": "Card 23",
+"count": 4
+},
+4
+],
+[
+{
+"name": "Card 22",
+"count": 2
+},
+2
+]
+],
+"owned": {
+"Card 21": 1,
+"Card 20": 3,
+"Card 9": 3,
+"Card 4": 1,
+"Card 11": 2,
+"Card 23": 4,
+"Card 22": 2
+},
+"missing": {
+"Card 21": 2,
+"Card 8": 3,
+"Card 12": 1
+},
+"friends": [
+{
+"id": "f13_0",
+"name": "",
+"cards": [
+[
+"mh2",
+"33",
+"en",
+false,
+1,
+"Card 23"
+],
+[
+"mh2",
+"159",
+"en",
+true,
+2,
+"Card 17"
+]
+],
+"wants": [
+[
+"Card 16",
+1
+],
+[
+"Card 6",
+3
+],
+[
+"Card 14",
+2
+],
+[
+"Card 2",
+2
+],
+[
+"Card 9",
+2
+]
+]
+},
+{
+"id": "f13_1",
+"name": "Dan",
+"cards": [
+[
+"mh2",
+"130",
+"en",
+false,
+2,
+"Card 12"
+],
+[
+"mh2",
+"168",
+"en",
+true,
+1,
+"Card 19"
+],
+[
+"mh2",
+"67",
+"en",
+false,
+2,
+"Card 21"
+],
+[
+"mh2",
+"65",
+"en",
+false,
+2,
+"Card 6"
+],
+[
+"mh2",
+"65",
+"en",
+false,
+3,
+"Card 22"
+],
+[
+"mh2",
+"150",
+"en",
+false,
+1,
+"Card 1"
+]
+],
+"wants": [
+[
+"Card 19",
+3
+],
+[
+"Card 5",
+2
+],
+[
+"Card 23",
+2
+]
+]
+},
+{
+"id": "f13_2",
+"name": "Cleo",
+"cards": [
+[
+"mh2",
+"204",
+"en",
+false,
+3,
+"Card 5"
+],
+[
+"mh2",
+"25",
+"en",
+true,
+1,
+"Card 2"
+],
+[
+"mh2",
+"100",
+"en",
+false,
+3,
+"Card 18"
+],
+[
+"mh2",
+"62",
+"en",
+false,
+1,
+"Card 18"
+]
+],
+"wants": [
+[
+"Card 6",
+2
+],
+[
+"Card 3",
+2
+],
+[
+"Card 15",
+3
+]
+]
+},
+{
+"id": "f13_3",
+"name": "Cleo",
+"cards": [
+[
+"mh2",
+"201",
+"en",
+false,
+2,
+"Card 5"
+],
+[
+"mh2",
+"296",
+"en",
+false,
+3,
+"Card 7"
+],
+[
+"mh2",
+"280",
+"en",
+false,
+1,
+"Card 15"
+]
+],
+"wants": [
+[
+"Card 4",
+3
+]
+]
+}
+],
+"prices": {
+"Card 2": 0.5,
+"Card 3": 0.1,
+"Card 4": 12.5,
+"Card 5": 3.0,
+"Card 6": 0.5,
+"Card 7": 0.5,
+"Card 8": 1.25,
+"Card 9": 0.5,
+"Card 10": 1.25,
+"Card 11": 0.1,
+"Card 12": 3.0,
+"Card 13": 0.5,
+"Card 15": 0.1,
+"Card 16": 12.5,
+"Card 17": 0.1,
+"Card 18": 12.5,
+"Card 19": 12.5,
+"Card 20": 0.5,
+"Card 24": 0.1
+},
+"rows": [
+{
+"name": "Dan",
+"getSum": 3.0,
+"getN": 3,
+"giveSum": 0,
+"giveN": 2
+},
+{
+"name": "?",
+"getSum": 0,
+"getN": 0,
+"giveSum": 1.0,
+"giveN": 2
+}
+]
+},
+{
+"items": [
+{
+"name": "Card 1",
+"count": 2
+},
+{
+"name": "Card 18",
+"count": 1
+}
+],
+"tradeable": [
+[
+{
+"name": "Card 18",
+"count": 1
+},
+1
+]
+],
+"owned": {
+"Card 1": 2,
+"Card 18": 1
+},
+"missing": {
+"Card 10": 1,
+"Card 3": 3,
+"Card 17": 2,
+"Card 15": 1,
+"Card 1": 3,
+"Card 7": 2,
+"Card 23": 2,
+"Card 12": 2
+},
+"friends": [
+{
+"id": "f14_0",
+"name": "Cleo",
+"cards": [
+[
+"mh2",
+"52",
+"en",
+false,
+2,
+"Card 13"
+],
+[
+"mh2",
+"210",
+"en",
+false,
+3,
+"Card 1"
+],
+[
+"mh2",
+"5",
+"en",
+false,
+1,
+"Card 11"
+],
+[
+"mh2",
+"199",
+"en",
+false,
+3,
+"Card 22"
+],
+[
+"mh2",
+"142",
+"en",
+false,
+2,
+"Card 21"
+],
+[
+"mh2",
+"231",
+"en",
+false,
+2,
+"Card 3"
+],
+[
+"mh2",
+"165",
+"en",
+false,
+2,
+"Card 11"
+],
+[
+"mh2",
+"110",
+"en",
+false,
+1,
+"Card 2"
+]
+],
+"wants": [
+[
+"Card 5",
+3
+],
+[
+"Card 10",
+3
+],
+[
+"Card 7",
+1
+],
+[
+"Card 12",
+1
+],
+[
+"Card 5",
+1
+]
+]
+},
+{
+"id": "f14_1",
+"name": "Eve",
+"cards": [
+[
+"mh2",
+"94",
+"en",
+false,
+1,
+"Card 13"
+],
+[
+"mh2",
+"258",
+"en",
+true,
+1,
+"Card 11"
+],
+[
+"mh2",
+"276",
+"en",
+false,
+1,
+"Card 1"
+],
+[
+"mh2",
+"90",
+"en",
+false,
+3,
+"Card 4"
+],
+[
+"mh2",
+"297",
+"en",
+false,
+2,
+"Card 16"
+]
+],
+"wants": [
+[
+"Card 16",
+2
+]
+]
+},
+{
+"id": "f14_2",
+"name": "Eve",
+"cards": [
+[
+"mh2",
+"140",
+"en",
+true,
+2,
+"Card 11"
+],
+[
+"mh2",
+"94",
+"en",
+false,
+3,
+"Card 1"
+]
+],
+"wants": [
+[
+"Card 24",
+3
+]
+]
+},
+{
+"id": "f14_3",
+"name": "Cleo",
+"cards": [
+[
+"mh2",
+"29",
+"en",
+false,
+3,
+"Card 12"
+],
+[
+"mh2",
+"226",
+"en",
+false,
+3,
+"Card 14"
+],
+[
+"mh2",
+"259",
+"en",
+false,
+1,
+"Card 4"
+],
+[
+"mh2",
+"233",
+"en",
+false,
+2,
+"Card 14"
+],
+[
+"mh2",
+"197",
+"en",
+false,
+2,
+"Card 20"
+],
+[
+"mh2",
+"278",
+"en",
+false,
+3,
+"Card 2"
+]
+],
+"wants": [
+[
+"Card 21",
+2
+],
+[
+"Card 15",
+2
+],
+[
+"Card 19",
+1
+],
+[
+"Card 20",
+1
+]
+]
+},
+{
+"id": "f14_4",
+"name": "Eve",
+"cards": [
+[
+"mh2",
+"275",
+"en",
+false,
+2,
+"Card 24"
+],
+[
+"mh2",
+"161",
+"en",
+true,
+2,
+"Card 18"
+]
+],
+"wants": [
+[
+"Card 2",
+1
+],
+[
+"Card 16",
+1
+],
+[
+"Card 8",
+1
+]
+]
+},
+{
+"id": "f14_5",
+"name": "Ben",
+"cards": [
+[
+"mh2",
+"59",
+"en",
+false,
+3,
+"Card 9"
+],
+[
+"mh2",
+"134",
+"en",
+true,
+1,
+"Card 23"
+]
+],
+"wants": [
+[
+"Card 9",
+3
+],
+[
+"Card 12",
+2
+]
+]
+}
+],
+"prices": {
+"Card 1": 3.0,
+"Card 2": 1.25,
+"Card 4": 0.1,
+"Card 5": 3.0,
+"Card 7": 3.0,
+"Card 10": 0.1,
+"Card 12": 1.25,
+"Card 13": 1.25,
+"Card 14": 1.25,
+"Card 16": 1.25,
+"Card 17": 0.5,
+"Card 18": 0.1,
+"Card 20": 3.0,
+"Card 21": 0.5,
+"Card 22": 1.25
+},
+"rows": [
+{
+"name": "Cleo",
+"getSum": 9.0,
+"getN": 5,
+"giveSum": 0,
+"giveN": 0
+},
+{
+"name": "Eve",
+"getSum": 9.0,
+"getN": 3,
+"giveSum": 0,
+"giveN": 0
+},
+{
+"name": "Eve",
+"getSum": 3.0,
+"getN": 1,
+"giveSum": 0,
+"giveN": 0
+},
+{
+"name": "Cleo",
+"getSum": 2.5,
+"getN": 2,
+"giveSum": 0,
+"giveN": 0
+},
+{
+"name": "Ben",
+"getSum": 0,
+"getN": 1,
+"giveSum": 0,
+"giveN": 0
+}
+]
+},
+{
+"items": [
+{
+"name": "Card 18",
+"count": 4
+},
+{
+"name": "Card 13",
+"count": 1
+},
+{
+"name": "Card 11",
+"count": 3
+}
+],
+"tradeable": [],
+"owned": {
+"Card 18": 4,
+"Card 13": 1,
+"Card 11": 3
+},
+"missing": {
+"Card 23": 1,
+"Card 7": 1,
+"Card 6": 3
+},
+"friends": [
+{
+"id": "f15_0",
+"name": "Cleo",
+"cards": [
+[
+"mh2",
+"22",
+"en",
+true,
+1,
+"Card 9"
+],
+[
+"mh2",
+"177",
+"en",
+false,
+2,
+"Card 10"
+],
+[
+"mh2",
+"101",
+"en",
+true,
+1,
+"Card 23"
+],
+[
+"mh2",
+"106",
+"en",
+false,
+2,
+"Card 10"
+],
+[
+"mh2",
+"210",
+"en",
+false,
+1,
+"Card 21"
+],
+[
+"mh2",
+"137",
+"en",
+false,
+3,
+"Card 14"
+],
+[
+"mh2",
+"143",
+"en",
+false,
+3,
+"Card 4"
+]
+],
+"wants": []
+},
+{
+"id": "f15_1",
+"name": "",
+"cards": [
+[
+"mh2",
+"214",
+"en",
+false,
+3,
+"Card 4"
+],
+[
+"mh2",
+"146",
+"en",
+true,
+2,
+"Card 3"
+],
+[
+"mh2",
+"233",
+"en",
+false,
+2,
+"Card 13"
+],
+[
+"mh2",
+"102",
+"en",
+false,
+3,
+"Card 8"
+],
+[
+"mh2",
+"230",
+"en",
+false,
+2,
+"Card 14"
+],
+[
+"mh2",
+"171",
+"en",
+false,
+2,
+"Card 22"
+],
+[
+"mh2",
+"138",
+"en",
+false,
+3,
+"Card 1"
+],
+[
+"mh2",
+"126",
+"en",
+true,
+2,
+"Card 5"
+]
+],
+"wants": [
+[
+"Card 9",
+2
+],
+[
+"Card 14",
+2
+],
+[
+"Card 11",
+1
+],
+[
+"Card 19",
+1
+]
+]
+},
+{
+"id": "f15_2",
+"name": "",
+"cards": [
+[
+"mh2",
+"51",
+"en",
+false,
+1,
+"Card 3"
+],
+[
+"mh2",
+"187",
+"en",
+true,
+1,
+"Card 24"
+],
+[
+"mh2",
+"177",
+"en",
+false,
+1,
+"Card 22"
+],
+[
+"mh2",
+"80",
+"en",
+false,
+2,
+"Card 6"
+],
+[
+"mh2",
+"238",
+"en",
+false,
+2,
+"Card 22"
+],
+[
+"mh2",
+"32",
+"en",
+false,
+1,
+"Card 13"
+],
+[
+"mh2",
+"222",
+"en",
+false,
+3,
+"Card 18"
+],
+[
+"mh2",
+"57",
+"en",
+false,
+1,
+"Card 15"
+],
+[
+"mh2",
+"206",
+"en",
+false,
+1,
+"Card 17"
+],
+[
+"mh2",
+"300",
+"en",
+false,
+2,
+"Card 5"
+]
+],
+"wants": [
+[
+"Card 13",
+1
+],
+[
+"Card 24",
+1
+],
+[
+"Card 1",
+1
+],
+[
+"Card 21",
+3
+]
+]
+},
+{
+"id": "f15_3",
+"name": "",
+"cards": [
+[
+"mh2",
+"243",
+"en",
+false,
+1,
+"Card 14"
+],
+[
+"mh2",
+"240",
+"en",
+true,
+2,
+"Card 12"
+],
+[
+"mh2",
+"13",
+"en",
+true,
+2,
+"Card 18"
+],
+[
+"mh2",
+"288",
+"en",
+false,
+1,
+"Card 4"
+]
+],
+"wants": [
+[
+"Card 17",
+3
+],
+[
+"Card 4",
+1
+]
+]
+}
+],
+"prices": {
+"Card 1": 0.1,
+"Card 2": 1.25,
+"Card 3": 0.5,
+"Card 4": 3.0,
+"Card 5": 0.5,
+"Card 6": 0.5,
+"Card 7": 3.0,
+"Card 8": 0.1,
+"Card 10": 0.5,
+"Card 12": 3.0,
+"Card 13": 0.1,
+"Card 14": 0.1,
+"Card 15": 0.1,
+"Card 18": 12.5,
+"Card 19": 3.0,
+"Card 20": 1.25,
+"Card 22": 0.1,
+"Card 23": 1.25,
+"Card 24": 1.25
+},
+"rows": [
+{
+"name": "Cleo",
+"getSum": 1.25,
+"getN": 1,
+"giveSum": 0,
+"giveN": 0
+},
+{
+"name": "?",
+"getSum": 1.0,
+"getN": 2,
+"giveSum": 0,
+"giveN": 0
+}
+]
+},
+{
+"items": [
+{
+"name": "Card 4",
+"count": 4
+},
+{
+"name": "Card 11",
+"count": 4
+},
+{
+"name": "Card 7",
+"count": 2
+},
+{
+"name": "Card 19",
+"count": 1
+},
+{
+"name": "Card 13",
+"count": 3
+},
+{
+"name": "Card 9",
+"count": 3
+},
+{
+"name": "Card 8",
+"count": 3
+},
+{
+"name": "Card 3",
+"count": 4
+}
+],
+"tradeable": [
+[
+{
+"name": "Card 11",
+"count": 4
+},
+4
+],
+[
+{
+"name": "Card 7",
+"count": 2
+},
+1
+],
+[
+{
+"name": "Card 19",
+"count": 1
+},
+1
+],
+[
+{
+"name": "Card 13",
+"count": 3
+},
+2
+],
+[
+{
+"name": "Card 8",
+"count": 3
+},
+1
+]
+],
+"owned": {
+"Card 4": 4,
+"Card 11": 4,
+"Card 7": 2,
+"Card 19": 1,
+"Card 13": 3,
+"Card 9": 3,
+"Card 8": 3,
+"Card 3": 4
+},
+"missing": {
+"Card 2": 3,
+"Card 11": 3,
+"Card 12": 3,
+"Card 16": 2,
+"Card 8": 3
+},
+"friends": [],
+"prices": {
+"Card 1": 12.5,
+"Card 3": 12.5,
+"Card 4": 0.5,
+"Card 5": 12.5,
+"Card 6": 1.25,
+"Card 7": 12.5,
+"Card 8": 0.5,
+"Card 9": 12.5,
+"Card 11": 0.1,
+"Card 12": 12.5,
+"Card 13": 3.0,
+"Card 14": 1.25,
+"Card 15": 1.25,
+"Card 16": 0.1,
+"Card 17": 0.5,
+"Card 19": 1.25,
+"Card 20": 0.5,
+"Card 22": 0.1,
+"Card 24": 3.0
+},
+"rows": []
+},
+{
+"items": [
+{
+"name": "Card 3",
+"count": 2
+},
+{
+"name": "Card 11",
+"count": 1
+},
+{
+"name": "Card 20",
+"count": 2
+},
+{
+"name": "Card 19",
+"count": 1
+},
+{
+"name": "Card 24",
+"count": 4
+},
+{
+"name": "Card 14",
+"count": 3
+},
+{
+"name": "Card 22",
+"count": 1
+},
+{
+"name": "Card 6",
+"count": 1
+},
+{
+"name": "Card 15",
+"count": 2
+}
+],
+"tradeable": [
+[
+{
+"name": "Card 3",
+"count": 2
+},
+2
+],
+[
+{
+"name": "Card 19",
+"count": 1
+},
+1
+],
+[
+{
+"name": "Card 22",
+"count": 1
+},
+1
+],
+[
+{
+"name": "Card 15",
+"count": 2
+},
+1
+]
+],
+"owned": {
+"Card 3": 2,
+"Card 11": 1,
+"Card 20": 2,
+"Card 19": 1,
+"Card 24": 4,
+"Card 14": 3,
+"Card 22": 1,
+"Card 6": 1,
+"Card 15": 2
+},
+"missing": {
+"Card 4": 3,
+"Card 14": 1,
+"Card 11": 1
+},
+"friends": [
+{
+"id": "f17_0",
+"name": "",
+"cards": [
+[
+"mh2",
+"242",
+"en",
+false,
+2,
+"Card 13"
+],
+[
+"mh2",
+"103",
+"en",
+false,
+2,
+"Card 16"
+],
+[
+"mh2",
+"224",
+"en",
+false,
+2,
+"Card 17"
+],
+[
+"mh2",
+"247",
+"en",
+true,
+3,
+"Card 6"
+]
+],
+"wants": [
+[
+"Card 11",
+1
+],
+[
+"Card 1",
+2
+],
+[
+"Card 6",
+3
+],
+[
+"Card 12",
+2
+]
+]
+}
+],
+"prices": {
+"Card 2": 3.0,
+"Card 3": 3.0,
+"Card 4": 12.5,
+"Card 5": 3.0,
+"Card 6": 3.0,
+"Card 7": 1.25,
+"Card 8": 3.0,
+"Card 9": 1.25,
+"Card 12": 0.5,
+"Card 14": 12.5,
+"Card 15": 0.5,
+"Card 18": 3.0,
+"Card 19": 0.5,
+"Card 21": 1.25,
+"Card 22": 0.5,
+"Card 23": 1.25,
+"Card 24": 12.5
+},
+"rows": []
+},
+{
+"items": [
+{
+"name": "Card 11",
+"count": 4
+},
+{
+"name": "Card 5",
+"count": 4
+},
+{
+"name": "Card 12",
+"count": 3
+},
+{
+"name": "Card 4",
+"count": 2
+},
+{
+"name": "Card 5",
+"count": 2
+},
+{
+"name": "Card 7",
+"count": 3
+},
+{
+"name": "Card 4",
+"count": 2
+}
+],
+"tradeable": [
+[
+{
+"name": "Card 7",
+"count": 3
+},
+3
+]
+],
+"owned": {
+"Card 11": 4,
+"Card 5": 6,
+"Card 12": 3,
+"Card 4": 4,
+"Card 7": 3
+},
+"missing": {
+"Card 4": 1,
+"Card 8": 3,
+"Card 12": 2,
+"Card 1": 3
+},
+"friends": [
+{
+"id": "f18_0",
+"name": "Cleo",
+"cards": [
+[
+"mh2",
+"130",
+"en",
+false,
+2,
+"Card 16"
+],
+[
+"mh2",
+"39",
+"en",
+false,
+2,
+"Card 9"
+],
+[
+"mh2",
+"261",
+"en",
+true,
+2,
+"Card 6"
+],
+[
+"mh2",
+"279",
+"en",
+false,
+3,
+"Card 3"
+]
+],
+"wants": [
+[
+"Card 24",
+1
+],
+[
+"Card 18",
+3
+],
+[
+"Card 23",
+3
+],
+[
+"Card 21",
+2
+]
+]
+},
+{
+"id": "f18_1",
+"name": "Eve",
+"cards": [],
+"wants": [
+[
+"Card 12",
+3
+],
+[
+"Card 18",
+1
+],
+[
+"Card 16",
+2
+]
+]
+}
+],
+"prices": {
+"Card 1": 0.5,
+"Card 3": 12.5,
+"Card 6": 12.5,
+"Card 7": 0.1,
+"Card 8": 0.1,
+"Card 9": 12.5,
+"Card 11": 1.25,
+"Card 12": 0.5,
+"Card 13": 0.1,
+"Card 14": 3.0,
+"Card 15": 12.5,
+"Card 16": 3.0,
+"Card 17": 0.5,
+"Card 18": 1.25,
+"Card 19": 0.5,
+"Card 21": 0.5,
+"Card 22": 0.1,
+"Card 23": 0.1,
+"Card 24": 12.5
+},
+"rows": []
+},
+{
+"items": [
+{
+"name": "Card 5",
+"count": 3
+}
+],
+"tradeable": [
+[
+{
+"name": "Card 5",
+"count": 3
+},
+1
+]
+],
+"owned": {
+"Card 5": 3
+},
+"missing": {
+"Card 5": 3,
+"Card 18": 2,
+"Card 14": 3,
+"Card 1": 3
+},
+"friends": [
+{
+"id": "f19_0",
+"name": "Eve",
+"cards": [
+[
+"mh2",
+"162",
+"en",
+false,
+1,
+"Card 17"
+],
+[
+"mh2",
+"81",
+"en",
+false,
+1,
+"Card 4"
+],
+[
+"mh2",
+"58",
+"en",
+false,
+2,
+"Card 1"
+],
+[
+"mh2",
+"213",
+"en",
+true,
+1,
+"Card 23"
+],
+[
+"mh2",
+"267",
+"en",
+false,
+3,
+"Card 3"
+],
+[
+"mh2",
+"1",
+"en",
+false,
+1,
+"Card 13"
+],
+[
+"mh2",
+"119",
+"en",
+false,
+2,
+"Card 8"
+],
+[
+"mh2",
+"178",
+"en",
+false,
+1,
+"Card 9"
+],
+[
+"mh2",
+"25",
+"en",
+false,
+3,
+"Card 24"
+]
+],
+"wants": [
+[
+"Card 17",
+3
+],
+[
+"Card 12",
+2
+]
+]
+},
+{
+"id": "f19_1",
+"name": "",
+"cards": [
+[
+"mh2",
+"213",
+"en",
+true,
+1,
+"Card 7"
+],
+[
+"mh2",
+"130",
+"en",
+false,
+1,
+"Card 11"
+],
+[
+"mh2",
+"95",
+"en",
+false,
+3,
+"Card 20"
+]
+],
+"wants": [
+[
+"Card 20",
+3
+],
+[
+"Card 19",
+2
+]
+]
+},
+{
+"id": "f19_2",
+"name": "Anna",
+"cards": [],
+"wants": [
+[
+"Card 10",
+1
+]
+]
+},
+{
+"id": "f19_3",
+"name": "Cleo",
+"cards": [
+[
+"mh2",
+"261",
+"en",
+false,
+3,
+"Card 7"
+],
+[
+"mh2",
+"18",
+"en",
+false,
+3,
+"Card 3"
+],
+[
+"mh2",
+"41",
+"en",
+false,
+3,
+"Card 8"
+],
+[
+"mh2",
+"227",
+"en",
+false,
+2,
+"Card 18"
+]
+],
+"wants": [
+[
+"Card 12",
+3
+]
+]
+}
+],
+"prices": {
+"Card 1": 0.1,
+"Card 3": 0.5,
+"Card 4": 0.5,
+"Card 5": 0.5,
+"Card 6": 1.25,
+"Card 7": 0.1,
+"Card 8": 0.1,
+"Card 9": 0.1,
+"Card 10": 0.1,
+"Card 11": 0.5,
+"Card 12": 0.5,
+"Card 13": 3.0,
+"Card 16": 0.5,
+"Card 17": 1.25,
+"Card 19": 0.5,
+"Card 21": 3.0,
+"Card 22": 0.1,
+"Card 24": 0.1
+},
+"rows": [
+{
+"name": "Eve",
+"getSum": 0.2,
+"getN": 2,
+"giveSum": 0,
+"giveN": 0
+},
+{
+"name": "Cleo",
+"getSum": 0,
+"getN": 2,
+"giveSum": 0,
+"giveN": 0
+}
+]
+},
+{
+"items": [
+{
+"name": "Card 24",
+"count": 3
+},
+{
+"name": "Card 22",
+"count": 1
+}
+],
+"tradeable": [
+[
+{
+"name": "Card 24",
+"count": 3
+},
+2
+],
+[
+{
+"name": "Card 22",
+"count": 1
+},
+1
+]
+],
+"owned": {
+"Card 24": 3,
+"Card 22": 1
+},
+"missing": {
+"Card 17": 3,
+"Card 18": 2,
+"Card 19": 1,
+"Card 15": 1
+},
+"friends": [
+{
+"id": "f20_0",
+"name": "Ben",
+"cards": [
+[
+"mh2",
+"9",
+"en",
+true,
+2,
+"Card 22"
+],
+[
+"mh2",
+"258",
+"en",
+true,
+2,
+"Card 21"
+],
+[
+"mh2",
+"292",
+"en",
+true,
+2,
+"Card 20"
+]
+],
+"wants": [
+[
+"Card 12",
+3
+],
+[
+"Card 16",
+2
+],
+[
+"Card 2",
+1
+]
+]
+},
+{
+"id": "f20_1",
+"name": "",
+"cards": [
+[
+"mh2",
+"13",
+"en",
+false,
+3,
+"Card 13"
+],
+[
+"mh2",
+"279",
+"en",
+true,
+1,
+"Card 2"
+],
+[
+"mh2",
+"89",
+"en",
+false,
+1,
+"Card 1"
+],
+[
+"mh2",
+"13",
+"en",
+false,
+2,
+"Card 20"
+],
+[
+"mh2",
+"33",
+"en",
+false,
+1,
+"Card 11"
+],
+[
+"mh2",
+"8",
+"en",
+true,
+1,
+"Card 11"
+],
+[
+"mh2",
+"134",
+"en",
+false,
+3,
+"Card 12"
+]
+],
+"wants": [
+[
+"Card 16",
+2
+],
+[
+"Card 20",
+3
+],
+[
+"Card 11",
+1
+],
+[
+"Card 12",
+1
+],
+[
+"Card 19",
+3
+]
+]
+},
+{
+"id": "f20_2",
+"name": "Eve",
+"cards": [
+[
+"mh2",
+"220",
+"en",
+false,
+2,
+"Card 9"
+],
+[
+"mh2",
+"171",
+"en",
+false,
+2,
+"Card 8"
+],
+[
+"mh2",
+"84",
+"en",
+false,
+3,
+"Card 10"
+],
+[
+"mh2",
+"88",
+"en",
+false,
+2,
+"Card 8"
+],
+[
+"mh2",
+"285",
+"en",
+false,
+1,
+"Card 23"
+],
+[
+"mh2",
+"174",
+"en",
+false,
+1,
+"Card 21"
+]
+],
+"wants": [
+[
+"Card 1",
+2
+],
+[
+"Card 16",
+3
+],
+[
+"Card 4",
+2
+],
+[
+"Card 24",
+3
+],
+[
+"Card 21",
+2
+]
+]
+},
+{
+"id": "f20_3",
+"name": "Cleo",
+"cards": [],
+"wants": [
+[
+"Card 16",
+2
+],
+[
+"Card 9",
+2
+],
+[
+"Card 19",
+3
+],
+[
+"Card 19",
+2
+],
+[
+"Card 2",
+1
+]
+]
+},
+{
+"id": "f20_4",
+"name": "Ben",
+"cards": [
+[
+"mh2",
+"247",
+"en",
+true,
+1,
+"Card 1"
+],
+[
+"mh2",
+"144",
+"en",
+false,
+1,
+"Card 3"
+],
+[
+"mh2",
+"144",
+"en",
+false,
+1,
+"Card 19"
+],
+[
+"mh2",
+"205",
+"en",
+false,
+2,
+"Card 7"
+],
+[
+"mh2",
+"259",
+"en",
+true,
+2,
+"Card 18"
+],
+[
+"mh2",
+"30",
+"en",
+false,
+2,
+"Card 16"
+],
+[
+"mh2",
+"78",
+"en",
+false,
+3,
+"Card 17"
+]
+],
+"wants": [
+[
+"Card 11",
+1
+],
+[
+"Card 21",
+1
+],
+[
+"Card 23",
+2
+],
+[
+"Card 10",
+3
+]
+]
+}
+],
+"prices": {
+"Card 1": 1.25,
+"Card 4": 3.0,
+"Card 5": 0.5,
+"Card 6": 0.1,
+"Card 8": 3.0,
+"Card 10": 3.0,
+"Card 12": 0.1,
+"Card 14": 1.25,
+"Card 17": 0.5,
+"Card 18": 1.25,
+"Card 20": 0.5,
+"Card 22": 3.0
+},
+"rows": [
+{
+"name": "Ben",
+"getSum": 4.0,
+"getN": 6,
+"giveSum": 0,
+"giveN": 0
+},
+{
+"name": "Eve",
+"getSum": 0,
+"getN": 0,
+"giveSum": 0,
+"giveN": 2
+}
+]
+},
+{
+"items": [
+{
+"name": "Card 1",
+"count": 3
+},
+{
+"name": "Card 16",
+"count": 4
+},
+{
+"name": "Card 8",
+"count": 4
+},
+{
+"name": "Card 23",
+"count": 3
+},
+{
+"name": "Card 2",
+"count": 1
+},
+{
+"name": "Card 6",
+"count": 4
+},
+{
+"name": "Card 8",
+"count": 2
+},
+{
+"name": "Card 21",
+"count": 1
+},
+{
+"name": "Card 23",
+"count": 2
+},
+{
+"name": "Card 17",
+"count": 4
+},
+{
+"name": "Card 11",
+"count": 4
+},
+{
+"name": "Card 9",
+"count": 2
+}
+],
+"tradeable": [
+[
+{
+"name": "Card 1",
+"count": 3
+},
+2
+],
+[
+{
+"name": "Card 23",
+"count": 3
+},
+1
+],
+[
+{
+"name": "Card 6",
+"count": 4
+},
+3
+],
+[
+{
+"name": "Card 23",
+"count": 2
+},
+2
+],
+[
+{
+"name": "Card 17",
+"count": 4
+},
+4
+],
+[
+{
+"name": "Card 11",
+"count": 4
+},
+1
+]
+],
+"owned": {
+"Card 1": 3,
+"Card 16": 4,
+"Card 8": 6,
+"Card 23": 5,
+"Card 2": 1,
+"Card 6": 4,
+"Card 21": 1,
+"Card 17": 4,
+"Card 11": 4,
+"Card 9": 2
+},
+"missing": {
+"Card 2": 2,
+"Card 16": 2,
+"Card 17": 2,
+"Card 8": 1,
+"Card 10": 2,
+"Card 7": 1,
+"Card 12": 2,
+"Card 21": 2
+},
+"friends": [
+{
+"id": "f21_0",
+"name": "Cleo",
+"cards": [
+[
+"mh2",
+"273",
+"en",
+false,
+2,
+"Card 8"
+],
+[
+"mh2",
+"243",
+"en",
+false,
+1,
+"Card 4"
+],
+[
+"mh2",
+"220",
+"en",
+false,
+3,
+"Card 14"
+],
+[
+"mh2",
+"285",
+"en",
+false,
+3,
+"Card 9"
+],
+[
+"mh2",
+"278",
+"en",
+false,
+1,
+"Card 17"
+],
+[
+"mh2",
+"45",
+"en",
+true,
+1,
+"Card 20"
+],
+[
+"mh2",
+"77",
+"en",
+true,
+2,
+"Card 24"
+],
+[
+"mh2",
+"300",
+"en",
+false,
+2,
+"Card 9"
+],
+[
+"mh2",
+"22",
+"en",
+false,
+2,
+"Card 2"
+],
+[
+"mh2",
+"222",
+"en",
+false,
+2,
+"Card 7"
+]
+],
+"wants": [
+[
+"Card 2",
+3
+],
+[
+"Card 3",
+1
+]
+]
+},
+{
+"id": "f21_1",
+"name": "",
+"cards": [
+[
+"mh2",
+"225",
+"en",
+false,
+2,
+"Card 16"
+],
+[
+"mh2",
+"294",
+"en",
+false,
+1,
+"Card 13"
+],
+[
+"mh2",
+"123",
+"en",
+false,
+3,
+"Card 14"
+],
+[
+"mh2",
+"24",
+"en",
+true,
+3,
+"Card 5"
+],
+[
+"mh2",
+"126",
+"en",
+true,
+2,
+"Card 13"
+],
+[
+"mh2",
+"9",
+"en",
+false,
+3,
+"Card 13"
+],
+[
+"mh2",
+"240",
+"en",
+false,
+1,
+"Card 8"
+]
+],
+"wants": [
+[
+"Card 16",
+3
+],
+[
+"Card 11",
+3
+],
+[
+"Card 4",
+2
+],
+[
+"Card 10",
+1
+],
+[
+"Card 8",
+3
+]
+]
+},
+{
+"id": "f21_2",
+"name": "",
+"cards": [
+[
+"mh2",
+"211",
+"en",
+false,
+1,
+"Card 9"
+],
+[
+"mh2",
+"18",
+"en",
+false,
+3,
+"Card 9"
+],
+[
+"mh2",
+"230",
+"en",
+false,
+3,
+"Card 14"
+],
+[
+"mh2",
+"105",
+"en",
+false,
+2,
+"Card 7"
+],
+[
+"mh2",
+"12",
+"en",
+false,
+2,
+"Card 20"
+],
+[
+"mh2",
+"46",
+"en",
+false,
+2,
+"Card 21"
+],
+[
+"mh2",
+"282",
+"en",
+false,
+2,
+"Card 22"
+],
+[
+"mh2",
+"259",
+"en",
+false,
+2,
+"Card 22"
+],
+[
+"mh2",
+"39",
+"en",
+false,
+2,
+"Card 8"
+]
+],
+"wants": [
+[
+"Card 20",
+3
+],
+[
+"Card 21",
+3
+],
+[
+"Card 15",
+2
+],
+[
+"Card 7",
+3
+],
+[
+"Card 10",
+1
+]
+]
+},
+{
+"id": "f21_3",
+"name": "",
+"cards": [
+[
+"mh2",
+"277",
+"en",
+false,
+3,
+"Card 11"
+]
+],
+"wants": [
+[
+"Card 23",
+2
+],
+[
+"Card 1",
+2
+],
+[
+"Card 12",
+2
+],
+[
+"Card 9",
+1
+]
+]
+}
+],
+"prices": {
+"Card 1": 3.0,
+"Card 2": 0.5,
+"Card 4": 3.0,
+"Card 5": 0.5,
+"Card 7": 12.5,
+"Card 10": 1.25,
+"Card 11": 1.25,
+"Card 12": 12.5,
+"Card 13": 0.5,
+"Card 15": 12.5,
+"Card 16": 12.5,
+"Card 18": 12.5,
+"Card 19": 3.0,
+"Card 20": 3.0,
+"Card 21": 1.25,
+"Card 24": 0.1
+},
+"rows": [
+{
+"name": "?",
+"getSum": 25.0,
+"getN": 3,
+"giveSum": 1.25,
+"giveN": 1
+},
+{
+"name": "?",
+"getSum": 15.0,
+"getN": 4,
+"giveSum": 0,
+"giveN": 0
+},
+{
+"name": "Cleo",
+"getSum": 13.5,
+"getN": 5,
+"giveSum": 0,
+"giveN": 0
+},
+{
+"name": "?",
+"getSum": 0,
+"getN": 0,
+"giveSum": 6.0,
+"giveN": 4
+}
+]
+},
+{
+"items": [
+{
+"name": "Card 2",
+"count": 4
+},
+{
+"name": "Card 15",
+"count": 4
+},
+{
+"name": "Card 19",
+"count": 1
+},
+{
+"name": "Card 10",
+"count": 3
+},
+{
+"name": "Card 14",
+"count": 1
+},
+{
+"name": "Card 3",
+"count": 1
+},
+{
+"name": "Card 10",
+"count": 2
+},
+{
+"name": "Card 23",
+"count": 3
+},
+{
+"name": "Card 7",
+"count": 4
+}
+],
+"tradeable": [
+[
+{
+"name": "Card 15",
+"count": 4
+},
+1
+],
+[
+{
+"name": "Card 10",
+"count": 3
+},
+2
+],
+[
+{
+"name": "Card 14",
+"count": 1
+},
+1
+],
+[
+{
+"name": "Card 7",
+"count": 4
+},
+1
+]
+],
+"owned": {
+"Card 2": 4,
+"Card 15": 4,
+"Card 19": 1,
+"Card 10": 5,
+"Card 14": 1,
+"Card 3": 1,
+"Card 23": 3,
+"Card 7": 4
+},
+"missing": {
+"Card 3": 3
+},
+"friends": [
+{
+"id": "f22_0",
+"name": "Cleo",
+"cards": [],
+"wants": [
+[
+"Card 7",
+2
+],
+[
+"Card 1",
+2
+],
+[
+"Card 2",
+3
+],
+[
+"Card 19",
+1
+],
+[
+"Card 22",
+2
+]
+]
+},
+{
+"id": "f22_1",
+"name": "",
+"cards": [
+[
+"mh2",
+"186",
+"en",
+false,
+2,
+"Card 7"
+],
+[
+"mh2",
+"243",
+"en",
+false,
+1,
+"Card 15"
+],
+[
+"mh2",
+"292",
+"en",
+false,
+3,
+"Card 12"
+]
+],
+"wants": [
+[
+"Card 18",
+1
+]
+]
+},
+{
+"id": "f22_2",
+"name": "Anna",
+"cards": [
+[
+"mh2",
+"164",
+"en",
+true,
+2,
+"Card 15"
+],
+[
+"mh2",
+"221",
+"en",
+true,
+1,
+"Card 19"
+],
+[
+"mh2",
+"88",
+"en",
+false,
+3,
+"Card 23"
+],
+[
+"mh2",
+"179",
+"en",
+false,
+2,
+"Card 8"
+],
+[
+"mh2",
+"246",
+"en",
+false,
+1,
+"Card 16"
+],
+[
+"mh2",
+"25",
+"en",
+false,
+3,
+"Card 3"
+],
+[
+"mh2",
+"279",
+"en",
+false,
+1,
+"Card 4"
+],
+[
+"mh2",
+"166",
+"en",
+true,
+2,
+"Card 16"
+],
+[
+"mh2",
+"274",
+"en",
+false,
+1,
+"Card 4"
+]
+],
+"wants": [
+[
+"Card 1",
+3
+],
+[
+"Card 20",
+1
+],
+[
+"Card 18",
+2
+]
+]
+},
+{
+"id": "f22_3",
+"name": "",
+"cards": [
+[
+"mh2",
+"79",
+"en",
+false,
+2,
+"Card 2"
+],
+[
+"mh2",
+"240",
+"en",
+false,
+1,
+"Card 18"
+],
+[
+"mh2",
+"11",
+"en",
+false,
+2,
+"Card 1"
+],
+[
+"mh2",
+"128",
+"en",
+false,
+2,
+"Card 9"
+],
+[
+"mh2",
+"8",
+"en",
+true,
+2,
+"Card 14"
+],
+[
+"mh2",
+"89",
+"en",
+false,
+1,
+"Card 6"
+],
+[
+"mh2",
+"50",
+"en",
+false,
+3,
+"Card 7"
+],
+[
+"mh2",
+"160",
+"en",
+false,
+3,
+"Card 22"
+],
+[
+"mh2",
+"228",
+"en",
+false,
+3,
+"Card 8"
+],
+[
+"mh2",
+"212",
+"en",
+false,
+2,
+"Card 17"
+]
+],
+"wants": [
+[
+"Card 15",
+2
+],
+[
+"Card 17",
+3
+]
+]
+},
+{
+"id": "f22_4",
+"name": "",
+"cards": [
+[
+"mh2",
+"146",
+"en",
+true,
+2,
+"Card 13"
+],
+[
+"mh2",
+"17",
+"en",
+false,
+1,
+"Card 20"
+],
+[
+"mh2",
+"234",
+"en",
+false,
+1,
+"Card 12"
+]
+],
+"wants": [
+[
+"Card 22",
+2
+],
+[
+"Card 23",
+2
+],
+[
+"Card 24",
+2
+],
+[
+"Card 3",
+2
+]
+]
+},
+{
+"id": "f22_5",
+"name": "Eve",
+"cards": [
+[
+"mh2",
+"117",
+"en",
+false,
+3,
+"Card 7"
+],
+[
+"mh2",
+"39",
+"en",
+true,
+3,
+"Card 11"
+],
+[
+"mh2",
+"279",
+"en",
+false,
+3,
+"Card 10"
+],
+[
+"mh2",
+"20",
+"en",
+false,
+3,
+"Card 12"
+],
+[
+"mh2",
+"39",
+"en",
+false,
+1,
+"Card 1"
+],
+[
+"mh2",
+"76",
+"en",
+false,
+3,
+"Card 21"
+],
+[
+"mh2",
+"57",
+"en",
+false,
+2,
+"Card 19"
+],
+[
+"mh2",
+"280",
+"en",
+false,
+3,
+"Card 23"
+]
+],
+"wants": [
+[
+"Card 3",
+2
+]
+]
+}
+],
+"prices": {
+"Card 2": 0.5,
+"Card 4": 1.25,
+"Card 7": 0.1,
+"Card 8": 0.5,
+"Card 9": 0.5,
+"Card 11": 12.5,
+"Card 12": 0.5,
+"Card 13": 0.5,
+"Card 15": 0.1,
+"Card 19": 0.5,
+"Card 21": 1.25
+},
+"rows": [
+{
+"name": "Cleo",
+"getSum": 0,
+"getN": 0,
+"giveSum": 0.1,
+"giveN": 1
+},
+{
+"name": "Anna",
+"getSum": 0,
+"getN": 3,
+"giveSum": 0,
+"giveN": 0
+},
+{
+"name": "?",
+"getSum": 0,
+"getN": 0,
+"giveSum": 0.1,
+"giveN": 1
+}
+]
+},
+{
+"items": [
+{
+"name": "Card 21",
+"count": 1
+},
+{
+"name": "Card 20",
+"count": 1
+},
+{
+"name": "Card 22",
+"count": 1
+},
+{
+"name": "Card 19",
+"count": 3
+},
+{
+"name": "Card 13",
+"count": 3
+}
+],
+"tradeable": [
+[
+{
+"name": "Card 21",
+"count": 1
+},
+1
+],
+[
+{
+"name": "Card 20",
+"count": 1
+},
+1
+],
+[
+{
+"name": "Card 22",
+"count": 1
+},
+1
+],
+[
+{
+"name": "Card 19",
+"count": 3
+},
+1
+]
+],
+"owned": {
+"Card 21": 1,
+"Card 20": 1,
+"Card 22": 1,
+"Card 19": 3,
+"Card 13": 3
+},
+"missing": {
+"Card 9": 1
+},
+"friends": [
+{
+"id": "f23_0",
+"name": "Anna",
+"cards": [
+[
+"mh2",
+"196",
+"en",
+false,
+3,
+"Card 23"
+],
+[
+"mh2",
+"62",
+"en",
+false,
+3,
+"Card 21"
+],
+[
+"mh2",
+"197",
+"en",
+false,
+2,
+"Card 16"
+]
+],
+"wants": []
+},
+{
+"id": "f23_1",
+"name": "Ben",
+"cards": [
+[
+"mh2",
+"252",
+"en",
+false,
+1,
+"Card 17"
+],
+[
+"mh2",
+"130",
+"en",
+true,
+1,
+"Card 12"
+],
+[
+"mh2",
+"191",
+"en",
+false,
+2,
+"Card 5"
+],
+[
+"mh2",
+"93",
+"en",
+false,
+1,
+"Card 16"
+],
+[
+"mh2",
+"290",
+"en",
+false,
+2,
+"Card 7"
+],
+[
+"mh2",
+"249",
+"en",
+false,
+1,
+"Card 18"
+]
+],
+"wants": []
+},
+{
+"id": "f23_2",
+"name": "Ben",
+"cards": [
+[
+"mh2",
+"197",
+"en",
+false,
+2,
+"Card 20"
+],
+[
+"mh2",
+"193",
+"en",
+false,
+2,
+"Card 24"
+],
+[
+"mh2",
+"27",
+"en",
+false,
+1,
+"Card 5"
+]
+],
+"wants": [
+[
+"Card 6",
+3
+],
+[
+"Card 2",
+1
+]
+]
+},
+{
+"id": "f23_3",
+"name": "Eve",
+"cards": [
+[
+"mh2",
+"196",
+"en",
+true,
+3,
+"Card 2"
+],
+[
+"mh2",
+"72",
+"en",
+false,
+3,
+"Card 2"
+],
+[
+"mh2",
+"58",
+"en",
+false,
+1,
+"Card 7"
+],
+[
+"mh2",
+"231",
+"en",
+true,
+1,
+"Card 3"
+],
+[
+"mh2",
+"268",
+"en",
+true,
+1,
+"Card 18"
+],
+[
+"mh2",
+"193",
+"en",
+false,
+2,
+"Card 19"
+],
+[
+"mh2",
+"261",
+"en",
+true,
+1,
+"Card 16"
+],
+[
+"mh2",
+"158",
+"en",
+true,
+3,
+"Card 1"
+],
+[
+"mh2",
+"100",
+"en",
+false,
+1,
+"Card 14"
+],
+[
+"mh2",
+"201",
+"en",
+false,
+2,
+"Card 22"
+]
+],
+"wants": [
+[
+"Card 6",
+2
+]
+]
+},
+{
+"id": "f23_4",
+"name": "",
+"cards": [
+[
+"mh2",
+"56",
+"en",
+false,
+1,
+"Card 9"
+],
+[
+"mh2",
+"146",
+"en",
+false,
+1,
+"Card 4"
+],
+[
+"mh2",
+"96",
+"en",
+false,
+2,
+"Card 9"
+],
+[
+"mh2",
+"58",
+"en",
+false,
+1,
+"Card 24"
+],
+[
+"mh2",
+"213",
+"en",
+false,
+2,
+"Card 19"
+]
+],
+"wants": [
+[
+"Card 22",
+3
+],
+[
+"Card 19",
+2
+],
+[
+"Card 8",
+2
+],
+[
+"Card 21",
+2
+]
+]
+}
+],
+"prices": {
+"Card 1": 3.0,
+"Card 2": 0.1,
+"Card 3": 0.1,
+"Card 4": 12.5,
+"Card 5": 1.25,
+"Card 7": 1.25,
+"Card 8": 0.1,
+"Card 9": 1.25,
+"Card 10": 12.5,
+"Card 11": 1.25,
+"Card 12": 12.5,
+"Card 13": 0.1,
+"Card 14": 0.1,
+"Card 15": 1.25,
+"Card 16": 12.5,
+"Card 17": 0.1,
+"Card 18": 0.5,
+"Card 20": 3.0,
+"Card 23": 1.25,
+"Card 24": 0.5
+},
+"rows": [
+{
+"name": "?",
+"getSum": 1.25,
+"getN": 1,
+"giveSum": 0,
+"giveN": 3
+}
+]
+},
+{
+"items": [
+{
+"name": "Card 24",
+"count": 4
+},
+{
+"name": "Card 18",
+"count": 2
+},
+{
+"name": "Card 21",
+"count": 2
+},
+{
+"name": "Card 5",
+"count": 2
+},
+{
+"name": "Card 22",
+"count": 1
+}
+],
+"tradeable": [
+[
+{
+"name": "Card 24",
+"count": 4
+},
+2
+],
+[
+{
+"name": "Card 21",
+"count": 2
+},
+2
+],
+[
+{
+"name": "Card 22",
+"count": 1
+},
+1
+]
+],
+"owned": {
+"Card 24": 4,
+"Card 18": 2,
+"Card 21": 2,
+"Card 5": 2,
+"Card 22": 1
+},
+"missing": {},
+"friends": [
+{
+"id": "f24_0",
+"name": "Eve",
+"cards": [
+[
+"mh2",
+"132",
+"en",
+false,
+3,
+"Card 15"
+],
+[
+"mh2",
+"191",
+"en",
+false,
+1,
+"Card 21"
+],
+[
+"mh2",
+"14",
+"en",
+false,
+1,
+"Card 1"
+],
+[
+"mh2",
+"83",
+"en",
+false,
+1,
+"Card 18"
+],
+[
+"mh2",
+"179",
+"en",
+true,
+3,
+"Card 23"
+],
+[
+"mh2",
+"177",
+"en",
+false,
+2,
+"Card 22"
+],
+[
+"mh2",
+"191",
+"en",
+false,
+3,
+"Card 21"
+]
+],
+"wants": [
+[
+"Card 8",
+1
+],
+[
+"Card 22",
+3
+],
+[
+"Card 11",
+2
+],
+[
+"Card 15",
+2
+]
+]
+}
+],
+"prices": {
+"Card 1": 0.5,
+"Card 2": 3.0,
+"Card 4": 12.5,
+"Card 5": 1.25,
+"Card 6": 0.5,
+"Card 7": 1.25,
+"Card 8": 1.25,
+"Card 9": 12.5,
+"Card 10": 1.25,
+"Card 11": 3.0,
+"Card 13": 1.25,
+"Card 14": 0.1,
+"Card 15": 3.0,
+"Card 16": 0.5,
+"Card 17": 12.5,
+"Card 18": 12.5,
+"Card 19": 0.5,
+"Card 20": 1.25,
+"Card 21": 3.0,
+"Card 23": 0.1,
+"Card 24": 0.5
+},
+"rows": [
+{
+"name": "Eve",
+"getSum": 0,
+"getN": 0,
+"giveSum": 0,
+"giveN": 1
+}
+]
+},
+{
+"items": [
+{
+"name": "Card 5",
+"count": 2
+},
+{
+"name": "Card 6",
+"count": 2
+},
+{
+"name": "Card 4",
+"count": 1
+},
+{
+"name": "Card 19",
+"count": 2
+},
+{
+"name": "Card 7",
+"count": 3
+},
+{
+"name": "Card 15",
+"count": 2
+},
+{
+"name": "Card 20",
+"count": 1
+}
+],
+"tradeable": [
+[
+{
+"name": "Card 5",
+"count": 2
+},
+1
+],
+[
+{
+"name": "Card 6",
+"count": 2
+},
+1
+],
+[
+{
+"name": "Card 4",
+"count": 1
+},
+1
+],
+[
+{
+"name": "Card 19",
+"count": 2
+},
+1
+],
+[
+{
+"name": "Card 15",
+"count": 2
+},
+2
+]
+],
+"owned": {
+"Card 5": 2,
+"Card 6": 2,
+"Card 4": 1,
+"Card 19": 2,
+"Card 7": 3,
+"Card 15": 2,
+"Card 20": 1
+},
+"missing": {
+"Card 2": 2,
+"Card 20": 2,
+"Card 6": 2
+},
+"friends": [
+{
+"id": "f25_0",
+"name": "Anna",
+"cards": [
+[
+"mh2",
+"107",
+"en",
+false,
+1,
+"Card 14"
+],
+[
+"mh2",
+"81",
+"en",
+false,
+3,
+"Card 6"
+],
+[
+"mh2",
+"165",
+"en",
+true,
+2,
+"Card 2"
+],
+[
+"mh2",
+"259",
+"en",
+false,
+3,
+"Card 17"
+],
+[
+"mh2",
+"280",
+"en",
+false,
+1,
+"Card 6"
+],
+[
+"mh2",
+"283",
+"en",
+false,
+1,
+"Card 20"
+]
+],
+"wants": [
+[
+"Card 9",
+1
+],
+[
+"Card 11",
+3
+],
+[
+"Card 14",
+3
+],
+[
+"Card 24",
+1
+],
+[
+"Card 15",
+1
+]
+]
+},
+{
+"id": "f25_1",
+"name": "Anna",
+"cards": [
+[
+"mh2",
+"49",
+"en",
+false,
+1,
+"Card 14"
+],
+[
+"mh2",
+"255",
+"en",
+false,
+2,
+"Card 12"
+],
+[
+"mh2",
+"102",
+"en",
+false,
+1,
+"Card 8"
+],
+[
+"mh2",
+"127",
+"en",
+true,
+3,
+"Card 17"
+],
+[
+"mh2",
+"266",
+"en",
+false,
+3,
+"Card 14"
+],
+[
+"mh2",
+"209",
+"en",
+false,
+2,
+"Card 14"
+],
+[
+"mh2",
+"188",
+"en",
+true,
+2,
+"Card 12"
+],
+[
+"mh2",
+"239",
+"en",
+false,
+2,
+"Card 23"
+]
+],
+"wants": [
+[
+"Card 5",
+2
+],
+[
+"Card 13",
+3
+],
+[
+"Card 21",
+1
+],
+[
+"Card 9",
+2
+],
+[
+"Card 11",
+3
+]
+]
+}
+],
+"prices": {
+"Card 2": 1.25,
+"Card 3": 0.1,
+"Card 4": 12.5,
+"Card 6": 1.25,
+"Card 8": 0.1,
+"Card 10": 3.0,
+"Card 15": 3.0,
+"Card 16": 12.5,
+"Card 18": 0.5,
+"Card 19": 3.0,
+"Card 20": 12.5,
+"Card 21": 0.5,
+"Card 22": 12.5,
+"Card 23": 1.25,
+"Card 24": 3.0
+},
+"rows": [
+{
+"name": "Anna",
+"getSum": 17.5,
+"getN": 5,
+"giveSum": 3.0,
+"giveN": 1
+},
+{
+"name": "Anna",
+"getSum": 0,
+"getN": 0,
+"giveSum": 0,
+"giveN": 1
+}
+]
+},
+{
+"items": [
+{
+"name": "Card 12",
+"count": 3
+},
+{
+"name": "Card 5",
+"count": 3
+},
+{
+"name": "Card 20",
+"count": 1
+},
+{
+"name": "Card 5",
+"count": 3
+},
+{
+"name": "Card 21",
+"count": 1
+},
+{
+"name": "Card 6",
+"count": 1
+},
+{
+"name": "Card 17",
+"count": 1
+}
+],
+"tradeable": [
+[
+{
+"name": "Card 12",
+"count": 3
+},
+3
+],
+[
+{
+"name": "Card 5",
+"count": 3
+},
+2
+]
+],
+"owned": {
+"Card 12": 3,
+"Card 5": 6,
+"Card 20": 1,
+"Card 21": 1,
+"Card 6": 1,
+"Card 17": 1
+},
+"missing": {
+"Card 5": 2,
+"Card 11": 3,
+"Card 22": 3,
+"Card 4": 3,
+"Card 6": 3,
+"Card 17": 3,
+"Card 19": 3
+},
+"friends": [
+{
+"id": "f26_0",
+"name": "Dan",
+"cards": [
+[
+"mh2",
+"48",
+"en",
+false,
+3,
+"Card 2"
+],
+[
+"mh2",
+"83",
+"en",
+false,
+2,
+"Card 4"
+],
+[
+"mh2",
+"225",
+"en",
+true,
+1,
+"Card 19"
+],
+[
+"mh2",
+"294",
+"en",
+false,
+3,
+"Card 11"
+],
+[
+"mh2",
+"54",
+"en",
+false,
+2,
+"Card 1"
+],
+[
+"mh2",
+"253",
+"en",
+false,
+1,
+"Card 7"
+],
+[
+"mh2",
+"36",
+"en",
+false,
+3,
+"Card 22"
+]
+],
+"wants": [
+[
+"Card 22",
+1
+],
+[
+"Card 14",
+2
+],
+[
+"Card 17",
+3
+],
+[
+"Card 7",
+2
+]
+]
+},
+{
+"id": "f26_1",
+"name": "",
+"cards": [],
+"wants": [
+[
+"Card 2",
+3
+],
+[
+"Card 15",
+1
+]
+]
+},
+{
+"id": "f26_2",
+"name": "Eve",
+"cards": [
+[
+"mh2",
+"102",
+"en",
+false,
+3,
+"Card 19"
+],
+[
+"mh2",
+"251",
+"en",
+true,
+1,
+"Card 21"
+]
+],
+"wants": [
+[
+"Card 21",
+1
+],
+[
+"Card 16",
+3
+],
+[
+"Card 15",
+1
+]
+]
+},
+{
+"id": "f26_3",
+"name": "Dan",
+"cards": [
+[
+"mh2",
+"300",
+"en",
+false,
+1,
+"Card 12"
+],
+[
+"mh2",
+"85",
+"en",
+false,
+1,
+"Card 1"
+],
+[
+"mh2",
+"243",
+"en",
+false,
+2,
+"Card 3"
+],
+[
+"mh2",
+"124",
+"en",
+false,
+3,
+"Card 18"
+],
+[
+"mh2",
+"179",
+"en",
+false,
+2,
+"Card 1"
+],
+[
+"mh2",
+"240",
+"en",
+false,
+2,
+"Card 17"
+],
+[
+"mh2",
+"168",
+"en",
+false,
+3,
+"Card 5"
+]
+],
+"wants": [
+[
+"Card 2",
+3
+]
+]
+},
+{
+"id": "f26_4",
+"name": "",
+"cards": [
+[
+"mh2",
+"184",
+"en",
+false,
+3,
+"Card 3"
+],
+[
+"mh2",
+"218",
+"en",
+false,
+1,
+"Card 12"
+],
+[
+"mh2",
+"16",
+"en",
+true,
+1,
+"Card 12"
+],
+[
+"mh2",
+"59",
+"en",
+false,
+1,
+"Card 2"
+],
+[
+"mh2",
+"196",
+"en",
+false,
+1,
+"Card 4"
+],
+[
+"mh2",
+"175",
+"en",
+true,
+1,
+"Card 6"
+],
+[
+"mh2",
+"43",
+"en",
+true,
+2,
+"Card 11"
+],
+[
+"mh2",
+"241",
+"en",
+false,
+3,
+"Card 10"
+],
+[
+"mh2",
+"23",
+"en",
+false,
+2,
+"Card 3"
+]
+],
+"wants": [
+[
+"Card 4",
+2
+],
+[
+"Card 3",
+2
+],
+[
+"Card 20",
+2
+]
+]
+},
+{
+"id": "f26_5",
+"name": "Cleo",
+"cards": [
+[
+"mh2",
+"88",
+"en",
+false,
+2,
+"Card 7"
+]
+],
+"wants": [
+[
+"Card 4",
+2
+]
+]
+}
+],
+"prices": {
+"Card 2": 12.5,
+"Card 3": 0.5,
+"Card 4": 3.0,
+"Card 6": 0.1,
+"Card 7": 1.25,
+"Card 9": 0.1,
+"Card 10": 3.0,
+"Card 11": 0.5,
+"Card 12": 12.5,
+"Card 13": 0.5,
+"Card 14": 0.1,
+"Card 15": 1.25,
+"Card 16": 3.0,
+"Card 18": 1.25,
+"Card 19": 0.1,
+"Card 20": 3.0,
+"Card 22": 12.5,
+"Card 23": 1.25
+},
+"rows": [
+{
+"name": "Dan",
+"getSum": 45.1,
+"getN": 9,
+"giveSum": 0,
+"giveN": 0
+},
+{
+"name": "?",
+"getSum": 4.1,
+"getN": 4,
+"giveSum": 0,
+"giveN": 0
+},
+{
+"name": "Eve",
+"getSum": 0.3,
+"getN": 3,
+"giveSum": 0,
+"giveN": 0
+},
+{
+"name": "Dan",
+"getSum": 0,
+"getN": 4,
+"giveSum": 0,
+"giveN": 0
+}
+]
+},
+{
+"items": [
+{
+"name": "Card 4",
+"count": 2
+},
+{
+"name": "Card 1",
+"count": 4
+}
+],
+"tradeable": [],
+"owned": {
+"Card 4": 2,
+"Card 1": 4
+},
+"missing": {},
+"friends": [
+{
+"id": "f27_0",
+"name": "Dan",
+"cards": [],
+"wants": [
+[
+"Card 18",
+3
+],
+[
+"Card 6",
+1
+],
+[
+"Card 14",
+1
+]
+]
+},
+{
+"id": "f27_1",
+"name": "Cleo",
+"cards": [
+[
+"mh2",
+"253",
+"en",
+true,
+2,
+"Card 9"
+],
+[
+"mh2",
+"258",
+"en",
+false,
+3,
+"Card 24"
+],
+[
+"mh2",
+"73",
+"en",
+false,
+2,
+"Card 18"
+],
+[
+"mh2",
+"297",
+"en",
+false,
+3,
+"Card 2"
+],
+[
+"mh2",
+"275",
+"en",
+false,
+1,
+"Card 20"
+],
+[
+"mh2",
+"244",
+"en",
+true,
+1,
+"Card 19"
+],
+[
+"mh2",
+"85",
+"en",
+false,
+2,
+"Card 5"
+],
+[
+"mh2",
+"251",
+"en",
+true,
+3,
+"Card 10"
+]
+],
+"wants": [
+[
+"Card 1",
+2
+],
+[
+"Card 8",
+3
+],
+[
+"Card 13",
+3
+]
+]
+}
+],
+"prices": {
+"Card 2": 3.0,
+"Card 4": 12.5,
+"Card 5": 3.0,
+"Card 6": 1.25,
+"Card 7": 12.5,
+"Card 10": 3.0,
+"Card 11": 12.5,
+"Card 12": 0.1,
+"Card 13": 3.0,
+"Card 14": 3.0,
+"Card 15": 0.5,
+"Card 16": 0.1,
+"Card 20": 0.5,
+"Card 21": 3.0,
+"Card 22": 1.25,
+"Card 23": 1.25,
+"Card 24": 0.1
+},
+"rows": []
+},
+{
+"items": [
+{
+"name": "Card 3",
+"count": 2
+},
+{
+"name": "Card 24",
+"count": 1
+}
+],
+"tradeable": [
+[
+{
+"name": "Card 24",
+"count": 1
+},
+1
+]
+],
+"owned": {
+"Card 3": 2,
+"Card 24": 1
+},
+"missing": {
+"Card 9": 3
+},
+"friends": [],
+"prices": {
+"Card 1": 1.25,
+"Card 4": 1.25,
+"Card 6": 1.25,
+"Card 8": 1.25,
+"Card 10": 1.25,
+"Card 12": 0.5,
+"Card 14": 0.1,
+"Card 19": 0.1,
+"Card 23": 3.0,
+"Card 24": 3.0
+},
+"rows": []
+},
+{
+"items": [],
+"tradeable": [],
+"owned": {},
+"missing": {
+"Card 22": 3,
+"Card 7": 1,
+"Card 24": 2,
+"Card 11": 3,
+"Card 14": 3,
+"Card 12": 2,
+"Card 2": 2
+},
+"friends": [
+{
+"id": "f29_0",
+"name": "Dan",
+"cards": [
+[
+"mh2",
+"232",
+"en",
+false,
+3,
+"Card 23"
+],
+[
+"mh2",
+"56",
+"en",
+true,
+2,
+"Card 8"
+]
+],
+"wants": [
+[
+"Card 5",
+1
+]
+]
+}
+],
+"prices": {
+"Card 2": 0.5,
+"Card 3": 0.1,
+"Card 4": 12.5,
+"Card 5": 1.25,
+"Card 6": 1.25,
+"Card 7": 0.1,
+"Card 8": 0.1,
+"Card 10": 0.1,
+"Card 11": 12.5,
+"Card 12": 0.1,
+"Card 16": 0.1,
+"Card 17": 12.5,
+"Card 18": 12.5,
+"Card 19": 0.1,
+"Card 20": 1.25,
+"Card 21": 3.0,
+"Card 22": 0.1
+},
+"rows": []
+},
+{
+"items": [
+{
+"name": "Card 21",
+"count": 4
+},
+{
+"name": "Card 23",
+"count": 1
+},
+{
+"name": "Card 18",
+"count": 3
+},
+{
+"name": "Card 12",
+"count": 1
+},
+{
+"name": "Card 19",
+"count": 4
+},
+{
+"name": "Card 11",
+"count": 3
+},
+{
+"name": "Card 3",
+"count": 1
+}
+],
+"tradeable": [
+[
+{
+"name": "Card 12",
+"count": 1
+},
+1
+],
+[
+{
+"name": "Card 19",
+"count": 4
+},
+1
+],
+[
+{
+"name": "Card 11",
+"count": 3
+},
+3
+],
+[
+{
+"name": "Card 3",
+"count": 1
+},
+1
+]
+],
+"owned": {
+"Card 21": 4,
+"Card 23": 1,
+"Card 18": 3,
+"Card 12": 1,
+"Card 19": 4,
+"Card 11": 3,
+"Card 3": 1
+},
+"missing": {
+"Card 11": 2,
+"Card 1": 2,
+"Card 17": 3
+},
+"friends": [
+{
+"id": "f30_0",
+"name": "",
+"cards": [
+[
+"mh2",
+"251",
+"en",
+false,
+3,
+"Card 9"
+],
+[
+"mh2",
+"274",
+"en",
+false,
+2,
+"Card 12"
+],
+[
+"mh2",
+"146",
+"en",
+false,
+3,
+"Card 20"
+],
+[
+"mh2",
+"69",
+"en",
+false,
+3,
+"Card 13"
+],
+[
+"mh2",
+"29",
+"en",
+false,
+1,
+"Card 24"
+]
+],
+"wants": []
+},
+{
+"id": "f30_1",
+"name": "Ben",
+"cards": [
+[
+"mh2",
+"81",
+"en",
+false,
+1,
+"Card 20"
+],
+[
+"mh2",
+"225",
+"en",
+false,
+1,
+"Card 13"
+],
+[
+"mh2",
+"161",
+"en",
+false,
+2,
+"Card 2"
+],
+[
+"mh2",
+"226",
+"en",
+false,
+1,
+"Card 24"
+],
+[
+"mh2",
+"12",
+"en",
+false,
+1,
+"Card 6"
+],
+[
+"mh2",
+"155",
+"en",
+false,
+2,
+"Card 11"
+],
+[
+"mh2",
+"288",
+"en",
+false,
+3,
+"Card 23"
+],
+[
+"mh2",
+"130",
+"en",
+false,
+2,
+"Card 3"
+],
+[
+"mh2",
+"298",
+"en",
+false,
+2,
+"Card 4"
+]
+],
+"wants": [
+[
+"Card 23",
+1
+],
+[
+"Card 8",
+3
+],
+[
+"Card 24",
+3
+],
+[
+"Card 19",
+1
+]
+]
+}
+],
+"prices": {
+"Card 1": 3.0,
+"Card 3": 3.0,
+"Card 4": 0.1,
+"Card 5": 0.1,
+"Card 7": 0.1,
+"Card 8": 0.5,
+"Card 10": 12.5,
+"Card 11": 12.5,
+"Card 12": 1.25,
+"Card 14": 1.25,
+"Card 15": 3.0,
+"Card 16": 0.5,
+"Card 18": 0.1,
+"Card 21": 0.1,
+"Card 22": 0.1,
+"Card 24": 3.0
+},
+"rows": [
+{
+"name": "Ben",
+"getSum": 25.0,
+"getN": 2,
+"giveSum": 0,
+"giveN": 1
+}
+]
+},
+{
+"items": [
+{
+"name": "Card 9",
+"count": 2
+},
+{
+"name": "Card 3",
+"count": 2
+},
+{
+"name": "Card 1",
+"count": 2
+},
+{
+"name": "Card 1",
+"count": 2
+}
+],
+"tradeable": [
+[
+{
+"name": "Card 9",
+"count": 2
+},
+2
+],
+[
+{
+"name": "Card 3",
+"count": 2
+},
+2
+],
+[
+{
+"name": "Card 1",
+"count": 2
+},
+1
+]
+],
+"owned": {
+"Card 9": 2,
+"Card 3": 2,
+"Card 1": 4
+},
+"missing": {
+"Card 15": 1
+},
+"friends": [
+{
+"id": "f31_0",
+"name": "Ben",
+"cards": [
+[
+"mh2",
+"264",
+"en",
+true,
+3,
+"Card 5"
+],
+[
+"mh2",
+"120",
+"en",
+false,
+3,
+"Card 7"
+],
+[
+"mh2",
+"126",
+"en",
+false,
+3,
+"Card 16"
+],
+[
+"mh2",
+"55",
+"en",
+false,
+3,
+"Card 16"
+],
+[
+"mh2",
+"27",
+"en",
+false,
+1,
+"Card 3"
+],
+[
+"mh2",
+"88",
+"en",
+false,
+1,
+"Card 1"
+],
+[
+"mh2",
+"182",
+"en",
+false,
+2,
+"Card 2"
+],
+[
+"mh2",
+"105",
+"en",
+false,
+1,
+"Card 20"
+],
+[
+"mh2",
+"116",
+"en",
+true,
+3,
+"Card 10"
+]
+],
+"wants": []
+},
+{
+"id": "f31_1",
+"name": "",
+"cards": [
+[
+"mh2",
+"51",
+"en",
+false,
+2,
+"Card 15"
+],
+[
+"mh2",
+"64",
+"en",
+false,
+2,
+"Card 9"
+],
+[
+"mh2",
+"2",
+"en",
+false,
+2,
+"Card 18"
+],
+[
+"mh2",
+"124",
+"en",
+false,
+1,
+"Card 23"
+],
+[
+"mh2",
+"249",
+"en",
+false,
+1,
+"Card 4"
+],
+[
+"mh2",
+"247",
+"en",
+false,
+1,
+"Card 18"
+],
+[
+"mh2",
+"46",
+"en",
+false,
+2,
+"Card 14"
+]
+],
+"wants": []
+}
+],
+"prices": {
+"Card 1": 3.0,
+"Card 3": 0.5,
+"Card 4": 3.0,
+"Card 6": 0.1,
+"Card 7": 3.0,
+"Card 8": 12.5,
+"Card 10": 0.1,
+"Card 11": 0.5,
+"Card 12": 1.25,
+"Card 13": 12.5,
+"Card 14": 1.25,
+"Card 15": 3.0,
+"Card 16": 0.1,
+"Card 17": 0.5,
+"Card 18": 3.0,
+"Card 20": 3.0,
+"Card 23": 1.25,
+"Card 24": 3.0
+},
+"rows": [
+{
+"name": "?",
+"getSum": 3.0,
+"getN": 1,
+"giveSum": 0,
+"giveN": 0
+}
+]
+},
+{
+"items": [
+{
+"name": "Card 15",
+"count": 4
+},
+{
+"name": "Card 15",
+"count": 2
+},
+{
+"name": "Card 10",
+"count": 3
+},
+{
+"name": "Card 14",
+"count": 3
+},
+{
+"name": "Card 7",
+"count": 3
+},
+{
+"name": "Card 10",
+"count": 1
+},
+{
+"name": "Card 22",
+"count": 2
+},
+{
+"name": "Card 18",
+"count": 1
+},
+{
+"name": "Card 12",
+"count": 4
+},
+{
+"name": "Card 3",
+"count": 4
+},
+{
+"name": "Card 16",
+"count": 2
+},
+{
+"name": "Card 24",
+"count": 1
+}
+],
+"tradeable": [
+[
+{
+"name": "Card 15",
+"count": 2
+},
+2
+],
+[
+{
+"name": "Card 7",
+"count": 3
+},
+3
+],
+[
+{
+"name": "Card 10",
+"count": 1
+},
+1
+],
+[
+{
+"name": "Card 12",
+"count": 4
+},
+1
+],
+[
+{
+"name": "Card 16",
+"count": 2
+},
+1
+]
+],
+"owned": {
+"Card 15": 6,
+"Card 10": 4,
+"Card 14": 3,
+"Card 7": 3,
+"Card 22": 2,
+"Card 18": 1,
+"Card 12": 4,
+"Card 3": 4,
+"Card 16": 2,
+"Card 24": 1
+},
+"missing": {
+"Card 15": 3
+},
+"friends": [
+{
+"id": "f32_0",
+"name": "Anna",
+"cards": [
+[
+"mh2",
+"142",
+"en",
+false,
+3,
+"Card 19"
+],
+[
+"mh2",
+"293",
+"en",
+false,
+1,
+"Card 1"
+]
+],
+"wants": [
+[
+"Card 12",
+2
+]
+]
+},
+{
+"id": "f32_1",
+"name": "Dan",
+"cards": [
+[
+"mh2",
+"35",
+"en",
+false,
+1,
+"Card 7"
+],
+[
+"mh2",
+"287",
+"en",
+false,
+3,
+"Card 7"
+]
+],
+"wants": [
+[
+"Card 7",
+1
+],
+[
+"Card 1",
+2
+],
+[
+"Card 1",
+1
+]
+]
+},
+{
+"id": "f32_2",
+"name": "Cleo",
+"cards": [
+[
+"mh2",
+"8",
+"en",
+false,
+2,
+"Card 8"
+],
+[
+"mh2",
+"96",
+"en",
+false,
+3,
+"Card 17"
+]
+],
+"wants": [
+[
+"Card 24",
+3
+],
+[
+"Card 18",
+2
+]
+]
+},
+{
+"id": "f32_3",
+"name": "",
+"cards": [
+[
+"mh2",
+"133",
+"en",
+false,
+3,
+"Card 7"
+],
+[
+"mh2",
+"282",
+"en",
+false,
+3,
+"Card 19"
+],
+[
+"mh2",
+"14",
+"en",
+false,
+3,
+"Card 2"
+]
+],
+"wants": [
+[
+"Card 24",
+1
+],
+[
+"Card 2",
+3
+]
+]
+},
+{
+"id": "f32_4",
+"name": "Dan",
+"cards": [
+[
+"mh2",
+"124",
+"en",
+true,
+1,
+"Card 22"
+],
+[
+"mh2",
+"73",
+"en",
+false,
+2,
+"Card 9"
+],
+[
+"mh2",
+"97",
+"en",
+false,
+1,
+"Card 21"
+]
+],
+"wants": [
+[
+"Card 6",
+3
+],
+[
+"Card 19",
+1
+],
+[
+"Card 20",
+1
+],
+[
+"Card 19",
+3
+],
+[
+"Card 11",
+1
+]
+]
+}
+],
+"prices": {
+"Card 1": 1.25,
+"Card 2": 3.0,
+"Card 5": 0.1,
+"Card 6": 0.1,
+"Card 7": 12.5,
+"Card 8": 12.5,
+"Card 10": 0.5,
+"Card 11": 12.5,
+"Card 12": 1.25,
+"Card 13": 3.0,
+"Card 14": 0.1,
+"Card 16": 12.5,
+"Card 17": 3.0,
+"Card 18": 12.5,
+"Card 19": 0.5,
+"Card 20": 0.5,
+"Card 21": 0.1,
+"Card 22": 0.5,
+"Card 23": 12.5
+},
+"rows": [
+{
+"name": "Anna",
+"getSum": 0,
+"getN": 0,
+"giveSum": 1.25,
+"giveN": 1
+},
+{
+"name": "Dan",
+"getSum": 0,
+"getN": 0,
+"giveSum": 12.5,
+"giveN": 1
+}
+]
+},
+{
+"items": [
+{
+"name": "Card 16",
+"count": 4
+},
+{
+"name": "Card 20",
+"count": 2
+},
+{
+"name": "Card 10",
+"count": 4
+},
+{
+"name": "Card 17",
+"count": 2
+},
+{
+"name": "Card 9",
+"count": 1
+},
+{
+"name": "Card 19",
+"count": 3
+},
+{
+"name": "Card 20",
+"count": 3
+},
+{
+"name": "Card 18",
+"count": 2
+},
+{
+"name": "Card 10",
+"count": 3
+},
+{
+"name": "Card 12",
+"count": 4
+},
+{
+"name": "Card 16",
+"count": 2
+},
+{
+"name": "Card 12",
+"count": 2
+}
+],
+"tradeable": [
+[
+{
+"name": "Card 20",
+"count": 2
+},
+2
+],
+[
+{
+"name": "Card 17",
+"count": 2
+},
+1
+],
+[
+{
+"name": "Card 9",
+"count": 1
+},
+1
+],
+[
+{
+"name": "Card 12",
+"count": 4
+},
+4
+]
+],
+"owned": {
+"Card 16": 6,
+"Card 20": 5,
+"Card 10": 7,
+"Card 17": 2,
+"Card 9": 1,
+"Card 19": 3,
+"Card 18": 2,
+"Card 12": 6
+},
+"missing": {
+"Card 12": 2,
+"Card 22": 3,
+"Card 18": 2,
+"Card 9": 3,
+"Card 3": 1,
+"Card 23": 2,
+"Card 2": 3,
+"Card 14": 3
+},
+"friends": [
+{
+"id": "f33_0",
+"name": "",
+"cards": [
+[
+"mh2",
+"85",
+"en",
+true,
+1,
+"Card 6"
+],
+[
+"mh2",
+"94",
+"en",
+true,
+3,
+"Card 8"
+],
+[
+"mh2",
+"150",
+"en",
+true,
+2,
+"Card 1"
+],
+[
+"mh2",
+"282",
+"en",
+false,
+2,
+"Card 3"
+]
+],
+"wants": [
+[
+"Card 15",
+1
+],
+[
+"Card 12",
+2
+],
+[
+"Card 15",
+2
+],
+[
+"Card 4",
+3
+],
+[
+"Card 18",
+2
+]
+]
+},
+{
+"id": "f33_1",
+"name": "",
+"cards": [],
+"wants": [
+[
+"Card 20",
+2
+],
+[
+"Card 11",
+1
+],
+[
+"Card 20",
+3
+],
+[
+"Card 9",
+2
+]
+]
+}
+],
+"prices": {
+"Card 1": 12.5,
+"Card 2": 0.5,
+"Card 3": 1.25,
+"Card 4": 3.0,
+"Card 5": 3.0,
+"Card 6": 1.25,
+"Card 7": 1.25,
+"Card 8": 3.0,
+"Card 9": 0.5,
+"Card 10": 12.5,
+"Card 12": 3.0,
+"Card 14": 1.25,
+"Card 15": 12.5,
+"Card 16": 3.0,
+"Card 17": 3.0,
+"Card 18": 12.5,
+"Card 20": 0.5,
+"Card 23": 0.1,
+"Card 24": 0.1
+},
+"rows": [
+{
+"name": "?",
+"getSum": 1.25,
+"getN": 1,
+"giveSum": 6.0,
+"giveN": 2
+},
+{
+"name": "?",
+"getSum": 0,
+"getN": 0,
+"giveSum": 2.5,
+"giveN": 5
+}
+]
+},
+{
+"items": [
+{
+"name": "Card 1",
+"count": 2
+},
+{
+"name": "Card 16",
+"count": 1
+},
+{
+"name": "Card 15",
+"count": 1
+},
+{
+"name": "Card 6",
+"count": 3
+}
+],
+"tradeable": [
+[
+{
+"name": "Card 1",
+"count": 2
+},
+1
+],
+[
+{
+"name": "Card 16",
+"count": 1
+},
+1
+],
+[
+{
+"name": "Card 15",
+"count": 1
+},
+1
+]
+],
+"owned": {
+"Card 1": 2,
+"Card 16": 1,
+"Card 15": 1,
+"Card 6": 3
+},
+"missing": {},
+"friends": [
+{
+"id": "f34_0",
+"name": "",
+"cards": [
+[
+"mh2",
+"123",
+"en",
+false,
+2,
+"Card 16"
+],
+[
+"mh2",
+"57",
+"en",
+false,
+2,
+"Card 16"
+],
+[
+"mh2",
+"115",
+"en",
+false,
+2,
+"Card 16"
+],
+[
+"mh2",
+"140",
+"en",
+false,
+1,
+"Card 3"
+],
+[
+"mh2",
+"124",
+"en",
+true,
+2,
+"Card 17"
+],
+[
+"mh2",
+"204",
+"en",
+false,
+1,
+"Card 1"
+],
+[
+"mh2",
+"135",
+"en",
+false,
+1,
+"Card 11"
+],
+[
+"mh2",
+"124",
+"en",
+false,
+2,
+"Card 7"
+],
+[
+"mh2",
+"261",
+"en",
+false,
+2,
+"Card 3"
+]
+],
+"wants": [
+[
+"Card 21",
+1
+],
+[
+"Card 2",
+1
+],
+[
+"Card 3",
+1
+],
+[
+"Card 18",
+1
+],
+[
+"Card 7",
+2
+]
+]
+},
+{
+"id": "f34_1",
+"name": "Dan",
+"cards": [
+[
+"mh2",
+"168",
+"en",
+true,
+3,
+"Card 18"
+],
+[
+"mh2",
+"119",
+"en",
+false,
+3,
+"Card 7"
+],
+[
+"mh2",
+"221",
+"en",
+false,
+1,
+"Card 1"
+],
+[
+"mh2",
+"54",
+"en",
+false,
+1,
+"Card 17"
+],
+[
+"mh2",
+"115",
+"en",
+true,
+3,
+"Card 9"
+],
+[
+"mh2",
+"146",
+"en",
+true,
+2,
+"Card 14"
+],
+[
+"mh2",
+"232",
+"en",
+false,
+1,
+"Card 16"
+]
+],
+"wants": [
+[
+"Card 9",
+1
+],
+[
+"Card 13",
+3
+],
+[
+"Card 11",
+3
+]
+]
+},
+{
+"id": "f34_2",
+"name": "",
+"cards": [
+[
+"mh2",
+"36",
+"en",
+false,
+2,
+"Card 13"
+],
+[
+"mh2",
+"113",
+"en",
+false,
+1,
+"Card 16"
+],
+[
+"mh2",
+"154",
+"en",
+false,
+1,
+"Card 15"
+],
+[
+"mh2",
+"299",
+"en",
+false,
+2,
+"Card 1"
+],
+[
+"mh2",
+"127",
+"en",
+false,
+3,
+"Card 14"
+]
+],
+"wants": [
+[
+"Card 22",
+3
+],
+[
+"Card 14",
+3
+],
+[
+"Card 12",
+3
+],
+[
+"Card 23",
+1
+],
+[
+"Card 16",
+2
+]
+]
+},
+{
+"id": "f34_3",
+"name": "Eve",
+"cards": [
+[
+"mh2",
+"153",
+"en",
+false,
+3,
+"Card 16"
+],
+[
+"mh2",
+"41",
+"en",
+false,
+1,
+"Card 19"
+],
+[
+"mh2",
+"61",
+"en",
+false,
+1,
+"Card 24"
+],
+[
+"mh2",
+"13",
+"en",
+true,
+3,
+"Card 10"
+]
+],
+"wants": [
+[
+"Card 24",
+1
+],
+[
+"Card 24",
+2
+]
+]
+},
+{
+"id": "f34_4",
+"name": "",
+"cards": [
+[
+"mh2",
+"24",
+"en",
+false,
+2,
+"Card 3"
+],
+[
+"mh2",
+"231",
+"en",
+false,
+3,
+"Card 8"
+]
+],
+"wants": [
+[
+"Card 17",
+1
+],
+[
+"Card 19",
+3
+],
+[
+"Card 6",
+3
+]
+]
+}
+],
+"prices": {
+"Card 1": 0.1,
+"Card 3": 12.5,
+"Card 4": 3.0,
+"Card 5": 12.5,
+"Card 6": 3.0,
+"Card 7": 12.5,
+"Card 8": 0.5,
+"Card 12": 12.5,
+"Card 13": 12.5,
+"Card 14": 1.25,
+"Card 15": 12.5,
+"Card 16": 3.0,
+"Card 17": 3.0,
+"Card 19": 0.1,
+"Card 21": 1.25,
+"Card 22": 0.1,
+"Card 23": 0.1
+},
+"rows": [
+{
+"name": "?",
+"getSum": 0,
+"getN": 0,
+"giveSum": 3.0,
+"giveN": 1
+}
+]
+},
+{
+"items": [
+{
+"name": "Card 24",
+"count": 4
+},
+{
+"name": "Card 15",
+"count": 4
+},
+{
+"name": "Card 17",
+"count": 3
+},
+{
+"name": "Card 11",
+"count": 2
+},
+{
+"name": "Card 9",
+"count": 4
+},
+{
+"name": "Card 8",
+"count": 4
+},
+{
+"name": "Card 12",
+"count": 3
+},
+{
+"name": "Card 1",
+"count": 3
+},
+{
+"name": "Card 21",
+"count": 4
+},
+{
+"name": "Card 18",
+"count": 2
+},
+{
+"name": "Card 3",
+"count": 1
+},
+{
+"name": "Card 22",
+"count": 3
+}
+],
+"tradeable": [
+[
+{
+"name": "Card 17",
+"count": 3
+},
+2
+],
+[
+{
+"name": "Card 11",
+"count": 2
+},
+1
+],
+[
+{
+"name": "Card 1",
+"count": 3
+},
+2
+],
+[
+{
+"name": "Card 18",
+"count": 2
+},
+1
+],
+[
+{
+"name": "Card 3",
+"count": 1
+},
+1
+]
+],
+"owned": {
+"Card 24": 4,
+"Card 15": 4,
+"Card 17": 3,
+"Card 11": 2,
+"Card 9": 4,
+"Card 8": 4,
+"Card 12": 3,
+"Card 1": 3,
+"Card 21": 4,
+"Card 18": 2,
+"Card 3": 1,
+"Card 22": 3
+},
+"missing": {
+"Card 16": 3,
+"Card 13": 2,
+"Card 3": 3,
+"Card 19": 3,
+"Card 21": 1,
+"Card 6": 3
+},
+"friends": [
+{
+"id": "f35_0",
+"name": "Ben",
+"cards": [
+[
+"mh2",
+"254",
+"en",
+true,
+2,
+"Card 15"
+],
+[
+"mh2",
+"118",
+"en",
+false,
+3,
+"Card 21"
+],
+[
+"mh2",
+"70",
+"en",
+false,
+3,
+"Card 9"
+],
+[
+"mh2",
+"131",
+"en",
+false,
+1,
+"Card 15"
+],
+[
+"mh2",
+"23",
+"en",
+false,
+3,
+"Card 14"
+]
+],
+"wants": [
+[
+"Card 24",
+2
+]
+]
+},
+{
+"id": "f35_1",
+"name": "Eve",
+"cards": [
+[
+"mh2",
+"200",
+"en",
+true,
+3,
+"Card 15"
+]
+],
+"wants": [
+[
+"Card 23",
+2
+],
+[
+"Card 5",
+3
+],
+[
+"Card 12",
+3
+],
+[
+"Card 11",
+2
+],
+[
+"Card 22",
+2
+]
+]
+},
+{
+"id": "f35_2",
+"name": "Ben",
+"cards": [
+[
+"mh2",
+"101",
+"en",
+false,
+3,
+"Card 13"
+],
+[
+"mh2",
+"92",
+"en",
+true,
+1,
+"Card 5"
+],
+[
+"mh2",
+"155",
+"en",
+false,
+2,
+"Card 8"
+]
+],
+"wants": [
+[
+"Card 10",
+2
+],
+[
+"Card 8",
+1
+]
+]
+},
+{
+"id": "f35_3",
+"name": "Ben",
+"cards": [
+[
+"mh2",
+"48",
+"en",
+false,
+2,
+"Card 9"
+],
+[
+"mh2",
+"91",
+"en",
+false,
+1,
+"Card 4"
+],
+[
+"mh2",
+"254",
+"en",
+false,
+2,
+"Card 15"
+],
+[
+"mh2",
+"212",
+"en",
+true,
+2,
+"Card 3"
+],
+[
+"mh2",
+"15",
+"en",
+false,
+2,
+"Card 13"
+],
+[
+"mh2",
+"185",
+"en",
+true,
+2,
+"Card 3"
+]
+],
+"wants": [
+[
+"Card 1",
+2
+],
+[
+"Card 24",
+1
+],
+[
+"Card 21",
+1
+]
+]
+},
+{
+"id": "f35_4",
+"name": "Eve",
+"cards": [
+[
+"mh2",
+"164",
+"en",
+false,
+3,
+"Card 5"
+],
+[
+"mh2",
+"212",
+"en",
+false,
+3,
+"Card 15"
+],
+[
+"mh2",
+"125",
+"en",
+false,
+2,
+"Card 11"
+],
+[
+"mh2",
+"179",
+"en",
+false,
+1,
+"Card 18"
+],
+[
+"mh2",
+"41",
+"en",
+false,
+3,
+"Card 24"
+],
+[
+"mh2",
+"254",
+"en",
+false,
+3,
+"Card 22"
+],
+[
+"mh2",
+"48",
+"en",
+false,
+3,
+"Card 6"
+],
+[
+"mh2",
+"193",
+"en",
+false,
+1,
+"Card 14"
+],
+[
+"mh2",
+"147",
+"en",
+false,
+2,
+"Card 1"
+],
+[
+"mh2",
+"269",
+"en",
+false,
+1,
+"Card 22"
+]
+],
+"wants": []
+},
+{
+"id": "f35_5",
+"name": "Ben",
+"cards": [
+[
+"mh2",
+"41",
+"en",
+false,
+3,
+"Card 16"
+],
+[
+"mh2",
+"82",
+"en",
+false,
+3,
+"Card 17"
+],
+[
+"mh2",
+"268",
+"en",
+false,
+2,
+"Card 1"
+],
+[
+"mh2",
+"18",
+"en",
+false,
+1,
+"Card 21"
+],
+[
+"mh2",
+"222",
+"en",
+false,
+1,
+"Card 23"
+],
+[
+"mh2",
+"39",
+"en",
+false,
+2,
+"Card 14"
+],
+[
+"mh2",
+"279",
+"en",
+true,
+2,
+"Card 20"
+]
+],
+"wants": [
+[
+"Card 16",
+1
+]
+]
+}
+],
+"prices": {
+"Card 2": 12.5,
+"Card 3": 1.25,
+"Card 4": 3.0,
+"Card 5": 1.25,
+"Card 6": 1.25,
+"Card 7": 1.25,
+"Card 8": 3.0,
+"Card 9": 0.1,
+"Card 11": 1.25,
+"Card 12": 0.1,
+"Card 13": 0.1,
+"Card 14": 12.5,
+"Card 15": 0.1,
+"Card 16": 1.25,
+"Card 17": 0.5,
+"Card 19": 0.5,
+"Card 20": 0.1,
+"Card 23": 3.0
+},
+"rows": [
+{
+"name": "Ben",
+"getSum": 3.95,
+"getN": 5,
+"giveSum": 0,
+"giveN": 2
+},
+{
+"name": "Eve",
+"getSum": 3.75,
+"getN": 3,
+"giveSum": 0,
+"giveN": 0
+},
+{
+"name": "Ben",
+"getSum": 3.75,
+"getN": 4,
+"giveSum": 0,
+"giveN": 0
+},
+{
+"name": "Ben",
+"getSum": 0.2,
+"getN": 2,
+"giveSum": 0,
+"giveN": 0
+},
+{
+"name": "Ben",
+"getSum": 0,
+"getN": 1,
+"giveSum": 0,
+"giveN": 0
+},
+{
+"name": "Eve",
+"getSum": 0,
+"getN": 0,
+"giveSum": 1.25,
+"giveN": 1
+}
+]
+},
+{
+"items": [
+{
+"name": "Card 20",
+"count": 3
+},
+{
+"name": "Card 24",
+"count": 4
+},
+{
+"name": "Card 13",
+"count": 4
+},
+{
+"name": "Card 15",
+"count": 1
+},
+{
+"name": "Card 23",
+"count": 4
+},
+{
+"name": "Card 6",
+"count": 3
+},
+{
+"name": "Card 18",
+"count": 2
+},
+{
+"name": "Card 3",
+"count": 4
+},
+{
+"name": "Card 3",
+"count": 1
+},
+{
+"name": "Card 20",
+"count": 4
+},
+{
+"name": "Card 10",
+"count": 1
+},
+{
+"name": "Card 14",
+"count": 2
+}
+],
+"tradeable": [
+[
+{
+"name": "Card 20",
+"count": 3
+},
+2
+],
+[
+{
+"name": "Card 13",
+"count": 4
+},
+4
+],
+[
+{
+"name": "Card 23",
+"count": 4
+},
+1
+],
+[
+{
+"name": "Card 6",
+"count": 3
+},
+3
+],
+[
+{
+"name": "Card 18",
+"count": 2
+},
+1
+],
+[
+{
+"name": "Card 3",
+"count": 4
+},
+3
+],
+[
+{
+"name": "Card 3",
+"count": 1
+},
+1
+],
+[
+{
+"name": "Card 20",
+"count": 4
+},
+1
+],
+[
+{
+"name": "Card 14",
+"count": 2
+},
+2
+]
+],
+"owned": {
+"Card 20": 7,
+"Card 24": 4,
+"Card 13": 4,
+"Card 15": 1,
+"Card 23": 4,
+"Card 6": 3,
+"Card 18": 2,
+"Card 3": 5,
+"Card 10": 1,
+"Card 14": 2
+},
+"missing": {
+"Card 5": 2,
+"Card 4": 3,
+"Card 21": 1,
+"Card 18": 3,
+"Card 15": 3,
+"Card 10": 3,
+"Card 3": 1
+},
+"friends": [],
+"prices": {
+"Card 1": 1.25,
+"Card 2": 12.5,
+"Card 3": 0.1,
+"Card 6": 0.1,
+"Card 7": 0.1,
+"Card 9": 0.5,
+"Card 10": 3.0,
+"Card 12": 3.0,
+"Card 13": 0.5,
+"Card 18": 0.5,
+"Card 20": 0.1,
+"Card 21": 0.1,
+"Card 24": 0.1
+},
+"rows": []
+},
+{
+"items": [
+{
+"name": "Card 24",
+"count": 4
+},
+{
+"name": "Card 17",
+"count": 4
+},
+{
+"name": "Card 1",
+"count": 4
+},
+{
+"name": "Card 14",
+"count": 4
+},
+{
+"name": "Card 6",
+"count": 3
+},
+{
+"name": "Card 19",
+"count": 4
+},
+{
+"name": "Card 5",
+"count": 3
+},
+{
+"name": "Card 15",
+"count": 4
+},
+{
+"name": "Card 12",
+"count": 1
+}
+],
+"tradeable": [
+[
+{
+"name": "Card 24",
+"count": 4
+},
+4
+],
+[
+{
+"name": "Card 5",
+"count": 3
+},
+3
+]
+],
+"owned": {
+"Card 24": 4,
+"Card 17": 4,
+"Card 1": 4,
+"Card 14": 4,
+"Card 6": 3,
+"Card 19": 4,
+"Card 5": 3,
+"Card 15": 4,
+"Card 12": 1
+},
+"missing": {
+"Card 12": 1,
+"Card 24": 2,
+"Card 10": 1,
+"Card 18": 3
+},
+"friends": [
+{
+"id": "f37_0",
+"name": "Cleo",
+"cards": [
+[
+"mh2",
+"33",
+"en",
+false,
+2,
+"Card 1"
+],
+[
+"mh2",
+"153",
+"en",
+false,
+1,
+"Card 21"
+]
+],
+"wants": []
+},
+{
+"id": "f37_1",
+"name": "Anna",
+"cards": [
+[
+"mh2",
+"224",
+"en",
+true,
+1,
+"Card 21"
+],
+[
+"mh2",
+"277",
+"en",
+false,
+1,
+"Card 16"
+],
+[
+"mh2",
+"288",
+"en",
+false,
+1,
+"Card 10"
+],
+[
+"mh2",
+"66",
+"en",
+false,
+1,
+"Card 19"
+],
+[
+"mh2",
+"248",
+"en",
+false,
+2,
+"Card 19"
+],
+[
+"mh2",
+"142",
+"en",
+true,
+2,
+"Card 9"
+],
+[
+"mh2",
+"192",
+"en",
+false,
+1,
+"Card 20"
+]
+],
+"wants": [
+[
+"Card 24",
+2
+],
+[
+"Card 21",
+3
+],
+[
+"Card 20",
+2
+],
+[
+"Card 11",
+2
+]
+]
+},
+{
+"id": "f37_2",
+"name": "Dan",
+"cards": [
+[
+"mh2",
+"181",
+"en",
+false,
+1,
+"Card 6"
+],
+[
+"mh2",
+"49",
+"en",
+false,
+2,
+"Card 17"
+],
+[
+"mh2",
+"273",
+"en",
+false,
+2,
+"Card 11"
+],
+[
+"mh2",
+"27",
+"en",
+false,
+2,
+"Card 11"
+]
+],
+"wants": [
+[
+"Card 19",
+1
+],
+[
+"Card 14",
+2
+]
+]
+},
+{
+"id": "f37_3",
+"name": "Anna",
+"cards": [
+[
+"mh2",
+"109",
+"en",
+false,
+1,
+"Card 10"
+],
+[
+"mh2",
+"243",
+"en",
+true,
+2,
+"Card 1"
+],
+[
+"mh2",
+"174",
+"en",
+true,
+3,
+"Card 3"
+],
+[
+"mh2",
+"41",
+"en",
+false,
+2,
+"Card 6"
+],
+[
+"mh2",
+"272",
+"en",
+false,
+2,
+"Card 4"
+],
+[
+"mh2",
+"260",
+"en",
+true,
+1,
+"Card 21"
+],
+[
+"mh2",
+"245",
+"en",
+false,
+1,
+"Card 20"
+],
+[
+"mh2",
+"74",
+"en",
+false,
+2,
+"Card 14"
+]
+],
+"wants": [
+[
+"Card 10",
+3
+],
+[
+"Card 20",
+1
+],
+[
+"Card 13",
+1
+]
+]
+},
+{
+"id": "f37_4",
+"name": "",
+"cards": [
+[
+"mh2",
+"53",
+"en",
+false,
+2,
+"Card 8"
+]
+],
+"wants": [
+[
+"Card 20",
+3
+]
+]
+},
+{
+"id": "f37_5",
+"name": "",
+"cards": [
+[
+"mh2",
+"205",
+"en",
+true,
+1,
+"Card 18"
+],
+[
+"mh2",
+"191",
+"en",
+true,
+2,
+"Card 24"
+],
+[
+"mh2",
+"39",
+"en",
+true,
+3,
+"Card 12"
+]
+],
+"wants": []
+}
+],
+"prices": {
+"Card 1": 0.5,
+"Card 2": 0.5,
+"Card 3": 12.5,
+"Card 4": 1.25,
+"Card 5": 12.5,
+"Card 7": 3.0,
+"Card 8": 1.25,
+"Card 9": 0.1,
+"Card 10": 12.5,
+"Card 11": 0.5,
+"Card 12": 0.1,
+"Card 13": 3.0,
+"Card 14": 3.0,
+"Card 16": 0.5,
+"Card 18": 0.5,
+"Card 20": 0.5,
+"Card 21": 0.1,
+"Card 22": 0.5,
+"Card 23": 12.5,
+"Card 24": 1.25
+},
+"rows": [
+{
+"name": "Anna",
+"getSum": 12.5,
+"getN": 1,
+"giveSum": 2.5,
+"giveN": 2
+},
+{
+"name": "Anna",
+"getSum": 12.5,
+"getN": 1,
+"giveSum": 0,
+"giveN": 0
+},
+{
+"name": "?",
+"getSum": 3.1,
+"getN": 4,
+"giveSum": 0,
+"giveN": 0
+}
+]
+},
+{
+"items": [
+{
+"name": "Card 23",
+"count": 2
+},
+{
+"name": "Card 10",
+"count": 3
+},
+{
+"name": "Card 18",
+"count": 2
+},
+{
+"name": "Card 13",
+"count": 2
+},
+{
+"name": "Card 16",
+"count": 1
+},
+{
+"name": "Card 9",
+"count": 1
+},
+{
+"name": "Card 10",
+"count": 4
+},
+{
+"name": "Card 3",
+"count": 2
+},
+{
+"name": "Card 9",
+"count": 2
+},
+{
+"name": "Card 15",
+"count": 1
+},
+{
+"name": "Card 14",
+"count": 4
+},
+{
+"name": "Card 14",
+"count": 3
+}
+],
+"tradeable": [
+[
+{
+"name": "Card 23",
+"count": 2
+},
+1
+],
+[
+{
+"name": "Card 18",
+"count": 2
+},
+1
+],
+[
+{
+"name": "Card 13",
+"count": 2
+},
+2
+],
+[
+{
+"name": "Card 16",
+"count": 1
+},
+1
+],
+[
+{
+"name": "Card 10",
+"count": 4
+},
+4
+],
+[
+{
+"name": "Card 3",
+"count": 2
+},
+2
+],
+[
+{
+"name": "Card 15",
+"count": 1
+},
+1
+],
+[
+{
+"name": "Card 14",
+"count": 4
+},
+2
+]
+],
+"owned": {
+"Card 23": 2,
+"Card 10": 7,
+"Card 18": 2,
+"Card 13": 2,
+"Card 16": 1,
+"Card 9": 3,
+"Card 3": 2,
+"Card 15": 1,
+"Card 14": 7
+},
+"missing": {
+"Card 4": 1,
+"Card 10": 3,
+"Card 1": 3,
+"Card 9": 1,
+"Card 16": 3,
+"Card 20": 2
+},
+"friends": [
+{
+"id": "f38_0",
+"name": "",
+"cards": [
+[
+"mh2",
+"6",
+"en",
+false,
+3,
+"Card 22"
+],
+[
+"mh2",
+"282",
+"en",
+false,
+2,
+"Card 17"
+],
+[
+"mh2",
+"154",
+"en",
+false,
+1,
+"Card 17"
+],
+[
+"mh2",
+"296",
+"en",
+false,
+3,
+"Card 12"
+],
+[
+"mh2",
+"254",
+"en",
+true,
+1,
+"Card 6"
+],
+[
+"mh2",
+"203",
+"en",
+false,
+3,
+"Card 16"
+],
+[
+"mh2",
+"178",
+"en",
+true,
+3,
+"Card 13"
+]
+],
+"wants": [
+[
+"Card 3",
+3
+],
+[
+"Card 20",
+2
+]
+]
+},
+{
+"id": "f38_1",
+"name": "Cleo",
+"cards": [
+[
+"mh2",
+"83",
+"en",
+false,
+3,
+"Card 9"
+],
+[
+"mh2",
+"223",
+"en",
+false,
+3,
+"Card 16"
+],
+[
+"mh2",
+"37",
+"en",
+false,
+1,
+"Card 8"
+],
+[
+"mh2",
+"194",
+"en",
+false,
+1,
+"Card 20"
+],
+[
+"mh2",
+"249",
+"en",
+false,
+1,
+"Card 24"
+],
+[
+"mh2",
+"114",
+"en",
+false,
+3,
+"Card 21"
+],
+[
+"mh2",
+"47",
+"en",
+true,
+1,
+"Card 10"
+],
+[
+"mh2",
+"67",
+"en",
+false,
+2,
+"Card 10"
+],
+[
+"mh2",
+"258",
+"en",
+false,
+1,
+"Card 6"
+]
+],
+"wants": [
+[
+"Card 4",
+3
+],
+[
+"Card 10",
+3
+],
+[
+"Card 9",
+3
+],
+[
+"Card 24",
+2
+]
+]
+},
+{
+"id": "f38_2",
+"name": "Ben",
+"cards": [
+[
+"mh2",
+"89",
+"en",
+false,
+3,
+"Card 19"
+]
+],
+"wants": [
+[
+"Card 11",
+2
+],
+[
+"Card 5",
+1
+],
+[
+"Card 3",
+2
+],
+[
+"Card 22",
+2
+]
+]
+},
+{
+"id": "f38_3",
+"name": "",
+"cards": [
+[
+"mh2",
+"263",
+"en",
+true,
+2,
+"Card 12"
+]
+],
+"wants": []
+},
+{
+"id": "f38_4",
+"name": "Eve",
+"cards": [
+[
+"mh2",
+"45",
+"en",
+true,
+3,
+"Card 20"
+],
+[
+"mh2",
+"176",
+"en",
+true,
+3,
+"Card 2"
+],
+[
+"mh2",
+"260",
+"en",
+true,
+3,
+"Card 5"
+],
+[
+"mh2",
+"280",
+"en",
+true,
+2,
+"Card 2"
+],
+[
+"mh2",
+"123",
+"en",
+false,
+3,
+"Card 18"
+],
+[
+"mh2",
+"27",
+"en",
+false,
+1,
+"Card 19"
+],
+[
+"mh2",
+"165",
+"en",
+false,
+1,
+"Card 3"
+],
+[
+"mh2",
+"32",
+"en",
+false,
+2,
+"Card 11"
+],
+[
+"mh2",
+"295",
+"en",
+true,
+1,
+"Card 1"
+],
+[
+"mh2",
+"35",
+"en",
+false,
+3,
+"Card 20"
+]
+],
+"wants": [
+[
+"Card 17",
+3
+]
+]
+}
+],
+"prices": {
+"Card 1": 12.5,
+"Card 4": 0.5,
+"Card 5": 0.5,
+"Card 6": 12.5,
+"Card 8": 1.25,
+"Card 9": 3.0,
+"Card 11": 1.25,
+"Card 12": 3.0,
+"Card 13": 0.1,
+"Card 15": 0.1,
+"Card 16": 0.1,
+"Card 17": 3.0,
+"Card 18": 3.0,
+"Card 19": 3.0,
+"Card 20": 1.25,
+"Card 21": 0.5,
+"Card 23": 0.5,
+"Card 24": 1.25
+},
+"rows": [
+{
+"name": "Eve",
+"getSum": 15.0,
+"getN": 3,
+"giveSum": 0,
+"giveN": 0
+},
+{
+"name": "Cleo",
+"getSum": 4.55,
+"getN": 8,
+"giveSum": 0,
+"giveN": 3
+},
+{
+"name": "?",
+"getSum": 0.3,
+"getN": 3,
+"giveSum": 0,
+"giveN": 2
+},
+{
+"name": "Ben",
+"getSum": 0,
+"getN": 0,
+"giveSum": 0,
+"giveN": 2
+}
+]
+},
+{
+"items": [
+{
+"name": "Card 16",
+"count": 4
+},
+{
+"name": "Card 20",
+"count": 2
+},
+{
+"name": "Card 16",
+"count": 2
+},
+{
+"name": "Card 19",
+"count": 3
+},
+{
+"name": "Card 14",
+"count": 4
+},
+{
+"name": "Card 24",
+"count": 3
+}
+],
+"tradeable": [
+[
+{
+"name": "Card 16",
+"count": 4
+},
+4
+],
+[
+{
+"name": "Card 20",
+"count": 2
+},
+1
+],
+[
+{
+"name": "Card 16",
+"count": 2
+},
+2
+],
+[
+{
+"name": "Card 19",
+"count": 3
+},
+2
+],
+[
+{
+"name": "Card 24",
+"count": 3
+},
+1
+]
+],
+"owned": {
+"Card 16": 6,
+"Card 20": 2,
+"Card 19": 3,
+"Card 14": 4,
+"Card 24": 3
+},
+"missing": {
+"Card 22": 1,
+"Card 6": 1,
+"Card 5": 1,
+"Card 1": 1
+},
+"friends": [
+{
+"id": "f39_0",
+"name": "Dan",
+"cards": [
+[
+"mh2",
+"261",
+"en",
+false,
+1,
+"Card 3"
+],
+[
+"mh2",
+"9",
+"en",
+true,
+2,
+"Card 6"
+],
+[
+"mh2",
+"220",
+"en",
+false,
+2,
+"Card 12"
+],
+[
+"mh2",
+"66",
+"en",
+true,
+3,
+"Card 7"
+],
+[
+"mh2",
+"211",
+"en",
+false,
+1,
+"Card 20"
+],
+[
+"mh2",
+"172",
+"en",
+true,
+2,
+"Card 11"
+],
+[
+"mh2",
+"113",
+"en",
+false,
+1,
+"Card 5"
+],
+[
+"mh2",
+"163",
+"en",
+false,
+2,
+"Card 3"
+],
+[
+"mh2",
+"298",
+"en",
+false,
+1,
+"Card 17"
+]
+],
+"wants": []
+},
+{
+"id": "f39_1",
+"name": "Anna",
+"cards": [
+[
+"mh2",
+"57",
+"en",
+false,
+1,
+"Card 21"
+],
+[
+"mh2",
+"269",
+"en",
+false,
+1,
+"Card 20"
+],
+[
+"mh2",
+"47",
+"en",
+true,
+1,
+"Card 22"
+],
+[
+"mh2",
+"154",
+"en",
+false,
+1,
+"Card 22"
+],
+[
+"mh2",
+"153",
+"en",
+false,
+3,
+"Card 18"
+],
+[
+"mh2",
+"256",
+"en",
+false,
+3,
+"Card 23"
+],
+[
+"mh2",
+"2",
+"en",
+false,
+1,
+"Card 6"
+],
+[
+"mh2",
+"179",
+"en",
+false,
+3,
+"Card 2"
+]
+],
+"wants": [
+[
+"Card 21",
+1
+],
+[
+"Card 24",
+2
+],
+[
+"Card 16",
+1
+]
+]
+}
+],
+"prices": {
+"Card 5": 12.5,
+"Card 6": 12.5,
+"Card 7": 12.5,
+"Card 8": 3.0,
+"Card 9": 1.25,
+"Card 10": 12.5,
+"Card 11": 1.25,
+"Card 12": 0.5,
+"Card 13": 12.5,
+"Card 15": 1.25,
+"Card 16": 3.0,
+"Card 18": 3.0,
+"Card 19": 1.25,
+"Card 23": 12.5,
+"Card 24": 1.25
+},
+"rows": [
+{
+"name": "Dan",
+"getSum": 25.0,
+"getN": 2,
+"giveSum": 0,
+"giveN": 0
+},
+{
+"name": "Anna",
+"getSum": 12.5,
+"getN": 2,
+"giveSum": 4.25,
+"giveN": 2
+}
+]
+}
+],
+"newest": [
+{
+"rows": [
+{
+"id": "p0_0",
+"booster": true,
+"released": "2022-07-08",
+"number": "9",
+"layout": "normal"
+},
+{
+"id": "p0_1",
+"booster": false,
+"released": "2024-06-14",
+"number": "-2",
+"layout": "art_series"
+},
+{
+"id": "p0_2",
+"booster": true,
+"released": "2022-07-08",
+"number": "007",
+"layout": "token"
+},
+{
+"id": "p0_3",
+"booster": false,
+"released": null,
+"number": "",
+"layout": "token"
+}
+],
+"id": "p0_0"
+},
+{
+"rows": [
+{
+"id": "p1_0",
+"booster": false,
+"released": "1993-12-01",
+"number": "117",
+"layout": "normal"
+},
+{
+"id": "p1_1",
+"booster": true,
+"released": "2024-06-14",
+"number": "-2",
+"layout": "token"
+}
+],
+"id": "p1_0"
+},
+{
+"rows": [
+{
+"id": "p2_0",
+"booster": false,
+"released": null,
+"number": "9",
+"layout": "token"
+},
+{
+"id": "p2_1",
+"booster": false,
+"released": "2022-07-08",
+"number": "-2",
+"layout": "art_series"
+},
+{
+"id": "p2_2",
+"booster": true,
+"released": "1993-12-01",
+"number": "",
+"layout": "normal"
+},
+{
+"id": "p2_3",
+"booster": true,
+"released": "2022-07-08",
+"number": "1",
+"layout": "normal"
+}
+],
+"id": "p2_3"
+},
+{
+"rows": [
+{
+"id": "p3_0",
+"booster": false,
+"released": "2024-06-14",
+"number": "9",
+"layout": "token"
+},
+{
+"id": "p3_1",
+"booster": true,
+"released": null,
+"number": "117",
+"layout": "normal"
+},
+{
+"id": "p3_2",
+"booster": true,
+"released": "2022-07-08",
+"number": "",
+"layout": "normal"
+},
+{
+"id": "p3_3",
+"booster": false,
+"released": "1993-12-01",
+"number": "12a",
+"layout": "normal"
+}
+],
+"id": "p3_2"
+},
+{
+"rows": [
+{
+"id": "p4_0",
+"booster": null,
+"released": "2022-07-08",
+"number": "12a",
+"layout": "normal"
+},
+{
+"id": "p4_1",
+"booster": false,
+"released": "2024-06-14",
+"number": "9",
+"layout": "normal"
+},
+{
+"id": "p4_2",
+"booster": null,
+"released": "2024-06-14",
+"number": "9",
+"layout": "normal"
+},
+{
+"id": "p4_3",
+"booster": null,
+"released": "2022-07-08",
+"number": "",
+"layout": "token"
+},
+{
+"id": "p4_4",
+"booster": null,
+"released": "1993-12-01",
+"number": "",
+"layout": "token"
+}
+],
+"id": "p4_1"
+},
+{
+"rows": [
+{
+"id": "p5_0",
+"booster": true,
+"released": "2024-06-14",
+"number": "117",
+"layout": "normal"
+},
+{
+"id": "p5_1",
+"booster": false,
+"released": null,
+"number": "1",
+"layout": "normal"
+}
+],
+"id": "p5_0"
+},
+{
+"rows": [
+{
+"id": "p6_0",
+"booster": true,
+"released": "1993-12-01",
+"number": "9",
+"layout": "normal"
+},
+{
+"id": "p6_1",
+"booster": true,
+"released": null,
+"number": "a1",
+"layout": "normal"
+},
+{
+"id": "p6_2",
+"booster": null,
+"released": "2024-06-14",
+"number": "007",
+"layout": "normal"
+},
+{
+"id": "p6_3",
+"booster": false,
+"released": "2024-06-14",
+"number": "",
+"layout": "normal"
+},
+{
+"id": "p6_4",
+"booster": false,
+"released": "2022-07-08",
+"number": "12a",
+"layout": "normal"
+}
+],
+"id": "p6_0"
+},
+{
+"rows": [
+{
+"id": "p7_0",
+"booster": null,
+"released": "2024-06-14",
+"number": "1",
+"layout": "normal"
+},
+{
+"id": "p7_1",
+"booster": true,
+"released": "2022-07-08",
+"number": "117",
+"layout": "normal"
+},
+{
+"id": "p7_2",
+"booster": true,
+"released": null,
+"number": "117",
+"layout": "normal"
+},
+{
+"id": "p7_3",
+"booster": true,
+"released": "2024-06-14",
+"number": "12a",
+"layout": "token"
+},
+{
+"id": "p7_4",
+"booster": false,
+"released": "2022-07-08",
+"number": "1",
+"layout": "token"
+},
+{
+"id": "p7_5",
+"booster": false,
+"released": "2022-07-08",
+"number": "007",
+"layout": "normal"
+}
+],
+"id": "p7_1"
+},
+{
+"rows": [
+{
+"id": "p8_0",
+"booster": false,
+"released": "2024-06-14",
+"number": "007",
+"layout": "normal"
+},
+{
+"id": "p8_1",
+"booster": false,
+"released": "2024-06-14",
+"number": "12a",
+"layout": "art_series"
+}
+],
+"id": "p8_0"
+},
+{
+"rows": [
+{
+"id": "p9_0",
+"booster": true,
+"released": null,
+"number": "9",
+"layout": "normal"
+},
+{
+"id": "p9_1",
+"booster": false,
+"released": "1993-12-01",
+"number": "007",
+"layout": "normal"
+},
+{
+"id": "p9_2",
+"booster": null,
+"released": "2022-07-08",
+"number": "1",
+"layout": "art_series"
+},
+{
+"id": "p9_3",
+"booster": null,
+"released": "2022-07-08",
+"number": "9",
+"layout": "normal"
+},
+{
+"id": "p9_4",
+"booster": true,
+"released": "2022-07-08",
+"number": "",
+"layout": "token"
+},
+{
+"id": "p9_5",
+"booster": false,
+"released": "2022-07-08",
+"number": "12a",
+"layout": "normal"
+}
+],
+"id": "p9_0"
+},
+{
+"rows": [
+{
+"id": "p10_0",
+"booster": true,
+"released": "2022-07-08",
+"number": "1",
+"layout": "normal"
+},
+{
+"id": "p10_1",
+"booster": null,
+"released": "1993-12-01",
+"number": "12a",
+"layout": "normal"
+}
+],
+"id": "p10_0"
+},
+{
+"rows": [
+{
+"id": "p11_0",
+"booster": true,
+"released": "1993-12-01",
+"number": "-2",
+"layout": "token"
+},
+{
+"id": "p11_1",
+"booster": false,
+"released": "2024-06-14",
+"number": "9",
+"layout": "token"
+},
+{
+"id": "p11_2",
+"booster": null,
+"released": "2024-06-14",
+"number": "1",
+"layout": "token"
+},
+{
+"id": "p11_3",
+"booster": null,
+"released": "2022-07-08",
+"number": "007",
+"layout": "art_series"
+}
+],
+"id": null
+},
+{
+"rows": [
+{
+"id": "p12_0",
+"booster": null,
+"released": "2022-07-08",
+"number": "1",
+"layout": "normal"
+},
+{
+"id": "p12_1",
+"booster": false,
+"released": "2024-06-14",
+"number": "-2",
+"layout": "normal"
+},
+{
+"id": "p12_2",
+"booster": false,
+"released": "1993-12-01",
+"number": "1",
+"layout": "normal"
+},
+{
+"id": "p12_3",
+"booster": true,
+"released": null,
+"number": "9",
+"layout": "art_series"
+},
+{
+"id": "p12_4",
+"booster": true,
+"released": "2022-07-08",
+"number": "9",
+"layout": "normal"
+},
+{
+"id": "p12_5",
+"booster": null,
+"released": "2024-06-14",
+"number": "12a",
+"layout": "normal"
+},
+{
+"id": "p12_6",
+"booster": null,
+"released": "1993-12-01",
+"number": "1",
+"layout": "token"
+},
+{
+"id": "p12_7",
+"booster": true,
+"released": "2024-06-14",
+"number": "007",
+"layout": "normal"
+}
+],
+"id": "p12_7"
+},
+{
+"rows": [
+{
+"id": "p13_0",
+"booster": true,
+"released": null,
+"number": "9",
+"layout": "art_series"
+},
+{
+"id": "p13_1",
+"booster": false,
+"released": "1993-12-01",
+"number": "1",
+"layout": "token"
+},
+{
+"id": "p13_2",
+"booster": null,
+"released": "1993-12-01",
+"number": "12a",
+"layout": "normal"
+},
+{
+"id": "p13_3",
+"booster": false,
+"released": "1993-12-01",
+"number": "117",
+"layout": "token"
+},
+{
+"id": "p13_4",
+"booster": false,
+"released": "1993-12-01",
+"number": "-2",
+"layout": "normal"
+},
+{
+"id": "p13_5",
+"booster": false,
+"released": "2022-07-08",
+"number": "9",
+"layout": "normal"
+},
+{
+"id": "p13_6",
+"booster": null,
+"released": null,
+"number": "9",
+"layout": "normal"
+}
+],
+"id": "p13_5"
+},
+{
+"rows": [
+{
+"id": "p14_0",
+"booster": true,
+"released": "2022-07-08",
+"number": "",
+"layout": "normal"
+},
+{
+"id": "p14_1",
+"booster": null,
+"released": "2022-07-08",
+"number": "1",
+"layout": "normal"
+},
+{
+"id": "p14_2",
+"booster": false,
+"released": "2022-07-08",
+"number": "",
+"layout": "normal"
+},
+{
+"id": "p14_3",
+"booster": null,
+"released": null,
+"number": "9",
+"layout": "normal"
+},
+{
+"id": "p14_4",
+"booster": false,
+"released": null,
+"number": "",
+"layout": "normal"
+},
+{
+"id": "p14_5",
+"booster": false,
+"released": "1993-12-01",
+"number": "9",
+"layout": "normal"
+},
+{
+"id": "p14_6",
+"booster": true,
+"released": "1993-12-01",
+"number": "1",
+"layout": "normal"
+}
+],
+"id": "p14_0"
+},
+{
+"rows": [
+{
+"id": "p15_0",
+"booster": false,
+"released": null,
+"number": "9",
+"layout": "normal"
+}
+],
+"id": "p15_0"
+},
+{
+"rows": [
+{
+"id": "p16_0",
+"booster": true,
+"released": "1993-12-01",
+"number": "",
+"layout": "normal"
+},
+{
+"id": "p16_1",
+"booster": false,
+"released": "2022-07-08",
+"number": "9",
+"layout": "normal"
+}
+],
+"id": "p16_0"
+},
+{
+"rows": [
+{
+"id": "p17_0",
+"booster": null,
+"released": null,
+"number": "a1",
+"layout": "normal"
+},
+{
+"id": "p17_1",
+"booster": false,
+"released": "2024-06-14",
+"number": "007",
+"layout": "normal"
+},
+{
+"id": "p17_2",
+"booster": false,
+"released": "2022-07-08",
+"number": "007",
+"layout": "normal"
+},
+{
+"id": "p17_3",
+"booster": false,
+"released": "1993-12-01",
+"number": "1",
+"layout": "normal"
+},
+{
+"id": "p17_4",
+"booster": true,
+"released": null,
+"number": "-2",
+"layout": "normal"
+},
+{
+"id": "p17_5",
+"booster": null,
+"released": "2024-06-14",
+"number": "117",
+"layout": "token"
+},
+{
+"id": "p17_6",
+"booster": false,
+"released": "1993-12-01",
+"number": "12a",
+"layout": "normal"
+}
+],
+"id": "p17_4"
+},
+{
+"rows": [
+{
+"id": "p18_0",
+"booster": false,
+"released": "2022-07-08",
+"number": "a1",
+"layout": "normal"
+},
+{
+"id": "p18_1",
+"booster": false,
+"released": "2024-06-14",
+"number": "-2",
+"layout": "normal"
+},
+{
+"id": "p18_2",
+"booster": true,
+"released": "1993-12-01",
+"number": "a1",
+"layout": "normal"
+},
+{
+"id": "p18_3",
+"booster": false,
+"released": "2024-06-14",
+"number": "-2",
+"layout": "normal"
+}
+],
+"id": "p18_2"
+},
+{
+"rows": [
+{
+"id": "p19_0",
+"booster": false,
+"released": "2022-07-08",
+"number": "-2",
+"layout": "art_series"
+},
+{
+"id": "p19_1",
+"booster": false,
+"released": null,
+"number": "",
+"layout": "normal"
+},
+{
+"id": "p19_2",
+"booster": true,
+"released": "1993-12-01",
+"number": "",
+"layout": "normal"
+},
+{
+"id": "p19_3",
+"booster": null,
+"released": null,
+"number": "-2",
+"layout": "normal"
+},
+{
+"id": "p19_4",
+"booster": null,
+"released": "2024-06-14",
+"number": "1",
+"layout": "normal"
+},
+{
+"id": "p19_5",
+"booster": true,
+"released": null,
+"number": "a1",
+"layout": "art_series"
+},
+{
+"id": "p19_6",
+"booster": null,
+"released": "1993-12-01",
+"number": "-2",
+"layout": "token"
+},
+{
+"id": "p19_7",
+"booster": null,
+"released": "2024-06-14",
+"number": "117",
+"layout": "normal"
+}
+],
+"id": "p19_2"
+},
+{
+"rows": [
+{
+"id": "p20_0",
+"booster": true,
+"released": null,
+"number": "007",
+"layout": "normal"
+},
+{
+"id": "p20_1",
+"booster": true,
+"released": "2024-06-14",
+"number": "1",
+"layout": "art_series"
+},
+{
+"id": "p20_2",
+"booster": null,
+"released": "2022-07-08",
+"number": "a1",
+"layout": "normal"
+},
+{
+"id": "p20_3",
+"booster": false,
+"released": "2024-06-14",
+"number": "117",
+"layout": "token"
+},
+{
+"id": "p20_4",
+"booster": null,
+"released": null,
+"number": "-2",
+"layout": "normal"
+},
+{
+"id": "p20_5",
+"booster": false,
+"released": "2024-06-14",
+"number": "12a",
+"layout": "normal"
+},
+{
+"id": "p20_6",
+"booster": true,
+"released": null,
+"number": "1",
+"layout": "art_series"
+},
+{
+"id": "p20_7",
+"booster": null,
+"released": null,
+"number": "a1",
+"layout": "normal"
+}
+],
+"id": "p20_0"
+},
+{
+"rows": [
+{
+"id": "p21_0",
+"booster": false,
+"released": "2024-06-14",
+"number": "",
+"layout": "normal"
+},
+{
+"id": "p21_1",
+"booster": true,
+"released": "2024-06-14",
+"number": "007",
+"layout": "normal"
+}
+],
+"id": "p21_1"
+},
+{
+"rows": [
+{
+"id": "p22_0",
+"booster": null,
+"released": null,
+"number": "",
+"layout": "normal"
+},
+{
+"id": "p22_1",
+"booster": null,
+"released": "2024-06-14",
+"number": "007",
+"layout": "normal"
+},
+{
+"id": "p22_2",
+"booster": null,
+"released": null,
+"number": "a1",
+"layout": "normal"
+}
+],
+"id": "p22_1"
+},
+{
+"rows": [
+{
+"id": "p23_0",
+"booster": false,
+"released": null,
+"number": "9",
+"layout": "token"
+},
+{
+"id": "p23_1",
+"booster": null,
+"released": "2022-07-08",
+"number": "9",
+"layout": "normal"
+},
+{
+"id": "p23_2",
+"booster": null,
+"released": "2024-06-14",
+"number": "007",
+"layout": "token"
+},
+{
+"id": "p23_3",
+"booster": true,
+"released": "1993-12-01",
+"number": "a1",
+"layout": "art_series"
+},
+{
+"id": "p23_4",
+"booster": false,
+"released": "1993-12-01",
+"number": "a1",
+"layout": "normal"
+},
+{
+"id": "p23_5",
+"booster": null,
+"released": "2024-06-14",
+"number": "1",
+"layout": "token"
+},
+{
+"id": "p23_6",
+"booster": null,
+"released": "1993-12-01",
+"number": "007",
+"layout": "normal"
+},
+{
+"id": "p23_7",
+"booster": false,
+"released": "2022-07-08",
+"number": "12a",
+"layout": "normal"
+}
+],
+"id": "p23_7"
+},
+{
+"rows": [
+{
+"id": "p24_0",
+"booster": null,
+"released": "2022-07-08",
+"number": "12a",
+"layout": "token"
+}
+],
+"id": null
+},
+{
+"rows": [
+{
+"id": "p25_0",
+"booster": null,
+"released": null,
+"number": "",
+"layout": "normal"
+},
+{
+"id": "p25_1",
+"booster": true,
+"released": "2022-07-08",
+"number": "a1",
+"layout": "normal"
+},
+{
+"id": "p25_2",
+"booster": null,
+"released": "1993-12-01",
+"number": "-2",
+"layout": "art_series"
+}
+],
+"id": "p25_1"
+},
+{
+"rows": [
+{
+"id": "p26_0",
+"booster": null,
+"released": null,
+"number": "a1",
+"layout": "token"
+},
+{
+"id": "p26_1",
+"booster": false,
+"released": "2022-07-08",
+"number": "-2",
+"layout": "normal"
+},
+{
+"id": "p26_2",
+"booster": true,
+"released": null,
+"number": "1",
+"layout": "token"
+},
+{
+"id": "p26_3",
+"booster": true,
+"released": "1993-12-01",
+"number": "a1",
+"layout": "normal"
+},
+{
+"id": "p26_4",
+"booster": false,
+"released": null,
+"number": "12a",
+"layout": "normal"
+},
+{
+"id": "p26_5",
+"booster": false,
+"released": "2024-06-14",
+"number": "",
+"layout": "normal"
+},
+{
+"id": "p26_6",
+"booster": false,
+"released": null,
+"number": "117",
+"layout": "art_series"
+}
+],
+"id": "p26_3"
+},
+{
+"rows": [
+{
+"id": "p27_0",
+"booster": false,
+"released": "2022-07-08",
+"number": "12a",
+"layout": "token"
+},
+{
+"id": "p27_1",
+"booster": false,
+"released": "2022-07-08",
+"number": "9",
+"layout": "normal"
+},
+{
+"id": "p27_2",
+"booster": null,
+"released": "1993-12-01",
+"number": "",
+"layout": "normal"
+},
+{
+"id": "p27_3",
+"booster": false,
+"released": "2022-07-08",
+"number": "12a",
+"layout": "normal"
+},
+{
+"id": "p27_4",
+"booster": false,
+"released": "2024-06-14",
+"number": "12a",
+"layout": "normal"
+},
+{
+"id": "p27_5",
+"booster": false,
+"released": "2024-06-14",
+"number": "117",
+"layout": "normal"
+},
+{
+"id": "p27_6",
+"booster": null,
+"released": null,
+"number": "12a",
+"layout": "normal"
+},
+{
+"id": "p27_7",
+"booster": true,
+"released": null,
+"number": "-2",
+"layout": "normal"
+}
+],
+"id": "p27_7"
+},
+{
+"rows": [
+{
+"id": "p28_0",
+"booster": false,
+"released": "2022-07-08",
+"number": "117",
+"layout": "token"
+},
+{
+"id": "p28_1",
+"booster": true,
+"released": null,
+"number": "9",
+"layout": "normal"
+},
+{
+"id": "p28_2",
+"booster": null,
+"released": "2022-07-08",
+"number": "007",
+"layout": "normal"
+}
+],
+"id": "p28_1"
+},
+{
+"rows": [
+{
+"id": "p29_0",
+"booster": false,
+"released": "1993-12-01",
+"number": "12a",
+"layout": "token"
+},
+{
+"id": "p29_1",
+"booster": null,
+"released": "2024-06-14",
+"number": "1",
+"layout": "normal"
+},
+{
+"id": "p29_2",
+"booster": true,
+"released": "2022-07-08",
+"number": "007",
+"layout": "normal"
+},
+{
+"id": "p29_3",
+"booster": true,
+"released": null,
+"number": "9",
+"layout": "normal"
+},
+{
+"id": "p29_4",
+"booster": true,
+"released": "2024-06-14",
+"number": "",
+"layout": "normal"
+},
+{
+"id": "p29_5",
+"booster": false,
+"released": null,
+"number": "a1",
+"layout": "art_series"
+},
+{
+"id": "p29_6",
+"booster": false,
+"released": "2022-07-08",
+"number": "007",
+"layout": "art_series"
+}
+],
+"id": "p29_4"
+},
+{
+"rows": [
+{
+"id": "p30_0",
+"booster": true,
+"released": null,
+"number": "a1",
+"layout": "art_series"
+},
+{
+"id": "p30_1",
+"booster": true,
+"released": null,
+"number": "117",
+"layout": "token"
+},
+{
+"id": "p30_2",
+"booster": null,
+"released": "2022-07-08",
+"number": "",
+"layout": "normal"
+},
+{
+"id": "p30_3",
+"booster": true,
+"released": "1993-12-01",
+"number": "12a",
+"layout": "art_series"
+}
+],
+"id": "p30_2"
+},
+{
+"rows": [
+{
+"id": "p31_0",
+"booster": false,
+"released": null,
+"number": "a1",
+"layout": "normal"
+}
+],
+"id": "p31_0"
+},
+{
+"rows": [
+{
+"id": "p32_0",
+"booster": false,
+"released": "2022-07-08",
+"number": "007",
+"layout": "token"
+},
+{
+"id": "p32_1",
+"booster": true,
+"released": "2024-06-14",
+"number": "",
+"layout": "normal"
+},
+{
+"id": "p32_2",
+"booster": false,
+"released": "1993-12-01",
+"number": "",
+"layout": "normal"
+},
+{
+"id": "p32_3",
+"booster": false,
+"released": "2022-07-08",
+"number": "a1",
+"layout": "normal"
+},
+{
+"id": "p32_4",
+"booster": false,
+"released": null,
+"number": "1",
+"layout": "token"
+},
+{
+"id": "p32_5",
+"booster": null,
+"released": "2022-07-08",
+"number": "-2",
+"layout": "normal"
+},
+{
+"id": "p32_6",
+"booster": false,
+"released": "1993-12-01",
+"number": "007",
+"layout": "normal"
+}
+],
+"id": "p32_1"
+},
+{
+"rows": [
+{
+"id": "p33_0",
+"booster": false,
+"released": "2024-06-14",
+"number": "1",
+"layout": "normal"
+},
+{
+"id": "p33_1",
+"booster": true,
+"released": "2022-07-08",
+"number": "12a",
+"layout": "normal"
+},
+{
+"id": "p33_2",
+"booster": null,
+"released": "2022-07-08",
+"number": "",
+"layout": "normal"
+}
+],
+"id": "p33_1"
+},
+{
+"rows": [
+{
+"id": "p34_0",
+"booster": true,
+"released": "2022-07-08",
+"number": "12a",
+"layout": "art_series"
+},
+{
+"id": "p34_1",
+"booster": null,
+"released": "2024-06-14",
+"number": "a1",
+"layout": "normal"
+},
+{
+"id": "p34_2",
+"booster": null,
+"released": null,
+"number": "12a",
+"layout": "normal"
+},
+{
+"id": "p34_3",
+"booster": null,
+"released": "2024-06-14",
+"number": "1",
+"layout": "token"
+},
+{
+"id": "p34_4",
+"booster": false,
+"released": "2024-06-14",
+"number": "a1",
+"layout": "art_series"
+},
+{
+"id": "p34_5",
+"booster": false,
+"released": "1993-12-01",
+"number": "117",
+"layout": "normal"
+}
+],
+"id": "p34_5"
+},
+{
+"rows": [
+{
+"id": "p35_0",
+"booster": true,
+"released": "1993-12-01",
+"number": "1",
+"layout": "token"
+}
+],
+"id": null
+},
+{
+"rows": [
+{
+"id": "p36_0",
+"booster": null,
+"released": "2024-06-14",
+"number": "007",
+"layout": "normal"
+},
+{
+"id": "p36_1",
+"booster": null,
+"released": null,
+"number": "-2",
+"layout": "art_series"
+},
+{
+"id": "p36_2",
+"booster": false,
+"released": "2024-06-14",
+"number": "9",
+"layout": "normal"
+},
+{
+"id": "p36_3",
+"booster": null,
+"released": "2022-07-08",
+"number": "117",
+"layout": "normal"
+}
+],
+"id": "p36_2"
+},
+{
+"rows": [
+{
+"id": "p37_0",
+"booster": true,
+"released": null,
+"number": "a1",
+"layout": "normal"
+},
+{
+"id": "p37_1",
+"booster": false,
+"released": null,
+"number": "12a",
+"layout": "normal"
+},
+{
+"id": "p37_2",
+"booster": false,
+"released": "2024-06-14",
+"number": "007",
+"layout": "normal"
+},
+{
+"id": "p37_3",
+"booster": true,
+"released": "2024-06-14",
+"number": "-2",
+"layout": "normal"
+},
+{
+"id": "p37_4",
+"booster": true,
+"released": "2024-06-14",
+"number": "-2",
+"layout": "normal"
+},
+{
+"id": "p37_5",
+"booster": true,
+"released": "2024-06-14",
+"number": "",
+"layout": "token"
+},
+{
+"id": "p37_6",
+"booster": true,
+"released": null,
+"number": "9",
+"layout": "normal"
+}
+],
+"id": "p37_3"
+},
+{
+"rows": [
+{
+"id": "p38_0",
+"booster": false,
+"released": "2024-06-14",
+"number": "a1",
+"layout": "normal"
+},
+{
+"id": "p38_1",
+"booster": null,
+"released": "2022-07-08",
+"number": "a1",
+"layout": "normal"
+},
+{
+"id": "p38_2",
+"booster": null,
+"released": "2022-07-08",
+"number": "12a",
+"layout": "normal"
+},
+{
+"id": "p38_3",
+"booster": true,
+"released": "1993-12-01",
+"number": "a1",
+"layout": "art_series"
+},
+{
+"id": "p38_4",
+"booster": null,
+"released": "2024-06-14",
+"number": "9",
+"layout": "normal"
+}
+],
+"id": "p38_0"
+},
+{
+"rows": [
+{
+"id": "p39_0",
+"booster": null,
+"released": "1993-12-01",
+"number": "9",
+"layout": "normal"
+},
+{
+"id": "p39_1",
+"booster": null,
+"released": "2022-07-08",
+"number": "12a",
+"layout": "art_series"
+},
+{
+"id": "p39_2",
+"booster": true,
+"released": null,
+"number": "007",
+"layout": "normal"
+},
+{
+"id": "p39_3",
+"booster": false,
+"released": null,
+"number": "9",
+"layout": "normal"
+},
+{
+"id": "p39_4",
+"booster": true,
+"released": null,
+"number": "1",
+"layout": "token"
+},
+{
+"id": "p39_5",
+"booster": true,
+"released": "2022-07-08",
+"number": "",
+"layout": "normal"
+}
+],
+"id": "p39_5"
+},
+{
+"rows": [
+{
+"id": "p40_0",
+"booster": false,
+"released": "1993-12-01",
+"number": "12a",
+"layout": "token"
+},
+{
+"id": "p40_1",
+"booster": null,
+"released": null,
+"number": "1",
+"layout": "normal"
+}
+],
+"id": "p40_1"
+},
+{
+"rows": [
+{
+"id": "p41_0",
+"booster": true,
+"released": "2024-06-14",
+"number": "-2",
+"layout": "normal"
+},
+{
+"id": "p41_1",
+"booster": false,
+"released": "2022-07-08",
+"number": "1",
+"layout": "token"
+},
+{
+"id": "p41_2",
+"booster": true,
+"released": "2022-07-08",
+"number": "a1",
+"layout": "normal"
+},
+{
+"id": "p41_3",
+"booster": null,
+"released": "2022-07-08",
+"number": "117",
+"layout": "normal"
+}
+],
+"id": "p41_0"
+},
+{
+"rows": [
+{
+"id": "p42_0",
+"booster": null,
+"released": "1993-12-01",
+"number": "9",
+"layout": "art_series"
+},
+{
+"id": "p42_1",
+"booster": false,
+"released": "2024-06-14",
+"number": "007",
+"layout": "normal"
+}
+],
+"id": "p42_1"
+},
+{
+"rows": [
+{
+"id": "p43_0",
+"booster": null,
+"released": "1993-12-01",
+"number": "",
+"layout": "normal"
+},
+{
+"id": "p43_1",
+"booster": false,
+"released": "1993-12-01",
+"number": "-2",
+"layout": "normal"
+},
+{
+"id": "p43_2",
+"booster": true,
+"released": null,
+"number": "9",
+"layout": "normal"
+},
+{
+"id": "p43_3",
+"booster": true,
+"released": "2024-06-14",
+"number": "1",
+"layout": "normal"
+},
+{
+"id": "p43_4",
+"booster": true,
+"released": "1993-12-01",
+"number": "",
+"layout": "token"
+},
+{
+"id": "p43_5",
+"booster": true,
+"released": null,
+"number": "-2",
+"layout": "normal"
+}
+],
+"id": "p43_3"
+},
+{
+"rows": [
+{
+"id": "p44_0",
+"booster": true,
+"released": "1993-12-01",
+"number": "117",
+"layout": "art_series"
+},
+{
+"id": "p44_1",
+"booster": null,
+"released": null,
+"number": "007",
+"layout": "normal"
+},
+{
+"id": "p44_2",
+"booster": null,
+"released": "2024-06-14",
+"number": "007",
+"layout": "art_series"
+},
+{
+"id": "p44_3",
+"booster": false,
+"released": null,
+"number": "007",
+"layout": "normal"
+}
+],
+"id": "p44_3"
+},
+{
+"rows": [
+{
+"id": "p45_0",
+"booster": true,
+"released": "1993-12-01",
+"number": "007",
+"layout": "normal"
+},
+{
+"id": "p45_1",
+"booster": false,
+"released": null,
+"number": "1",
+"layout": "token"
+}
+],
+"id": "p45_0"
+},
+{
+"rows": [
+{
+"id": "p46_0",
+"booster": false,
+"released": "2022-07-08",
+"number": "1",
+"layout": "normal"
+}
+],
+"id": "p46_0"
+},
+{
+"rows": [
+{
+"id": "p47_0",
+"booster": true,
+"released": "1993-12-01",
+"number": "",
+"layout": "normal"
+},
+{
+"id": "p47_1",
+"booster": null,
+"released": "2022-07-08",
+"number": "117",
+"layout": "art_series"
+},
+{
+"id": "p47_2",
+"booster": null,
+"released": "2022-07-08",
+"number": "a1",
+"layout": "normal"
+},
+{
+"id": "p47_3",
+"booster": false,
+"released": "2024-06-14",
+"number": "a1",
+"layout": "normal"
+},
+{
+"id": "p47_4",
+"booster": null,
+"released": "2024-06-14",
+"number": "12a",
+"layout": "normal"
+},
+{
+"id": "p47_5",
+"booster": false,
+"released": null,
+"number": "a1",
+"layout": "art_series"
+}
+],
+"id": "p47_0"
+},
+{
+"rows": [
+{
+"id": "p48_0",
+"booster": false,
+"released": "1993-12-01",
+"number": "007",
+"layout": "normal"
+},
+{
+"id": "p48_1",
+"booster": false,
+"released": "2022-07-08",
+"number": "a1",
+"layout": "normal"
+},
+{
+"id": "p48_2",
+"booster": false,
+"released": "2022-07-08",
+"number": "117",
+"layout": "art_series"
+},
+{
+"id": "p48_3",
+"booster": false,
+"released": null,
+"number": "12a",
+"layout": "normal"
+},
+{
+"id": "p48_4",
+"booster": true,
+"released": "2024-06-14",
+"number": "-2",
+"layout": "normal"
+},
+{
+"id": "p48_5",
+"booster": true,
+"released": "2022-07-08",
+"number": "007",
+"layout": "art_series"
+}
+],
+"id": "p48_4"
+},
+{
+"rows": [
+{
+"id": "p49_0",
+"booster": false,
+"released": "2022-07-08",
+"number": "1",
+"layout": "normal"
+},
+{
+"id": "p49_1",
+"booster": null,
+"released": "2024-06-14",
+"number": "",
+"layout": "normal"
+},
+{
+"id": "p49_2",
+"booster": null,
+"released": "2024-06-14",
+"number": "117",
+"layout": "normal"
+}
+],
+"id": "p49_0"
+},
+{
+"rows": [
+{
+"id": "p50_0",
+"booster": null,
+"released": "2022-07-08",
+"number": "117",
+"layout": "normal"
+}
+],
+"id": "p50_0"
+},
+{
+"rows": [
+{
+"id": "p51_0",
+"booster": true,
+"released": "1993-12-01",
+"number": "117",
+"layout": "art_series"
+},
+{
+"id": "p51_1",
+"booster": true,
+"released": null,
+"number": "12a",
+"layout": "normal"
+},
+{
+"id": "p51_2",
+"booster": true,
+"released": "2022-07-08",
+"number": "-2",
+"layout": "token"
+}
+],
+"id": "p51_1"
+},
+{
+"rows": [
+{
+"id": "p52_0",
+"booster": true,
+"released": "2024-06-14",
+"number": "1",
+"layout": "normal"
+},
+{
+"id": "p52_1",
+"booster": false,
+"released": null,
+"number": "a1",
+"layout": "normal"
+},
+{
+"id": "p52_2",
+"booster": true,
+"released": "2022-07-08",
+"number": "117",
+"layout": "normal"
+},
+{
+"id": "p52_3",
+"booster": false,
+"released": "1993-12-01",
+"number": "007",
+"layout": "art_series"
+},
+{
+"id": "p52_4",
+"booster": false,
+"released": "2024-06-14",
+"number": "1",
+"layout": "art_series"
+},
+{
+"id": "p52_5",
+"booster": null,
+"released": "1993-12-01",
+"number": "9",
+"layout": "art_series"
+},
+{
+"id": "p52_6",
+"booster": false,
+"released": "1993-12-01",
+"number": "",
+"layout": "normal"
+},
+{
+"id": "p52_7",
+"booster": true,
+"released": "2024-06-14",
+"number": "9",
+"layout": "normal"
+}
+],
+"id": "p52_0"
+},
+{
+"rows": [
+{
+"id": "p53_0",
+"booster": false,
+"released": null,
+"number": "1",
+"layout": "normal"
+},
+{
+"id": "p53_1",
+"booster": false,
+"released": "2024-06-14",
+"number": "1",
+"layout": "art_series"
+},
+{
+"id": "p53_2",
+"booster": false,
+"released": "2022-07-08",
+"number": "117",
+"layout": "normal"
+}
+],
+"id": "p53_2"
+},
+{
+"rows": [
+{
+"id": "p54_0",
+"booster": false,
+"released": "2024-06-14",
+"number": "12a",
+"layout": "art_series"
+},
+{
+"id": "p54_1",
+"booster": null,
+"released": "2022-07-08",
+"number": "12a",
+"layout": "normal"
+},
+{
+"id": "p54_2",
+"booster": null,
+"released": "1993-12-01",
+"number": "",
+"layout": "token"
+},
+{
+"id": "p54_3",
+"booster": false,
+"released": null,
+"number": "9",
+"layout": "token"
+}
+],
+"id": "p54_1"
+},
+{
+"rows": [
+{
+"id": "p55_0",
+"booster": false,
+"released": "2024-06-14",
+"number": "",
+"layout": "normal"
+},
+{
+"id": "p55_1",
+"booster": true,
+"released": "2024-06-14",
+"number": "",
+"layout": "normal"
+},
+{
+"id": "p55_2",
+"booster": null,
+"released": "2022-07-08",
+"number": "-2",
+"layout": "normal"
+}
+],
+"id": "p55_1"
+},
+{
+"rows": [
+{
+"id": "p56_0",
+"booster": false,
+"released": "2024-06-14",
+"number": "",
+"layout": "art_series"
+},
+{
+"id": "p56_1",
+"booster": true,
+"released": "1993-12-01",
+"number": "007",
+"layout": "normal"
+},
+{
+"id": "p56_2",
+"booster": null,
+"released": "2022-07-08",
+"number": "9",
+"layout": "normal"
+},
+{
+"id": "p56_3",
+"booster": false,
+"released": "2024-06-14",
+"number": "",
+"layout": "normal"
+},
+{
+"id": "p56_4",
+"booster": true,
+"released": "2022-07-08",
+"number": "007",
+"layout": "normal"
+},
+{
+"id": "p56_5",
+"booster": false,
+"released": null,
+"number": "",
+"layout": "normal"
+},
+{
+"id": "p56_6",
+"booster": true,
+"released": "1993-12-01",
+"number": "1",
+"layout": "token"
+}
+],
+"id": "p56_4"
+},
+{
+"rows": [
+{
+"id": "p57_0",
+"booster": true,
+"released": null,
+"number": "-2",
+"layout": "token"
+},
+{
+"id": "p57_1",
+"booster": false,
+"released": "2024-06-14",
+"number": "-2",
+"layout": "normal"
+},
+{
+"id": "p57_2",
+"booster": true,
+"released": "1993-12-01",
+"number": "12a",
+"layout": "token"
+},
+{
+"id": "p57_3",
+"booster": null,
+"released": "1993-12-01",
+"number": "1",
+"layout": "normal"
+},
+{
+"id": "p57_4",
+"booster": null,
+"released": "2022-07-08",
+"number": "",
+"layout": "normal"
+},
+{
+"id": "p57_5",
+"booster": true,
+"released": null,
+"number": "1",
+"layout": "token"
+}
+],
+"id": "p57_1"
+},
+{
+"rows": [
+{
+"id": "p58_0",
+"booster": true,
+"released": "1993-12-01",
+"number": "1",
+"layout": "normal"
+},
+{
+"id": "p58_1",
+"booster": null,
+"released": null,
+"number": "117",
+"layout": "normal"
+},
+{
+"id": "p58_2",
+"booster": false,
+"released": "1993-12-01",
+"number": "12a",
+"layout": "normal"
+}
+],
+"id": "p58_0"
+},
+{
+"rows": [
+{
+"id": "p59_0",
+"booster": null,
+"released": "1993-12-01",
+"number": "a1",
+"layout": "normal"
+},
+{
+"id": "p59_1",
+"booster": true,
+"released": "2022-07-08",
+"number": "1",
+"layout": "normal"
+},
+{
+"id": "p59_2",
+"booster": true,
+"released": "1993-12-01",
+"number": "117",
+"layout": "normal"
+},
+{
+"id": "p59_3",
+"booster": true,
+"released": "2024-06-14",
+"number": "a1",
+"layout": "token"
+},
+{
+"id": "p59_4",
+"booster": true,
+"released": "1993-12-01",
+"number": "-2",
+"layout": "normal"
+},
+{
+"id": "p59_5",
+"booster": false,
+"released": null,
+"number": "9",
+"layout": "art_series"
+}
+],
+"id": "p59_1"
+}
+]
+}

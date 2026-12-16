@@ -1,0 +1,116 @@
+{
+ "about": "Protection code and key change (net/guard.py, net/rekey.py). main_pk = Ed25519 from BLAKE2b-256(key=Argon2id(norm(code), salt, ops, mem, 32), msg=info). data/tampered are samples (SealedBox is random): data must open with the friend's seed and pass every check; tampered must be refused (sig_old).",
+ "argon2id": {
+  "len": 32,
+  "mem": 134217728,
+  "ops": 3,
+  "salt": "bentcorner-code1"
+ },
+ "blake2b_info": {
+  "envelope": "bentcorner-rescue-v1",
+  "main": "bentcorner-main-v1",
+  "rid": "bentcorner-rescue-id-v1"
+ },
+ "derive": [
+  {
+   "code": "23456-789AB-CDEFG-HJKMN-PQRSE",
+   "main_pk": "s6Ht7RDaEJDonei/aWsTfNOh6jBDP592TZoHG222ty0=",
+   "messages": {
+    "change_with_by": "rekey|56475AA75463474C|NEWADDRESS000000|0000000000000000000000000000000000000000000000000000000000000000|1111111111111111111111111111111111111111111111111111111111111111|2222222222222222222222222222222222222222222222222222222222222222|1793600000",
+    "forget": "forget|56475AA75463474C|1793600000",
+    "guard_decline": "guard_decline|56475AA75463474C|1793600000",
+    "guard_set": "guard_set|56475AA75463474C|s6Ht7RDaEJDonei/aWsTfNOh6jBDP592TZoHG222ty0=|1793600000"
+   },
+   "norm": "23456789ABCDEFGHJKMNPQRSE",
+   "rid": "f053de8595010936bb0b844dc41ca338",
+   "rk": "8eab7f0ab2b869d1797fa2945778b40bb56dbe8471bf789924f59e1cc08b16da",
+   "sig_main": {
+    "change_with_by": "Tf+xAPUap8IZ5WWb/39O+jSKlBQMZFv+51Q3QD2BsQ9T62v3RdAcb7pzdVJ9J7frcqkceGuL58TloseEUygrBg==",
+    "forget": "JyZgCXlHs4H5jWN1Fil3i1WlCtO0Ce4Z5e8GqnynLrdtkcJXHbIuSUtS3aI6W9QoH4nmby4EtWfhCJrRkZfVBg==",
+    "guard_decline": "ba3ODe7s64iqxpONxSk/P3th8QN/Bk5Ev30y7MYBzbIMWu4wNuh0TL3/cP7WXRsxVTNRcU4pYndHl61EKeLMAg==",
+    "guard_set": "z9YzeA7LU6xu/EB8UoWJU6JJh2bmlKaVYgwQKf70a1td00LhKpTB3S3wgg45IosauH8/WN+np/Y7LCWecHY3Cw=="
+   },
+   "typed": "23456 789ab cdefg hjkmn pqrse"
+  },
+  {
+   "code": "9ABCD-EFGHJ-KMNPQ-RSTUV-WXYZ6",
+   "main_pk": "oi+qlQFeYLHND7CCCHUDYFNXMctuq+P0CGY2knbspxU=",
+   "messages": {
+    "change_with_by": "rekey|56475AA75463474C|NEWADDRESS000000|0000000000000000000000000000000000000000000000000000000000000000|1111111111111111111111111111111111111111111111111111111111111111|2222222222222222222222222222222222222222222222222222222222222222|1793600000",
+    "forget": "forget|56475AA75463474C|1793600000",
+    "guard_decline": "guard_decline|56475AA75463474C|1793600000",
+    "guard_set": "guard_set|56475AA75463474C|oi+qlQFeYLHND7CCCHUDYFNXMctuq+P0CGY2knbspxU=|1793600000"
+   },
+   "norm": "9ABCDEFGHJKMNPQRSTUVWXYZ6",
+   "rid": "e8a71d586eb68915c19ec6200a5d5ea7",
+   "rk": "30521917aaab77c30be356eafcbbf18b44bbe1b8be4c2779ab3f9af7d677b235",
+   "sig_main": {
+    "change_with_by": "5kFy2emTsqXxowh/2wg+7QzOtWnETwtkA0YkDcvZFgtS1hNbu7FSJirO7iEeb5cBcOvOLxX4n9sc2MrNeWtdDg==",
+    "forget": "fKveIw5Q0Dqm1V9B63VRyAoABTelsVYFRptusf3+SSSmQ2MiEtggYor1HsEBc0+87ebNU75g43ZWPAAq5XavDA==",
+    "guard_decline": "zxQoB+eItr6krm6uNXlGjEHrKAoB4DheSnBreWDSKu8UVPVhhBl6dc98mrSZQR1d2AnFJ9gukaZxQcuUcUwrAA==",
+    "guard_set": "ng1+bntUDtxsUlDzm++oBx3hfUdwYnL4r6ibZrHHhDIqNHwTxFLrD4yaSDm2dOX/5IWeJnXzrsI+NzemkvVkAg=="
+   },
+   "typed": "9abcd efghj kmnpq rstuv wxyz6"
+  },
+  {
+   "code": "55555-55555-55555-55555-55553",
+   "main_pk": "XF34hBFIp3r1AZD5PjXHsNkljmo+4Sfr04+FRu1QseQ=",
+   "messages": {
+    "change_with_by": "rekey|56475AA75463474C|NEWADDRESS000000|0000000000000000000000000000000000000000000000000000000000000000|1111111111111111111111111111111111111111111111111111111111111111|2222222222222222222222222222222222222222222222222222222222222222|1793600000",
+    "forget": "forget|56475AA75463474C|1793600000",
+    "guard_decline": "guard_decline|56475AA75463474C|1793600000",
+    "guard_set": "guard_set|56475AA75463474C|XF34hBFIp3r1AZD5PjXHsNkljmo+4Sfr04+FRu1QseQ=|1793600000"
+   },
+   "norm": "5555555555555555555555553",
+   "rid": "2ffe76287403b6e48250569b0e325478",
+   "rk": "ad3c4b0c867b454697862511a6d8b627e7649f4ce620f7446c92058f42a70900",
+   "sig_main": {
+    "change_with_by": "K5O/MkGYKBenDHfIN/J1yC7PsvXC395jel2WVjw3ByuGBizmsrnLb86O05uEcxiSW8AxWF3Z7XGtxkSlDpJRBw==",
+    "forget": "IR57TLxXgAkIx6vJeqZMSvt+ojRjTO4QBy/yqq0KQy2yLca3S9jYFsYBzx+Lctt4IY4PXIeVTXbVRvkY4f9wBg==",
+    "guard_decline": "6NWlJkS3i6ZtQrsM6yVWjaKnBpRkizYUKYms8adla2Iuls44KFHy2jVavSFPwwLNbSw4XEFb0bIRQTu7UxvoBQ==",
+    "guard_set": "GiQ154aByAazy6v/e8Lqcl3u3Vu5/h6rtYl4fNbgsdkx2SwnYaJRw4DfRgv30qH995WP1hEdjQFLluLzsmcpAw=="
+   },
+   "typed": "55555 55555 55555 55555 55553"
+  }
+ ],
+ "rekey": {
+  "body": {
+   "new": "24F6ED6ACBFE1009",
+   "new_sign_pk": "Kay64UG8yvCyLhqU000LxzYeUm0L/hLIl5S8kyKWbdc=",
+   "old": "56475AA75463474C",
+   "sig_old": "ShhrmdKHd/mQxLMZWkSqfxDmnKI5aEa+9tsHDUQolKmcJVfjwCPnt/GXCcsAQZ/KxxUJAgyfbB813pNHDQ2ZAw==",
+   "t": 1793600000
+  },
+  "by": {
+   "name": "Olivers PC",
+   "sealed": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4CuqD63pC/MJM96UazpiawB8xqdReUpBaUPCLUrBJa5wz9K3I09kFFIXg==",
+   "sha256": "0c3e66b470a1efc56e0e932010099e8969b51397c99536ffc399f7e7bac45ce6"
+  },
+  "codes": {
+   "friend": "03396219237F75A6",
+   "new": "24F6ED6ACBFE1009",
+   "old": "56475AA75463474C"
+  },
+  "data": "dWUpbYu8VZoand5w56LFfiYi9G21F1RQK+ovpSGb0AlBQYMM7m/fsBja49tpNsnd83zm8lKE+HsCTQXO20ONGR8FNfsxHsibGKAC3d1H964T088uUhnChi0Oz5uZ1NnBbJXI8Oss304fxw/TGLXY+o/x9dK7+sqjt0JJdSZb9CknRRFfdm9Clso7nhoPEYvzSWV5RaAH2YMv/cYCh1eW4WjDC60LW4aT9mmJrouUWP9ciVDW0gBT+Niv8o2Aud6FxjGH32EaFt2/Gd8HFoFbLneozxhgd/zB9MbAknJ74m0YztqD2rFfMEBLcGlgIPsgeCwbzvAtCzBRp3lipAfgWLUYZ3id6zBBznt8LsuyNComPDJmpjjqAk9dlhO12gHJd7gBANlR2zE/ZIPhLYWgcMNJpZo3u75Y5t1zamIQXzBPxXvF821l18OyTwC+ogRAdJrTu7MtqVd1ulRvHPGjzyC8CNOg+AX2p0DO5vqadAh9FWwltw==",
+  "new_sign_pk": "Kay64UG8yvCyLhqU000LxzYeUm0L/hLIl5S8kyKWbdc=",
+  "seeds": {
+   "friend": "QEFCQ0RFRkdISUpLTE1OT1BRUlNUVVZXWFlaW1xdXl8=",
+   "new": "ICEiIyQlJicoKSorLC0uLzAxMjM0NTY3ODk6Ozw9Pj8=",
+   "old": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8="
+  },
+  "sig_old_message": "rekey_friend|56475AA75463474C|24F6ED6ACBFE1009|03396219237F75A6|1793600000",
+  "tampered": "Q5bDK1y/iy8bPwrHElPt3YJ9RsY9v7ecnPOMPOsDjCj5S1XhvdMB1VWRzrNwZJTI81IOv3roBX2lM4OhLOvOTErmzHWsZOMhy982M8B93L+8JHvak//S24enQMLkkvgqxE9sKkpWv4mgZ5fDcbIPvnQ6VBBEZl1r3LSZZKjGavyKMy5KuNIk0AXqL9dI69iKw1mbMF3RzZf5ZMlD8qFo/DAOFjIDgEWsuA+l+AYXV0DV+PG6+ZmWIJMy0KAnZOzZmE+aa+V7W1Eh3T8oH5KH2wNsTMus1UZEKK+n5DC4QiGi6ousY9EtLB/sl348mPMCiZs0bAlz7ORvehR2pYomKZZvpLRMAMsL5VgsxCWiuypNzPGGOfsLx+4FhHIFYi1Jkf9K4xGzR7CXSuEyFTepOiQQRpRm0Oyu2AfuPzOWx8opnuvTQ/Q4T710f1qRbipy1bgOyq5nSRgPPDmK3HtytHnoxaHi8bbx02YwKIWGH9NYwWfs"
+ },
+ "request": {
+  "address": "56475AA75463474C",
+  "code": "9ABCD-EFGHJ-KMNPQ-RSTUV-WXYZ6",
+  "data": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAiWir5nCBajWJIT6NmM3qVMNYexCxnP57LY1mqQ1EEaVIUkHU38hRmPC44Cyj7EuUjQvIbX/YsdBSgZEFe6SQrJkkeeVjXGmEsAI8wJ0zftihbh58xycIcQFQ4AC4IUk/F3pRIDwzEg==",
+  "message": "guard_req|56475AA75463474C|oi+qlQFeYLHND7CCCHUDYFNXMctuq+P0CGY2knbspxU=|e8a71d586eb68915c19ec6200a5d5ea7|4f20f1f1f86d759a3c985b7cec3d67be259bb0c353064d169a1aa00b62a0c5a1|1793600000",
+  "new_pk": "oi+qlQFeYLHND7CCCHUDYFNXMctuq+P0CGY2knbspxU=",
+  "rid": "e8a71d586eb68915c19ec6200a5d5ea7",
+  "seed": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+  "sha256": "4f20f1f1f86d759a3c985b7cec3d67be259bb0c353064d169a1aa00b62a0c5a1",
+  "sig": "rAUDS6hgo23gfB7b8eU6iwuTduOBFkS4yZrDOIOhHhEp+UDQ9EBWFg3uX126AvmX7BgTU49W5dY0M4gDDgSyDw=="
+ },
+ "t": 1793600000
+}

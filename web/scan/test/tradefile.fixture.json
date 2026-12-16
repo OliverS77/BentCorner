@@ -1,0 +1,1682 @@
+{
+ "read": [
+  {
+   "name": "manabox",
+   "input": "Name,Set code,Set name,Collector number,Foil,Rarity,Quantity,ManaBox ID,Scryfall ID,Purchase price,Misprint,Altered,Condition,Language,Purchase price currency\r\nLightning Bolt,2X2,Double Masters 2022,117,foil,uncommon,2,123,AAAA-bbbb,0.50,false,false,light_played,de,EUR\r\n\"Kozilek, the Great Distortion\",OGW,Oath,4,normal,mythic,1,,,,false,false,near_mint,en,EUR\r\n",
+   "out": {
+    "kind": "csv",
+    "data": [
+     [
+      "2x2",
+      "117",
+      "de",
+      1,
+      2,
+      "Lightning Bolt",
+      "aaaa-bbbb",
+      "light_played"
+     ],
+     [
+      "ogw",
+      "4",
+      "en",
+      0,
+      1,
+      "Kozilek, the Great Distortion",
+      "",
+      "near_mint"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "moxfield",
+   "input": "\"Count\",\"Tradelist Count\",\"Name\",\"Edition\",\"Condition\",\"Language\",\"Foil\",\"Tags\",\"Last Modified\",\"Collector Number\",\"Alter\",\"Proxy\",\"Purchase Price\"\n\"3\",\"0\",\"Sol Ring\",\"cmm\",\"Lightly Played\",\"Japanese\",\"etched\",\"\",\"2025-01-01 10:00:00\",\"410\",\"False\",\"False\",\"\"\n\"1\",\"0\",\"Island\",\"unf\",\"LP\",\"English\",\"\",\"\",\"\",\"240\",\"False\",\"False\",\"\"\n",
+   "out": {
+    "kind": "csv",
+    "data": [
+     [
+      "cmm",
+      "410",
+      "ja",
+      1,
+      3,
+      "Sol Ring",
+      "",
+      "excellent"
+     ],
+     [
+      "unf",
+      "240",
+      "en",
+      0,
+      1,
+      "Island",
+      "",
+      "excellent"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "deckbox",
+   "input": "Count,Tradelist Count,Name,Edition,Edition Code,Card Number,Condition,Language,Foil\n4,0,Counterspell,Mirage,MIR,52,Near Mint,German,foil\n2.9,0,Opt,Ixalan,XLN,65,Damaged,Traditional Chinese,\n",
+   "out": {
+    "kind": "csv",
+    "data": [
+     [
+      "mir",
+      "52",
+      "de",
+      1,
+      4,
+      "Counterspell",
+      "",
+      "near_mint"
+     ],
+     [
+      "xln",
+      "65",
+      "zht",
+      0,
+      2,
+      "Opt",
+      "",
+      "poor"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "cardmarket",
+   "input": "idProduct,Name,Set,Condition,Language,Amount\n1,Swords to Plowshares,MH2,LP,French,1\n2,Brainstorm,ICE,EX,jp,abc\n",
+   "out": {
+    "kind": "csv",
+    "data": [
+     [
+      "mh2",
+      "",
+      "fr",
+      0,
+      1,
+      "Swords to Plowshares",
+      "",
+      "light_played"
+     ],
+     [
+      "ice",
+      "",
+      "ja",
+      0,
+      1,
+      "Brainstorm",
+      "",
+      "excellent"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "excel_sep",
+   "input": "sep=;\nAnzahl;Name;Set;Nummer;Sprache;Foil;Zustand\n1;\"Fire; Ice\";MH2;290;Deutsch;ja;gut\n-2;Path to Exile;2XM;25;KR;x;\n\n;;;;;;\n",
+   "out": {
+    "kind": "csv",
+    "data": [
+     [
+      "mh2",
+      "290",
+      "de",
+      1,
+      1,
+      "Fire; Ice"
+     ],
+     [
+      "2xm",
+      "25",
+      "ko",
+      1,
+      1,
+      "Path to Exile"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "quotes",
+   "input": "name,qty,set\n\"He said \"\"hi\"\"\",1,abc\n\"two\nlines\",2,DEF\n\"x\"y,3,g\nplain\"q,1,h\n",
+   "out": {
+    "kind": "csv",
+    "data": [
+     [
+      "abc",
+      "",
+      "en",
+      0,
+      1,
+      "He said \"hi\""
+     ],
+     [
+      "def",
+      "",
+      "en",
+      0,
+      2,
+      "two\nlines"
+     ],
+     [
+      "g",
+      "",
+      "en",
+      0,
+      3,
+      "xy"
+     ],
+     [
+      "h",
+      "",
+      "en",
+      0,
+      1,
+      "plain\"q"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "semicolon",
+   "input": "Name;Menge;Set;Nr.\nBirds of Paradise;5;M12;165\n",
+   "out": {
+    "kind": "csv",
+    "data": [
+     [
+      "m12",
+      "165",
+      "en",
+      0,
+      5,
+      "Birds of Paradise"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "bom",
+   "input": "﻿Name,Count\nForest,10\n",
+   "out": {
+    "kind": "csv",
+    "data": [
+     [
+      "",
+      "",
+      "en",
+      0,
+      10,
+      "Forest"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "spaces",
+   "input": "  Card Name , Quantity , Language \n  Llanowar Elves , 1e1 , xyzw \n",
+   "out": {
+    "kind": "csv",
+    "data": [
+     [
+      "",
+      "",
+      "en",
+      0,
+      10,
+      "Llanowar Elves"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "noname",
+   "input": "Kard,Set\nFoo,bar\n",
+   "out": {
+    "error": "ValueError",
+    "msg": "No “Name” column found"
+   }
+  },
+  {
+   "name": "empty_rows",
+   "input": "Name\n\n\nGoblin Guide\n",
+   "out": {
+    "error": "ValueError",
+    "msg": "Format not recognized"
+   }
+  },
+  {
+   "name": "deck",
+   "input": "Deck\n4 Lightning Bolt (2X2) 117 *F*\n2 Counterspell (MIR) 52\n\nSideboard\n1 Forest\n",
+   "out": {
+    "kind": "text",
+    "data": [
+     [
+      "2x2",
+      "117",
+      "en",
+      1,
+      4,
+      "Lightning Bolt"
+     ],
+     [
+      "mir",
+      "52",
+      "en",
+      0,
+      2,
+      "Counterspell"
+     ],
+     [
+      "",
+      "",
+      "en",
+      0,
+      1,
+      "Forest"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "arena",
+   "input": "4x Sol Ring (CMM) 410 *E*\n1x Command Tower [Land]\n// comment\n3 Llanowar Elves\n",
+   "out": {
+    "kind": "text",
+    "data": [
+     [
+      "cmm",
+      "410",
+      "en",
+      1,
+      4,
+      "Sol Ring"
+     ],
+     [
+      "",
+      "",
+      "en",
+      0,
+      1,
+      "Command Tower"
+     ],
+     [
+      "",
+      "",
+      "en",
+      0,
+      3,
+      "Llanowar Elves"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "ids",
+   "input": "4xAB01-016\n2xOP01-001_p1\n1 Plains\n",
+   "out": {
+    "kind": "text",
+    "data": [
+     [
+      "",
+      "",
+      "en",
+      0,
+      4,
+      "",
+      "AB01-016"
+     ],
+     [
+      "",
+      "",
+      "en",
+      0,
+      2,
+      "",
+      "OP01-001_p1"
+     ],
+     [
+      "",
+      "",
+      "en",
+      0,
+      1,
+      "Plains"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "notes",
+   "input": "My trade list\nwants: none\n",
+   "out": {
+    "error": "ValueError",
+    "msg": "Format not recognized"
+   }
+  }
+ ],
+ "csv": [
+  {
+   "name": "manabox",
+   "input": "Name,Set code,Set name,Collector number,Foil,Rarity,Quantity,ManaBox ID,Scryfall ID,Purchase price,Misprint,Altered,Condition,Language,Purchase price currency\r\nLightning Bolt,2X2,Double Masters 2022,117,foil,uncommon,2,123,AAAA-bbbb,0.50,false,false,light_played,de,EUR\r\n\"Kozilek, the Great Distortion\",OGW,Oath,4,normal,mythic,1,,,,false,false,near_mint,en,EUR\r\n",
+   "out": [
+    [
+     "2x2",
+     "117",
+     "de",
+     1,
+     2,
+     "Lightning Bolt",
+     "aaaa-bbbb",
+     "light_played"
+    ],
+    [
+     "ogw",
+     "4",
+     "en",
+     0,
+     1,
+     "Kozilek, the Great Distortion",
+     "",
+     "near_mint"
+    ]
+   ]
+  },
+  {
+   "name": "moxfield",
+   "input": "\"Count\",\"Tradelist Count\",\"Name\",\"Edition\",\"Condition\",\"Language\",\"Foil\",\"Tags\",\"Last Modified\",\"Collector Number\",\"Alter\",\"Proxy\",\"Purchase Price\"\n\"3\",\"0\",\"Sol Ring\",\"cmm\",\"Lightly Played\",\"Japanese\",\"etched\",\"\",\"2025-01-01 10:00:00\",\"410\",\"False\",\"False\",\"\"\n\"1\",\"0\",\"Island\",\"unf\",\"LP\",\"English\",\"\",\"\",\"\",\"240\",\"False\",\"False\",\"\"\n",
+   "out": [
+    [
+     "cmm",
+     "410",
+     "ja",
+     1,
+     3,
+     "Sol Ring",
+     "",
+     "excellent"
+    ],
+    [
+     "unf",
+     "240",
+     "en",
+     0,
+     1,
+     "Island",
+     "",
+     "excellent"
+    ]
+   ]
+  },
+  {
+   "name": "deckbox",
+   "input": "Count,Tradelist Count,Name,Edition,Edition Code,Card Number,Condition,Language,Foil\n4,0,Counterspell,Mirage,MIR,52,Near Mint,German,foil\n2.9,0,Opt,Ixalan,XLN,65,Damaged,Traditional Chinese,\n",
+   "out": [
+    [
+     "mir",
+     "52",
+     "de",
+     1,
+     4,
+     "Counterspell",
+     "",
+     "near_mint"
+    ],
+    [
+     "xln",
+     "65",
+     "zht",
+     0,
+     2,
+     "Opt",
+     "",
+     "poor"
+    ]
+   ]
+  },
+  {
+   "name": "cardmarket",
+   "input": "idProduct,Name,Set,Condition,Language,Amount\n1,Swords to Plowshares,MH2,LP,French,1\n2,Brainstorm,ICE,EX,jp,abc\n",
+   "out": [
+    [
+     "mh2",
+     "",
+     "fr",
+     0,
+     1,
+     "Swords to Plowshares",
+     "",
+     "light_played"
+    ],
+    [
+     "ice",
+     "",
+     "ja",
+     0,
+     1,
+     "Brainstorm",
+     "",
+     "excellent"
+    ]
+   ]
+  },
+  {
+   "name": "excel_sep",
+   "input": "sep=;\nAnzahl;Name;Set;Nummer;Sprache;Foil;Zustand\n1;\"Fire; Ice\";MH2;290;Deutsch;ja;gut\n-2;Path to Exile;2XM;25;KR;x;\n\n;;;;;;\n",
+   "out": [
+    [
+     "mh2",
+     "290",
+     "de",
+     1,
+     1,
+     "Fire; Ice"
+    ],
+    [
+     "2xm",
+     "25",
+     "ko",
+     1,
+     1,
+     "Path to Exile"
+    ]
+   ]
+  },
+  {
+   "name": "quotes",
+   "input": "name,qty,set\n\"He said \"\"hi\"\"\",1,abc\n\"two\nlines\",2,DEF\n\"x\"y,3,g\nplain\"q,1,h\n",
+   "out": [
+    [
+     "abc",
+     "",
+     "en",
+     0,
+     1,
+     "He said \"hi\""
+    ],
+    [
+     "def",
+     "",
+     "en",
+     0,
+     2,
+     "two\nlines"
+    ],
+    [
+     "g",
+     "",
+     "en",
+     0,
+     3,
+     "xy"
+    ],
+    [
+     "h",
+     "",
+     "en",
+     0,
+     1,
+     "plain\"q"
+    ]
+   ]
+  },
+  {
+   "name": "semicolon",
+   "input": "Name;Menge;Set;Nr.\nBirds of Paradise;5;M12;165\n",
+   "out": [
+    [
+     "m12",
+     "165",
+     "en",
+     0,
+     5,
+     "Birds of Paradise"
+    ]
+   ]
+  },
+  {
+   "name": "bom",
+   "input": "﻿Name,Count\nForest,10\n",
+   "out": {
+    "error": "ValueError",
+    "msg": "No “Name” column found"
+   }
+  },
+  {
+   "name": "spaces",
+   "input": "  Card Name , Quantity , Language \n  Llanowar Elves , 1e1 , xyzw \n",
+   "out": [
+    [
+     "",
+     "",
+     "en",
+     0,
+     10,
+     "Llanowar Elves"
+    ]
+   ]
+  },
+  {
+   "name": "noname",
+   "input": "Kard,Set\nFoo,bar\n",
+   "out": {
+    "error": "ValueError",
+    "msg": "No “Name” column found"
+   }
+  },
+  {
+   "name": "empty_rows",
+   "input": "Name\n\n\nGoblin Guide\n",
+   "out": [
+    [
+     "",
+     "",
+     "en",
+     0,
+     1,
+     "Goblin Guide"
+    ]
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "deck",
+   "input": "Deck\n4 Lightning Bolt (2X2) 117 *F*\n2 Counterspell (MIR) 52\n\nSideboard\n1 Forest\n",
+   "out": [
+    [
+     "2x2",
+     "117",
+     "en",
+     1,
+     4,
+     "Lightning Bolt"
+    ],
+    [
+     "mir",
+     "52",
+     "en",
+     0,
+     2,
+     "Counterspell"
+    ],
+    [
+     "",
+     "",
+     "en",
+     0,
+     1,
+     "Forest"
+    ]
+   ]
+  },
+  {
+   "name": "arena",
+   "input": "4x Sol Ring (CMM) 410 *E*\n1x Command Tower [Land]\n// comment\n3 Llanowar Elves\n",
+   "out": [
+    [
+     "cmm",
+     "410",
+     "en",
+     1,
+     4,
+     "Sol Ring"
+    ],
+    [
+     "",
+     "",
+     "en",
+     0,
+     1,
+     "Command Tower"
+    ],
+    [
+     "",
+     "",
+     "en",
+     0,
+     3,
+     "Llanowar Elves"
+    ]
+   ]
+  },
+  {
+   "name": "ids",
+   "input": "4xAB01-016\n2xOP01-001_p1\n1 Plains\n",
+   "out": [
+    [
+     "",
+     "",
+     "en",
+     0,
+     4,
+     "",
+     "AB01-016"
+    ],
+    [
+     "",
+     "",
+     "en",
+     0,
+     2,
+     "",
+     "OP01-001_p1"
+    ],
+    [
+     "",
+     "",
+     "en",
+     0,
+     1,
+     "Plains"
+    ]
+   ]
+  },
+  {
+   "name": "notes",
+   "input": "My trade list\nwants: none\n",
+   "out": []
+  }
+ ],
+ "export": {
+  "groups": [
+   {
+    "id": "aaaa-1_0",
+    "sid": "aaaa-1",
+    "name": "Lightning Bolt",
+    "set": "2X2",
+    "number": "117",
+    "lang": "de",
+    "foil": true,
+    "rarity": "uncommon",
+    "eur": 0.3,
+    "eur_foil": 1.125,
+    "count": 3,
+    "last": 1700000000.5,
+    "cond": "light_played"
+   },
+   {
+    "id": "bbbb-2_0",
+    "sid": "bbbb-2",
+    "name": "Kozilek, the Great \"Distortion\"",
+    "set": "ogw",
+    "number": "4",
+    "lang": "ja",
+    "foil": false,
+    "rarity": "mythic",
+    "eur": 12.345,
+    "eur_foil": null,
+    "count": 1,
+    "last": 1710000000
+   },
+   {
+    "id": "cccc-3_0",
+    "sid": "cccc-3",
+    "name": "Fire; Ice",
+    "set": "MH2",
+    "number": "290",
+    "lang": "zht",
+    "foil": false,
+    "rarity": "special",
+    "eur": null,
+    "eur_foil": null,
+    "count": 2,
+    "last": 1720000000,
+    "cond": "graded",
+    "grade_by": "PSA",
+    "grade": "10"
+   },
+   {
+    "id": "dddd-4_0",
+    "sid": "dddd-4",
+    "name": "Opt",
+    "set": "XLN",
+    "number": "65",
+    "lang": "xx",
+    "foil": true,
+    "rarity": null,
+    "eur": 0.1,
+    "eur_foil": 0.125,
+    "count": 7,
+    "last": 1730000000,
+    "cond": "other",
+    "cond_note": "Proxy, signed"
+   }
+  ],
+  "set_names": {
+   "2x2": "Double Masters 2022",
+   "mh2": "Modern Horizons 2"
+  },
+  "local": {
+   "1700000000.5": "2023-11-14 23:13:20",
+   "1710000000": "2024-03-09 17:00:00",
+   "1720000000": "2024-07-03 11:46:40",
+   "1730000000": "2024-10-27 04:33:20"
+  },
+  "runs": [
+   {
+    "fmt": "manabox",
+    "n": 4,
+    "text": "﻿Name,Set code,Set name,Collector number,Foil,Rarity,Quantity,ManaBox ID,Scryfall ID,Purchase price,Misprint,Altered,Condition,Language,Purchase price currency\r\nLightning Bolt,2X2,Double Masters 2022,117,foil,uncommon,3,,aaaa-1,1.12,false,false,light_played,de,EUR\r\n\"Kozilek, the Great \"\"Distortion\"\"\",ogw,,4,normal,mythic,1,,bbbb-2,12.35,false,false,near_mint,ja,EUR\r\nFire; Ice,MH2,Modern Horizons 2,290,normal,special,2,,cccc-3,,false,false,near_mint,zht,EUR\r\nOpt,XLN,,65,foil,,7,,dddd-4,0.12,false,false,near_mint,xx,EUR\r\n"
+   },
+   {
+    "fmt": "moxfield",
+    "n": 4,
+    "text": "﻿Count,Tradelist Count,Name,Edition,Condition,Language,Foil,Tags,Last Modified,Collector Number,Alter,Proxy,Purchase Price\r\n3,0,Lightning Bolt,2x2,Moderately Played,German,foil,,2023-11-14 23:13:20,117,False,False,\r\n1,0,\"Kozilek, the Great \"\"Distortion\"\"\",ogw,Near Mint,Japanese,,,2024-03-09 17:00:00,4,False,False,\r\n2,0,Fire; Ice,mh2,Near Mint,Chinese Traditional,,,2024-07-03 11:46:40,290,False,False,\r\n7,0,Opt,xln,Near Mint,English,foil,,2024-10-27 04:33:20,65,False,False,\r\n"
+   },
+   {
+    "fmt": "excel",
+    "n": 4,
+    "text": "﻿Anzahl;Name;Set;Setname;Nummer;Sprache;Foil;Seltenheit;Zustand;Preis (€);Wert (€);Scryfall-ID\r\n3;Lightning Bolt;2X2;Double Masters 2022;117;DE;ja;uncommon;Light Played;1,12;3,38;aaaa-1\r\n1;\"Kozilek, the Great \"\"Distortion\"\"\";ogw;;4;JP;;mythic;Near Mint;12,35;12,35;bbbb-2\r\n2;\"Fire; Ice\";MH2;Modern Horizons 2;290;CT;;special;PSA 10;;;cccc-3\r\n7;Opt;XLN;;65;XX;ja;;Proxy, signe;0,12;0,88;dddd-4\r\n"
+   }
+  ]
+ },
+ "export_text": {
+  "rows": {
+   "mtg": {
+    "aaaa-1": {
+     "name": "Lightning Bolt",
+     "type_line": "Instant",
+     "mana_cost": "{R}",
+     "cmc": 1.0,
+     "colors": "R",
+     "oracle_text": "Placeholder rules text.",
+     "set_code": "2x2",
+     "set_name": "Double Masters 2022",
+     "number": "117",
+     "rarity": "uncommon"
+    },
+    "bbbb-2": {
+     "name": "Delver of Secrets // Insectile Aberration",
+     "type_line": "Creature — Human Wizard // Creature — Human Insect",
+     "mana_cost": "{U}",
+     "cmc": 1.0,
+     "colors": "U",
+     "oracle_text": "Placeholder front text …\nSecond line.\n// Flying",
+     "set_code": "ogw",
+     "number": "4",
+     "rarity": "common"
+    },
+    "cccc-3": {
+     "name": "Fire; Ice",
+     "type_line": "Instant // Instant",
+     "mana_cost": "{1}{R} // {1}{U}",
+     "cmc": 4.0,
+     "colors": "UR",
+     "oracle_text": "Placeholder; split text // Tap \"placeholder\" text.",
+     "power": "2",
+     "toughness": "3",
+     "loyalty": "5",
+     "set_code": "mh2",
+     "number": "290",
+     "rarity": "uncommon"
+    },
+    "dddd-4": {
+     "name": "Opt",
+     "type_line": "Instant",
+     "mana_cost": "{U}",
+     "cmc": 2.5,
+     "colors": "",
+     "oracle_text": "Placeholder 4.",
+     "set_code": "xln",
+     "number": "65"
+    }
+   },
+   "pokemon": {
+    "aaaa-1": {
+     "name": "Charmeleon",
+     "type_line": "Pokémon — Stage 1 — Fire",
+     "power": "90",
+     "colors": "RC",
+     "oracle_text": "Placeholder attack 50",
+     "set_code": "sv3",
+     "number": "5"
+    }
+   },
+   "yugioh": {
+    "aaaa-1": {
+     "name": "Blue-Eyes",
+     "type_line": "Monster — Normal — Dragon",
+     "colors": "L",
+     "cmc": 8.0,
+     "power": "3000",
+     "toughness": "2500",
+     "oracle_text": "Placeholder monster text …",
+     "set_code": "lob",
+     "number": "EN001"
+    },
+    "bbbb-2": {
+     "name": "Pot of Greed",
+     "type_line": "Spell — Normal",
+     "colors": "",
+     "cmc": null,
+     "oracle_text": "Placeholder spell text.",
+     "loyalty": "4",
+     "set_code": "rp01",
+     "number": "JP012"
+    },
+    "cccc-3": {
+     "name": "Decode Talker",
+     "type_line": "Monster — Link — Cyberse",
+     "colors": "D",
+     "cmc": 0.0,
+     "power": "2300",
+     "oracle_text": "2+ placeholder monsters",
+     "set_code": "dude",
+     "number": "EN023"
+    }
+   },
+   "lorcana": {
+    "aaaa-1": {
+     "name": "Hades",
+     "type_line": "Character",
+     "colors": "AT",
+     "cmc": 7.0,
+     "oracle_text": "secret",
+     "power": "6",
+     "set_code": "1",
+     "number": "5"
+    }
+   }
+  },
+  "locale": {
+   "yugioh": [
+    "bbbb-2"
+   ]
+  },
+  "runs": [
+   {
+    "game": "mtg",
+    "fmt": "excel",
+    "n": 4,
+    "text": "﻿Anzahl;Name;Set;Setname;Nummer;Sprache;Foil;Seltenheit;Zustand;Preis (€);Wert (€);Scryfall-ID;Typ;Manakosten;Manawert;Farben;Stärke/Widerstand;Loyalität;Kartentext;Quelle\r\n3;Lightning Bolt;2X2;Double Masters 2022;117;DE;ja;uncommon;Light Played;1,12;3,38;aaaa-1;Instant;{R};1;R;;;Placeholder rules text.;Daten: Scryfall · Kartentext © Wizards of the Coast\r\n1;\"Kozilek, the Great \"\"Distortion\"\"\";ogw;;4;JP;;mythic;Near Mint;12,35;12,35;bbbb-2;Creature — Human Wizard // Creature — Human Insect;{U};1;U;;;\"Placeholder front text …\nSecond line.\n// Flying\";Daten: Scryfall · Kartentext © Wizards of the Coast\r\n2;\"Fire; Ice\";MH2;Modern Horizons 2;290;CT;;special;PSA 10;;;cccc-3;Instant // Instant;{1}{R} // {1}{U};4;UR;2/3;5;\"Placeholder; split text // Tap \"\"placeholder\"\" text.\";Daten: Scryfall · Kartentext © Wizards of the Coast\r\n7;Opt;XLN;;65;XX;ja;;Proxy, signe;0,12;0,88;dddd-4;Instant;{U};2.5;;;;Placeholder 4.;Daten: Scryfall · Kartentext © Wizards of the Coast\r\n"
+   },
+   {
+    "game": "pokemon",
+    "fmt": "excel",
+    "n": 4,
+    "text": "﻿Anzahl;Name;Set;Setname;Nummer;Sprache;Foil;Seltenheit;Zustand;Preis (€);Wert (€);Scryfall-ID;Kategorie/Typ;KP;Energietyp;Kartentext;Quelle\r\n3;Lightning Bolt;2X2;Double Masters 2022;117;DE;ja;uncommon;Light Played;1,12;3,38;aaaa-1;Pokémon — Stage 1 — Fire;90;Feuer, Farblos;Placeholder attack 50;Daten: TCGdex (MIT) · Kartentext © Pokémon/Nintendo/Creatures/GAME FREAK\r\n1;\"Kozilek, the Great \"\"Distortion\"\"\";ogw;;4;JP;;mythic;Near Mint;12,35;12,35;bbbb-2;;;;;Daten: TCGdex (MIT) · Kartentext © Pokémon/Nintendo/Creatures/GAME FREAK\r\n2;\"Fire; Ice\";MH2;Modern Horizons 2;290;CT;;special;PSA 10;;;cccc-3;;;;;Daten: TCGdex (MIT) · Kartentext © Pokémon/Nintendo/Creatures/GAME FREAK\r\n7;Opt;XLN;;65;XX;ja;;Proxy, signe;0,12;0,88;dddd-4;;;;;Daten: TCGdex (MIT) · Kartentext © Pokémon/Nintendo/Creatures/GAME FREAK\r\n"
+   },
+   {
+    "game": "yugioh",
+    "fmt": "excel",
+    "n": 4,
+    "text": "﻿Anzahl;Name;Set;Setname;Nummer;Sprache;Foil;Seltenheit;Zustand;Preis (€);Wert (€);Scryfall-ID;Typ;Attribut;Stufe/Rang/Link;ATK;DEF;Pendelbereich;Kartentext;Quelle\r\n3;Lightning Bolt;2X2;Double Masters 2022;117;DE;ja;uncommon;Light Played;1,12;3,38;aaaa-1;Monster — Normal — Dragon;Licht;8;3000;2500;;Placeholder monster text …;Daten: YGOPRODeck · Kartentext © Konami\r\n1;\"Kozilek, the Great \"\"Distortion\"\"\";ogw;;4;JP;;mythic;Near Mint;12,35;12,35;bbbb-2;Spell — Normal;;;;;4;Placeholder spell text.;Daten: YGOPRODeck · Kartentext © Konami · Yugipedia via YGOJSON, CC BY-SA 4.0, creativecommons.org/licenses/by-sa/4.0\r\n2;\"Fire; Ice\";MH2;Modern Horizons 2;290;CT;;special;PSA 10;;;cccc-3;Monster — Link — Cyberse;Finsternis;;2300;;;2+ placeholder monsters;Daten: YGOPRODeck · Kartentext © Konami\r\n7;Opt;XLN;;65;XX;ja;;Proxy, signe;0,12;0,88;dddd-4;;;;;;;;Daten: YGOPRODeck · Kartentext © Konami\r\n"
+   },
+   {
+    "game": "lorcana",
+    "fmt": "excel",
+    "n": 4,
+    "text": "﻿Anzahl;Name;Set;Setname;Nummer;Sprache;Foil;Seltenheit;Zustand;Preis (€);Wert (€);Scryfall-ID;Farbe;Kosten\r\n3;Lightning Bolt;2X2;Double Masters 2022;117;DE;ja;uncommon;Light Played;1,12;3,38;aaaa-1;Amber, Steel;7\r\n1;\"Kozilek, the Great \"\"Distortion\"\"\";ogw;;4;JP;;mythic;Near Mint;12,35;12,35;bbbb-2;;\r\n2;\"Fire; Ice\";MH2;Modern Horizons 2;290;CT;;special;PSA 10;;;cccc-3;;\r\n7;Opt;XLN;;65;XX;ja;;Proxy, signe;0,12;0,88;dddd-4;;\r\n"
+   },
+   {
+    "game": "mtg",
+    "fmt": "manabox",
+    "n": 4,
+    "text": "﻿Name,Set code,Set name,Collector number,Foil,Rarity,Quantity,ManaBox ID,Scryfall ID,Purchase price,Misprint,Altered,Condition,Language,Purchase price currency\r\nLightning Bolt,2X2,Double Masters 2022,117,foil,uncommon,3,,aaaa-1,1.12,false,false,light_played,de,EUR\r\n\"Kozilek, the Great \"\"Distortion\"\"\",ogw,,4,normal,mythic,1,,bbbb-2,12.35,false,false,near_mint,ja,EUR\r\nFire; Ice,MH2,Modern Horizons 2,290,normal,special,2,,cccc-3,,false,false,near_mint,zht,EUR\r\nOpt,XLN,,65,foil,,7,,dddd-4,0.12,false,false,near_mint,xx,EUR\r\n"
+   }
+  ],
+  "decks": [
+   {
+    "game": "mtg",
+    "with_text": false,
+    "deck": {
+     "commanders": [
+      "aaaa-1"
+     ],
+     "cards": [
+      {
+       "sid": "cccc-3",
+       "count": 2
+      },
+      {
+       "sid": "dddd-4",
+       "count": 4
+      },
+      {
+       "sid": "bbbb-2",
+       "count": 1,
+       "board": "side"
+      },
+      {
+       "sid": "zzzz-9",
+       "count": 1
+      }
+     ]
+    },
+    "rows": {
+     "aaaa-1": {
+      "name": "Lightning Bolt",
+      "type_line": "Instant",
+      "mana_cost": "{R}",
+      "cmc": 1.0,
+      "colors": "R",
+      "oracle_text": "Placeholder rules text.",
+      "set_code": "2x2",
+      "set_name": "Double Masters 2022",
+      "number": "117",
+      "rarity": "uncommon"
+     },
+     "bbbb-2": {
+      "name": "Delver of Secrets // Insectile Aberration",
+      "type_line": "Creature — Human Wizard // Creature — Human Insect",
+      "mana_cost": "{U}",
+      "cmc": 1.0,
+      "colors": "U",
+      "oracle_text": "Placeholder front text …\nSecond line.\n// Flying",
+      "set_code": "ogw",
+      "number": "4",
+      "rarity": "common"
+     },
+     "cccc-3": {
+      "name": "Fire; Ice",
+      "type_line": "Instant // Instant",
+      "mana_cost": "{1}{R} // {1}{U}",
+      "cmc": 4.0,
+      "colors": "UR",
+      "oracle_text": "Placeholder; split text // Tap \"placeholder\" text.",
+      "power": "2",
+      "toughness": "3",
+      "loyalty": "5",
+      "set_code": "mh2",
+      "number": "290",
+      "rarity": "uncommon"
+     },
+     "dddd-4": {
+      "name": "Opt",
+      "type_line": "Instant",
+      "mana_cost": "{U}",
+      "cmc": 2.5,
+      "colors": "",
+      "oracle_text": "Placeholder 4.",
+      "set_code": "xln",
+      "number": "65"
+     }
+    },
+    "n": 4,
+    "text": "﻿Anzahl;Bereich;Name;Set;Setname;Nummer;Seltenheit;Karten-ID\r\n1;Commander;Lightning Bolt;2X2;Double Masters 2022;117;uncommon;aaaa-1\r\n2;Deck;\"Fire; Ice\";MH2;;290;uncommon;cccc-3\r\n4;Deck;Opt;XLN;;65;;dddd-4\r\n1;Sideboard;Delver of Secrets // Insectile Aberration;OGW;;4;common;bbbb-2\r\n"
+   },
+   {
+    "game": "mtg",
+    "with_text": true,
+    "deck": {
+     "commanders": [
+      "aaaa-1"
+     ],
+     "cards": [
+      {
+       "sid": "cccc-3",
+       "count": 2
+      },
+      {
+       "sid": "dddd-4",
+       "count": 4
+      },
+      {
+       "sid": "bbbb-2",
+       "count": 1,
+       "board": "side"
+      },
+      {
+       "sid": "zzzz-9",
+       "count": 1
+      }
+     ]
+    },
+    "rows": {
+     "aaaa-1": {
+      "name": "Lightning Bolt",
+      "type_line": "Instant",
+      "mana_cost": "{R}",
+      "cmc": 1.0,
+      "colors": "R",
+      "oracle_text": "Placeholder rules text.",
+      "set_code": "2x2",
+      "set_name": "Double Masters 2022",
+      "number": "117",
+      "rarity": "uncommon"
+     },
+     "bbbb-2": {
+      "name": "Delver of Secrets // Insectile Aberration",
+      "type_line": "Creature — Human Wizard // Creature — Human Insect",
+      "mana_cost": "{U}",
+      "cmc": 1.0,
+      "colors": "U",
+      "oracle_text": "Placeholder front text …\nSecond line.\n// Flying",
+      "set_code": "ogw",
+      "number": "4",
+      "rarity": "common"
+     },
+     "cccc-3": {
+      "name": "Fire; Ice",
+      "type_line": "Instant // Instant",
+      "mana_cost": "{1}{R} // {1}{U}",
+      "cmc": 4.0,
+      "colors": "UR",
+      "oracle_text": "Placeholder; split text // Tap \"placeholder\" text.",
+      "power": "2",
+      "toughness": "3",
+      "loyalty": "5",
+      "set_code": "mh2",
+      "number": "290",
+      "rarity": "uncommon"
+     },
+     "dddd-4": {
+      "name": "Opt",
+      "type_line": "Instant",
+      "mana_cost": "{U}",
+      "cmc": 2.5,
+      "colors": "",
+      "oracle_text": "Placeholder 4.",
+      "set_code": "xln",
+      "number": "65"
+     }
+    },
+    "n": 4,
+    "text": "﻿Anzahl;Bereich;Name;Set;Setname;Nummer;Seltenheit;Karten-ID;Typ;Manakosten;Manawert;Farben;Stärke/Widerstand;Loyalität;Kartentext;Quelle\r\n1;Commander;Lightning Bolt;2X2;Double Masters 2022;117;uncommon;aaaa-1;Instant;{R};1;R;;;Placeholder rules text.;Daten: Scryfall · Kartentext © Wizards of the Coast\r\n2;Deck;\"Fire; Ice\";MH2;;290;uncommon;cccc-3;Instant // Instant;{1}{R} // {1}{U};4;UR;2/3;5;\"Placeholder; split text // Tap \"\"placeholder\"\" text.\";Daten: Scryfall · Kartentext © Wizards of the Coast\r\n4;Deck;Opt;XLN;;65;;dddd-4;Instant;{U};2.5;;;;Placeholder 4.;Daten: Scryfall · Kartentext © Wizards of the Coast\r\n1;Sideboard;Delver of Secrets // Insectile Aberration;OGW;;4;common;bbbb-2;Creature — Human Wizard // Creature — Human Insect;{U};1;U;;;\"Placeholder front text …\nSecond line.\n// Flying\";Daten: Scryfall · Kartentext © Wizards of the Coast\r\n"
+   },
+   {
+    "game": "pokemon",
+    "with_text": false,
+    "deck": {
+     "commanders": [
+      "aaaa-1"
+     ],
+     "cards": [
+      {
+       "sid": "zzzz-9",
+       "count": 1
+      }
+     ]
+    },
+    "rows": {
+     "aaaa-1": {
+      "name": "Charmeleon",
+      "type_line": "Pokémon — Stage 1 — Fire",
+      "power": "90",
+      "colors": "RC",
+      "oracle_text": "Placeholder attack 50",
+      "set_code": "sv3",
+      "number": "5"
+     }
+    },
+    "n": 1,
+    "text": "﻿Anzahl;Bereich;Name;Set;Setname;Nummer;Seltenheit;Karten-ID\r\n1;Commander;Charmeleon;SV3;;5;;aaaa-1\r\n"
+   },
+   {
+    "game": "pokemon",
+    "with_text": true,
+    "deck": {
+     "commanders": [
+      "aaaa-1"
+     ],
+     "cards": [
+      {
+       "sid": "zzzz-9",
+       "count": 1
+      }
+     ]
+    },
+    "rows": {
+     "aaaa-1": {
+      "name": "Charmeleon",
+      "type_line": "Pokémon — Stage 1 — Fire",
+      "power": "90",
+      "colors": "RC",
+      "oracle_text": "Placeholder attack 50",
+      "set_code": "sv3",
+      "number": "5"
+     }
+    },
+    "n": 1,
+    "text": "﻿Anzahl;Bereich;Name;Set;Setname;Nummer;Seltenheit;Karten-ID;Kategorie/Typ;KP;Energietyp;Kartentext;Quelle\r\n1;Commander;Charmeleon;SV3;;5;;aaaa-1;Pokémon — Stage 1 — Fire;90;Feuer, Farblos;Placeholder attack 50;Daten: TCGdex (MIT) · Kartentext © Pokémon/Nintendo/Creatures/GAME FREAK\r\n"
+   },
+   {
+    "game": "yugioh",
+    "with_text": false,
+    "deck": {
+     "commanders": [
+      "aaaa-1"
+     ],
+     "cards": [
+      {
+       "sid": "cccc-3",
+       "count": 2
+      },
+      {
+       "sid": "bbbb-2",
+       "count": 1,
+       "board": "side"
+      },
+      {
+       "sid": "zzzz-9",
+       "count": 1
+      }
+     ]
+    },
+    "rows": {
+     "aaaa-1": {
+      "name": "Blue-Eyes",
+      "type_line": "Monster — Normal — Dragon",
+      "colors": "L",
+      "cmc": 8.0,
+      "power": "3000",
+      "toughness": "2500",
+      "oracle_text": "Placeholder monster text …",
+      "set_code": "lob",
+      "number": "EN001"
+     },
+     "bbbb-2": {
+      "name": "Pot of Greed",
+      "type_line": "Spell — Normal",
+      "colors": "",
+      "cmc": null,
+      "oracle_text": "Placeholder spell text.",
+      "loyalty": "4",
+      "set_code": "rp01",
+      "number": "JP012"
+     },
+     "cccc-3": {
+      "name": "Decode Talker",
+      "type_line": "Monster — Link — Cyberse",
+      "colors": "D",
+      "cmc": 0.0,
+      "power": "2300",
+      "oracle_text": "2+ placeholder monsters",
+      "set_code": "dude",
+      "number": "EN023"
+     }
+    },
+    "n": 3,
+    "text": "﻿Anzahl;Bereich;Name;Set;Setname;Nummer;Seltenheit;Karten-ID\r\n1;Commander;Blue-Eyes;LOB;;EN001;;aaaa-1\r\n2;Deck;Decode Talker;DUDE;;EN023;;cccc-3\r\n1;Sideboard;Pot of Greed;RP01;;JP012;;bbbb-2\r\n"
+   },
+   {
+    "game": "yugioh",
+    "with_text": true,
+    "deck": {
+     "commanders": [
+      "aaaa-1"
+     ],
+     "cards": [
+      {
+       "sid": "cccc-3",
+       "count": 2
+      },
+      {
+       "sid": "bbbb-2",
+       "count": 1,
+       "board": "side"
+      },
+      {
+       "sid": "zzzz-9",
+       "count": 1
+      }
+     ]
+    },
+    "rows": {
+     "aaaa-1": {
+      "name": "Blue-Eyes",
+      "type_line": "Monster — Normal — Dragon",
+      "colors": "L",
+      "cmc": 8.0,
+      "power": "3000",
+      "toughness": "2500",
+      "oracle_text": "Placeholder monster text …",
+      "set_code": "lob",
+      "number": "EN001"
+     },
+     "bbbb-2": {
+      "name": "Pot of Greed",
+      "type_line": "Spell — Normal",
+      "colors": "",
+      "cmc": null,
+      "oracle_text": "Placeholder spell text.",
+      "loyalty": "4",
+      "set_code": "rp01",
+      "number": "JP012"
+     },
+     "cccc-3": {
+      "name": "Decode Talker",
+      "type_line": "Monster — Link — Cyberse",
+      "colors": "D",
+      "cmc": 0.0,
+      "power": "2300",
+      "oracle_text": "2+ placeholder monsters",
+      "set_code": "dude",
+      "number": "EN023"
+     }
+    },
+    "n": 3,
+    "text": "﻿Anzahl;Bereich;Name;Set;Setname;Nummer;Seltenheit;Karten-ID;Typ;Attribut;Stufe/Rang/Link;ATK;DEF;Pendelbereich;Kartentext;Quelle\r\n1;Commander;Blue-Eyes;LOB;;EN001;;aaaa-1;Monster — Normal — Dragon;Licht;8;3000;2500;;Placeholder monster text …;Daten: YGOPRODeck · Kartentext © Konami\r\n2;Deck;Decode Talker;DUDE;;EN023;;cccc-3;Monster — Link — Cyberse;Finsternis;;2300;;;2+ placeholder monsters;Daten: YGOPRODeck · Kartentext © Konami\r\n1;Sideboard;Pot of Greed;RP01;;JP012;;bbbb-2;Spell — Normal;;;;;4;Placeholder spell text.;Daten: YGOPRODeck · Kartentext © Konami · Yugipedia via YGOJSON, CC BY-SA 4.0, creativecommons.org/licenses/by-sa/4.0\r\n"
+   },
+   {
+    "game": "lorcana",
+    "with_text": false,
+    "deck": {
+     "commanders": [
+      "aaaa-1"
+     ],
+     "cards": [
+      {
+       "sid": "zzzz-9",
+       "count": 1
+      }
+     ]
+    },
+    "rows": {
+     "aaaa-1": {
+      "name": "Hades",
+      "type_line": "Character",
+      "colors": "AT",
+      "cmc": 7.0,
+      "oracle_text": "secret",
+      "power": "6",
+      "set_code": "1",
+      "number": "5"
+     }
+    },
+    "n": 1,
+    "text": "﻿Anzahl;Bereich;Name;Set;Setname;Nummer;Seltenheit;Karten-ID\r\n1;Commander;Hades;1;;5;;aaaa-1\r\n"
+   },
+   {
+    "game": "lorcana",
+    "with_text": true,
+    "deck": {
+     "commanders": [
+      "aaaa-1"
+     ],
+     "cards": [
+      {
+       "sid": "zzzz-9",
+       "count": 1
+      }
+     ]
+    },
+    "rows": {
+     "aaaa-1": {
+      "name": "Hades",
+      "type_line": "Character",
+      "colors": "AT",
+      "cmc": 7.0,
+      "oracle_text": "secret",
+      "power": "6",
+      "set_code": "1",
+      "number": "5"
+     }
+    },
+    "n": 1,
+    "text": "﻿Anzahl;Bereich;Name;Set;Setname;Nummer;Seltenheit;Karten-ID;Farbe;Kosten\r\n1;Commander;Hades;1;;5;;aaaa-1;Amber, Steel;7\r\n"
+   }
+  ],
+  "custom": [
+   {
+    "game": "mtg",
+    "cols": [
+     "count",
+     "name",
+     "type",
+     "text",
+     "mv"
+    ],
+    "groups": [
+     {
+      "id": "aaaa-1_0",
+      "sid": "aaaa-1",
+      "name": "Lightning Bolt",
+      "set": "2X2",
+      "number": "117",
+      "lang": "de",
+      "foil": true,
+      "rarity": "uncommon",
+      "eur": 0.3,
+      "eur_foil": 1.125,
+      "count": 3,
+      "last": 1700000000.5,
+      "cond": "light_played"
+     },
+     {
+      "id": "bbbb-2_0",
+      "sid": "bbbb-2",
+      "name": "Kozilek, the Great \"Distortion\"",
+      "set": "ogw",
+      "number": "4",
+      "lang": "ja",
+      "foil": false,
+      "rarity": "mythic",
+      "eur": 12.345,
+      "eur_foil": null,
+      "count": 1,
+      "last": 1710000000
+     },
+     {
+      "id": "cccc-3_0",
+      "sid": "cccc-3",
+      "name": "Fire; Ice",
+      "set": "MH2",
+      "number": "290",
+      "lang": "zht",
+      "foil": false,
+      "rarity": "special",
+      "eur": null,
+      "eur_foil": null,
+      "count": 2,
+      "last": 1720000000,
+      "cond": "graded",
+      "grade_by": "PSA",
+      "grade": "10"
+     },
+     {
+      "id": "dddd-4_0",
+      "sid": "dddd-4",
+      "name": "Opt",
+      "set": "XLN",
+      "number": "65",
+      "lang": "xx",
+      "foil": true,
+      "rarity": null,
+      "eur": 0.1,
+      "eur_foil": 0.125,
+      "count": 7,
+      "last": 1730000000,
+      "cond": "other",
+      "cond_note": "Proxy, signed"
+     },
+     {
+      "id": "bbbb-2_0",
+      "sid": "bbbb-2",
+      "name": "Kozilek, the Great \"Distortion\"",
+      "set": "ogw",
+      "number": "4",
+      "lang": "ja",
+      "foil": false,
+      "rarity": "mythic",
+      "eur": 12.345,
+      "eur_foil": null,
+      "count": 1,
+      "last": 1710000000,
+      "wish": true
+     }
+    ],
+    "n": 5,
+    "text": "﻿Anzahl;Name;Typ;Regeltext;Manawert;Quelle\r\n3;Lightning Bolt;Instant;Placeholder rules text.;1.0;Daten: Scryfall · Kartentext © Wizards of the Coast\r\n1;\"Kozilek, the Great \"\"Distortion\"\"\";Creature — Human Wizard // Creature — Human Insect;\"Placeholder front text …\nSecond line.\n// Flying\";1.0;Daten: Scryfall · Kartentext © Wizards of the Coast\r\n2;\"Fire; Ice\";Instant // Instant;\"Placeholder; split text // Tap \"\"placeholder\"\" text.\";4.0;Daten: Scryfall · Kartentext © Wizards of the Coast\r\n7;Opt;Instant;Placeholder 4.;2.5;Daten: Scryfall · Kartentext © Wizards of the Coast\r\n1;\"Kozilek, the Great \"\"Distortion\"\"\";;;;\r\n"
+   },
+   {
+    "game": "pokemon",
+    "cols": [
+     "count",
+     "name",
+     "type",
+     "text",
+     "mv"
+    ],
+    "groups": [
+     {
+      "id": "aaaa-1_0",
+      "sid": "aaaa-1",
+      "name": "Lightning Bolt",
+      "set": "2X2",
+      "number": "117",
+      "lang": "de",
+      "foil": true,
+      "rarity": "uncommon",
+      "eur": 0.3,
+      "eur_foil": 1.125,
+      "count": 3,
+      "last": 1700000000.5,
+      "cond": "light_played"
+     },
+     {
+      "id": "bbbb-2_0",
+      "sid": "bbbb-2",
+      "name": "Kozilek, the Great \"Distortion\"",
+      "set": "ogw",
+      "number": "4",
+      "lang": "ja",
+      "foil": false,
+      "rarity": "mythic",
+      "eur": 12.345,
+      "eur_foil": null,
+      "count": 1,
+      "last": 1710000000
+     },
+     {
+      "id": "cccc-3_0",
+      "sid": "cccc-3",
+      "name": "Fire; Ice",
+      "set": "MH2",
+      "number": "290",
+      "lang": "zht",
+      "foil": false,
+      "rarity": "special",
+      "eur": null,
+      "eur_foil": null,
+      "count": 2,
+      "last": 1720000000,
+      "cond": "graded",
+      "grade_by": "PSA",
+      "grade": "10"
+     },
+     {
+      "id": "dddd-4_0",
+      "sid": "dddd-4",
+      "name": "Opt",
+      "set": "XLN",
+      "number": "65",
+      "lang": "xx",
+      "foil": true,
+      "rarity": null,
+      "eur": 0.1,
+      "eur_foil": 0.125,
+      "count": 7,
+      "last": 1730000000,
+      "cond": "other",
+      "cond_note": "Proxy, signed"
+     },
+     {
+      "id": "bbbb-2_0",
+      "sid": "bbbb-2",
+      "name": "Kozilek, the Great \"Distortion\"",
+      "set": "ogw",
+      "number": "4",
+      "lang": "ja",
+      "foil": false,
+      "rarity": "mythic",
+      "eur": 12.345,
+      "eur_foil": null,
+      "count": 1,
+      "last": 1710000000,
+      "wish": true
+     }
+    ],
+    "n": 5,
+    "text": "﻿Anzahl;Name;Typ;Regeltext;Manawert;Quelle\r\n3;Lightning Bolt;Pokémon — Stage 1 — Fire;Placeholder attack 50;;Daten: TCGdex (MIT) · Kartentext © Pokémon/Nintendo/Creatures/GAME FREAK\r\n1;\"Kozilek, the Great \"\"Distortion\"\"\";;;;Daten: TCGdex (MIT) · Kartentext © Pokémon/Nintendo/Creatures/GAME FREAK\r\n2;\"Fire; Ice\";;;;Daten: TCGdex (MIT) · Kartentext © Pokémon/Nintendo/Creatures/GAME FREAK\r\n7;Opt;;;;Daten: TCGdex (MIT) · Kartentext © Pokémon/Nintendo/Creatures/GAME FREAK\r\n1;\"Kozilek, the Great \"\"Distortion\"\"\";;;;\r\n"
+   },
+   {
+    "game": "yugioh",
+    "cols": [
+     "count",
+     "name",
+     "type",
+     "text",
+     "mv"
+    ],
+    "groups": [
+     {
+      "id": "aaaa-1_0",
+      "sid": "aaaa-1",
+      "name": "Lightning Bolt",
+      "set": "2X2",
+      "number": "117",
+      "lang": "de",
+      "foil": true,
+      "rarity": "uncommon",
+      "eur": 0.3,
+      "eur_foil": 1.125,
+      "count": 3,
+      "last": 1700000000.5,
+      "cond": "light_played"
+     },
+     {
+      "id": "bbbb-2_0",
+      "sid": "bbbb-2",
+      "name": "Kozilek, the Great \"Distortion\"",
+      "set": "ogw",
+      "number": "4",
+      "lang": "ja",
+      "foil": false,
+      "rarity": "mythic",
+      "eur": 12.345,
+      "eur_foil": null,
+      "count": 1,
+      "last": 1710000000
+     },
+     {
+      "id": "cccc-3_0",
+      "sid": "cccc-3",
+      "name": "Fire; Ice",
+      "set": "MH2",
+      "number": "290",
+      "lang": "zht",
+      "foil": false,
+      "rarity": "special",
+      "eur": null,
+      "eur_foil": null,
+      "count": 2,
+      "last": 1720000000,
+      "cond": "graded",
+      "grade_by": "PSA",
+      "grade": "10"
+     },
+     {
+      "id": "dddd-4_0",
+      "sid": "dddd-4",
+      "name": "Opt",
+      "set": "XLN",
+      "number": "65",
+      "lang": "xx",
+      "foil": true,
+      "rarity": null,
+      "eur": 0.1,
+      "eur_foil": 0.125,
+      "count": 7,
+      "last": 1730000000,
+      "cond": "other",
+      "cond_note": "Proxy, signed"
+     },
+     {
+      "id": "bbbb-2_0",
+      "sid": "bbbb-2",
+      "name": "Kozilek, the Great \"Distortion\"",
+      "set": "ogw",
+      "number": "4",
+      "lang": "ja",
+      "foil": false,
+      "rarity": "mythic",
+      "eur": 12.345,
+      "eur_foil": null,
+      "count": 1,
+      "last": 1710000000,
+      "wish": true
+     }
+    ],
+    "n": 5,
+    "text": "﻿Anzahl;Name;Typ;Regeltext;Manawert;Quelle\r\n3;Lightning Bolt;Monster — Normal — Dragon;Placeholder monster text …;8.0;Daten: YGOPRODeck · Kartentext © Konami\r\n1;\"Kozilek, the Great \"\"Distortion\"\"\";Spell — Normal;Placeholder spell text.;;Daten: YGOPRODeck · Kartentext © Konami · Yugipedia via YGOJSON, CC BY-SA 4.0, creativecommons.org/licenses/by-sa/4.0\r\n2;\"Fire; Ice\";Monster — Link — Cyberse;2+ placeholder monsters;0.0;Daten: YGOPRODeck · Kartentext © Konami\r\n7;Opt;;;;Daten: YGOPRODeck · Kartentext © Konami\r\n1;\"Kozilek, the Great \"\"Distortion\"\"\";;;;\r\n"
+   },
+   {
+    "game": "lorcana",
+    "cols": [
+     "count",
+     "name",
+     "type",
+     "text",
+     "mv"
+    ],
+    "groups": [
+     {
+      "id": "aaaa-1_0",
+      "sid": "aaaa-1",
+      "name": "Lightning Bolt",
+      "set": "2X2",
+      "number": "117",
+      "lang": "de",
+      "foil": true,
+      "rarity": "uncommon",
+      "eur": 0.3,
+      "eur_foil": 1.125,
+      "count": 3,
+      "last": 1700000000.5,
+      "cond": "light_played"
+     },
+     {
+      "id": "bbbb-2_0",
+      "sid": "bbbb-2",
+      "name": "Kozilek, the Great \"Distortion\"",
+      "set": "ogw",
+      "number": "4",
+      "lang": "ja",
+      "foil": false,
+      "rarity": "mythic",
+      "eur": 12.345,
+      "eur_foil": null,
+      "count": 1,
+      "last": 1710000000
+     },
+     {
+      "id": "cccc-3_0",
+      "sid": "cccc-3",
+      "name": "Fire; Ice",
+      "set": "MH2",
+      "number": "290",
+      "lang": "zht",
+      "foil": false,
+      "rarity": "special",
+      "eur": null,
+      "eur_foil": null,
+      "count": 2,
+      "last": 1720000000,
+      "cond": "graded",
+      "grade_by": "PSA",
+      "grade": "10"
+     },
+     {
+      "id": "dddd-4_0",
+      "sid": "dddd-4",
+      "name": "Opt",
+      "set": "XLN",
+      "number": "65",
+      "lang": "xx",
+      "foil": true,
+      "rarity": null,
+      "eur": 0.1,
+      "eur_foil": 0.125,
+      "count": 7,
+      "last": 1730000000,
+      "cond": "other",
+      "cond_note": "Proxy, signed"
+     },
+     {
+      "id": "bbbb-2_0",
+      "sid": "bbbb-2",
+      "name": "Kozilek, the Great \"Distortion\"",
+      "set": "ogw",
+      "number": "4",
+      "lang": "ja",
+      "foil": false,
+      "rarity": "mythic",
+      "eur": 12.345,
+      "eur_foil": null,
+      "count": 1,
+      "last": 1710000000,
+      "wish": true
+     }
+    ],
+    "n": 5,
+    "text": "﻿Anzahl;Name;Manawert\r\n3;Lightning Bolt;7.0\r\n1;\"Kozilek, the Great \"\"Distortion\"\"\";\r\n2;\"Fire; Ice\";\r\n7;Opt;\r\n1;\"Kozilek, the Great \"\"Distortion\"\"\";\r\n"
+   }
+  ]
+ }
+}

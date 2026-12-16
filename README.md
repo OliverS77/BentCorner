@@ -106,6 +106,28 @@ Card data comes from [Scryfall](https://scryfall.com) and [MTGJSON](https://mtgj
 [TCGCSV](https://tcgcsv.com)). Licenses and required notices: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 The app keeps to each source's rules (`net/netpolite.py`: rate limits, caching).
 
+## Web app (web/)
+
+The folder `web/scan` is the code of the Bent°Corner web app (https://bentcorner.app/webapp/).
+It is the same program for the phone: plain JavaScript modules, no framework, no build step for the code itself.
+Same license as the desktop app: GPL-3.0 with the additional terms in LICENSE.
+The brand (name, logo, app icons, loading card) is not under the GPL – see brand/BRAND.md and LICENSE-ASSETS.md.
+
+Tests: `node --test web/scan/test/*.test.js` (tested with Node 22). They need no server and no card data.
+
+What is not in this repository:
+
+| Missing here | Comes from |
+|---|---|
+| SCAN° model, card index, OCR data | the Bent°Corner server, downloaded by the app (not under the GPL, only for use with Bent°Corner) |
+| Card data and images | the Bent°Corner server and the sources in web/scan/LICENSES.txt |
+| ONNX Runtime Web 1.30.0 | npm (`onnxruntime-web@1.30.0`, MIT) – notices in web/scan/LICENSES.txt |
+| Packaging for the server | a private tool for now (see below) |
+
+The packaged web app is built from this folder plus the files above. A public build script is not part of this
+release yet; the code you see here is the code that runs.
+Packaging stamps logic/version.js and turns on sync and friends in logic/buildflags.js (server https://bentcorner.app).
+
 ## Forks and own builds
 
 The code is yours to use under the GPL – our services and our brand are not.
@@ -160,7 +182,8 @@ Bent°Corner is an independent, free fan project. Donations are voluntary and pa
 It is not affiliated with, endorsed, sponsored or approved by Wizards of the Coast, The Pokémon Company,
 Nintendo, Creatures, GAME FREAK, Konami, 4K Media, Disney or Ravensburger. All trademarks, card names and card
 images belong to their respective owners. This repository contains no card images and no card
-databases (only a few card and set names as examples and test data).
+databases (only a few card and set names as examples and test data). Test data contains rules texts of some
+Magic cards (© Wizards of the Coast) and short rules phrases of other card games – not under the GPL.
 
 Bent°Corner is unofficial Fan Content permitted under the Fan Content Policy. Not approved/endorsed by Wizards.
 Portions of the materials used are property of Wizards of the Coast. ©Wizards of the Coast LLC.

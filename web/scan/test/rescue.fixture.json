@@ -1,0 +1,20 @@
+{
+ "about": "Test vectors for the rescue code (net/pairing.py, docs/SYNC-PLAN.md §2). Bytes as hex unless noted. code = 24 characters + check character Alphabet[(sum of (i+1)*index) mod 31]; key of both BLAKE2b = the 25 normalised characters as ASCII; data = base64(nonce + secretbox(JSON sorted, no spaces)).",
+ "alphabet": "23456789ABCDEFGHJKMNPQRSTUVWXYZ",
+ "code": "23456789ABCDEFGHJKMNPQRSE",
+ "code_shown": "23456-789AB-CDEFG-HJKMN-PQRSE",
+ "code_typed": "23456 789ab cdefg hjkmn pqrse",
+ "rid": "f053de8595010936bb0b844dc41ca338",
+ "rk_hex": "8eab7f0ab2b869d1797fa2945778b40bb56dbe8471bf789924f59e1cc08b16da",
+ "seed_b64": "yMnKy8zNzs/Q0dLT1NXW19jZ2tvc3d7f4OHi4+Tl5uc=",
+ "address": "8EA61A8426AB8A94",
+ "nonce_hex": "303132333435363738393a3b3c3d3e3f4041424344454647",
+ "envelope_json": "{\"code\":\"8EA61A8426AB8A94\",\"seed\":\"yMnKy8zNzs/Q0dLT1NXW19jZ2tvc3d7f4OHi4+Tl5uc=\",\"v\":1}",
+ "data_b64": "MDEyMzQ1Njc4OTo7PD0+P0BBQkNERUZHOBfh4y6LiIfEzl6lE5kZXNWWW2DRAhpdkca59+Uqv8SUS4MwpFHNnDCS/ijFnIr6Tc2kLw+yCk5HK54ZNsDD9HLFSL9AxVB9RrLu2MAU9xqtOveAb9r5U8dl6/GFekxTifdfDZup4Q==",
+ "typo_rejected": "23436789ABCDEFGHJKMNPQRSE",
+ "swap_rejected": "23456798ABCDEFGHJKMNPQRSE",
+ "sign": {
+  "put": "rescue_put|<address>|<rid>|<sha256 hex of the data string (its base64 text as ASCII, as /v1/send)>|<t>",
+  "del": "rescue_del|<address>|<t>"
+ }
+}

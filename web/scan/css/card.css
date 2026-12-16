@@ -1,0 +1,193 @@
+/* the card page (pages/card.js) – the desktop's detail view for the phone (Oliver 02.11.): the big card first (BigCard:
+   flies in, a light sweeps once, foil shimmers, a tap turns it), the prints as a strip, the facts, then folds (ui.css
+   .fold). Only transform/opacity moves; nothing dims; selection = brightness. html.calm switches every animation off. */
+.cd-hero { position: relative; width: min(100% - 28px, 324px); margin: 10px auto 0; aspect-ratio: 63 / 88; perspective: 1100px;
+           transform-style: preserve-3d; }
+.cd-pic { position: absolute; inset: 0; border-radius: 4.8% / 3.4%; overflow: hidden; background: var(--surface);
+          box-shadow: 0 22px 44px rgba(0,0,0,.42), 0 2px 6px rgba(0,0,0,.3); transition: transform .46s var(--ease); backface-visibility: hidden; }
+.cd-pic img { width: 100%; height: 100%; object-fit: contain; display: block; }
+/* no image: big, so NoImage.qml's words in the middle, the line leaves room around them (a label in the page's colour) */
+.cd-hero:has(.cd-pic.none)::after { content: attr(data-noimg); position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+                                    padding: 6px 12px; background: var(--bg); color: var(--muted); font-size: 14px; white-space: nowrap;
+                                    border-radius: 6px; pointer-events: none; }
+.cd-hero.fly .cd-pic { animation: cd-fly .62s var(--ease) both; }
+@keyframes cd-fly { from { transform: translateY(26px) rotateX(14deg) scale(.86); opacity: 0; } }
+/* the reflection sweeping once across the card after it landed */
+.cd-sweep { position: absolute; inset: 0; border-radius: 4.8% / 3.4%; overflow: hidden; pointer-events: none; }
+.cd-hero.fly .cd-sweep::after { content: ""; position: absolute; top: -20%; bottom: -20%; width: 45%; left: 0;
+  background: linear-gradient(105deg, transparent 0%, rgba(255,255,255,.18) 45%, rgba(255,255,255,.38) 50%, rgba(255,255,255,.18) 55%, transparent 100%);
+  transform: translateX(-160%) skewX(-12deg); animation: cd-sweep .9s .5s var(--ease) both; }
+@keyframes cd-sweep { to { transform: translateX(380%) skewX(-12deg); } }
+/* foil: a slow rainbow shimmer over the picture (the desktop's foil highlight) */
+.cd-hero.foil .cd-pic:not(.none)::after { content: ""; position: absolute; inset: 0; mix-blend-mode: color-dodge; opacity: .32; pointer-events: none;
+  background: linear-gradient(115deg, #ff6a6a, #ffd36a, #7dff8a, #6ad8ff, #b06aff, #ff6ad8, #ff6a6a); background-size: 300% 300%;
+  animation: cd-foil 7s linear infinite; }
+@keyframes cd-foil { to { background-position: 300% 0; } }
+/* turning: the card rotates about its axis; the picture swaps in the middle (pages/card.js flip) */
+.cd-hero.turn .cd-pic { transform: rotateY(90deg); transition: transform .23s ease-in; }
+.cd-hero.back .cd-pic { animation: cd-turn .26s ease-out both; }
+@keyframes cd-turn { from { transform: rotateY(-90deg); } }
+.cd-hero.fly.back .cd-pic { animation: cd-turn .26s ease-out both; }
+.cd-under { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 12px 0 0; min-height: 44px; }
+.cd-langs { display: flex; flex-wrap: wrap; gap: 6px; }
+.cd-langs .pill { height: 44px; padding: 0 12px; font-size: 12px; }
+.cd-langs .pill:disabled { opacity: .35; }
+.key.small { min-width: 44px; height: 44px; padding: 0 12px; border-radius: 10px; font: 500 12px "Barlow"; letter-spacing: .06em; text-transform: uppercase; }   /* lead 03.11.: nothing under 44 px */
+.cd-flip { font-size: 18px; text-transform: none; }
+/* W3: pin (the desktop's DetailView pin) and the pinned card small at the top; a swiped-to card slides in */
+.cd-pin svg { display: block; }
+.cd-pinbar { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; padding: 6px 6px 6px 8px; border-radius: 12px;
+             background: var(--surface); box-shadow: 0 0 0 1px var(--line); }
+.cd-pinb { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; min-height: 44px; text-align: left; }
+.cd-pinimg { flex: none; width: 34px; aspect-ratio: 63 / 88; border-radius: 3px; overflow: hidden; background: var(--line); }
+.cd-pinimg img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cd-pint { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.cd-pint i { font: 10px var(--mono); font-style: normal; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.cd-pint b { font-weight: 500; font-size: 14px; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cd-pint small { font: 11px var(--mono); color: var(--text2); }
+[data-swipe="l"] > * { animation: cd-in-l .24s var(--ease); }
+[data-swipe="r"] > * { animation: cd-in-r .24s var(--ease); }
+@keyframes cd-in-l { from { transform: translateX(28px); opacity: .4; } }
+@keyframes cd-in-r { from { transform: translateX(-28px); opacity: .4; } }
+html.calm [data-swipe] > * { animation: none; }
+.cd-tools { display: flex; align-items: center; gap: 8px; flex: none; margin-left: auto; }
+.cd-tools .pill { height: 44px; padding: 0 12px; font-size: 12px; }
+.cd-star { font-size: 17px; color: var(--dim); }   /* on a list: bright (selection is brightness) */
+.cd-star.on { color: var(--hi); }
+
+/* the facts */
+.cd-facts { margin-top: 14px; display: flex; flex-direction: column; gap: 10px; }
+.cd-set { font: 11px var(--mono); letter-spacing: .08em; color: var(--muted); text-transform: uppercase; line-height: 1.6; }
+.cd-set b { color: var(--text2); font-weight: 400; }
+.cd-priceline { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.cd-price { font: 600 26px "Barlow"; color: var(--hi); letter-spacing: .01em; }
+.cd-shops { display: flex; flex-wrap: wrap; gap: 6px; margin-left: auto; }
+.cd-shops .key.small { color: var(--text2); text-decoration: none; }
+.cd-fine { font-size: 11px; line-height: 1.35; color: var(--dim); margin: 6px 0 0; }
+
+/* all prints: the heading – the strip itself is the shared PrintStrip (ui.css .pstrip) */
+#page-card h3.sec, #page-card .cd-sec { margin: 22px 0 8px; font: 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); font-weight: 400; }
+.cd-sec small { font: inherit; color: var(--dim); }
+/* All prints · n  …  Same set (bright = on, dim = off – selection is brightness) */
+#page-card .cd-prh { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.cd-same { position: relative; font: 12px "Inter", system-ui, sans-serif; letter-spacing: 0; text-transform: none; color: var(--dim);
+           padding: 6px 2px; }
+.cd-same::before { content: ""; position: absolute; inset: -8px -6px; }   /* 44 px to tap */
+.cd-same.on { color: var(--text); font-weight: 600; }
+.cd-noset { margin: 0 0 8px; }
+
+/* the folds live in ui.css; here only what is inside "In your collection" */
+.cd-folds { margin-top: 14px; }
+.cd-copies { display: flex; flex-direction: column; }
+.cd-cp, .cd-add { padding: 10px 0 12px; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
+.cd-add { border-bottom: 0; padding-top: 12px; }
+.cd-add > .key.wide { flex: none; min-height: 48px; padding: 0 16px; }   /* "+ Add a copy": a real key (in a column it gave its height away) */
+.cd-head { display: flex; align-items: center; gap: 10px; }
+.cd-orig { flex: 1; min-width: 0; text-align: left; font-size: 13px; color: var(--muted); line-height: 1.25; }
+button.cd-orig { color: var(--text2); }
+.cd-head .qty { display: flex; align-items: center; gap: 2px; flex: none; }
+.cd-head .qty .key { min-width: 44px; width: 44px; height: 44px; border-radius: 10px; font-size: 18px; }
+.cd-head .q { min-width: 38px; text-align: center; font: 600 17px "Barlow"; color: var(--hi); }
+.cd-head .chips { flex: 1; }
+.cd-head .key.cd-go { height: 40px; padding: 0 16px; font: 600 12px "Barlow"; letter-spacing: .1em; text-transform: uppercase; }
+.cd-cp .chips, .cd-add .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.cd-cp .chips .pill, .cd-add .chips .pill { height: 44px; padding: 0 12px; font-size: 13px; }   /* lead 03.11.: pills 44 px too */
+.cd-langs2 { padding: 2px 0; }
+.cd-pick { display: flex; flex-direction: column; gap: 8px; padding: 6px 0 2px; }
+.cd-grade { display: flex; gap: 8px; }
+.cd-grade select { height: 40px; border-radius: 10px; background: var(--surface); color: var(--text); border: 0;
+                   box-shadow: 0 0 0 1px var(--line2); padding: 0 10px; }
+.cd-note, .cd-empty { color: var(--dim); margin: 12px 0; }
+/* lead's review: no scrollbar over the right edge */
+#page-card .pbody { scrollbar-width: none; padding-bottom: 40px; }
+/* W3: sideways belongs to the swipe (next/previous card) – the page itself only scrolls up and down; the print strip
+   keeps its own sideways scrolling (a scroll box of its own) */
+#page-card .pbody { overflow-x: hidden; touch-action: pan-y; }
+#page-card .pbody::-webkit-scrollbar { display: none; }
+
+/* "My lists" (pages/cardlists.js – qml MyLists): per section its lists, two equally wide keys; open: the entries with − n + ✕ */
+.cl { display: flex; flex-direction: column; gap: 4px; padding: 2px 0 8px; }
+.cl-head { display: flex; align-items: flex-end; justify-content: space-between; padding: 14px 2px 6px; }
+.cl-sec:first-child .cl-head { padding-top: 4px; }
+.cl-head span { font: 600 12px "Inter", system-ui, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--text); }
+.cl-new { font-size: 13px; color: var(--muted); padding: 10px 2px; margin: -10px 0; }
+.cl-edit { display: flex; gap: 8px; padding: 4px 0 8px; }
+.cl-edit .search { flex: 1; }
+.cl-edit .key { height: 44px; padding: 0 12px; font-size: 13px; }
+.cl-list { display: flex; align-items: center; gap: 8px; min-height: 48px; }
+.cl-list.dim { opacity: .45; }   /* a trade list, but the card is not in the collection */
+.cl-name { flex: 1; min-width: 0; display: grid; grid-template-columns: 16px minmax(0, 1fr); column-gap: 6px; align-items: center; text-align: left;
+           padding: 6px 0; color: var(--text); }
+.cl-name:disabled { cursor: default; }
+.cl-nm { font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cl-nm.has { font-weight: 600; }
+.cl-name small { grid-column: 2; font-size: 11px; color: var(--dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 1px; }
+.cl-chev { width: 8px; height: 8px; border-right: 1.5px solid var(--text2); border-bottom: 1.5px solid var(--text2); transform: rotate(-45deg);
+           transition: transform .2s var(--ease); justify-self: center; }
+.cl-chev.none { visibility: hidden; }
+.cl-list.open .cl-chev { transform: rotate(45deg); }
+.cl-keys { flex: none; display: flex; gap: 6px; }
+.cl-k { width: 86px; height: 44px; padding: 0; font-size: 12px; }
+.cl-k:disabled { opacity: .35; }
+.cl-entries { display: flex; flex-direction: column; margin: 0 0 6px 8px; }
+.cl-e { display: flex; align-items: center; gap: 8px; min-height: 48px; border-bottom: 1px solid var(--line); }
+.cl-dot { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--line2); margin-left: 6px; }
+.cl-e.here .cl-dot { background: var(--text); }
+.cl-et { flex: 1; min-width: 0; font-size: 13px; color: var(--text2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cl-e.here .cl-et { color: var(--text); }
+.cl-e.red .cl-et { color: #ff8a95; }   /* a print not in the collection – red as the desktop's MyLists */
+.cl-n { flex: none; font-size: 12px; color: var(--muted); min-width: 24px; text-align: right; }
+.cl-e .key.sq { flex: none; width: 44px; height: 44px; padding: 0; font-size: 16px; }
+.cl-e .key.sq:disabled { opacity: .35; }
+html.calm .cl-chev { transition: none; }
+:root[data-theme="light"] .cl-e.red .cl-et { color: #c2414f; }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .cl-e.red .cl-et { color: #c2414f; } }
+
+/* "Card", "Print", "IDs" (pages/cardfacts.js): label left, value right – like the desktop's two-column table */
+.cf { display: flex; flex-direction: column; }
+.cf-row { display: grid; grid-template-columns: minmax(96px, 38%) 1fr; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--line);
+          font-size: 13px; text-align: left; width: 100%; }
+.cf-row:last-child { border-bottom: 0; }
+.cf-row > span { color: var(--dim); }
+.cf-row > b { color: var(--text); font-weight: 400; overflow-wrap: anywhere; }
+.cf-row small { color: var(--dim); font-size: 12px; }
+.cf-row .ms { vertical-align: -3px; }
+.cf-id { min-height: 44px; align-items: center; -webkit-tap-highlight-color: transparent; }   /* a tap copies it */
+.cf-id > b { font: 12px var(--mono); color: var(--text2); }
+.cf-artist { color: var(--text); text-align: left; min-height: 32px; position: relative; }
+.cf-artist::before { content: ""; position: absolute; inset: -6px 0; }   /* 44 px to tap */
+
+/* two prints compared (the strip's tap – DetailView's compare): two pictures, one table; the same values dimmed */
+.cmp { margin: 4px 0 14px; padding: 12px; border-radius: 14px; background: var(--surface); box-shadow: 0 0 0 1px var(--line); }
+.cmp-pics { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 8px; }
+.cmp-img { display: block; aspect-ratio: 63 / 88; border-radius: 6%/4.3%; overflow: hidden; background: var(--bg); }
+.cmp-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cmp-row { display: grid; grid-template-columns: 30% 1fr 1fr; gap: 8px; padding: 6px 0; border-top: 1px solid var(--line); font-size: 12.5px; }
+.cmp-row > span { color: var(--dim); }
+.cmp-row > b { font-weight: 500; color: var(--text); overflow-wrap: anywhere; }
+.cmp-row.same > b { color: var(--dim); font-weight: 400; }   /* selection is brightness: what differs stands out */
+.cmp-keys { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.cmp-keys .key { height: 44px; padding: 0 14px; font-size: 13px; }
+.cmp-keys .key.on { margin-left: auto; }
+
+/* ☰ the sections: a tap shows / hides (bright = shown), ↑ ↓ sort (librarycore's section menu) */
+.cd-lay { display: flex; justify-content: flex-end; margin: 4px 0 -4px; }
+.cd-lay-b { font-size: 16px; }
+.cd-lay-p { margin: 8px 0 6px; padding: 10px 12px; border-radius: 14px; background: var(--surface); box-shadow: 0 0 0 1px var(--line); }
+.cd-lay-p > p { font-size: 12px; color: var(--dim); margin-bottom: 6px; }
+.cd-lay-r { display: flex; align-items: center; gap: 6px; border-top: 1px solid var(--line); padding: 2px 0; }
+.cd-lay-t { flex: 1; min-height: 44px; text-align: left; font-size: 14px; color: var(--text); }
+.cd-lay-r.off .cd-lay-t { color: var(--dim); }
+.cd-lay-r .key.sq { width: 44px; min-width: 44px; height: 40px; }
+.cd-lay-k { display: flex; justify-content: flex-end; margin-top: 8px; }
+.cd-lay-k .key { height: 44px; padding: 0 16px; font-size: 13px; }
+/* the condition under the card (qdetail.condTag): an outlined short, 44 px to tap */
+.cd-ctag { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; justify-content: center; padding: 0; border: 0; background: none; color: var(--text2); cursor: pointer; }
+.cd-ctag span { border: 1.2px solid currentColor; border-radius: 6px; padding: 2px 8px; font: 700 12px/16px Inter, system-ui, sans-serif; }
+/* Alt arts and Links (librarycore) */
+.cd-alt-h { margin: 4px 0 2px; color: var(--muted); font-size: 12.5px; }
+.cd-alt0 { margin: 6px 0; }
+.cd-links .cd-lk { display: flex; flex-wrap: wrap; gap: 0 16px; }
+.cd-links .cd-lk a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+/* this game's images are switched off: the reason under the placeholder - small, quiet (as on the PC) */
+.cd-imgnote { margin: 6px 16px 0; text-align: center; font: 12px/1.35 "Inter", system-ui, sans-serif; color: var(--muted, #8e8e8e); }

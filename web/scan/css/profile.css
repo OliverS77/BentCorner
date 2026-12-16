@@ -1,0 +1,58 @@
+/* Profile & friends (pages/profile.js) – Orbit first: three levels side by side, rings show how far data travels */
+#page-profile .pbody { display: flex; flex-direction: column; overflow-y: auto; scrollbar-width: none; padding: 0 2px 56px; }
+#page-profile .pbody::-webkit-scrollbar { display: none; }
+#page-profile .sec { margin-top: 22px; font: 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dim);
+                     font-weight: 400; padding-bottom: 6px; border-bottom: 1px solid var(--line); flex: none; }
+#page-profile .orb-lead { color: var(--text2); font-size: 14px; line-height: 1.5; margin-top: 10px; flex: none; }
+
+#page-profile .orb-note { color: var(--dim); font-size: 13px; line-height: 1.5; margin-top: 10px; flex: none; }
+/* an old case caught up (legal 04.12.2026): the line + ✕ beside it, once; brighter than the other notes – it is news */
+#page-profile .pf-leavenote { display: flex; gap: 10px; align-items: flex-start; margin-top: 10px; }
+#page-profile .pf-leavenote .orb-note { flex: 1 1 auto; margin-top: 0; color: var(--hi); }
+#page-profile .pf-leavenote .key { flex: none; min-width: 44px; min-height: 44px; }
+
+/* the terms link in the way-up blocks (ui.css .orb-consent, 30.11.2026) */
+#page-profile .orb-terms a { color: var(--text2); text-decoration: underline; text-decoration-color: var(--line2); text-underline-offset: 3px; }
+
+#page-profile p a { color: var(--text); text-decoration: underline; text-decoration-color: var(--line2); text-underline-offset: 3px; }
+
+/* Profile: your name for friends (the desktop's profile), blocked friend files with "Unblock" (F1, ports) */
+#page-profile .pf-name { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; flex: none; color: var(--text2); font-size: 13px; }
+#page-profile .pf-name .search { flex: none; }
+:is(#page-profile, #page-trade) .pf-blk { display: flex; align-items: center; gap: 10px; min-height: 52px; border-bottom: 1px solid var(--line); flex: none; }
+:is(#page-profile, #page-trade) .pf-blk span { flex: 1; min-width: 0; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* the row's text key padded like every text key (the bare .key is for icons); the unblock question as a line (lead 08.11.) */
+:is(#page-profile, #page-trade) .pf-blk .key { padding: 0 14px; height: 44px; }
+#page-profile .pf-ask { padding: 8px 0 12px; border-bottom: 1px solid var(--line); }
+#page-profile .pf-two { display: flex; gap: 10px; margin-top: 8px; }
+#page-profile .pf-err { color: var(--hi); }
+
+/* Your binders (profile-binders.js): tiles like the Orbit lists, the first card as the picture, "+ New binder" inline */
+:is(#page-profile, #page-trade) .pf-binders { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; flex: none; }
+@media (min-width: 430px) { :is(#page-profile, #page-trade) .pf-binders { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+:is(#page-profile, #page-trade) .pf-bt { border-radius: 14px; background: var(--surface); box-shadow: 0 0 0 1px var(--line); padding: 8px; text-align: left;
+                       display: flex; flex-direction: column; gap: 4px; min-width: 0; color: var(--text); -webkit-tap-highlight-color: transparent; }
+:is(#page-profile, #page-trade) .pf-bt:active { transform: scale(.97); }
+:is(#page-profile, #page-trade) .pf-bt b { font-size: 14px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+:is(#page-profile, #page-trade) .pf-bt small { font-size: 12px; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* the binder's picture: the WHOLE card, never cut or zoomed (artist/© line – legal 15.11.), the tile's ground beside it */
+:is(#page-profile, #page-trade) .pf-bart { display: flex; align-items: center; justify-content: center; width: 100%; height: auto; aspect-ratio: 4 / 3;
+                         padding: 6px 0; box-sizing: border-box; border-radius: 9px; overflow: hidden; background: var(--line); }
+:is(#page-profile, #page-trade) .pf-bart img { display: block; width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 4.6% / 3.3%; filter: none; transform: none; }
+:is(#page-profile, #page-trade) .pf-bnew { align-items: center; justify-content: center; min-height: 150px; color: var(--text2); background: none; box-shadow: inset 0 0 0 1px var(--line2); }
+:is(#page-profile, #page-trade) .pf-bplus { font-size: 28px; line-height: 1; }
+:is(#page-profile, #page-trade) .pf-bnew.on { grid-column: 1 / -1; min-height: 0; align-items: stretch; background: var(--surface); gap: 10px; }
+:is(#page-profile, #page-trade) .pf-bnew .search { flex: none; }
+:is(#page-profile, #page-trade) .pf-bsize { align-self: flex-start; }
+#page-profile .tr-fkeys { display: flex; gap: 8px; }
+#page-profile .tr-fkeys .key { flex: 1 1 auto; min-width: 0; }
+/* binders of all games (library 03.11.): the game as a small chip; a game that can't be played now dimmed */
+:is(#page-profile, #page-trade) .pf-bchip { align-self: flex-start; font: 600 10px/1 Barlow, Inter, sans-serif; letter-spacing: .12em; color: var(--muted);
+  border: 1px solid var(--line2); border-radius: 5px; padding: 3px 5px 2px; }
+:is(#page-profile, #page-trade) .pf-bt.dim { opacity: .38; }
+:is(#page-profile, #page-trade) .pf-bgame { flex-wrap: wrap; }
+:is(#page-profile, #page-trade) .pf-bgame button, :is(#page-profile, #page-trade) .pf-bsize button { min-height: 44px; }
+:is(#page-profile, #page-trade) .pf-bwait { margin: 8px 0 0; }
+/* "Edit" by the Profile heading (Oliver 30.11.2026: the profile key opens the page straight, no drop-down) */
+#page-profile .pf-headrow { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+#page-profile .pf-edit { min-height: 34px; padding: 0 14px; font: 13px "Inter", system-ui, sans-serif; letter-spacing: 0; text-transform: none; color: var(--text); }

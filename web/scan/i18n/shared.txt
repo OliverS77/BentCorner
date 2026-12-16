@@ -1,0 +1,1053 @@
+# English texts the web app takes word for word from the desktop (locales/de.py) – one per line, exactly as there.
+# After a change: python tools/export_web_i18n.py (writes shared.js). Use in the web: tr("English text").
+
+# --- Bent°Corner Orbit (system/orbit.py, Oliver 2026-10-29)
+Bent°Corner Orbit
+Core
+Near Orbit
+Full Orbit
+Your collection stays with you.
+You share what you choose: lists, binders or your library go end-to-end encrypted only to your friends.
+You only fetch.
+You share – encrypted.
+No prices
+No friends
+Your collection stays with you
++ Friends & trading
+Share lists, binders, decks and trade tickets end-to-end encrypted
+Nothing from your collection leaves the device.
+On top: a random ID at the Bent°Corner mailbox and end-to-end encrypted parcels only to your friends – the server can't read them.
+With Full Orbit you accept the <a href='{url}'>terms of use</a> for the exchange (age 13+). Change it any time.
+All details: <a href='{url}'>privacy policy</a>
+Orbit is everything that circles around your collection: prices, marketplaces, price alerts, friends and trading. The rings show how far your data travels – Near: you fetch, Full: you share.
+Core: Bent°Corner fetches no prices. Prices, marketplaces and price alerts come with Near Orbit.
+Leave Full Orbit?
+Leaving Full Orbit deletes your shared lists, binders and decks from the server, and your friends delete their copy. Your friends and your ID stay – switch back any time.
+Leave
+Stay
+More about it
+<a href='{url}'>Terms of use</a> · age 13+
+Less
+
+# --- web only (the web app gets its prices from our server alone, not from MTGJSON/Cardmarket directly)
+You only fetch something: prices. Nothing from your collection goes out.
+Prices
+Prices once a day from our server – it sees your IP address like any website, but nothing from your collection.
+Magic card images come straight from Scryfall, which sees your IP address; other card images come from our server.
+What you share is end-to-end encrypted. Magic card images come straight from Scryfall, which sees your IP address; other card images come from our server.
+What you share through the mailbox is end-to-end encrypted. Magic card images come straight from Scryfall, which sees your IP address; other card images come from our server.
+
+# --- Web-B (desktop v0.9.7.56, Oliver/legal 06.11.): Core shows no prices, friends and tickets only in Full Orbit
+Prices are available from Near Orbit on – nothing from your collection goes out.
+Prices from Near Orbit
+Change level
+Nobody sees your profile.
+Friends are available in Full Orbit.
+Friends and trading are available in Full Orbit.
+This friend is only connected by file – connect through your IDs to share via the mailbox.
+by file only
+Load a trade ticket
+What you're looking for.
+
+# --- prices and shop links (card page, scanner; legal 02.11.)
+Prices are estimates from daily market data (Cardmarket, TCGplayer) – no guarantee. The shop has the final price.
+Shop links come from Scryfall and may carry Scryfall's partner code. Bent°Corner earns nothing from them.
+Shop links lead straight to the shops' own pages, without a partner code. Bent°Corner earns nothing from them.
+
+# --- Logs page, step 3a (ui/qsessions.py, SessionsPage.qml, app.py stats_* / trash_*, dialogs.end_session_dialog)
+End log
+Add the scanned cards to your collection?
+Save the log (logs & statistics)?
+Create a deck from the cards (e.g. an opened precon)?
+Create an own list from the cards (Library → Lists)?
+The cards go into your collection.
+The cards do not go into your collection.
+The log stays under Logs & stats.
+The log is deleted (its packs don't count in the statistics).
+Yes
+No
+Cancel
+Confirm
+Advanced log search
+All
+Cards
+Trades & purchases
+Imports
+By hand
+Trash
+Trash – entries stay 60 days, then they're gone for good
+Empty – nothing deleted.
+Empty trash
+Delete everything in the trash for good?
+Restore
+Delete for good
+deleted
+Its log no longer exists – restore the log from the trash first, then the card.
+Actions
+in the library
+Add all cards of this log to your collection
+Take this log's cards out of your collection again (the log stays)
+Still running – when you end it you'll be asked whether the cards go into your collection
+Changes by hand are already in your collection – undo single lines instead
+Remove from library
+Remove this log's cards from your collection? The log itself stays.
+Create deck …
+As list
+All cards of this log (exact prints) as an own list – Library → Lists
+List created from the log
+Deck created
+Deck from log
+To the trash
+End the running log first – then it can be deleted.
+Log to the trash
+Put this log into the trash? It stays there for 60 days.
+To the trash, keep cards
+To the trash incl. cards
+To the trash, trade stays
+Undo trade
+Trade undone
+Count once more (key +)
+Switch finish (Foil, or Normal → Holo → Reverse Holo)
+Change card …
+Remove card
+Merge with the pack before (e.g. after “New pack” by mistake)
+Delete pack
+It goes to the trash – “Undo” brings it back.
+Pack type
+Undo
+Take this change back – the collection follows
+Undo anyway?
+from a log deleted for good
+Share image
+Share: log recap as an image – packs, value, balance and the best hits; to copy for WhatsApp/Discord or as PNG
+Pack opening
+Value
+Ø per pack
+Biggest hit
+
+# --- Library: advanced search and filter chips (ui/searchbox.py, qml/components/SectionCard.qml; web/scan/lib-adv.js)
+# ("without " ends with a space, like the desktop's tr("without "))
+Advanced search
+Reset
+Section on/off – the selection inside is kept
+nothing selected yet
++ Search set (name or code) …
+OR
+AND
+OR – in one of them
+AND – in all of them
+includes
+exactly
+at most
+only cards in …
+any
+only
+at least
+at least one of them
+all at once
+Phrase, e.g. draw a card
+does NOT contain
++ Add
+Each phrase becomes a chip. Several phrases must all match.
+Clear all filters
+Search
+Language
+Alt-arts
+without 
+Complete bundle
+Owned
+Owned > 4×
+Display
+images in own language
+Default: all cards in English. Checked: owned copies in their language (images are loaded when needed).
+missing only
+Only cards that are not in the collection yet (e.g. with a set filter)
+dim missing
+alt-arts only
+Only alternative artworks by artists – they come via the Scan Studio (with the artists' permission)
+Values
+Text contains
+Card type
+Rarity
+Type
+Subtype
+Supertype
+Colors
+Color
+Ink
+Energy type
+Attribute
+Types
+Traits
+Keywords
+Classifications
+Monster kind
+Stage / kind
+Archetype
+Banlist
+Reg. mark
+none
+no supertype
+colorless
+multicolored
+Colorless
+Mana value
+Toughness
+Price (€)
+Price
+Cost
+Strength
+Willpower
+Lore
+Movement
+HP
+Retreat
+Level / Rank / Link
+Pendulum scale
+Card text
+Rules text
+Type line
+Keyword text
+Flavor text
+Artist
+Attacks & abilities
+Pokédex text
+Amber
+Amethyst
+Emerald
+Ruby
+Sapphire
+Steel
+Red
+Green
+Blue
+Purple
+Black
+Yellow
+Grass
+Fire
+Water
+Lightning
+Psychic
+Fighting
+Dark
+Metal
+Dragon
+Fairy
+Earth
+Divine
+Tuner
+Normal
+Extra
+e.g. Flying, Trample
+e.g. Elf, Human, Dragon
+e.g. Evasive, Shift, Ward
+e.g. Hero, Princess, Pirate
+e.g. ex, ACE SPEC, Ability
+e.g. Dragon, Spellcaster, Quick-Play
+e.g. Blue-Eyes, Sky Striker
+
+# --- Library steps 4–6: Group by, Set completion, value, alt-arts (ui/qgroup.py, GroupPanel.qml, ui/grouping.py,
+#     games/*.py, cards/completion.py, CompletionPanel.qml, ui/librarycore.py update_status; web/scan/lib-group.js, lib-sets.js, lib.js)
+Group by
+Grouped by
+Ungroup
+%1 more
+show fewer
+Branch on by …
+%1 branches
+Finish
+unknown
+Multicolored
+under 1 €
+100 € and more
+Creatures
+Artifacts
+Lands
+Instants
+Sorceries
+Enchantments
+Battles
+Characters
+Items
+Locations
+Spells
+Traps
+Energy
+Other
+Set completion
+Progress
+Date
+Missing €
+Booster cards
+All printings
+Rare & mythic only
+Sort by
+One copy per collector number counts. Related sets are grouped (▸ expand).
+value
+<b>{n}</b> alt-arts
+
+# --- web library lists, step 7 (lib-lists.js, lib-sets.js) – ListsPanel.qml, LibraryView.qml list bar, qlibrary.py, CompletionPanel.qml
+Lists
+Wishlists
+Trade lists
+Own lists
+New list
+Name of the list:
+Create
+Done
+Rename
+Delete
+private
+shared
+shared with friends
+Price alert
+Manage list
+Remove automatically when scanning
+automatic
+Any version
+any version
+One less
+One more
+All your copies are already on the list
+Any version – click: pin exactly this printing
+Exactly this printing – click: any version
+List
+%1 cards on the list
+%1 hidden by search or filters
+Show
+Missing cards of the set (exactly these prints) onto a wish or own list
+Wishlist
+Trade cards
+
+# --- Orbit page (qtrade.py: orbitLine, FOLDERS; system/orbit.describe) – ports 02.11.2026
+Friends · Trade · Lists · Prices
+Change ›
+prices and friends off
+prices and alerts on, friends off
+prices, alerts and friends on
+What you're looking for – friends see it if you send it.
+Cards from your collection you'd give away.
+For everything else – binders, ideas, cards for a project. Just for you, friends don't see them.
+
+# --- Friends from files (tradeview.import_file, qtrade_friends.railMenu, qprofile) – ports 02.11.2026
+Import friend …
+Create my trade file …
+Trading works with small files: send your friend your trade file and load theirs here – then you see right away who wants and has what.
+That's your own collection 🙂
+You blocked this person – their files can't be imported. You can unblock them in your profile.
+As a new library
+Refresh
+Whose collection is this?
+Note …
+Remove …
+Remove
+Unblock
+Your name or nickname
+# --- Decks (scanner, step 4a: collection/deckcore.py, ui/qdeckedit.py, qml DecksPage/DeckEditor/DeckTile)
+(Deck info: estimated from card text and various sources)
++ Add to deck
+Add exactly this printing
+All cards
+All cards are in your collection.
+All decks
+As commander
+BUILT
+Built (cards in use)
+Card
+Card types
+Chances
+Deck info
+Deck is legal
+Deck list copied – paste it e.g. into Moxfield under “Import”.
+Deck not saved
+Deck saved.
+Delete folder (decks stay)
+Delete …
+Discard
+Duplicate as new version
+Estimated from the card text.
+Estimated from the rules text – a card can be in several categories.
+Folder name …
+Functions
+Group
+Hand
+In a built deck: 
+Mana curve
+Marked as built – these cards now count as in use.
+Missing from collection
+Move to folder
+My collection
+NOT BUILT
+New deck
+New folder
+New folder …
+No cards that create tokens.
+No folder
+No longer marked as built – the cards are free again.
+Nothing in your collection yet – “All cards” shows everything.
+One less in the deck
+Open
+Remove from deck
+Save
+Save changes as a new version (original stays)
+Single cards
+Still missing
+To clipboard (Moxfield/Arena text)
+To deck
+To maybeboard
+To sideboard
+What counts where?
+none yet
+symbols
+without lands
+Ø mana value
+White
+
+# --- Group by as a strip under the library head (qml/components/GroupPanel.qml, library 02.11.)
+Active
+Save this grouping
+Saved – click: forget this grouping
+Saved grouping – click: use it
+Grouping is off – the library shows the normal list, the path stays.
+Group by works in “My Collection”.
+
+# --- Advanced search for the deck editor (kind "deck": qml AdvSearch, section "Deck"; library 02.11. for scanner)
+matching color identity
+Only cards matching the commander's color identity
+# --- Decks 4b (scanner: alternatives, upgrades, compare – deckcore Results/CompareView, qdeckedit upTexts)
+A looks stronger
+Add
+Alternatives
+Alternatives to
+B looks stronger
+Compare with …
+Comparing needs a second deck.
+Don't have
+In my collection
+No upgrades found – your collection has nothing that makes this deck better.
+One deck on each side – switch at the top. Bright: only in this deck.
+Only in this deck
+Open in editor
+Properties
+Strength comparison (estimate)
+Swap
+done
+fills a gap:
+free slot
+none – just add (free slot)
+one swap per row: left out, right in
+played a lot
+pretty even
+swap out another card …
+swapped
+Interaction
+Card advantage
+Power
+Card draw
+Board wipes
+Tutors
+Game Changers
+# --- Trade with a friend (tradeview.fill_trade / update_trade_sum / book_ticket) – ports 02.11.2026
+You get
+You give
+even
+you pay
+you get
+only checked cards
+Nothing matches right now.
+Remove given cards from my trade lists
+Remove received cards from my wishlists
+Book trade
+Book directly …
+Not (or no longer) in your collection – skipped:
+nothing
+Add € …
+# --- Group by as a strip under the library head (qml/components/GroupPanel.qml, library 02.11.)
+
+# --- Advanced search for the deck editor (kind "deck": qml AdvSearch, section "Deck"; library 02.11. for scanner)
+Missing cards of my decks count as wishes (when trading)
+
+# --- Binders (pages/binder.js, qml BinderView / ui/qbinder.py, library 02.11.)
+Not in this binder
+Search binder …
+Rename binder
+Delete binder
+Cards into the binder
+complete
+Card name, e.g. Sol Ring
+Add selected
+
+# --- Play (scanner, step 5: qml TestPage, ui/qtesting.py)
+Decks
+Play area
+Discard pile
+Library
+Bench
+Inkwell
+Extra Deck
+Stadium & other cards
+New game
+Draw
+Next turn
+Prize cards
+This deck has no cards yet.
+
+# --- Decks 4d (scanner: ui/qimport.py _p_deck_export / _p_share_decks, collection/deckshare.py)
+Change cover card …
+Combos
+Copy to clipboard
+Deck name
+Default (commander or suggestion)
+Heading
+I own
+My lineup
+One deck: a big image with cover card, curve, roles and combos. Several decks: your lineup side by side. You write the message yourself in the chat.
+Roles
+Save as text file …
+Search a card in the deck …
+Search decks …
+Suggestion
+Tick at least one deck above.
+Tick decks – as text that Moxfield, Archidekt, Arena and most other sites can import. Several decks: one file each.
+own choice
+✓ In the clipboard – e.g. paste it in Moxfield under “Import”.
+Deck overview as image
+Export decklist
+Import decklist …
+More options (Import/Export) …
+Select
+Share as image …
+# --- NoImage, big (qml NoImage.qml: the words in the middle; card page, library 02.11.)
+Image not available
+Share as ticket …
+This image doesn't contain a Bent°Corner trade ticket – or it was cropped. Best send the image unchanged.
+Accept
+Counteroffer …
+Decline
+Show ticket
+Change …
+Withdraw
+YOUR BINDERS
+New binder
+Binders
+# --- the mini game (pages/scalper.js – qml ScalperGame.qml, ui/qsetpages.py "Game"; library 02.11.) – its name is
+#     art.title (logic/scalperart.js from ui/scalper.py TITLE), not a text here
+PAUSED
+NEW BEST
+Click or space to start
+P, click or space – continue
+Click or space – again
+Move: mouse · A/D · ←/→    Shoot: click · space · W · ↑
+Your card back is the ship. Collect boosters, shoot scalpers – don't let any cross the line. Your best score is saved.
+
+# --- Card page "My lists" (pages/cardlists.js – qml MyLists, ui/librarycore.refresh_lists; library 02.11.)
+＋ this one
+＋ any
+＋ all
+Put exactly this printing on the list
+Any printing
+Offer one copy of this printing for trade
+All your copies of this card (every version) on the list
+Automatic list – fills itself
+(not in the collection)
+not in collection
+1 entry
+Remove from list
+# --- legal 02.11.2026, in de.py since 0.9.7.21 (trade tickets)
+Bent°Corner handles no payments – you settle the amount yourselves.
+The ticket contains your names, profile IDs and the cards. Share it only with your trade partner, not publicly.
+# --- Import/Export: deck list (qimport._p_deck) – ports 03.11.2026
+Import deck list
+Paste a link to a public deck list
+Load
+Clear
+Reset link, list and name
+Imported deck
+Game
+
+# --- Import/Export: wishlist and trade file (ui/qimport.py _p_wishlist/_p_friend_export, ports Nr. 11b)
+One card per line, optionally with a count (“2 Sol Ring”). Or load a file.
+Load file …
+Add to wishlist
+Not found: 
+Share collection
+The file is small enough for WhatsApp & co. Your friend imports it under “Trade” – send a new one later and their copy simply gets updated.
+Trade lists (what you offer – shown to your friend under “Has”)
+Include my library (whole collection)
+Shown under “… 's library” for your friend – to browse
+Send wishes along (so they see what you're looking for)
+Several lists are merged into one.
+Columns
+Save …
+Please choose the whole collection or at least one list.
+Collection
+
+# --- deck import toast in the singular (collection/deckcore.py, desk-texts 03.11.)
+1 card not found: 
+
+# --- Bent°Corner Brew (collection/brew.py, DeckSuggest.qml, deckcore.SuggestPage – step 4c, lead 03.11.)
+What can you build from your cards? Pick a format, then color and/or play style – or let us surprise you.
+2 · COLORS (OPTIONAL)
+none selected = all colors
+commanders with exactly these colors
+only cards in these colors
+%1 cards fit
+Reset colors
+3 · PLAY STYLE (OPTIONAL)
+sorted by how many of your cards fit
+Your collection is still empty – scan or import some cards first.
+matching cards
+Searching …
+Show suggestions
+Bent°Corner picks the best candidates itself (commanders by the good cards you own in their colors, 60-card decks by color + theme)
+Surprise me
+Create deck
+Or pick your own commander:
+Search a commander, e.g. Atraxa
+✓ = you already own it
+You don't own it (yet) – the deck is still built from your cards
+No matching commander found.
+you own it
+you don't own it yet
+Not enough for a full deck yet – the draft will be incomplete.
+e.g. 
+Your collection doesn't have enough for that yet – drop a color or the play style.
+“Create deck” builds a rough draft from your cards (plus basic lands) – then fine-tune it in the deck builder.
+Looking for suggestions in your collection …
+No legendary creatures in your collection – no commander, no suggestion.
+Your collection doesn't have enough for that yet.
+The best candidates from your collection – “Create deck” builds a rough draft from your cards only (plus basic lands) that you then refine in the deck builder.
+Pick at least one commander.
+Rough draft created – from your cards only. Fill gaps and fine-tune in the deck builder (⬆ Upgrades, ⇄ Alternatives).
+Bent°Corner suggestion
+Build it yourself
+# --- Card back editor (qml/components/PixelEditor.qml, ui/qprofile.py; library 03.11.2026)
+Your card back
+This is how your friends see you.
+Pen
+Fill
+Line
+Rectangle
+Filled rectangle
+Mirror: paint left and right the same
+Mirror: paint top and bottom the same
+Presets
+
+# --- Brew style list in the singular (qdeckmore, 0.9.7.22)
+matching card
+
+# --- pack types, the scan list per pack (cards/packtypes.py, dialogs.pack_types_dialog, ScanTiles.qml – web S1)
+Types …
+Pack types
+counts as pack
+Delete custom type (packs of this type then count as “Booster”)
+Custom type, e.g. prerelease kit, Secret Lair drop …
+Apply
+cards
+Open the pack – its cards come here
+“counts as pack”: included in Ø value per pack, pack values and pack count – that's what the stats show by default. You can still switch each type on or off in the stats.
+# --- Library S points (library 03.11.2026): sort direction, same set, binder
+Reverse direction
+Same set
+No alternate prints in this set.
+Missing → wishlist
+
+
+# --- New log, trade scan (collection/sessionstart.py, app.ask_continue_session, scan_ctl.toggle_out – web S2)
+Scan cards
+Opening boosters
+All cards in one list – value, count and biggest hit, no packs.
+Trade ticket
+What are you doing?
+Planned packs
+Paid
+Title (optional)
+e.g. local shop
+New log
+Load image …
+Start log
+Last log
+Start new log
+Continue
+I give this – booked when the log ends
+I get this
+What
+Trade
+# --- Several cards at once in the library (ui/qselect.py; library 03.11.2026)
+1 card chosen
+To list
+For trade
+Change
+None
+Condition
+
+# --- Undo / Redo for the whole app (system/undo.py, app.undo_redo; library 03.11.2026)
+Undone
+Redone
+Nothing to undo
+Nothing to redo
+
+undone
+
+# --- Only these sets (ScanTiles.qml, scantiles.pick_sets – web S3)
+Only these sets
+add
+click: take out
+with its parts (Commander, tokens, promos …)
+# --- Card page: Card, Print, IDs (ui/librarycore.fill_text; library 03.11.2026)
+Color identity
+Number
+Released
+Language of this record
+Finishes
+Look
+First printing
+Reprint
+in boosters
+not in boosters
+Color indicator
+Produces mana
+Related cards
+Watermark
+Security stamp
+Textless
+Oversized
+Playable in
+Variant
+digital only
+Content warning
+Hand / life
+
+
+# --- correction after counting (panels.open_edit, CardSearch.qml, qcardsearch.editionHint – web S4)
+Search card …
+The stamp sits here
+1st Edition? Stamp to the left below the picture
+# --- Library small gaps (CardTile deck badge, emptyCollection; library 03.11.2026)
+In your decks:
+built
+Import collection …
+Choose and sort sections
+# --- Minors (legal 2026-11-03, Oliver's OK; shorter: legal 05.12.): Full Orbit age confirmation, the line under it, the trade tip
+I'm at least 13. If under 18: my parents agree.
+We can't check your age, so we ask only once. Your answer stays on your device.
+Tip: Trade only with people you know and check the value first. Don't give your address to people you only know online. If you're under 18, talk to your parents first.
+# --- Friends: folders, sorting, card quick actions (FriendRail, qtrade_friends, ForeignFriend.qml)
+Largest collection
+Reversed order – click: normal
+Click: reverse the order
+Rename folder
+Rename …
+Delete folder (friends move to “General”)
+Name of the new folder
+New folder for friends
+General
+To your list
+Add to the trade – you get it
+
+# --- scan: Pause/Resume, biggest hit (ScanPage.qml bar, ScanTiles; lead 03.11.)
+Resume
+Pause scanning (Space)
+Resume scanning (Space)
+Recognition paused
+
+# --- profile on the share images, Play's empty state (share.py, deckshare.py, qtesting.py; lead 03.11.)
+opened
+plays
+No decks yet – build one under “Decks” or import a list, then test it here.
+# --- About Bent°Corner (ui/qsetpages.page_about – library 03.11.; donation paragraph + text link: marketing/legal 04.12.)
+Bent°Corner is free – no ads, no subscription – and it's meant to stay that way. It still costs money: the server, the signing certificate for the Windows app and the domain. If you like, you can chip in with a coffee – voluntary, nothing in return. Thank you!
+Buy me a coffee
+
+# --- Logs: a mixed trade's cards of other games (qsessions _pack_rows; lead 03.11.)
+From other games
+
+# --- First-run setup (ui/onboarding.py, web #/setup) and the backup lamp (qsetpages.auto_backup_group)
+Hey! Who's scanning? 👋
+Later
+Next
+Back
+Do you want to use Bent°Corner Orbit?
+Orbit is everything around your collection: prices, marketplaces, friends and trading. The rings show how far your data travels.
+All set! 🎉
+Almost there!
+Let's go
+Everything downloaded
+In the background:
+Card data
+I'm aware of the risks
+You're continuing without a backup – the lamp is off.
+Setup
+# --- friends over all games, mixed trades (ForeignFriend.qml, tradeview.receipt; Mehrspiel d/f)
+Trading works in a game you both share. Cards from Has or Library still go into the trade (mixed ticket).
+Will be booked the next time you open: 
+
+# --- Logs form: type of all packs, Import/Export at the top (qsessions _build_form, SessionsPage; lead 03.11.)
+mixed
+Import/Export
+# --- binders of all games: the view and „Edit“ (qbinder, qprofile – library 03.11.)
+Can't switch right now – wait for the running tasks first.
+Insert cards, move them, rename …
+Edit
+
+# --- the counter-offer under an offer (qtrade._counter_dialog – library 03.11.)
+Add cards (Orbit) …
+Money (+ you pay, − you get)
+Change trade offer
+Share as ticket
+# --- GPL notices (ui/qsetpages.gpl_notice, legal 31.10.; web 230 – shown only with a source address)
+<b>Bent°Corner</b> – version {version}
+Bent°Corner is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License version 3, with additional terms under section 7 (see LICENSE).
+This program comes with ABSOLUTELY NO WARRANTY, to the extent permitted by law.
+Source code: {url}
+License:
+GNU GPL v3.0 + additional terms
+The SCAN° recognition data (models and card index) and the card data packs are not covered by the GPL; they may only be used with Bent°Corner.
+License
+
+# --- scan page status bar (logic/stagebar.js = recognizer.py STAGES + qml ScanTiles status chain, scanner 05.11.2026)
+Put a card in view
+Loading card data …
+Looking …
+Reading the collector line …
+Which print? – please choose
+Comparing card images …
+Counted – remove the card for the next one
+Paused
+Frame
+Print
+Fingerprint
+Image match
+Price
+Fingerpr.
+Match
+
+# --- trade ticket by camera (scan page ticket mode, recognizer.py start_ticket / ScanPage.qml, scanner 05.11.2026)
+Scan trade ticket
+Looking for a trade ticket …
+
+# --- status bar: the fingerprint still loading (recognizer.py STAGES loading_refs, scanner 05.11.2026)
+Loading a comparison image …
+
+# --- „Daten online sichern, verschlüsselt“ (pages/rescue-ui.js, desktop ui/backupui.py, legal 06.11.)
+Back up data online, encrypted
++ Back up and sync your collection, decks, lists, binders, alerts, trade offers and friends between your devices, end-to-end encrypted
+Online backup is available in Full Orbit.
+On top, an encrypted backup is kept on our server; your own backup file still makes sense.
+Your data is also kept end-to-end encrypted on our server – we can't read it.
+New in Full Orbit: your collection, decks, lists, binders, alerts, trade offers and friends can now be backed up end-to-end encrypted on our server and synced between your devices – we can't read them. Nothing is uploaded until you decide.
+Turn on backup
+Continue without backup
+Your protection code
+With this code you get your backup back if all your devices are gone. We don't store it and can't send it to you again – write it down or keep it in a password manager.
+To confirm: the last 5 characters
+Copy
+Code noted – continue
+Back: no backup, nothing is uploaded.
+The backup couldn't be set up – nothing was uploaded.
+Setting up the backup …
+Try again
+Online backup
+Delete the online backup? The backup on our server is deleted, your data on this device stays. Your other devices stop syncing afterwards.
+Online backup deleted.
+Create a new protection code
+The old code no longer works afterwards.
+Restore with protection code
+Protection code
+The code doesn't match.
+No connection – try again later.
+Every backup contains the key of your ID. Don't pass it on.
+Your {key} opens it.
+Your {key} isn't stored on this device.
+You don't have an {acc} yet.
+With an {acc} you get an {key}.
+It opens your online backup.
+
+# --- the way to Profile · Edit · Devices (profilemenu.js, lead 06.11.)
+Profile
+Devices
+
+# --- coupling with data on both devices (pages/joinchoice-ui.js, lead 07.11., legal's wording)
+Both devices have data
+Both devices already have data. Want to keep only part of it? Cancel pairing, delete the entries you don't want on that device, then pair again.
+On this device: {what}
+On the other device: {what}
+1 card
+{n} cards
+nothing that syncs
+Merge
+Logs, decks, lists, binders, alerts, trade offers and friends from both devices are merged. Afterwards both have the same state.
+Keep the PC's state
+Keep the phone's state
+Keep the other device's state
+Keep this device's state
+This device takes over the state of the PC. What is here now is set aside on this device – you can restore or delete it.
+This device takes over the state of the phone. What is here now is set aside on this device – you can restore or delete it.
+This device takes over the state of the other device. What is here now is set aside on this device – you can restore or delete it.
+The PC takes over the state of this device. What is there now is set aside there – you can restore or delete it there.
+The phone takes over the state of this device. What is there now is set aside there – you can restore or delete it there.
+The other device takes over the state of this device. What is there now is set aside there – you can restore or delete it there.
+Anything set aside stays on that device only and doesn't go to our server.
+Coupling … (a few seconds)
+Coupling didn't work – try again.
+Another device chose first – please choose again.
+
+# --- friends and tickets through the mailbox (pages/relay-ui.js, trade-offers.js – library 07.11.)
+Friend request from {name} – see Orbit
+{name} accepted your request
+{name} declined
+New lists from {name}
+{name} is sharing their collection with you – see Orbit
+{name} posted a binder for you – see Profile
+{name} no longer shares {what} in {game} with you – that's why it disappeared on your side.
+Trade offer from {name} received – Lists & Orbit → Trade offers
+{name} accepted – book it under Trade offers
+{name} withdrew the offer.
+{name} declined.
+Send to {name}
+Sent to {name} through the mailbox.
+Couldn't be delivered – {name}'s mailbox is full. Try again later or send the ticket as an image.
+Request not sent: {err}
+Answer not sent: {err}
+Error {n}
+The server doesn't know this ID – has your friend turned on the exchange yet?
+That's your own ID.
+That's not a valid ID (16 characters, e.g. 7F3A-21C9-0B44-E1D2).
+Your ID
+Add friend
+ID, e.g. 7F3A-21C9-0B44-E1D2
+Whoever gets your request sees your name and your card back.
+Sending …
+OK
+wants to be your friend
+SENT REQUESTS
+waiting for an answer
+Withdraw request
+ID copied
+That doesn't look like an ID (e.g. 7F3A-21C9-0B44-E1D2).
+Request sent – once your friend accepts, you'll exchange lists.
+a binder
+their lists
+Book
+Couldn't be delivered.
+
+# --- Shared with friends (ui/qshared.py – ports web-sharing 07.11.2026)
+Name + card back
+Binder
+Trade list
+all cards and counts · per game, while it is open
+1 list
+1 binder
+ and 
+Before this update you had chosen to share your whole library with your friends. It is paused now – do you want to share it again?
+Only friends you switch on below get it. You can change it any time here.
+Share again
+Don't share
+You share your whole library with 1 friend (all cards and counts).
+Do you want to keep doing that?
+You can change it any time here.
+Keep sharing
+Stop sharing
+No friends yet – add a friend by ID in the friends menu.
+Friends only exist in Full Orbit – until then you share nothing.
+Name and card back – part of the friendship, every friend sees them
+You switch lists of other games while that game is open.
+We ask your friend's app to delete your shared data; they get no new data.
+
+# --- Orbit → Shared with friends (pages/trade-shared.js, library 07.11.)
+Bent°Corner syncs by itself: when your shared lists change, only the changes go to your friends every few minutes – small and encrypted. Once a day the full state follows (including your library, if you share it). What your friends share is picked up every three minutes.
+The buttons do it right away – for example while you're trading on Discord. Afterwards each rests for five minutes.
+SYNC
+How does it work?
+Send to friends now
+Get from friends
+Shared
+Fetched
+I understand
+always
+Shared with friends
+FRIENDS · WHO GETS SOMETHING
+WHAT YOU SHARE
+Gets everything you share – or nothing but your name and card back
+
+# --- the states set aside as a list (pages/devices.js, library 07.11.)
+View
+This is the earlier state of this device. It may include entries you have since deleted on another device. It stays on this device only and is not synced. You can delete it if you no longer need it.
+
+# --- Show a code for a new device (ui/qsync.py, the phone side – ports web-pairshow 07.11.2026)
+Show a code for a new device
+Making a code …
+Hide
+The code has expired – make a new one.
+Enter this code only on your own devices – don't show or send it to anyone. It works for 10 minutes and only once.
+The device the code is entered on gets access to your whole online backup and your friends – as if it were you.
+Delete online backup
+
+# --- a friend has moved (pages/relay-ui.js, library 07.11.)
+{name} has moved (new device or set up again). Only accept if you're sure it comes from {name} – ask them if in doubt.
+Declined. Sharing with {name} stays at the old address.
+Declined. You'll only share with {name} again once you connect anew.
+
+# --- the protection code page: offer, own code, strength (pages/rescue-ui.js, 07.11.2026)
+With this code you get your backup back if all your devices are gone – up to 6 months (183 days) after the last sync. Every device also needs it to remove other devices, delete the online backup or delete everything. We don't store it and can't send it to you – write it down or keep it in a password manager. If you lose it, you can request a new one on one of your devices; it applies after 14 days.
+Set up a protection code? Then no device can remove other devices, delete the online backup or delete everything without it. Write it down – if you lose it, a replacement takes 14 days.
+Let Bent°Corner make a code
+Choose your own code
+Without protection code
+Without a protection code you can only get back to your online backup through one of your devices – if they're all gone, it's lost.
+Your own code must be hard to guess – don't use one you already use elsewhere. A generated code is safer.
+Enter the code again
+The two entries don't match.
+This code is too easy to guess. Use a longer one or have it generated.
+Checking the code …
+too weak
+enough
+strong
+
+# --- A1 pairing warning (pages/devices.js, legal 07.11.)
+Only couple with your own devices. The new device sees your whole online backup and your friends, can share in your name and – without a code – remove your other devices, delete the online backup or delete everything.
+
+# --- A4: the protection code asked for an action (pages/guardfield.js, legal 07.11.)
+You need your {key} for this.
+That {key} isn't right.
+Too many wrong tries – try again in {n} min.
+Too many wrong tries – try again in {n} sec.
+Too many tries – try again in a moment.
+That didn't work – try again later.
+Lost your {key}?
+Request a new {key}
+– takes 14 days.
+New protection code
+This is your new {key} – write it down or keep it in a password manager; we can't send it to you. It won't work for the next 14 days: during that time all your devices show the request, and it can be declined with the old {key}.
+Request
+Sending the request …
+Request made. If nobody declines with the old {key}, your new {key} applies on {date}.
+Set up code
+Delete only this device
+Delete everything, online too
+If this is your last device, your online backup stays on our server for up to 6 months (183 days) and is then deleted – without an {key} you can't get to it in that time. If you don't want that, choose “Delete everything, online too”.
+Device lost or no longer yours? Use “Remove device” on one of your other devices.
+Sure? Tap again to delete
+Deleting …
+“Delete everything, online too” needs a connection.
+That didn't work – nothing was deleted. Try again later.
+Your data on our server isn't deleted yet – that happens as soon as there's a connection.
+Exceptions: reports are kept for 6 months (180 days), and the server's backups still contain the data, encrypted, for up to 4 weeks (see privacy policy).
+Your friends will no longer see your shared lists, binders and decks.
+There is nothing of yours on the Bent°Corner server.
+You can only view and delete open trades from this saved state. What still applies is shown under Trades.
+you pay {amount}
+Tap again to delete this trade from the state set aside – the current one under Trades stays.
+Trade deleted from the state set aside.
+Trade with {partner}, {date}: {what}
+you give {cards}
+you get {cards}
+{partner} pays {amount}
+
+# --- binder on the phone (pages/binder.js, W2 library 14.11.2026; qbinder.share / open_friend)
+Post for friends
+This binder isn't posted (anymore).
+To share, first turn on the exchange in your profile and add friends.
+Their shared binders – from all games
+Doesn't share a profile via the server – only the trade file.

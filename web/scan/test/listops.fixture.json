@@ -1,0 +1,2306 @@
+{
+ "_": "desktop collection/trade.py driven like the library and the card page (tools/web_listops_fixture.py)",
+ "items": [
+  {
+   "uid": "u1",
+   "id": "c1_0",
+   "name": "Counterspell",
+   "set": "mh2",
+   "number": "267",
+   "lang": "en",
+   "foil": false,
+   "count": 4
+  },
+  {
+   "uid": "u2",
+   "id": "c2_0",
+   "name": "Counterspell",
+   "set": "dmr",
+   "number": "46",
+   "lang": "de",
+   "foil": false,
+   "count": 1
+  },
+  {
+   "uid": "u3",
+   "id": "c3_0",
+   "name": "Lightning Bolt",
+   "set": "2xm",
+   "number": "137",
+   "lang": "en",
+   "foil": false,
+   "count": 3
+  },
+  {
+   "uid": "u4",
+   "id": "c3_0",
+   "name": "Lightning Bolt",
+   "set": "2xm",
+   "number": "137",
+   "lang": "de",
+   "foil": true,
+   "count": 1
+  }
+ ],
+ "clock": 1700000000.0,
+ "steps": [
+  {
+   "op": "wish this",
+   "out": null,
+   "docs": {
+    "lists": null,
+    "wishlist": {
+     "version": 1,
+     "items": [
+      {
+       "name": "Ragavan, Nimble Pilferer",
+       "count": 1,
+       "set": "mh2",
+       "number": "138",
+       "note": "",
+       "added": 1700000001.5,
+       "list": "main"
+      }
+     ]
+    },
+    "trade": {
+     "u1": 0,
+     "u2": 0,
+     "u3": 0,
+     "u4": 0
+    }
+   }
+  },
+  {
+   "op": "wish any",
+   "out": null,
+   "docs": {
+    "lists": null,
+    "wishlist": {
+     "version": 1,
+     "items": [
+      {
+       "name": "Ragavan, Nimble Pilferer",
+       "count": 1,
+       "set": "mh2",
+       "number": "138",
+       "note": "",
+       "added": 1700000001.5,
+       "list": "main"
+      },
+      {
+       "name": "Ragavan, Nimble Pilferer",
+       "count": 1,
+       "set": null,
+       "number": null,
+       "note": "",
+       "added": 1700000003.0,
+       "list": "main"
+      }
+     ]
+    },
+    "trade": {
+     "u1": 0,
+     "u2": 0,
+     "u3": 0,
+     "u4": 0
+    }
+   }
+  },
+  {
+   "op": "new wish list",
+   "out": "0100000000",
+   "docs": {
+    "lists": {
+     "wish": [
+      {
+       "id": "main",
+       "name": "Wunschliste"
+      },
+      {
+       "id": "0100000000",
+       "name": "Commander"
+      }
+     ],
+     "have": [
+      {
+       "id": "trade",
+       "name": "Tauschkarten"
+      }
+     ],
+     "custom": []
+    },
+    "wishlist": {
+     "version": 1,
+     "items": [
+      {
+       "name": "Ragavan, Nimble Pilferer",
+       "count": 1,
+       "set": "mh2",
+       "number": "138",
+       "note": "",
+       "added": 1700000001.5,
+       "list": "main"
+      },
+      {
+       "name": "Ragavan, Nimble Pilferer",
+       "count": 1,
+       "set": null,
+       "number": null,
+       "note": "",
+       "added": 1700000003.0,
+       "list": "main"
+      }
+     ]
+    },
+    "trade": {
+     "u1": 0,
+     "u2": 0,
+     "u3": 0,
+     "u4": 0
+    }
+   }
+  },
+  {
+   "op": "new wish list: card on it",
+   "out": null,
+   "docs": {
+    "lists": {
+     "wish": [
+      {
+       "id": "main",
+       "name": "Wunschliste"
+      },
+      {
+       "id": "0100000000",
+       "name": "Commander"
+      }
+     ],
+     "have": [
+      {
+       "id": "trade",
+       "name": "Tauschkarten"
+      }
+     ],
+     "custom": []
+    },
+    "wishlist": {
+     "version": 1,
+     "items": [
+      {
+       "name": "Ragavan, Nimble Pilferer",
+       "count": 1,
+       "set": "mh2",
+       "number": "138",
+       "note": "",
+       "added": 1700000001.5,
+       "list": "main"
+      },
+      {
+       "name": "Ragavan, Nimble Pilferer",
+       "count": 1,
+       "set": null,
+       "number": null,
+       "note": "",
+       "added": 1700000003.0,
+       "list": "main"
+      },
+      {
+       "name": "Counterspell",
+       "count": 1,
+       "set": "mh2",
+       "number": "267",
+       "note": "",
+       "added": 1700000004.5,
+       "list": "0100000000"
+      }
+     ]
+    },
+    "trade": {
+     "u1": 0,
+     "u2": 0,
+     "u3": 0,
+     "u4": 0
+    }
+   }
+  },
+  {
+   "op": "library + on the tile",
+   "out": null,
+   "docs": {
+    "lists": {
+     "wish": [
+      {
+       "id": "main",
+       "name": "Wunschliste"
+      },
+      {
+       "id": "0100000000",
+       "name": "Commander"
+      }
+     ],
+     "have": [
+      {
+       "id": "trade",
+       "name": "Tauschkarten"
+      }
+     ],
+     "custom": []
+    },
+    "wishlist": {
+     "version": 1,
+     "items": [
+      {
+       "name": "Ragavan, Nimble Pilferer",
+       "count": 1,
+       "set": "mh2",
+       "number": "138",
+       "note": "",
+       "added": 1700000001.5,
+       "list": "main"
+      },
+      {
+       "name": "Ragavan, Nimble Pilferer",
+       "count": 1,
+       "set": null,
+       "number": null,
+       "note": "",
+       "added": 1700000003.0,
+       "list": "main"
+      },
+      {
+       "name": "Counterspell",
+       "count": 2,
+       "set": "mh2",
+       "number": "267",
+       "note": "",
+       "added": 1700000004.5,
+       "list": "0100000000"
+      }
+     ]
+    },
+    "trade": {
+     "u1": 0,
+     "u2": 0,
+     "u3": 0,
+     "u4": 0
+    }
+   }
+  },
+  {
+   "op": "set wish count",
+   "out": null,
+   "docs": {
+    "lists": {
+     "wish": [
+      {
+       "id": "main",
+       "name": "Wunschliste"
+      },
+      {
+       "id": "0100000000",
+       "name": "Commander"
+      }
+     ],
+     "have": [
+      {
+       "id": "trade",
+       "name": "Tauschkarten"
+      }
+     ],
+     "custom": []
+    },
+    "wishlist": {
+     "version": 1,
+     "items": [
+      {
+       "name": "Ragavan, Nimble Pilferer",
+       "count": 3,
+       "set": "mh2",
+       "number": "138",
+       "note": "",
+       "added": 1700000001.5,
+       "list": "main"
+      },
+      {
+       "name": "Ragavan, Nimble Pilferer",
+       "count": 1,
+       "set": null,
+       "number": null,
+       "note": "",
+       "added": 1700000003.0,
+       "list": "main"
+      },
+      {
+       "name": "Counterspell",
+       "count": 2,
+       "set": "mh2",
+       "number": "267",
+       "note": "",
+       "added": 1700000004.5,
+       "list": "0100000000"
+      }
+     ]
+    },
+    "trade": {
+     "u1": 0,
+     "u2": 0,
+     "u3": 0,
+     "u4": 0
+    }
+   }
+  },
+  {
+   "op": "pin any version",
+   "out": null,
+   "docs": {
+    "lists": {
+     "wish": [
+      {
+       "id": "main",
+       "name": "Wunschliste"
+      },
+      {
+       "id": "0100000000",
+       "name": "Commander"
+      }
+     ],
+     "have": [
+      {
+       "id": "trade",
+       "name": "Tauschkarten"
+      }
+     ],
+     "custom": []
+    },
+    "wishlist": {
+     "version": 1,
+     "items": [
+      {
+       "name": "Ragavan, Nimble Pilferer",
+       "count": 3,
+       "set": "mh2",
+       "number": "138",
+       "note": "",
+       "added": 1700000001.5,
+       "list": "main"
+      },
+      {
+       "name": "Ragavan, Nimble Pilferer",
+       "count": 1,
+       "set": "mh2",
+       "number": "384",
+       "note": "",
+       "added": 1700000003.0,
+       "list": "main"
+      },
+      {
+       "name": "Counterspell",
+       "count": 2,
+       "set": "mh2",
+       "number": "267",
+       "note": "",
+       "added": 1700000004.5,
+       "list": "0100000000"
+      }
+     ]
+    },
+    "trade": {
+     "u1": 0,
+     "u2": 0,
+     "u3": 0,
+     "u4": 0
+    }
+   }
+  },
+  {
+   "op": "unpin",
+   "out": null,
+   "docs": {
+    "lists": {
+     "wish": [
+      {
+       "id": "main",
+       "name": "Wunschliste"
+      },
+      {
+       "id": "0100000000",
+       "name": "Commander"
+      }
+     ],
+     "have": [
+      {
+       "id": "trade",
+       "name": "Tauschkarten"
+      }
+     ],
+     "custom": []
+    },
+    "wishlist": {
+     "version": 1,
+     "items": [
+      {
+       "name": "Ragavan, Nimble Pilferer",
+       "count": 3,
+       "set": "mh2",
+       "number": "138",
+       "note": "",
+       "added": 1700000001.5,
+       "list": "main"
+      },
+      {
+       "name": "Ragavan, Nimble Pilferer",
+       "count": 1,
+       "set": null,
+       "number": null,
+       "note": "",
+       "added": 1700000003.0,
+       "list": "main"
+      },
+      {
+       "name": "Counterspell",
+       "count": 2,
+       "set": "mh2",
+       "number": "267",
+       "note": "",
+       "added": 1700000004.5,
+       "list": "0100000000"
+      }
+     ]
+    },
+    "trade": {
+     "u1": 0,
+     "u2": 0,
+     "u3": 0,
+     "u4": 0
+    }
+   }
+  },
+  {
+   "op": "set trade",
+   "out": null,
+   "docs": {
+    "lists": {
+     "wish": [
+      {
+       "id": "main",
+       "name": "Wunschliste"
+      },
+      {
+       "id": "0100000000",
+       "name": "Commander"
+      }
+     ],
+     "have": [
+      {
+       "id": "trade",
+       "name": "Tauschkarten"
+      }
+     ],
+     "custom": []
+    },
+    "wishlist": {
+     "version": 1,
+     "items": [
+      {
+       "name": "Ragavan, Nimble Pilferer",
+       "count": 3,
+       "set": "mh2",
+       "number": "138",
+       "note": "",
+       "added": 1700000001.5,
+       "list": "main"
+      },
+      {
+       "name": "Ragavan, Nimble Pilferer",
+       "count": 1,
+       "set": null,
+       "number": null,
+       "note": "",
+       "added": 1700000003.0,
+       "list": "main"
+      },
+      {
+       "name": "Counterspell",
+       "count": 2,
+       "set": "mh2",
+       "number": "267",
+       "note": "",
+       "added": 1700000004.5,
+       "list": "0100000000"
+      }
+     ]
+    },
+    "trade": {
+     "u1": 2,
+     "u2": 0,
+     "u3": 0,
+     "u4": 0
+    }
+   }
+  },
+  {
+   "op": "new trade list",
+   "out": "0200000000",
+   "docs": {
+    "lists": {
+     "wish": [
+      {
+       "id": "main",
+       "name": "Wunschliste"
+      },
+      {
+       "id": "0100000000",
+       "name": "Commander"
+      }
+     ],
+     "have": [
+      {
+       "id": "trade",
+       "name": "Tauschkarten"
+      },
+      {
+       "id": "0200000000",
+       "name": "Für Max",
+       "items": {}
+      }
+     ],
+     "custom": []
+    },
+    "wishlist": {
+     "version": 1,
+     "items": [
+      {
+       "name": "Ragavan, Nimble Pilferer",
+       "count": 3,
+       "set": "mh2",
+       "number": "138",
+       "note": "",
+       "added": 1700000001.5,
+       "list": "main"
+      },
+      {
+       "name": "Ragavan, Nimble Pilferer",
+       "count": 1,
+       "set": null,
+       "number": null,
+       "note": "",
+       "added": 1700000003.0,
+       "list": "main"
+      },
+      {
+       "name": "Counterspell",
+       "count": 2,
+       "set": "mh2",
+       "number": "267",
+       "note": "",
+       "added": 1700000004.5,
+       "list": "0100000000"
+      }
+     ]
+    },
+    "trade": {
+     "u1": 2,
+     "u2": 0,
+     "u3": 0,
+     "u4": 0
+    }
+   }
+  },
+  {
+   "op": "trade list + this one",
+   "out": null,
+   "docs": {
+    "lists": {
+     "wish": [
+      {
+       "id": "main",
+       "name": "Wunschliste"
+      },
+      {
+       "id": "0100000000",
+       "name": "Commander"
+      }
+     ],
+     "have": [
+      {
+       "id": "trade",
+       "name": "Tauschkarten"
+      },
+      {
+       "id": "0200000000",
+       "name": "Für Max",
+       "items": {
+        "u3": 1
+       }
+      }
+     ],
+     "custom": []
+    },
+    "wishlist": {
+     "version": 1,
+     "items": [
+      {
+       "name": "Ragavan, Nimble Pilferer",
+       "count": 3,
+       "set": "mh2",
+       "number": "138",
+       "note": "",
+       "added": 1700000001.5,
+       "list": "main"
+      },
+      {
+       "name": "Ragavan, Nimble Pilferer",
+       "count": 1,
+       "set": null,
+       "number": null,
+       "note": "",
+       "added": 1700000003.0,
+       "list": "main"
+      },
+      {
+       "name": "Counterspell",
+       "count": 2,
+       "set": "mh2",
+       "number": "267",
+       "note": "",
+       "added": 1700000004.5,
+       "list": "0100000000"
+      }
+     ]
+    },
+    "trade": {
+     "u1": 2,
+     "u2": 0,
+     "u3": 0,
+     "u4": 0
+    }
+   }
+  },
+  {
+   "op": "trade list + not owned",
+   "out": null,
+   "docs": {
+    "lists": {
+     "wish": [
+      {
+       "id": "main",
+       "name": "Wunschliste"
+      },
+      {
+       "id": "0100000000",
+       "name": "Commander"
+      }
+     ],
+     "have": [
+      {
+       "id": "trade",
+       "name": "Tauschkarten"
+      },
+      {
+       "id": "0200000000",
+       "name": "Für Max",
+       "items": {
+        "u3": 1
+       },
+       "prints": {
+        "mh2|138|en|0": 1
+       },
+       "print_names": {
+        "mh2|138|en|0": "Ragavan, Nimble Pilferer"
+       }
+      }
+     ],
+     "custom": []
+    },
+    "wishlist": {
+     "version": 1,
+     "items": [
+      {
+       "name": "Ragavan, Nimble Pilferer",
+       "count": 3,
+       "set": "mh2",
+       "number": "138",
+       "note": "",
+       "added": 1700000001.5,
+       "list": "main"
+      },
+      {
+       "name": "Ragavan, Nimble Pilferer",
+       "count": 1,
+       "set": null,
+       "number": null,
+       "note": "",
+       "added": 1700000003.0,
+       "list": "main"
+      },
+      {
+       "name": "Counterspell",
+       "count": 2,
+       "set": "mh2",
+       "number": "267",
+       "note": "",
+       "added": 1700000004.5,
+       "list": "0100000000"
+      }
+     ]
+    },
+    "trade": {
+     "u1": 2,
+     "u2": 0,
+     "u3": 0,
+     "u4": 0
+    }
+   }
+  },
+  {
+   "op": "trade list + all",
+   "out": null,
+   "docs": {
+    "lists": {
+     "wish": [
+      {
+       "id": "main",
+       "name": "Wunschliste"
+      },
+      {
+       "id": "0100000000",
+       "name": "Commander"
+      }
+     ],
+     "have": [
+      {
+       "id": "trade",
+       "name": "Tauschkarten"
+      },
+      {
+       "id": "0200000000",
+       "name": "Für Max",
+       "items": {
+        "u3": 3,
+        "u4": 1
+       },
+       "prints": {
+        "mh2|138|en|0": 1
+       },
+       "print_names": {
+        "mh2|138|en|0": "Ragavan, Nimble Pilferer"
+       }
+      }
+     ],
+     "custom": []
+    },
+    "wishlist": {
+     "version": 1,
+     "items": [
+      {
+       "name": "Ragavan, Nimble Pilferer",
+       "count": 3,
+       "set": "mh2",
+       "number": "138",
+       "note": "",
+       "added": 1700000001.5,
+       "list": "main"
+      },
+      {
+       "name": "Ragavan, Nimble Pilferer",
+       "count": 1,
+       "set": null,
+       "number": null,
+       "note": "",
+       "added": 1700000003.0,
+       "list": "main"
+      },
+      {
+       "name": "Counterspell",
+       "count": 2,
+       "set": "mh2",
+       "number": "267",
+       "note": "",
+       "added": 1700000004.5,
+       "list": "0100000000"
+      }
+     ]
+    },
+    "trade": {
+     "u1": 2,
+     "u2": 0,
+     "u3": 0,
+     "u4": 0
+    }
+   }
+  },
+  {
+   "op": "trade list −1",
+   "out": null,
+   "docs": {
+    "lists": {
+     "wish": [
+      {
+       "id": "main",
+       "name": "Wunschliste"
+      },
+      {
+       "id": "0100000000",
+       "name": "Commander"
+      }
+     ],
+     "have": [
+      {
+       "id": "trade",
+       "name": "Tauschkarten"
+      },
+      {
+       "id": "0200000000",
+       "name": "Für Max",
+       "items": {
+        "u3": 2,
+        "u4": 1
+       },
+       "prints": {
+        "mh2|138|en|0": 1
+       },
+       "print_names": {
+        "mh2|138|en|0": "Ragavan, Nimble Pilferer"
+       }
+      }
+     ],
+     "custom": []
+    },
+    "wishlist": {
+     "version": 1,
+     "items": [
+      {
+       "name": "Ragavan, Nimble Pilferer",
+       "count": 3,
+       "set": "mh2",
+       "number": "138",
+       "note": "",
+       "added": 1700000001.5,
+       "list": "main"
+      },
+      {
+       "name": "Ragavan, Nimble Pilferer",
+       "count": 1,
+       "set": null,
+       "number": null,
+       "note": "",
+       "added": 1700000003.0,
+       "list": "main"
+      },
+      {
+       "name": "Counterspell",
+       "count": 2,
+       "set": "mh2",
+       "number": "267",
+       "note": "",
+       "added": 1700000004.5,
+       "list": "0100000000"
+      }
+     ]
+    },
+    "trade": {
+     "u1": 2,
+     "u2": 0,
+     "u3": 0,
+     "u4": 0
+    }
+   }
+  },
+  {
+   "op": "Tauschkarten −1",
+   "out": null,
+   "docs": {
+    "lists": {
+     "wish": [
+      {
+       "id": "main",
+       "name": "Wunschliste"
+      },
+      {
+       "id": "0100000000",
+       "name": "Commander"
+      }
+     ],
+     "have": [
+      {
+       "id": "trade",
+       "name": "Tauschkarten"
+      },
+      {
+       "id": "0200000000",
+       "name": "Für Max",
+       "items": {
+        "u3": 2,
+        "u4": 1
+       },
+       "prints": {
+        "mh2|138|en|0": 1
+       },
+       "print_names": {
+        "mh2|138|en|0": "Ragavan, Nimble Pilferer"
+       }
+      }
+     ],
+     "custom": []
+    },
+    "wishlist": {
+     "version": 1,
+     "items": [
+      {
+       "name": "Ragavan, Nimble Pilferer",
+       "count": 3,
+       "set": "mh2",
+       "number": "138",
+       "note": "",
+       "added": 1700000001.5,
+       "list": "main"
+      },
+      {
+       "name": "Ragavan, Nimble Pilferer",
+       "count": 1,
+       "set": null,
+       "number": null,
+       "note": "",
+       "added": 1700000003.0,
+       "list": "main"
+      },
+      {
+       "name": "Counterspell",
+       "count": 2,
+       "set": "mh2",
+       "number": "267",
+       "note": "",
+       "added": 1700000004.5,
+       "list": "0100000000"
+      }
+     ]
+    },
+    "trade": {
+     "u1": 1,
+     "u2": 0,
+     "u3": 0,
+     "u4": 0
+    }
+   }
+  },
+  {
+   "op": "wish −1",
+   "out": null,
+   "docs": {
+    "lists": {
+     "wish": [
+      {
+       "id": "main",
+       "name": "Wunschliste"
+      },
+      {
+       "id": "0100000000",
+       "name": "Commander"
+      }
+     ],
+     "have": [
+      {
+       "id": "trade",
+       "name": "Tauschkarten"
+      },
+      {
+       "id": "0200000000",
+       "name": "Für Max",
+       "items": {
+        "u3": 2,
+        "u4": 1
+       },
+       "prints": {
+        "mh2|138|en|0": 1
+       },
+       "print_names": {
+        "mh2|138|en|0": "Ragavan, Nimble Pilferer"
+       }
+      }
+     ],
+     "custom": []
+    },
+    "wishlist": {
+     "version": 1,
+     "items": [
+      {
+       "name": "Ragavan, Nimble Pilferer",
+       "count": 3,
+       "set": "mh2",
+       "number": "138",
+       "note": "",
+       "added": 1700000001.5,
+       "list": "main"
+      },
+      {
+       "name": "Ragavan, Nimble Pilferer",
+       "count": 1,
+       "set": null,
+       "number": null,
+       "note": "",
+       "added": 1700000003.0,
+       "list": "main"
+      },
+      {
+       "name": "Counterspell",
+       "count": 1,
+       "set": "mh2",
+       "number": "267",
+       "note": "",
+       "added": 1700000004.5,
+       "list": "0100000000"
+      }
+     ]
+    },
+    "trade": {
+     "u1": 1,
+     "u2": 0,
+     "u3": 0,
+     "u4": 0
+    }
+   }
+  },
+  {
+   "op": "wish off the list",
+   "out": null,
+   "docs": {
+    "lists": {
+     "wish": [
+      {
+       "id": "main",
+       "name": "Wunschliste"
+      },
+      {
+       "id": "0100000000",
+       "name": "Commander"
+      }
+     ],
+     "have": [
+      {
+       "id": "trade",
+       "name": "Tauschkarten"
+      },
+      {
+       "id": "0200000000",
+       "name": "Für Max",
+       "items": {
+        "u3": 2,
+        "u4": 1
+       },
+       "prints": {
+        "mh2|138|en|0": 1
+       },
+       "print_names": {
+        "mh2|138|en|0": "Ragavan, Nimble Pilferer"
+       }
+      }
+     ],
+     "custom": []
+    },
+    "wishlist": {
+     "version": 1,
+     "items": [
+      {
+       "name": "Ragavan, Nimble Pilferer",
+       "count": 3,
+       "set": "mh2",
+       "number": "138",
+       "note": "",
+       "added": 1700000001.5,
+       "list": "main"
+      },
+      {
+       "name": "Ragavan, Nimble Pilferer",
+       "count": 1,
+       "set": null,
+       "number": null,
+       "note": "",
+       "added": 1700000003.0,
+       "list": "main"
+      }
+     ]
+    },
+    "trade": {
+     "u1": 1,
+     "u2": 0,
+     "u3": 0,
+     "u4": 0
+    }
+   }
+  },
+  {
+   "op": "rename",
+   "out": null,
+   "docs": {
+    "lists": {
+     "wish": [
+      {
+       "id": "main",
+       "name": "Wunschliste"
+      },
+      {
+       "id": "0100000000",
+       "name": "EDH"
+      }
+     ],
+     "have": [
+      {
+       "id": "trade",
+       "name": "Tauschkarten"
+      },
+      {
+       "id": "0200000000",
+       "name": "Für Max",
+       "items": {
+        "u3": 2,
+        "u4": 1
+       },
+       "prints": {
+        "mh2|138|en|0": 1
+       },
+       "print_names": {
+        "mh2|138|en|0": "Ragavan, Nimble Pilferer"
+       }
+      }
+     ],
+     "custom": []
+    },
+    "wishlist": {
+     "version": 1,
+     "items": [
+      {
+       "name": "Ragavan, Nimble Pilferer",
+       "count": 3,
+       "set": "mh2",
+       "number": "138",
+       "note": "",
+       "added": 1700000001.5,
+       "list": "main"
+      },
+      {
+       "name": "Ragavan, Nimble Pilferer",
+       "count": 1,
+       "set": null,
+       "number": null,
+       "note": "",
+       "added": 1700000003.0,
+       "list": "main"
+      }
+     ]
+    },
+    "trade": {
+     "u1": 1,
+     "u2": 0,
+     "u3": 0,
+     "u4": 0
+    }
+   }
+  },
+  {
+   "op": "new own list",
+   "out": "0300000000",
+   "docs": {
+    "lists": {
+     "wish": [
+      {
+       "id": "main",
+       "name": "Wunschliste"
+      },
+      {
+       "id": "0100000000",
+       "name": "EDH"
+      }
+     ],
+     "have": [
+      {
+       "id": "trade",
+       "name": "Tauschkarten"
+      },
+      {
+       "id": "0200000000",
+       "name": "Für Max",
+       "items": {
+        "u3": 2,
+        "u4": 1
+       },
+       "prints": {
+        "mh2|138|en|0": 1
+       },
+       "print_names": {
+        "mh2|138|en|0": "Ragavan, Nimble Pilferer"
+       }
+      }
+     ],
+     "custom": [
+      {
+       "id": "0300000000",
+       "name": "Binder"
+      }
+     ]
+    },
+    "wishlist": {
+     "version": 1,
+     "items": [
+      {
+       "name": "Ragavan, Nimble Pilferer",
+       "count": 3,
+       "set": "mh2",
+       "number": "138",
+       "note": "",
+       "added": 1700000001.5,
+       "list": "main"
+      },
+      {
+       "name": "Ragavan, Nimble Pilferer",
+       "count": 1,
+       "set": null,
+       "number": null,
+       "note": "",
+       "added": 1700000003.0,
+       "list": "main"
+      }
+     ]
+    },
+    "trade": {
+     "u1": 1,
+     "u2": 0,
+     "u3": 0,
+     "u4": 0
+    }
+   }
+  },
+  {
+   "op": "wish list up",
+   "out": null,
+   "docs": {
+    "lists": {
+     "wish": [
+      {
+       "id": "0100000000",
+       "name": "EDH"
+      },
+      {
+       "id": "main",
+       "name": "Wunschliste"
+      }
+     ],
+     "have": [
+      {
+       "id": "trade",
+       "name": "Tauschkarten"
+      },
+      {
+       "id": "0200000000",
+       "name": "Für Max",
+       "items": {
+        "u3": 2,
+        "u4": 1
+       },
+       "prints": {
+        "mh2|138|en|0": 1
+       },
+       "print_names": {
+        "mh2|138|en|0": "Ragavan, Nimble Pilferer"
+       }
+      }
+     ],
+     "custom": [
+      {
+       "id": "0300000000",
+       "name": "Binder"
+      }
+     ]
+    },
+    "wishlist": {
+     "version": 1,
+     "items": [
+      {
+       "name": "Ragavan, Nimble Pilferer",
+       "count": 3,
+       "set": "mh2",
+       "number": "138",
+       "note": "",
+       "added": 1700000001.5,
+       "list": "main"
+      },
+      {
+       "name": "Ragavan, Nimble Pilferer",
+       "count": 1,
+       "set": null,
+       "number": null,
+       "note": "",
+       "added": 1700000003.0,
+       "list": "main"
+      }
+     ]
+    },
+    "trade": {
+     "u1": 1,
+     "u2": 0,
+     "u3": 0,
+     "u4": 0
+    }
+   }
+  },
+  {
+   "op": "Tauschkarten down",
+   "out": null,
+   "docs": {
+    "lists": {
+     "wish": [
+      {
+       "id": "0100000000",
+       "name": "EDH"
+      },
+      {
+       "id": "main",
+       "name": "Wunschliste"
+      }
+     ],
+     "have": [
+      {
+       "id": "0200000000",
+       "name": "Für Max",
+       "items": {
+        "u3": 2,
+        "u4": 1
+       },
+       "prints": {
+        "mh2|138|en|0": 1
+       },
+       "print_names": {
+        "mh2|138|en|0": "Ragavan, Nimble Pilferer"
+       }
+      },
+      {
+       "id": "trade",
+       "name": "Tauschkarten"
+      }
+     ],
+     "custom": [
+      {
+       "id": "0300000000",
+       "name": "Binder"
+      }
+     ]
+    },
+    "wishlist": {
+     "version": 1,
+     "items": [
+      {
+       "name": "Ragavan, Nimble Pilferer",
+       "count": 3,
+       "set": "mh2",
+       "number": "138",
+       "note": "",
+       "added": 1700000001.5,
+       "list": "main"
+      },
+      {
+       "name": "Ragavan, Nimble Pilferer",
+       "count": 1,
+       "set": null,
+       "number": null,
+       "note": "",
+       "added": 1700000003.0,
+       "list": "main"
+      }
+     ]
+    },
+    "trade": {
+     "u1": 1,
+     "u2": 0,
+     "u3": 0,
+     "u4": 0
+    }
+   }
+  },
+  {
+   "op": "missing: new list",
+   "out": "0400000000",
+   "docs": {
+    "lists": {
+     "wish": [
+      {
+       "id": "0100000000",
+       "name": "EDH"
+      },
+      {
+       "id": "main",
+       "name": "Wunschliste"
+      }
+     ],
+     "have": [
+      {
+       "id": "0200000000",
+       "name": "Für Max",
+       "items": {
+        "u3": 2,
+        "u4": 1
+       },
+       "prints": {
+        "mh2|138|en|0": 1
+       },
+       "print_names": {
+        "mh2|138|en|0": "Ragavan, Nimble Pilferer"
+       }
+      },
+      {
+       "id": "trade",
+       "name": "Tauschkarten"
+      }
+     ],
+     "custom": [
+      {
+       "id": "0300000000",
+       "name": "Binder"
+      },
+      {
+       "id": "0400000000",
+       "name": "Fehlt: Modern Horizons 2"
+      }
+     ]
+    },
+    "wishlist": {
+     "version": 1,
+     "items": [
+      {
+       "name": "Ragavan, Nimble Pilferer",
+       "count": 3,
+       "set": "mh2",
+       "number": "138",
+       "note": "",
+       "added": 1700000001.5,
+       "list": "main"
+      },
+      {
+       "name": "Ragavan, Nimble Pilferer",
+       "count": 1,
+       "set": null,
+       "number": null,
+       "note": "",
+       "added": 1700000003.0,
+       "list": "main"
+      }
+     ]
+    },
+    "trade": {
+     "u1": 1,
+     "u2": 0,
+     "u3": 0,
+     "u4": 0
+    }
+   }
+  },
+  {
+   "op": "missing → list",
+   "out": null,
+   "docs": {
+    "lists": {
+     "wish": [
+      {
+       "id": "0100000000",
+       "name": "EDH"
+      },
+      {
+       "id": "main",
+       "name": "Wunschliste"
+      }
+     ],
+     "have": [
+      {
+       "id": "0200000000",
+       "name": "Für Max",
+       "items": {
+        "u3": 2,
+        "u4": 1
+       },
+       "prints": {
+        "mh2|138|en|0": 1
+       },
+       "print_names": {
+        "mh2|138|en|0": "Ragavan, Nimble Pilferer"
+       }
+      },
+      {
+       "id": "trade",
+       "name": "Tauschkarten"
+      }
+     ],
+     "custom": [
+      {
+       "id": "0300000000",
+       "name": "Binder"
+      },
+      {
+       "id": "0400000000",
+       "name": "Fehlt: Modern Horizons 2"
+      }
+     ]
+    },
+    "wishlist": {
+     "version": 1,
+     "items": [
+      {
+       "name": "Ragavan, Nimble Pilferer",
+       "count": 3,
+       "set": "mh2",
+       "number": "138",
+       "note": "",
+       "added": 1700000001.5,
+       "list": "main"
+      },
+      {
+       "name": "Ragavan, Nimble Pilferer",
+       "count": 1,
+       "set": null,
+       "number": null,
+       "note": "",
+       "added": 1700000003.0,
+       "list": "main"
+      },
+      {
+       "name": "Esper Sentinel",
+       "count": 1,
+       "set": "mh2",
+       "number": "12",
+       "note": "",
+       "added": 1700000006.0,
+       "list": "0400000000",
+       "lang": "en"
+      },
+      {
+       "name": "Urza's Saga",
+       "count": 1,
+       "set": "mh2",
+       "number": "259",
+       "note": "",
+       "added": 1700000007.5,
+       "list": "0400000000",
+       "lang": "en"
+      }
+     ]
+    },
+    "trade": {
+     "u1": 1,
+     "u2": 0,
+     "u3": 0,
+     "u4": 0
+    }
+   }
+  },
+  {
+   "op": "missing → list again (nothing twice)",
+   "out": null,
+   "docs": {
+    "lists": {
+     "wish": [
+      {
+       "id": "0100000000",
+       "name": "EDH"
+      },
+      {
+       "id": "main",
+       "name": "Wunschliste"
+      }
+     ],
+     "have": [
+      {
+       "id": "0200000000",
+       "name": "Für Max",
+       "items": {
+        "u3": 2,
+        "u4": 1
+       },
+       "prints": {
+        "mh2|138|en|0": 1
+       },
+       "print_names": {
+        "mh2|138|en|0": "Ragavan, Nimble Pilferer"
+       }
+      },
+      {
+       "id": "trade",
+       "name": "Tauschkarten"
+      }
+     ],
+     "custom": [
+      {
+       "id": "0300000000",
+       "name": "Binder"
+      },
+      {
+       "id": "0400000000",
+       "name": "Fehlt: Modern Horizons 2"
+      }
+     ]
+    },
+    "wishlist": {
+     "version": 1,
+     "items": [
+      {
+       "name": "Ragavan, Nimble Pilferer",
+       "count": 3,
+       "set": "mh2",
+       "number": "138",
+       "note": "",
+       "added": 1700000001.5,
+       "list": "main"
+      },
+      {
+       "name": "Ragavan, Nimble Pilferer",
+       "count": 1,
+       "set": null,
+       "number": null,
+       "note": "",
+       "added": 1700000003.0,
+       "list": "main"
+      },
+      {
+       "name": "Esper Sentinel",
+       "count": 1,
+       "set": "mh2",
+       "number": "12",
+       "note": "",
+       "added": 1700000006.0,
+       "list": "0400000000",
+       "lang": "en"
+      },
+      {
+       "name": "Urza's Saga",
+       "count": 1,
+       "set": "mh2",
+       "number": "259",
+       "note": "",
+       "added": 1700000007.5,
+       "list": "0400000000",
+       "lang": "en"
+      }
+     ]
+    },
+    "trade": {
+     "u1": 1,
+     "u2": 0,
+     "u3": 0,
+     "u4": 0
+    }
+   }
+  },
+  {
+   "op": "binder missing → wishlist",
+   "out": null,
+   "docs": {
+    "lists": {
+     "wish": [
+      {
+       "id": "0100000000",
+       "name": "EDH"
+      },
+      {
+       "id": "main",
+       "name": "Wunschliste"
+      }
+     ],
+     "have": [
+      {
+       "id": "0200000000",
+       "name": "Für Max",
+       "items": {
+        "u3": 2,
+        "u4": 1
+       },
+       "prints": {
+        "mh2|138|en|0": 1
+       },
+       "print_names": {
+        "mh2|138|en|0": "Ragavan, Nimble Pilferer"
+       }
+      },
+      {
+       "id": "trade",
+       "name": "Tauschkarten"
+      }
+     ],
+     "custom": [
+      {
+       "id": "0300000000",
+       "name": "Binder"
+      },
+      {
+       "id": "0400000000",
+       "name": "Fehlt: Modern Horizons 2"
+      }
+     ]
+    },
+    "wishlist": {
+     "version": 1,
+     "items": [
+      {
+       "name": "Ragavan, Nimble Pilferer",
+       "count": 4,
+       "set": "mh2",
+       "number": "138",
+       "note": "",
+       "added": 1700000001.5,
+       "list": "main"
+      },
+      {
+       "name": "Ragavan, Nimble Pilferer",
+       "count": 1,
+       "set": null,
+       "number": null,
+       "note": "",
+       "added": 1700000003.0,
+       "list": "main"
+      },
+      {
+       "name": "Esper Sentinel",
+       "count": 1,
+       "set": "mh2",
+       "number": "12",
+       "note": "",
+       "added": 1700000006.0,
+       "list": "0400000000",
+       "lang": "en"
+      },
+      {
+       "name": "Urza's Saga",
+       "count": 1,
+       "set": "mh2",
+       "number": "259",
+       "note": "",
+       "added": 1700000007.5,
+       "list": "0400000000",
+       "lang": "en"
+      },
+      {
+       "name": "Mox Opal",
+       "count": 1,
+       "set": "2xm",
+       "number": "262",
+       "note": "",
+       "added": 1700000009.0,
+       "list": "main"
+      }
+     ]
+    },
+    "trade": {
+     "u1": 1,
+     "u2": 0,
+     "u3": 0,
+     "u4": 0
+    }
+   }
+  },
+  {
+   "op": "choice → own list",
+   "out": null,
+   "docs": {
+    "lists": {
+     "wish": [
+      {
+       "id": "0100000000",
+       "name": "EDH"
+      },
+      {
+       "id": "main",
+       "name": "Wunschliste"
+      }
+     ],
+     "have": [
+      {
+       "id": "0200000000",
+       "name": "Für Max",
+       "items": {
+        "u3": 2,
+        "u4": 1
+       },
+       "prints": {
+        "mh2|138|en|0": 1
+       },
+       "print_names": {
+        "mh2|138|en|0": "Ragavan, Nimble Pilferer"
+       }
+      },
+      {
+       "id": "trade",
+       "name": "Tauschkarten"
+      }
+     ],
+     "custom": [
+      {
+       "id": "0300000000",
+       "name": "Binder"
+      },
+      {
+       "id": "0400000000",
+       "name": "Fehlt: Modern Horizons 2"
+      }
+     ]
+    },
+    "wishlist": {
+     "version": 1,
+     "items": [
+      {
+       "name": "Ragavan, Nimble Pilferer",
+       "count": 4,
+       "set": "mh2",
+       "number": "138",
+       "note": "",
+       "added": 1700000001.5,
+       "list": "main"
+      },
+      {
+       "name": "Ragavan, Nimble Pilferer",
+       "count": 1,
+       "set": null,
+       "number": null,
+       "note": "",
+       "added": 1700000003.0,
+       "list": "main"
+      },
+      {
+       "name": "Esper Sentinel",
+       "count": 1,
+       "set": "mh2",
+       "number": "12",
+       "note": "",
+       "added": 1700000006.0,
+       "list": "0400000000",
+       "lang": "en"
+      },
+      {
+       "name": "Urza's Saga",
+       "count": 1,
+       "set": "mh2",
+       "number": "259",
+       "note": "",
+       "added": 1700000007.5,
+       "list": "0400000000",
+       "lang": "en"
+      },
+      {
+       "name": "Mox Opal",
+       "count": 1,
+       "set": "2xm",
+       "number": "262",
+       "note": "",
+       "added": 1700000009.0,
+       "list": "main"
+      },
+      {
+       "name": "Lightning Bolt",
+       "count": 1,
+       "set": "2xm",
+       "number": "137",
+       "note": "",
+       "added": 1700000010.5,
+       "list": "0400000000",
+       "lang": "en"
+      },
+      {
+       "name": "Counterspell",
+       "count": 1,
+       "set": "mh2",
+       "number": "267",
+       "note": "",
+       "added": 1700000012.0,
+       "list": "0400000000",
+       "lang": "en"
+      }
+     ]
+    },
+    "trade": {
+     "u1": 1,
+     "u2": 0,
+     "u3": 0,
+     "u4": 0
+    }
+   }
+  },
+  {
+   "op": "choice → for trade",
+   "out": null,
+   "docs": {
+    "lists": {
+     "wish": [
+      {
+       "id": "0100000000",
+       "name": "EDH"
+      },
+      {
+       "id": "main",
+       "name": "Wunschliste"
+      }
+     ],
+     "have": [
+      {
+       "id": "0200000000",
+       "name": "Für Max",
+       "items": {
+        "u3": 2,
+        "u4": 1
+       },
+       "prints": {
+        "mh2|138|en|0": 1
+       },
+       "print_names": {
+        "mh2|138|en|0": "Ragavan, Nimble Pilferer"
+       }
+      },
+      {
+       "id": "trade",
+       "name": "Tauschkarten"
+      }
+     ],
+     "custom": [
+      {
+       "id": "0300000000",
+       "name": "Binder"
+      },
+      {
+       "id": "0400000000",
+       "name": "Fehlt: Modern Horizons 2"
+      }
+     ]
+    },
+    "wishlist": {
+     "version": 1,
+     "items": [
+      {
+       "name": "Ragavan, Nimble Pilferer",
+       "count": 4,
+       "set": "mh2",
+       "number": "138",
+       "note": "",
+       "added": 1700000001.5,
+       "list": "main"
+      },
+      {
+       "name": "Ragavan, Nimble Pilferer",
+       "count": 1,
+       "set": null,
+       "number": null,
+       "note": "",
+       "added": 1700000003.0,
+       "list": "main"
+      },
+      {
+       "name": "Esper Sentinel",
+       "count": 1,
+       "set": "mh2",
+       "number": "12",
+       "note": "",
+       "added": 1700000006.0,
+       "list": "0400000000",
+       "lang": "en"
+      },
+      {
+       "name": "Urza's Saga",
+       "count": 1,
+       "set": "mh2",
+       "number": "259",
+       "note": "",
+       "added": 1700000007.5,
+       "list": "0400000000",
+       "lang": "en"
+      },
+      {
+       "name": "Mox Opal",
+       "count": 1,
+       "set": "2xm",
+       "number": "262",
+       "note": "",
+       "added": 1700000009.0,
+       "list": "main"
+      },
+      {
+       "name": "Lightning Bolt",
+       "count": 1,
+       "set": "2xm",
+       "number": "137",
+       "note": "",
+       "added": 1700000010.5,
+       "list": "0400000000",
+       "lang": "en"
+      },
+      {
+       "name": "Counterspell",
+       "count": 1,
+       "set": "mh2",
+       "number": "267",
+       "note": "",
+       "added": 1700000012.0,
+       "list": "0400000000",
+       "lang": "en"
+      }
+     ]
+    },
+    "trade": {
+     "u1": 1,
+     "u2": 0,
+     "u3": 3,
+     "u4": 0
+    }
+   }
+  },
+  {
+   "op": "own list wish",
+   "out": null,
+   "docs": {
+    "lists": {
+     "wish": [
+      {
+       "id": "0100000000",
+       "name": "EDH"
+      },
+      {
+       "id": "main",
+       "name": "Wunschliste"
+      }
+     ],
+     "have": [
+      {
+       "id": "0200000000",
+       "name": "Für Max",
+       "items": {
+        "u3": 2,
+        "u4": 1
+       },
+       "prints": {
+        "mh2|138|en|0": 1
+       },
+       "print_names": {
+        "mh2|138|en|0": "Ragavan, Nimble Pilferer"
+       }
+      },
+      {
+       "id": "trade",
+       "name": "Tauschkarten"
+      }
+     ],
+     "custom": [
+      {
+       "id": "0300000000",
+       "name": "Binder"
+      },
+      {
+       "id": "0400000000",
+       "name": "Fehlt: Modern Horizons 2"
+      }
+     ]
+    },
+    "wishlist": {
+     "version": 1,
+     "items": [
+      {
+       "name": "Ragavan, Nimble Pilferer",
+       "count": 4,
+       "set": "mh2",
+       "number": "138",
+       "note": "",
+       "added": 1700000001.5,
+       "list": "main"
+      },
+      {
+       "name": "Ragavan, Nimble Pilferer",
+       "count": 1,
+       "set": null,
+       "number": null,
+       "note": "",
+       "added": 1700000003.0,
+       "list": "main"
+      },
+      {
+       "name": "Esper Sentinel",
+       "count": 1,
+       "set": "mh2",
+       "number": "12",
+       "note": "",
+       "added": 1700000006.0,
+       "list": "0400000000",
+       "lang": "en"
+      },
+      {
+       "name": "Urza's Saga",
+       "count": 1,
+       "set": "mh2",
+       "number": "259",
+       "note": "",
+       "added": 1700000007.5,
+       "list": "0400000000",
+       "lang": "en"
+      },
+      {
+       "name": "Mox Opal",
+       "count": 1,
+       "set": "2xm",
+       "number": "262",
+       "note": "",
+       "added": 1700000009.0,
+       "list": "main"
+      },
+      {
+       "name": "Lightning Bolt",
+       "count": 1,
+       "set": "2xm",
+       "number": "137",
+       "note": "",
+       "added": 1700000010.5,
+       "list": "0400000000",
+       "lang": "en"
+      },
+      {
+       "name": "Counterspell",
+       "count": 1,
+       "set": "mh2",
+       "number": "267",
+       "note": "",
+       "added": 1700000012.0,
+       "list": "0400000000",
+       "lang": "en"
+      },
+      {
+       "name": "Brainstorm",
+       "count": 2,
+       "set": null,
+       "number": null,
+       "note": "",
+       "added": 1700000013.5,
+       "list": "0300000000"
+      }
+     ]
+    },
+    "trade": {
+     "u1": 1,
+     "u2": 0,
+     "u3": 3,
+     "u4": 0
+    }
+   }
+  },
+  {
+   "op": "delete own list",
+   "out": null,
+   "docs": {
+    "lists": {
+     "wish": [
+      {
+       "id": "0100000000",
+       "name": "EDH"
+      },
+      {
+       "id": "main",
+       "name": "Wunschliste"
+      }
+     ],
+     "have": [
+      {
+       "id": "0200000000",
+       "name": "Für Max",
+       "items": {
+        "u3": 2,
+        "u4": 1
+       },
+       "prints": {
+        "mh2|138|en|0": 1
+       },
+       "print_names": {
+        "mh2|138|en|0": "Ragavan, Nimble Pilferer"
+       }
+      },
+      {
+       "id": "trade",
+       "name": "Tauschkarten"
+      }
+     ],
+     "custom": [
+      {
+       "id": "0400000000",
+       "name": "Fehlt: Modern Horizons 2"
+      }
+     ]
+    },
+    "wishlist": {
+     "version": 1,
+     "items": [
+      {
+       "name": "Ragavan, Nimble Pilferer",
+       "count": 4,
+       "set": "mh2",
+       "number": "138",
+       "note": "",
+       "added": 1700000001.5,
+       "list": "main"
+      },
+      {
+       "name": "Ragavan, Nimble Pilferer",
+       "count": 1,
+       "set": null,
+       "number": null,
+       "note": "",
+       "added": 1700000003.0,
+       "list": "main"
+      },
+      {
+       "name": "Esper Sentinel",
+       "count": 1,
+       "set": "mh2",
+       "number": "12",
+       "note": "",
+       "added": 1700000006.0,
+       "list": "0400000000",
+       "lang": "en"
+      },
+      {
+       "name": "Urza's Saga",
+       "count": 1,
+       "set": "mh2",
+       "number": "259",
+       "note": "",
+       "added": 1700000007.5,
+       "list": "0400000000",
+       "lang": "en"
+      },
+      {
+       "name": "Mox Opal",
+       "count": 1,
+       "set": "2xm",
+       "number": "262",
+       "note": "",
+       "added": 1700000009.0,
+       "list": "main"
+      },
+      {
+       "name": "Lightning Bolt",
+       "count": 1,
+       "set": "2xm",
+       "number": "137",
+       "note": "",
+       "added": 1700000010.5,
+       "list": "0400000000",
+       "lang": "en"
+      },
+      {
+       "name": "Counterspell",
+       "count": 1,
+       "set": "mh2",
+       "number": "267",
+       "note": "",
+       "added": 1700000012.0,
+       "list": "0400000000",
+       "lang": "en"
+      }
+     ]
+    },
+    "trade": {
+     "u1": 1,
+     "u2": 0,
+     "u3": 3,
+     "u4": 0
+    }
+   }
+  }
+ ]
+}

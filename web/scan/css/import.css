@@ -1,0 +1,81 @@
+/* Import/Export (pages/import.js) – everything in the page, no sheets; the result box keeps its own height while it fills */
+#page-import .io-sec { padding: 4px 0 26px; border-bottom: 1px solid var(--line); }
+#page-import .io-sec + .io-sec { padding-top: 18px; }
+#page-import .io-note { color: var(--muted); font-size: 14px; margin: 6px 0 12px; }
+#page-import .io-row { display: flex; gap: 10px; }
+#page-import .io-file { cursor: pointer; text-align: center; }
+#page-import .io-paste { width: 100%; box-sizing: border-box; margin-top: 10px; padding: 12px; border-radius: 12px; border: 1px solid var(--line);
+  background: var(--face, transparent); color: inherit; font: 14px/1.45 ui-monospace, Consolas, monospace; resize: vertical; }
+#page-import .io-check, #page-import .io-save { margin-top: 10px; }
+#page-import .io-result { min-height: 24px; margin-top: 14px; }
+#page-import .io-file-name { font-weight: 600; margin: 0; overflow-wrap: anywhere; }
+#page-import .io-sum { margin: 4px 0 10px; color: var(--muted); }
+#page-import .io-guard { border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin: 10px 0; }
+#page-import .io-guard p { margin: 0 0 10px; }
+#page-import .io-miss { margin: 10px 0; }
+#page-import .io-miss summary { cursor: pointer; font-weight: 600; }
+#page-import .io-miss h3 { font-size: 13px; color: var(--muted); margin: 12px 0 4px; font-weight: 600; }
+#page-import .io-miss ul, #page-import .io-list { list-style: none; margin: 0; padding: 0; font-size: 14px; }
+#page-import .io-miss li, #page-import .io-list li { padding: 5px 0; border-bottom: 1px solid var(--line); }
+#page-import .io-list li span { color: var(--muted); }
+#page-import .io-add { margin-top: 14px; }
+#page-import .io-bad { color: var(--bad, #ff6b6b); }
+#page-import .io-fmts { display: flex; flex-wrap: wrap; gap: 8px; }
+#page-import .io-backup { margin-top: 16px; }
+#page-import .io-fmt[aria-checked="true"] { outline: 2px solid var(--text, currentColor); outline-offset: 1px; }
+/* lead's review: format keys with inner space, wrapping instead of running out of the screen */
+#page-import .io-fmt { height: auto; min-height: 40px; padding: 8px 14px; white-space: normal; text-align: center; flex: 0 1 auto; }
+#page-import .io-found { font-size: 13px; color: var(--muted); margin: 16px 0 4px; font-weight: 600; }
+/* like the card page (scanner): no scrollbar over the right edge */
+#page-import .pbody { scrollbar-width: none; }
+#page-import .pbody::-webkit-scrollbar { display: none; }
+
+/* the parts list (#/import): the desktop's three groups, one row per part (ports, Nr. 11) */
+#page-import .io-groups { margin-top: 4px; }
+#page-import .io-tab { gap: 12px; }
+#page-import .io-tab .io-ic { width: 28px; flex: none; text-align: center; font-style: normal; font-size: 18px; color: var(--text2); }
+#page-import .io-tab span { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+#page-import .io-tab span b { font-family: inherit; font-size: 15px; font-weight: 500; color: var(--text); letter-spacing: 0; text-transform: none; }
+#page-import .io-gh { margin-top: 22px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font: 11px var(--mono); letter-spacing: .14em;
+                      text-transform: uppercase; color: var(--dim); font-weight: 400; }
+#page-import .io-gh:first-child { margin-top: 8px; }
+#page-import .dk-keys { display: flex; gap: 8px; margin-top: 12px; }
+#page-import .dk-keys .key { flex: 1 1 auto; }
+#page-import .io-tab span small { font-size: 12.5px; color: var(--dim); line-height: 1.4; }
+/* the deck list form */
+#page-import .io-url { display: flex; gap: 8px; }
+#page-import .io-url .search { flex: 1; min-width: 0; }
+#page-import .io-field { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; color: var(--text2); font-size: 13px; }
+#page-import .io-field .search { flex: none; }
+#page-import .dk-text { margin-top: 12px; }
+
+/* Nr. 11b: wishlist and the trade file "For friends" – a list that goes along is bright, the others dimmed (no ticks) */
+#page-import .io-ok { margin: 0 0 6px; }
+#page-import .io-warn { margin: 0; color: var(--muted); overflow-wrap: anywhere; }
+#page-import .fx .io-field { margin-bottom: 6px; }
+#page-import .fx-h { font-size: 13px; color: var(--muted); font-weight: 600; margin: 18px 0 6px; }
+#page-import .fx-lists { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+#page-import .fx-item { display: flex; align-items: stretch; border-bottom: 1px solid var(--line); opacity: .45; transition: opacity .2s; }
+#page-import .fx-item.on { opacity: 1; }
+#page-import .fx-pick { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding: 11px 0; background: none; border: 0;
+                        color: inherit; font: inherit; text-align: left; cursor: pointer; }
+#page-import .fx-pick b { font-weight: 500; font-size: 15px; }
+#page-import .fx-pick small { color: var(--muted); font-size: 13px; }
+#page-import .fx-open { flex: none; width: 44px; background: none; border: 0; color: var(--text2); font-size: 20px; cursor: pointer;
+                        transition: transform .18s; }
+#page-import .fx-open.open { transform: rotate(90deg); }
+#page-import .fx-lines { list-style: none; margin: 0 0 6px; padding: 0 0 0 12px; font-size: 14px; border-bottom: 1px solid var(--line); }
+#page-import .fx-lines li { padding: 4px 0; }
+#page-import .fx-lines span { color: var(--muted); }
+#page-import .fx-cols { display: flex; flex-wrap: wrap; gap: 8px; }
+#page-import .fx-col { opacity: .45; }
+#page-import .fx-col.on { opacity: 1; }
+#page-import .fx-msg { margin: 12px 0 0; }
+#page-import .fx-save { margin-top: 14px; }
+/* „mit Kartentext“ (pages/csvtext.js): a lamp switch under the format – on = bright with a lit lamp, no tick */
+#page-import .ct-sw { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; margin-top: 10px; padding: 8px 2px;
+                      text-align: left; font-size: 15px; color: var(--muted); }
+#page-import .ct-sw.on { color: var(--text); }
+#page-import .ct-sw:disabled { opacity: .5; }
+#page-import .ct-sw .lamp { margin-top: 0; }
+#page-import .ct-line { margin: 2px 0 10px; }

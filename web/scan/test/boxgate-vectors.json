@@ -1,0 +1,228 @@
+{
+ "about": "The box lock without Full Orbit + age (legal 12.12.2026, Backlog r). Byte-equal in the PC repo (tests/data) and the web (web/scan/test). free: goes out anyway; quiet: locked without a hint; locked: locked, the tap gets the hint.",
+ "free": [
+  "/v1/dev/leave",
+  "/v1/forget",
+  "/v1/vault/del",
+  "/v1/rescue/del",
+  "/v1/board/del",
+  "/v1/report",
+  "/v1/block"
+ ],
+ "quiet": [
+  "/v1/poll",
+  "/v1/register",
+  "/v1/fetch",
+  "/v1/ack",
+  "/v1/vault/get",
+  "/v1/vault/put",
+  "/v1/board/get",
+  "/v1/dev/list",
+  "/v1/rescue/get"
+ ],
+ "quiet_prefix": [
+  "/v1/key/"
+ ],
+ "cases": [
+  {
+   "path": "/v1/dev/leave",
+   "kind": "free"
+  },
+  {
+   "path": "/v1/forget",
+   "kind": "free"
+  },
+  {
+   "path": "/v1/vault/del",
+   "kind": "free"
+  },
+  {
+   "path": "/v1/rescue/del",
+   "kind": "free"
+  },
+  {
+   "path": "/v1/board/del",
+   "kind": "free"
+  },
+  {
+   "path": "/v1/report",
+   "kind": "free"
+  },
+  {
+   "path": "/v1/block",
+   "kind": "free"
+  },
+  {
+   "path": "/v1/poll",
+   "kind": "quiet"
+  },
+  {
+   "path": "/v1/register",
+   "kind": "quiet"
+  },
+  {
+   "path": "/v1/fetch",
+   "kind": "quiet"
+  },
+  {
+   "path": "/v1/ack",
+   "kind": "quiet"
+  },
+  {
+   "path": "/v1/vault/get",
+   "kind": "quiet"
+  },
+  {
+   "path": "/v1/vault/put",
+   "kind": "quiet"
+  },
+  {
+   "path": "/v1/board/get",
+   "kind": "quiet"
+  },
+  {
+   "path": "/v1/dev/list",
+   "kind": "quiet"
+  },
+  {
+   "path": "/v1/rescue/get",
+   "kind": "quiet"
+  },
+  {
+   "path": "/v1/key/AAAAAAAAAAAAAAAA",
+   "kind": "quiet"
+  },
+  {
+   "path": "/v1/send",
+   "kind": "locked"
+  },
+  {
+   "path": "/v1/stats",
+   "kind": "locked"
+  },
+  {
+   "path": "/v1/news",
+   "kind": "locked"
+  },
+  {
+   "path": "/v1/health",
+   "kind": "locked"
+  },
+  {
+   "path": "/v1/gate",
+   "kind": "locked"
+  },
+  {
+   "path": "/v1/studio/part",
+   "kind": "locked"
+  },
+  {
+   "path": "/v1/studio/done",
+   "kind": "locked"
+  },
+  {
+   "path": "/v1/studio/mine",
+   "kind": "locked"
+  },
+  {
+   "path": "/v1/board/put",
+   "kind": "locked"
+  },
+  {
+   "path": "/v1/dev/add",
+   "kind": "locked"
+  },
+  {
+   "path": "/v1/dev/decide",
+   "kind": "locked"
+  },
+  {
+   "path": "/v1/dev/fwd",
+   "kind": "locked"
+  },
+  {
+   "path": "/v1/guard/set",
+   "kind": "locked"
+  },
+  {
+   "path": "/v1/guard/request",
+   "kind": "locked"
+  },
+  {
+   "path": "/v1/guard/decline",
+   "kind": "locked"
+  },
+  {
+   "path": "/v1/pair/put",
+   "kind": "locked"
+  },
+  {
+   "path": "/v1/pair/get",
+   "kind": "locked"
+  },
+  {
+   "path": "/v1/pair/state",
+   "kind": "locked"
+  },
+  {
+   "path": "/v1/rekey",
+   "kind": "locked"
+  },
+  {
+   "path": "/v1/rescue/put",
+   "kind": "locked"
+  },
+  {
+   "path": "/v1/vault/delx",
+   "kind": "locked"
+  },
+  {
+   "path": "/v1/forget/x",
+   "kind": "locked"
+  },
+  {
+   "path": "/v1/keys",
+   "kind": "locked"
+  }
+ ],
+ "states": [
+  {
+   "level": "core",
+   "age": false,
+   "state": "orbit"
+  },
+  {
+   "level": "near",
+   "age": true,
+   "state": "orbit"
+  },
+  {
+   "level": "full",
+   "age": false,
+   "state": "age"
+  },
+  {
+   "level": "full",
+   "age": true,
+   "state": "ok"
+  }
+ ],
+ "texts": {
+  "gate_orbit": [
+   "This needs Full Orbit.",
+   "Dafür brauchst du den Ganzen Orbit."
+  ],
+  "gate_age": [
+   "Confirm your age first.",
+   "Bestätige dafür erst dein Alter."
+  ],
+  "orb_paused": [
+   "Sync is paused until you confirm your age.",
+   "Der Abgleich ruht, bis du dein Alter bestätigt hast."
+  ],
+  "orb_age_go": [
+   "Confirm age",
+   "Alter bestätigen"
+  ]
+ }
+}

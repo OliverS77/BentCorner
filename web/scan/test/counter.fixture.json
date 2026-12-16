@@ -1,0 +1,737 @@
+{
+ "now": 1761700000,
+ "me": {
+  "id": "me1",
+  "name": "Me",
+  "back": ""
+ },
+ "cases": [
+  {
+   "name": "counts changed, one out, money changed",
+   "offer": [
+    {
+     "v": 1,
+     "id": "t1",
+     "t": 1761699900,
+     "f": [
+      "max1",
+      "Max"
+     ],
+     "o": [
+      "me1",
+      "Me"
+     ],
+     "a": [
+      [
+       "sv1",
+       "25",
+       "en",
+       0,
+       3,
+       "Pikachu",
+       "pokemon"
+      ]
+     ],
+     "b": [
+      [
+       "2xm",
+       "117",
+       "en",
+       0,
+       2,
+       "Lightning Bolt"
+      ],
+      [
+       "mm3",
+       "143",
+       "en",
+       1,
+       1,
+       "Tarmogoyf"
+      ]
+     ],
+     "x": "t1",
+     "n": 1,
+     "k": "o",
+     "m": 500,
+     "g": "mtg"
+    }
+   ],
+   "give": [
+    [
+     "2xm",
+     "117",
+     "en",
+     0,
+     1,
+     "Lightning Bolt"
+    ],
+    [
+     "mm3",
+     "143",
+     "en",
+     1,
+     0,
+     "Tarmogoyf"
+    ]
+   ],
+   "get": [
+    [
+     "sv1",
+     "25",
+     "en",
+     0,
+     2,
+     "Pikachu",
+     "pokemon"
+    ]
+   ],
+   "money": -2.5,
+   "result": {
+    "v": 1,
+    "t": 1761700000,
+    "f": [
+     "me1",
+     "Me"
+    ],
+    "o": [
+     "max1",
+     "Max"
+    ],
+    "a": [
+     [
+      "2xm",
+      "117",
+      "en",
+      0,
+      1,
+      "Lightning Bolt",
+      "mtg"
+     ]
+    ],
+    "b": [
+     [
+      "sv1",
+      "25",
+      "en",
+      0,
+      2,
+      "Pikachu"
+     ]
+    ],
+    "x": "t1",
+    "n": 2,
+    "k": "o",
+    "m": -250,
+    "g": "pokemon"
+   },
+   "after": [
+    {
+     "id": "t1",
+     "partner": [
+      "max1",
+      "Max"
+     ],
+     "status": "sent",
+     "versions": [
+      {
+       "v": 1,
+       "id": "t1",
+       "t": 1761699900,
+       "f": [
+        "max1",
+        "Max"
+       ],
+       "o": [
+        "me1",
+        "Me"
+       ],
+       "a": [
+        [
+         "sv1",
+         "25",
+         "en",
+         0,
+         3,
+         "Pikachu",
+         "pokemon"
+        ]
+       ],
+       "b": [
+        [
+         "2xm",
+         "117",
+         "en",
+         0,
+         2,
+         "Lightning Bolt"
+        ],
+        [
+         "mm3",
+         "143",
+         "en",
+         1,
+         1,
+         "Tarmogoyf"
+        ]
+       ],
+       "x": "t1",
+       "n": 1,
+       "k": "o",
+       "m": 500,
+       "g": "mtg"
+      },
+      {
+       "v": 1,
+       "id": "NEW",
+       "t": 1761700000,
+       "f": [
+        "me1",
+        "Me"
+       ],
+       "o": [
+        "max1",
+        "Max"
+       ],
+       "a": [
+        [
+         "2xm",
+         "117",
+         "en",
+         0,
+         1,
+         "Lightning Bolt",
+         "mtg"
+        ]
+       ],
+       "b": [
+        [
+         "sv1",
+         "25",
+         "en",
+         0,
+         2,
+         "Pikachu"
+        ]
+       ],
+       "x": "t1",
+       "n": 2,
+       "k": "o",
+       "m": -250,
+       "g": "pokemon"
+      }
+     ],
+     "created": 1761700000.0,
+     "updated": 1761700000.0
+    }
+   ]
+  },
+  {
+   "name": "nothing changed (as in the offer)",
+   "offer": [
+    {
+     "v": 1,
+     "id": "t1",
+     "t": 1761699900,
+     "f": [
+      "max1",
+      "Max"
+     ],
+     "o": [
+      "me1",
+      "Me"
+     ],
+     "a": [
+      [
+       "sv1",
+       "25",
+       "en",
+       0,
+       3,
+       "Pikachu",
+       "pokemon"
+      ]
+     ],
+     "b": [
+      [
+       "2xm",
+       "117",
+       "en",
+       0,
+       2,
+       "Lightning Bolt"
+      ],
+      [
+       "mm3",
+       "143",
+       "en",
+       1,
+       1,
+       "Tarmogoyf"
+      ]
+     ],
+     "x": "t1",
+     "n": 1,
+     "k": "o",
+     "m": 500,
+     "g": "mtg"
+    }
+   ],
+   "give": null,
+   "get": null,
+   "money": null,
+   "result": {
+    "v": 1,
+    "t": 1761700000,
+    "f": [
+     "me1",
+     "Me"
+    ],
+    "o": [
+     "max1",
+     "Max"
+    ],
+    "a": [
+     [
+      "2xm",
+      "117",
+      "en",
+      0,
+      2,
+      "Lightning Bolt"
+     ],
+     [
+      "mm3",
+      "143",
+      "en",
+      1,
+      1,
+      "Tarmogoyf"
+     ]
+    ],
+    "b": [
+     [
+      "sv1",
+      "25",
+      "en",
+      0,
+      3,
+      "Pikachu",
+      "pokemon"
+     ]
+    ],
+    "x": "t1",
+    "n": 2,
+    "k": "o",
+    "m": -500,
+    "g": "mtg"
+   },
+   "after": [
+    {
+     "id": "t1",
+     "partner": [
+      "max1",
+      "Max"
+     ],
+     "status": "sent",
+     "versions": [
+      {
+       "v": 1,
+       "id": "t1",
+       "t": 1761699900,
+       "f": [
+        "max1",
+        "Max"
+       ],
+       "o": [
+        "me1",
+        "Me"
+       ],
+       "a": [
+        [
+         "sv1",
+         "25",
+         "en",
+         0,
+         3,
+         "Pikachu",
+         "pokemon"
+        ]
+       ],
+       "b": [
+        [
+         "2xm",
+         "117",
+         "en",
+         0,
+         2,
+         "Lightning Bolt"
+        ],
+        [
+         "mm3",
+         "143",
+         "en",
+         1,
+         1,
+         "Tarmogoyf"
+        ]
+       ],
+       "x": "t1",
+       "n": 1,
+       "k": "o",
+       "m": 500,
+       "g": "mtg"
+      },
+      {
+       "v": 1,
+       "id": "NEW",
+       "t": 1761700000,
+       "f": [
+        "me1",
+        "Me"
+       ],
+       "o": [
+        "max1",
+        "Max"
+       ],
+       "a": [
+        [
+         "2xm",
+         "117",
+         "en",
+         0,
+         2,
+         "Lightning Bolt"
+        ],
+        [
+         "mm3",
+         "143",
+         "en",
+         1,
+         1,
+         "Tarmogoyf"
+        ]
+       ],
+       "b": [
+        [
+         "sv1",
+         "25",
+         "en",
+         0,
+         3,
+         "Pikachu",
+         "pokemon"
+        ]
+       ],
+       "x": "t1",
+       "n": 2,
+       "k": "o",
+       "m": -500,
+       "g": "mtg"
+      }
+     ],
+     "created": 1761700000.0,
+     "updated": 1761700000.0
+    }
+   ]
+  },
+  {
+   "name": "answer to version 2",
+   "offer": [
+    {
+     "v": 1,
+     "id": "u1",
+     "t": 1761699900,
+     "f": [
+      "me1",
+      "Me"
+     ],
+     "o": [
+      "max1",
+      "Max"
+     ],
+     "a": [
+      [
+       "2xm",
+       "117",
+       "en",
+       0,
+       2,
+       "Lightning Bolt"
+      ]
+     ],
+     "b": [
+      [
+       "mm3",
+       "143",
+       "en",
+       1,
+       1,
+       "Tarmogoyf"
+      ]
+     ],
+     "x": "u1",
+     "n": 1,
+     "k": "o",
+     "m": 0,
+     "g": "mtg"
+    },
+    {
+     "v": 1,
+     "id": "u2",
+     "t": 1761699900,
+     "f": [
+      "max1",
+      "Max"
+     ],
+     "o": [
+      "me1",
+      "Me"
+     ],
+     "a": [
+      [
+       "mm3",
+       "143",
+       "en",
+       1,
+       1,
+       "Tarmogoyf"
+      ]
+     ],
+     "b": [
+      [
+       "2xm",
+       "117",
+       "en",
+       0,
+       2,
+       "Lightning Bolt"
+      ],
+      [
+       "2xm",
+       "117",
+       "en",
+       0,
+       4,
+       "Lightning Bolt"
+      ]
+     ],
+     "x": "u1",
+     "n": 2,
+     "k": "o",
+     "m": -150,
+     "g": "mtg"
+    }
+   ],
+   "give": null,
+   "get": [
+    [
+     "2xm",
+     "117",
+     "en",
+     0,
+     0,
+     "Lightning Bolt"
+    ],
+    [
+     "2xm",
+     "117",
+     "en",
+     0,
+     5,
+     "Lightning Bolt"
+    ]
+   ],
+   "money": null,
+   "result": {
+    "v": 1,
+    "t": 1761700000,
+    "f": [
+     "me1",
+     "Me"
+    ],
+    "o": [
+     "max1",
+     "Max"
+    ],
+    "a": [
+     [
+      "2xm",
+      "117",
+      "en",
+      0,
+      2,
+      "Lightning Bolt"
+     ],
+     [
+      "2xm",
+      "117",
+      "en",
+      0,
+      4,
+      "Lightning Bolt"
+     ]
+    ],
+    "b": [
+     [
+      "2xm",
+      "117",
+      "en",
+      0,
+      5,
+      "Lightning Bolt"
+     ]
+    ],
+    "x": "u1",
+    "n": 3,
+    "k": "o",
+    "m": 150,
+    "g": "mtg"
+   },
+   "after": [
+    {
+     "id": "u1",
+     "partner": [
+      "max1",
+      "Max"
+     ],
+     "status": "sent",
+     "versions": [
+      {
+       "v": 1,
+       "id": "u1",
+       "t": 1761699900,
+       "f": [
+        "me1",
+        "Me"
+       ],
+       "o": [
+        "max1",
+        "Max"
+       ],
+       "a": [
+        [
+         "2xm",
+         "117",
+         "en",
+         0,
+         2,
+         "Lightning Bolt"
+        ]
+       ],
+       "b": [
+        [
+         "mm3",
+         "143",
+         "en",
+         1,
+         1,
+         "Tarmogoyf"
+        ]
+       ],
+       "x": "u1",
+       "n": 1,
+       "k": "o",
+       "m": 0,
+       "g": "mtg"
+      },
+      {
+       "v": 1,
+       "id": "u2",
+       "t": 1761699900,
+       "f": [
+        "max1",
+        "Max"
+       ],
+       "o": [
+        "me1",
+        "Me"
+       ],
+       "a": [
+        [
+         "mm3",
+         "143",
+         "en",
+         1,
+         1,
+         "Tarmogoyf"
+        ]
+       ],
+       "b": [
+        [
+         "2xm",
+         "117",
+         "en",
+         0,
+         2,
+         "Lightning Bolt"
+        ],
+        [
+         "2xm",
+         "117",
+         "en",
+         0,
+         4,
+         "Lightning Bolt"
+        ]
+       ],
+       "x": "u1",
+       "n": 2,
+       "k": "o",
+       "m": -150,
+       "g": "mtg"
+      },
+      {
+       "v": 1,
+       "id": "NEW",
+       "t": 1761700000,
+       "f": [
+        "me1",
+        "Me"
+       ],
+       "o": [
+        "max1",
+        "Max"
+       ],
+       "a": [
+        [
+         "2xm",
+         "117",
+         "en",
+         0,
+         2,
+         "Lightning Bolt"
+        ],
+        [
+         "2xm",
+         "117",
+         "en",
+         0,
+         4,
+         "Lightning Bolt"
+        ]
+       ],
+       "b": [
+        [
+         "2xm",
+         "117",
+         "en",
+         0,
+         5,
+         "Lightning Bolt"
+        ]
+       ],
+       "x": "u1",
+       "n": 3,
+       "k": "o",
+       "m": 150,
+       "g": "mtg"
+      }
+     ],
+     "created": 1761700000.0,
+     "updated": 1761700000.0
+    }
+   ]
+  }
+ ]
+}

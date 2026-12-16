@@ -1,0 +1,10 @@
+/* Details of a wish card hit (pages/wish.js): every list with its own Undo or „· stays“, then the friends */
+#page-wish .wd { display: flex; flex-direction: column; gap: 8px; padding-bottom: 40px; }
+#page-wish .wd-h { margin: 18px 0 4px; font: 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); font-weight: 400;
+                   padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+#page-wish .wd-rows { display: flex; flex-direction: column; }
+#page-wish .wd-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; border-bottom: 1px solid var(--line); }
+#page-wish .wd-row.undone .wd-name { color: var(--text2); }
+#page-wish .wd-name { font-size: 15px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#page-wish .wd-note { color: var(--muted); font-size: 13px; white-space: nowrap; }
+#page-wish .wd-undo { min-height: 44px; height: auto; padding: 0 14px; }

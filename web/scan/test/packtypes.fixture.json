@@ -1,0 +1,6770 @@
+{
+"cases": [
+{
+"game": "mtg",
+"saved": [
+{
+"key": "pk_premium",
+"counts": null
+},
+{
+"key": "lor_display",
+"counts": false
+},
+{
+"key": "u_custom_0",
+"name": "Kit",
+"counts": true
+},
+{
+"key": "pk_deck",
+"counts": null
+},
+{
+"key": "lor_gift",
+"name": "Play",
+"counts": true
+},
+{
+"key": "ygo_display",
+"name": "Play",
+"counts": false
+},
+{
+"key": "secretlair",
+"name": "Tin klein",
+"counts": true
+}
+],
+"types": [
+{
+"key": "booster",
+"name": "Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "play",
+"name": "Play Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "collector",
+"name": "Collector Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "set",
+"name": "Set Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "draft",
+"name": "Draft Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "jumpstart",
+"name": "Jumpstart Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "prerelease",
+"name": "Prerelease Pack",
+"counts": true,
+"builtin": true
+},
+{
+"key": "secretlair",
+"name": "Tin klein",
+"counts": true,
+"builtin": true
+},
+{
+"key": "commander",
+"name": "Commander-Deck (Precon)",
+"counts": false,
+"builtin": true
+},
+{
+"key": "deck",
+"name": "Anderes Deck",
+"counts": false,
+"builtin": true
+},
+{
+"key": "promo",
+"name": "Promo / Beilage",
+"counts": false,
+"builtin": true
+},
+{
+"key": "other",
+"name": "Sonstiges",
+"counts": false,
+"builtin": true
+},
+{
+"key": "trade",
+"name": "Tausch",
+"counts": false,
+"builtin": true
+},
+{
+"key": "purchase",
+"name": "Einzelkauf",
+"counts": false,
+"builtin": true
+},
+{
+"key": "u_custom_0",
+"name": "Kit",
+"counts": true,
+"builtin": false
+}
+],
+"names": [
+[
+"booster",
+"Booster"
+],
+[
+"play",
+"Play Booster"
+],
+[
+"collector",
+"Collector Booster"
+],
+[
+"nope",
+"nope"
+],
+[
+null,
+"Booster"
+],
+[
+"",
+"Booster"
+]
+],
+"counts": [
+[
+"booster",
+true
+],
+[
+"play",
+true
+],
+[
+"collector",
+true
+],
+[
+"nope",
+true
+],
+[
+null,
+true
+],
+[
+"",
+true
+]
+],
+"new_keys": [
+[
+"Bundle 2024",
+"u_bundle_2024"
+],
+[
+"Secret Lair Drop",
+"u_secret_lair_drop"
+],
+[
+"box",
+"u_box"
+]
+]
+},
+{
+"game": "pokemon",
+"saved": [
+{
+"key": "u_custom_1",
+"name": "Kit",
+"counts": true
+},
+{
+"key": "jumpstart",
+"name": "Play"
+},
+{
+"key": "u_custom_2",
+"name": "Drop",
+"counts": false
+},
+{
+"key": "pk_display",
+"name": "Play"
+},
+{
+"key": "u_custom_0",
+"name": "Kit"
+},
+{
+"key": "lor_display",
+"counts": true
+},
+{
+"key": "ygo_collection",
+"name": "Mein Booster",
+"counts": null
+}
+],
+"types": [
+{
+"key": "booster",
+"name": "Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "pk_blister",
+"name": "Blister",
+"counts": true,
+"builtin": true
+},
+{
+"key": "pk_display",
+"name": "Play",
+"counts": false,
+"builtin": true
+},
+{
+"key": "pk_etb",
+"name": "Top-Trainer-Box",
+"counts": false,
+"builtin": true
+},
+{
+"key": "pk_bundle",
+"name": "Booster-Bundle",
+"counts": false,
+"builtin": true
+},
+{
+"key": "pk_tin",
+"name": "Tin",
+"counts": false,
+"builtin": true
+},
+{
+"key": "pk_minitin",
+"name": "Mini-Tin",
+"counts": false,
+"builtin": true
+},
+{
+"key": "pk_collection",
+"name": "Kollektion",
+"counts": false,
+"builtin": true
+},
+{
+"key": "pk_premium",
+"name": "Premium-Kollektion",
+"counts": false,
+"builtin": true
+},
+{
+"key": "pk_buildbattle",
+"name": "Build & Battle",
+"counts": false,
+"builtin": true
+},
+{
+"key": "pk_deck",
+"name": "Themendeck",
+"counts": false,
+"builtin": true
+},
+{
+"key": "promo",
+"name": "Promo / Beilage",
+"counts": false,
+"builtin": true
+},
+{
+"key": "other",
+"name": "Sonstiges",
+"counts": false,
+"builtin": true
+},
+{
+"key": "trade",
+"name": "Tausch",
+"counts": false,
+"builtin": true
+},
+{
+"key": "purchase",
+"name": "Einzelkauf",
+"counts": false,
+"builtin": true
+},
+{
+"key": "u_custom_1",
+"name": "Kit",
+"counts": true,
+"builtin": false
+},
+{
+"key": "u_custom_2",
+"name": "Drop",
+"counts": false,
+"builtin": false
+},
+{
+"key": "u_custom_0",
+"name": "Kit",
+"counts": true,
+"builtin": false
+}
+],
+"names": [
+[
+"booster",
+"Booster"
+],
+[
+"pk_blister",
+"Blister"
+],
+[
+"pk_display",
+"Play"
+],
+[
+"nope",
+"nope"
+],
+[
+null,
+"Booster"
+],
+[
+"",
+"Booster"
+]
+],
+"counts": [
+[
+"booster",
+true
+],
+[
+"pk_blister",
+true
+],
+[
+"pk_display",
+false
+],
+[
+"nope",
+true
+],
+[
+null,
+true
+],
+[
+"",
+true
+]
+],
+"new_keys": [
+[
+"BOX",
+"u_box"
+],
+[
+"Secret Lair Drop",
+"u_secret_lair_drop"
+],
+[
+"Mystery Box!",
+"u_mystery_box"
+]
+]
+},
+{
+"game": "yugioh",
+"saved": [
+{
+"key": "collector"
+},
+{
+"key": "jumpstart"
+}
+],
+"types": [
+{
+"key": "booster",
+"name": "Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "ygo_display",
+"name": "Booster-Display",
+"counts": false,
+"builtin": true
+},
+{
+"key": "ygo_structure",
+"name": "Structure Deck",
+"counts": false,
+"builtin": true
+},
+{
+"key": "ygo_tin",
+"name": "Tin",
+"counts": false,
+"builtin": true
+},
+{
+"key": "ygo_collection",
+"name": "Kollektion / Box",
+"counts": false,
+"builtin": true
+},
+{
+"key": "promo",
+"name": "Promo / Beilage",
+"counts": false,
+"builtin": true
+},
+{
+"key": "other",
+"name": "Sonstiges",
+"counts": false,
+"builtin": true
+},
+{
+"key": "trade",
+"name": "Tausch",
+"counts": false,
+"builtin": true
+},
+{
+"key": "purchase",
+"name": "Einzelkauf",
+"counts": false,
+"builtin": true
+}
+],
+"names": [
+[
+"booster",
+"Booster"
+],
+[
+"ygo_display",
+"Booster-Display"
+],
+[
+"ygo_structure",
+"Structure Deck"
+],
+[
+"nope",
+"nope"
+],
+[
+null,
+"Booster"
+],
+[
+"",
+"Booster"
+]
+],
+"counts": [
+[
+"booster",
+true
+],
+[
+"ygo_display",
+false
+],
+[
+"ygo_structure",
+false
+],
+[
+"nope",
+true
+],
+[
+null,
+true
+],
+[
+"",
+true
+]
+],
+"new_keys": [
+[
+"Kollektion",
+"u_kollektion"
+],
+[
+"Mystery Box!",
+"u_mystery_box"
+],
+[
+"Prerelease-Kit",
+"u_prerelease_kit"
+]
+]
+},
+{
+"game": "lorcana",
+"saved": [
+{
+"key": "pk_collection",
+"name": "",
+"counts": true
+},
+{
+"key": "jumpstart",
+"counts": true
+},
+{
+"key": "u_custom_0",
+"name": "",
+"counts": true
+},
+{
+"key": "u_custom_1",
+"name": "",
+"counts": false
+},
+{
+"key": "u_custom_2",
+"name": "Drop",
+"counts": false
+},
+{
+"key": "lor_gift",
+"name": "Play"
+},
+{
+"key": "booster"
+},
+{
+"key": "ygo_collection",
+"name": "Mein Booster"
+}
+],
+"types": [
+{
+"key": "booster",
+"name": "Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "lor_display",
+"name": "Booster Display (24)",
+"counts": false,
+"builtin": true
+},
+{
+"key": "lor_trove",
+"name": "Illumineer's Trove",
+"counts": false,
+"builtin": true
+},
+{
+"key": "lor_gift",
+"name": "Play",
+"counts": false,
+"builtin": true
+},
+{
+"key": "lor_starter",
+"name": "Starter Deck",
+"counts": false,
+"builtin": true
+},
+{
+"key": "lor_quest",
+"name": "Illumineer's Quest",
+"counts": false,
+"builtin": true
+},
+{
+"key": "promo",
+"name": "Promo / insert",
+"counts": false,
+"builtin": true
+},
+{
+"key": "other",
+"name": "Other",
+"counts": false,
+"builtin": true
+},
+{
+"key": "trade",
+"name": "Trade",
+"counts": false,
+"builtin": true
+},
+{
+"key": "purchase",
+"name": "Single purchase",
+"counts": false,
+"builtin": true
+},
+{
+"key": "u_custom_2",
+"name": "Drop",
+"counts": false,
+"builtin": false
+}
+],
+"names": [
+[
+"booster",
+"Booster"
+],
+[
+"lor_display",
+"Booster Display (24)"
+],
+[
+"lor_trove",
+"Illumineer's Trove"
+],
+[
+"nope",
+"nope"
+],
+[
+null,
+"Booster"
+],
+[
+"",
+"Booster"
+]
+],
+"counts": [
+[
+"booster",
+true
+],
+[
+"lor_display",
+false
+],
+[
+"lor_trove",
+false
+],
+[
+"nope",
+true
+],
+[
+null,
+true
+],
+[
+"",
+true
+]
+],
+"new_keys": [
+[
+"Mystery Box!",
+"u_mystery_box"
+],
+[
+"Prerelease-Kit",
+"u_prerelease_kit"
+],
+[
+"Secret Lair Drop",
+"u_secret_lair_drop"
+]
+]
+},
+{
+"game": "mtg",
+"saved": [
+{
+"key": "u_custom_1",
+"name": "Drop",
+"counts": false
+},
+{
+"key": "jumpstart",
+"counts": true
+},
+{
+"key": "set"
+},
+{
+"key": "u_custom_2",
+"name": "",
+"counts": false
+},
+{
+"key": "lor_display",
+"name": "Play",
+"counts": false
+},
+{
+"key": "u_custom_0",
+"name": "Drop"
+},
+{
+"key": "pk_buildbattle",
+"name": "Tin klein",
+"counts": true
+},
+{
+"key": "ygo_tin",
+"name": "Play",
+"counts": null
+}
+],
+"types": [
+{
+"key": "booster",
+"name": "Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "play",
+"name": "Play Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "collector",
+"name": "Collector Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "set",
+"name": "Set Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "draft",
+"name": "Draft Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "jumpstart",
+"name": "Jumpstart Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "prerelease",
+"name": "Prerelease Pack",
+"counts": true,
+"builtin": true
+},
+{
+"key": "secretlair",
+"name": "Secret Lair",
+"counts": false,
+"builtin": true
+},
+{
+"key": "commander",
+"name": "Commander-Deck (Precon)",
+"counts": false,
+"builtin": true
+},
+{
+"key": "deck",
+"name": "Anderes Deck",
+"counts": false,
+"builtin": true
+},
+{
+"key": "promo",
+"name": "Promo / Beilage",
+"counts": false,
+"builtin": true
+},
+{
+"key": "other",
+"name": "Sonstiges",
+"counts": false,
+"builtin": true
+},
+{
+"key": "trade",
+"name": "Tausch",
+"counts": false,
+"builtin": true
+},
+{
+"key": "purchase",
+"name": "Einzelkauf",
+"counts": false,
+"builtin": true
+},
+{
+"key": "u_custom_1",
+"name": "Drop",
+"counts": false,
+"builtin": false
+},
+{
+"key": "u_custom_0",
+"name": "Drop",
+"counts": true,
+"builtin": false
+}
+],
+"names": [
+[
+"booster",
+"Booster"
+],
+[
+"play",
+"Play Booster"
+],
+[
+"collector",
+"Collector Booster"
+],
+[
+"nope",
+"nope"
+],
+[
+null,
+"Booster"
+],
+[
+"",
+"Booster"
+]
+],
+"counts": [
+[
+"booster",
+true
+],
+[
+"play",
+true
+],
+[
+"collector",
+true
+],
+[
+"nope",
+true
+],
+[
+null,
+true
+],
+[
+"",
+true
+]
+],
+"new_keys": [
+[
+"Prerelease-Kit",
+"u_prerelease_kit"
+],
+[
+"  ",
+"u_typ"
+],
+[
+"Box",
+"u_box"
+]
+]
+},
+{
+"game": "pokemon",
+"saved": [
+{
+"key": "collector",
+"name": "Play",
+"counts": null
+},
+{
+"key": "lor_gift",
+"name": "Tin klein",
+"counts": null
+},
+{
+"key": "u_custom_0",
+"name": "",
+"counts": true
+},
+{
+"key": "deck",
+"name": "",
+"counts": false
+},
+{
+"key": "lor_quest",
+"counts": false
+}
+],
+"types": [
+{
+"key": "booster",
+"name": "Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "pk_blister",
+"name": "Blister",
+"counts": true,
+"builtin": true
+},
+{
+"key": "pk_display",
+"name": "Booster-Display (36)",
+"counts": false,
+"builtin": true
+},
+{
+"key": "pk_etb",
+"name": "Top-Trainer-Box",
+"counts": false,
+"builtin": true
+},
+{
+"key": "pk_bundle",
+"name": "Booster-Bundle",
+"counts": false,
+"builtin": true
+},
+{
+"key": "pk_tin",
+"name": "Tin",
+"counts": false,
+"builtin": true
+},
+{
+"key": "pk_minitin",
+"name": "Mini-Tin",
+"counts": false,
+"builtin": true
+},
+{
+"key": "pk_collection",
+"name": "Kollektion",
+"counts": false,
+"builtin": true
+},
+{
+"key": "pk_premium",
+"name": "Premium-Kollektion",
+"counts": false,
+"builtin": true
+},
+{
+"key": "pk_buildbattle",
+"name": "Build & Battle",
+"counts": false,
+"builtin": true
+},
+{
+"key": "pk_deck",
+"name": "Themendeck",
+"counts": false,
+"builtin": true
+},
+{
+"key": "promo",
+"name": "Promo / Beilage",
+"counts": false,
+"builtin": true
+},
+{
+"key": "other",
+"name": "Sonstiges",
+"counts": false,
+"builtin": true
+},
+{
+"key": "trade",
+"name": "Tausch",
+"counts": false,
+"builtin": true
+},
+{
+"key": "purchase",
+"name": "Einzelkauf",
+"counts": false,
+"builtin": true
+}
+],
+"names": [
+[
+"booster",
+"Booster"
+],
+[
+"pk_blister",
+"Blister"
+],
+[
+"pk_display",
+"Booster-Display (36)"
+],
+[
+"nope",
+"nope"
+],
+[
+null,
+"Booster"
+],
+[
+"",
+"Booster"
+]
+],
+"counts": [
+[
+"booster",
+true
+],
+[
+"pk_blister",
+true
+],
+[
+"pk_display",
+false
+],
+[
+"nope",
+true
+],
+[
+null,
+true
+],
+[
+"",
+true
+]
+],
+"new_keys": [
+[
+"u",
+"u_u"
+],
+[
+"Mystery Box!",
+"u_mystery_box"
+],
+[
+"Prerelease-Kit",
+"u_prerelease_kit"
+]
+]
+},
+{
+"game": "yugioh",
+"saved": [
+{
+"key": "pk_deck",
+"name": "Mein Booster",
+"counts": null
+},
+{
+"key": "ygo_tin"
+},
+{
+"key": "ygo_collection",
+"name": "Tin klein",
+"counts": true
+},
+{
+"key": "secretlair",
+"name": "Play"
+},
+{
+"key": "pk_premium",
+"name": "Mein Booster",
+"counts": false
+},
+{
+"key": "u_custom_0",
+"name": "Drop",
+"counts": false
+},
+{
+"key": "jumpstart",
+"name": "",
+"counts": true
+}
+],
+"types": [
+{
+"key": "booster",
+"name": "Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "ygo_display",
+"name": "Booster-Display",
+"counts": false,
+"builtin": true
+},
+{
+"key": "ygo_structure",
+"name": "Structure Deck",
+"counts": false,
+"builtin": true
+},
+{
+"key": "ygo_tin",
+"name": "Tin",
+"counts": false,
+"builtin": true
+},
+{
+"key": "ygo_collection",
+"name": "Tin klein",
+"counts": true,
+"builtin": true
+},
+{
+"key": "promo",
+"name": "Promo / Beilage",
+"counts": false,
+"builtin": true
+},
+{
+"key": "other",
+"name": "Sonstiges",
+"counts": false,
+"builtin": true
+},
+{
+"key": "trade",
+"name": "Tausch",
+"counts": false,
+"builtin": true
+},
+{
+"key": "purchase",
+"name": "Einzelkauf",
+"counts": false,
+"builtin": true
+},
+{
+"key": "u_custom_0",
+"name": "Drop",
+"counts": false,
+"builtin": false
+}
+],
+"names": [
+[
+"booster",
+"Booster"
+],
+[
+"ygo_display",
+"Booster-Display"
+],
+[
+"ygo_structure",
+"Structure Deck"
+],
+[
+"nope",
+"nope"
+],
+[
+null,
+"Booster"
+],
+[
+"",
+"Booster"
+]
+],
+"counts": [
+[
+"booster",
+true
+],
+[
+"ygo_display",
+false
+],
+[
+"ygo_structure",
+false
+],
+[
+"nope",
+true
+],
+[
+null,
+true
+],
+[
+"",
+true
+]
+],
+"new_keys": [
+[
+"  ",
+"u_typ"
+],
+[
+"Box",
+"u_box"
+],
+[
+"box",
+"u_box"
+]
+]
+},
+{
+"game": "lorcana",
+"saved": [
+{
+"key": "pk_deck",
+"name": ""
+},
+{
+"key": "u_custom_1",
+"name": "Drop"
+},
+{
+"key": "pk_buildbattle",
+"name": ""
+},
+{
+"key": "u_custom_2",
+"name": "",
+"counts": true
+},
+{
+"key": "u_custom_0",
+"name": "",
+"counts": true
+}
+],
+"types": [
+{
+"key": "booster",
+"name": "Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "lor_display",
+"name": "Booster Display (24)",
+"counts": false,
+"builtin": true
+},
+{
+"key": "lor_trove",
+"name": "Illumineer's Trove",
+"counts": false,
+"builtin": true
+},
+{
+"key": "lor_gift",
+"name": "Gift Set",
+"counts": false,
+"builtin": true
+},
+{
+"key": "lor_starter",
+"name": "Starter Deck",
+"counts": false,
+"builtin": true
+},
+{
+"key": "lor_quest",
+"name": "Illumineer's Quest",
+"counts": false,
+"builtin": true
+},
+{
+"key": "promo",
+"name": "Promo / insert",
+"counts": false,
+"builtin": true
+},
+{
+"key": "other",
+"name": "Other",
+"counts": false,
+"builtin": true
+},
+{
+"key": "trade",
+"name": "Trade",
+"counts": false,
+"builtin": true
+},
+{
+"key": "purchase",
+"name": "Single purchase",
+"counts": false,
+"builtin": true
+},
+{
+"key": "u_custom_1",
+"name": "Drop",
+"counts": true,
+"builtin": false
+}
+],
+"names": [
+[
+"booster",
+"Booster"
+],
+[
+"lor_display",
+"Booster Display (24)"
+],
+[
+"lor_trove",
+"Illumineer's Trove"
+],
+[
+"nope",
+"nope"
+],
+[
+null,
+"Booster"
+],
+[
+"",
+"Booster"
+]
+],
+"counts": [
+[
+"booster",
+true
+],
+[
+"lor_display",
+false
+],
+[
+"lor_trove",
+false
+],
+[
+"nope",
+true
+],
+[
+null,
+true
+],
+[
+"",
+true
+]
+],
+"new_keys": [
+[
+"Über-Pack",
+"u_ber_pack"
+],
+[
+"box",
+"u_box"
+],
+[
+"u",
+"u_u"
+]
+]
+},
+{
+"game": "mtg",
+"saved": [
+{
+"key": "purchase",
+"name": "Play",
+"counts": false
+},
+{
+"key": "set"
+},
+{
+"key": "lor_display",
+"counts": null
+},
+{
+"key": "u_custom_2",
+"name": ""
+},
+{
+"key": "u_custom_1",
+"name": "Kit"
+},
+{
+"key": "u_custom_0",
+"name": "Drop"
+}
+],
+"types": [
+{
+"key": "booster",
+"name": "Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "play",
+"name": "Play Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "collector",
+"name": "Collector Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "set",
+"name": "Set Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "draft",
+"name": "Draft Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "jumpstart",
+"name": "Jumpstart Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "prerelease",
+"name": "Prerelease Pack",
+"counts": true,
+"builtin": true
+},
+{
+"key": "secretlair",
+"name": "Secret Lair",
+"counts": false,
+"builtin": true
+},
+{
+"key": "commander",
+"name": "Commander-Deck (Precon)",
+"counts": false,
+"builtin": true
+},
+{
+"key": "deck",
+"name": "Anderes Deck",
+"counts": false,
+"builtin": true
+},
+{
+"key": "promo",
+"name": "Promo / Beilage",
+"counts": false,
+"builtin": true
+},
+{
+"key": "other",
+"name": "Sonstiges",
+"counts": false,
+"builtin": true
+},
+{
+"key": "trade",
+"name": "Tausch",
+"counts": false,
+"builtin": true
+},
+{
+"key": "purchase",
+"name": "Play",
+"counts": false,
+"builtin": true
+},
+{
+"key": "u_custom_1",
+"name": "Kit",
+"counts": true,
+"builtin": false
+},
+{
+"key": "u_custom_0",
+"name": "Drop",
+"counts": true,
+"builtin": false
+}
+],
+"names": [
+[
+"booster",
+"Booster"
+],
+[
+"play",
+"Play Booster"
+],
+[
+"collector",
+"Collector Booster"
+],
+[
+"nope",
+"nope"
+],
+[
+null,
+"Booster"
+],
+[
+"",
+"Booster"
+]
+],
+"counts": [
+[
+"booster",
+true
+],
+[
+"play",
+true
+],
+[
+"collector",
+true
+],
+[
+"nope",
+true
+],
+[
+null,
+true
+],
+[
+"",
+true
+]
+],
+"new_keys": [
+[
+"box",
+"u_box"
+],
+[
+"Secret Lair Drop",
+"u_secret_lair_drop"
+],
+[
+"u",
+"u_u"
+]
+]
+},
+{
+"game": "pokemon",
+"saved": [
+{
+"key": "prerelease",
+"name": "Mein Booster",
+"counts": true
+},
+{
+"key": "u_custom_0",
+"name": "",
+"counts": true
+},
+{
+"key": "u_custom_1",
+"name": "Drop",
+"counts": true
+},
+{
+"key": "pk_display",
+"name": "",
+"counts": false
+}
+],
+"types": [
+{
+"key": "booster",
+"name": "Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "pk_blister",
+"name": "Blister",
+"counts": true,
+"builtin": true
+},
+{
+"key": "pk_display",
+"name": "Booster-Display (36)",
+"counts": false,
+"builtin": true
+},
+{
+"key": "pk_etb",
+"name": "Top-Trainer-Box",
+"counts": false,
+"builtin": true
+},
+{
+"key": "pk_bundle",
+"name": "Booster-Bundle",
+"counts": false,
+"builtin": true
+},
+{
+"key": "pk_tin",
+"name": "Tin",
+"counts": false,
+"builtin": true
+},
+{
+"key": "pk_minitin",
+"name": "Mini-Tin",
+"counts": false,
+"builtin": true
+},
+{
+"key": "pk_collection",
+"name": "Kollektion",
+"counts": false,
+"builtin": true
+},
+{
+"key": "pk_premium",
+"name": "Premium-Kollektion",
+"counts": false,
+"builtin": true
+},
+{
+"key": "pk_buildbattle",
+"name": "Build & Battle",
+"counts": false,
+"builtin": true
+},
+{
+"key": "pk_deck",
+"name": "Themendeck",
+"counts": false,
+"builtin": true
+},
+{
+"key": "promo",
+"name": "Promo / Beilage",
+"counts": false,
+"builtin": true
+},
+{
+"key": "other",
+"name": "Sonstiges",
+"counts": false,
+"builtin": true
+},
+{
+"key": "trade",
+"name": "Tausch",
+"counts": false,
+"builtin": true
+},
+{
+"key": "purchase",
+"name": "Einzelkauf",
+"counts": false,
+"builtin": true
+},
+{
+"key": "u_custom_1",
+"name": "Drop",
+"counts": true,
+"builtin": false
+}
+],
+"names": [
+[
+"booster",
+"Booster"
+],
+[
+"pk_blister",
+"Blister"
+],
+[
+"pk_display",
+"Booster-Display (36)"
+],
+[
+"nope",
+"nope"
+],
+[
+null,
+"Booster"
+],
+[
+"",
+"Booster"
+]
+],
+"counts": [
+[
+"booster",
+true
+],
+[
+"pk_blister",
+true
+],
+[
+"pk_display",
+false
+],
+[
+"nope",
+true
+],
+[
+null,
+true
+],
+[
+"",
+true
+]
+],
+"new_keys": [
+[
+"Prerelease-Kit",
+"u_prerelease_kit"
+],
+[
+"Kollektion",
+"u_kollektion"
+],
+[
+"Secret Lair Drop",
+"u_secret_lair_drop"
+]
+]
+},
+{
+"game": "yugioh",
+"saved": [
+{
+"key": "pk_bundle",
+"name": "Play"
+},
+{
+"key": "commander",
+"name": "Tin klein",
+"counts": true
+},
+{
+"key": "pk_blister",
+"name": "Mein Booster"
+},
+{
+"key": "set"
+},
+{
+"key": "u_custom_0",
+"name": "Drop",
+"counts": true
+}
+],
+"types": [
+{
+"key": "booster",
+"name": "Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "ygo_display",
+"name": "Booster-Display",
+"counts": false,
+"builtin": true
+},
+{
+"key": "ygo_structure",
+"name": "Structure Deck",
+"counts": false,
+"builtin": true
+},
+{
+"key": "ygo_tin",
+"name": "Tin",
+"counts": false,
+"builtin": true
+},
+{
+"key": "ygo_collection",
+"name": "Kollektion / Box",
+"counts": false,
+"builtin": true
+},
+{
+"key": "promo",
+"name": "Promo / Beilage",
+"counts": false,
+"builtin": true
+},
+{
+"key": "other",
+"name": "Sonstiges",
+"counts": false,
+"builtin": true
+},
+{
+"key": "trade",
+"name": "Tausch",
+"counts": false,
+"builtin": true
+},
+{
+"key": "purchase",
+"name": "Einzelkauf",
+"counts": false,
+"builtin": true
+},
+{
+"key": "u_custom_0",
+"name": "Drop",
+"counts": true,
+"builtin": false
+}
+],
+"names": [
+[
+"booster",
+"Booster"
+],
+[
+"ygo_display",
+"Booster-Display"
+],
+[
+"ygo_structure",
+"Structure Deck"
+],
+[
+"nope",
+"nope"
+],
+[
+null,
+"Booster"
+],
+[
+"",
+"Booster"
+]
+],
+"counts": [
+[
+"booster",
+true
+],
+[
+"ygo_display",
+false
+],
+[
+"ygo_structure",
+false
+],
+[
+"nope",
+true
+],
+[
+null,
+true
+],
+[
+"",
+true
+]
+],
+"new_keys": [
+[
+"Mystery Box!",
+"u_mystery_box"
+],
+[
+"Box",
+"u_box"
+],
+[
+"  ",
+"u_typ"
+]
+]
+},
+{
+"game": "lorcana",
+"saved": [
+{
+"key": "pk_minitin"
+},
+{
+"key": "u_custom_1",
+"name": ""
+},
+{
+"key": "u_custom_2",
+"name": "Drop",
+"counts": false
+},
+{
+"key": "u_custom_0",
+"name": "Kit",
+"counts": false
+},
+{
+"key": "play",
+"name": "Mein Booster",
+"counts": false
+}
+],
+"types": [
+{
+"key": "booster",
+"name": "Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "lor_display",
+"name": "Booster Display (24)",
+"counts": false,
+"builtin": true
+},
+{
+"key": "lor_trove",
+"name": "Illumineer's Trove",
+"counts": false,
+"builtin": true
+},
+{
+"key": "lor_gift",
+"name": "Gift Set",
+"counts": false,
+"builtin": true
+},
+{
+"key": "lor_starter",
+"name": "Starter Deck",
+"counts": false,
+"builtin": true
+},
+{
+"key": "lor_quest",
+"name": "Illumineer's Quest",
+"counts": false,
+"builtin": true
+},
+{
+"key": "promo",
+"name": "Promo / insert",
+"counts": false,
+"builtin": true
+},
+{
+"key": "other",
+"name": "Other",
+"counts": false,
+"builtin": true
+},
+{
+"key": "trade",
+"name": "Trade",
+"counts": false,
+"builtin": true
+},
+{
+"key": "purchase",
+"name": "Single purchase",
+"counts": false,
+"builtin": true
+},
+{
+"key": "u_custom_2",
+"name": "Drop",
+"counts": false,
+"builtin": false
+},
+{
+"key": "u_custom_0",
+"name": "Kit",
+"counts": false,
+"builtin": false
+}
+],
+"names": [
+[
+"booster",
+"Booster"
+],
+[
+"lor_display",
+"Booster Display (24)"
+],
+[
+"lor_trove",
+"Illumineer's Trove"
+],
+[
+"nope",
+"nope"
+],
+[
+null,
+"Booster"
+],
+[
+"",
+"Booster"
+]
+],
+"counts": [
+[
+"booster",
+true
+],
+[
+"lor_display",
+false
+],
+[
+"lor_trove",
+false
+],
+[
+"nope",
+true
+],
+[
+null,
+true
+],
+[
+"",
+true
+]
+],
+"new_keys": [
+[
+"BOX",
+"u_box"
+],
+[
+"Kollektion",
+"u_kollektion"
+],
+[
+"  ",
+"u_typ"
+]
+]
+},
+{
+"game": "mtg",
+"saved": [
+{
+"key": "pk_premium",
+"name": "Tin klein",
+"counts": true
+},
+{
+"key": "ygo_tin",
+"counts": false
+}
+],
+"types": [
+{
+"key": "booster",
+"name": "Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "play",
+"name": "Play Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "collector",
+"name": "Collector Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "set",
+"name": "Set Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "draft",
+"name": "Draft Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "jumpstart",
+"name": "Jumpstart Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "prerelease",
+"name": "Prerelease Pack",
+"counts": true,
+"builtin": true
+},
+{
+"key": "secretlair",
+"name": "Secret Lair",
+"counts": false,
+"builtin": true
+},
+{
+"key": "commander",
+"name": "Commander-Deck (Precon)",
+"counts": false,
+"builtin": true
+},
+{
+"key": "deck",
+"name": "Anderes Deck",
+"counts": false,
+"builtin": true
+},
+{
+"key": "promo",
+"name": "Promo / Beilage",
+"counts": false,
+"builtin": true
+},
+{
+"key": "other",
+"name": "Sonstiges",
+"counts": false,
+"builtin": true
+},
+{
+"key": "trade",
+"name": "Tausch",
+"counts": false,
+"builtin": true
+},
+{
+"key": "purchase",
+"name": "Einzelkauf",
+"counts": false,
+"builtin": true
+}
+],
+"names": [
+[
+"booster",
+"Booster"
+],
+[
+"play",
+"Play Booster"
+],
+[
+"collector",
+"Collector Booster"
+],
+[
+"nope",
+"nope"
+],
+[
+null,
+"Booster"
+],
+[
+"",
+"Booster"
+]
+],
+"counts": [
+[
+"booster",
+true
+],
+[
+"play",
+true
+],
+[
+"collector",
+true
+],
+[
+"nope",
+true
+],
+[
+null,
+true
+],
+[
+"",
+true
+]
+],
+"new_keys": [
+[
+"Box",
+"u_box"
+],
+[
+"  ",
+"u_typ"
+],
+[
+"Prerelease-Kit",
+"u_prerelease_kit"
+]
+]
+},
+{
+"game": "pokemon",
+"saved": [
+{
+"key": "u_custom_0",
+"name": "Kit"
+},
+{
+"key": "set",
+"counts": null
+},
+{
+"key": "u_custom_1",
+"name": ""
+},
+{
+"key": "u_custom_2",
+"name": "Kit",
+"counts": true
+},
+{
+"key": "pk_buildbattle",
+"name": "Tin klein",
+"counts": true
+},
+{
+"key": "jumpstart",
+"name": "Play"
+}
+],
+"types": [
+{
+"key": "booster",
+"name": "Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "pk_blister",
+"name": "Blister",
+"counts": true,
+"builtin": true
+},
+{
+"key": "pk_display",
+"name": "Booster-Display (36)",
+"counts": false,
+"builtin": true
+},
+{
+"key": "pk_etb",
+"name": "Top-Trainer-Box",
+"counts": false,
+"builtin": true
+},
+{
+"key": "pk_bundle",
+"name": "Booster-Bundle",
+"counts": false,
+"builtin": true
+},
+{
+"key": "pk_tin",
+"name": "Tin",
+"counts": false,
+"builtin": true
+},
+{
+"key": "pk_minitin",
+"name": "Mini-Tin",
+"counts": false,
+"builtin": true
+},
+{
+"key": "pk_collection",
+"name": "Kollektion",
+"counts": false,
+"builtin": true
+},
+{
+"key": "pk_premium",
+"name": "Premium-Kollektion",
+"counts": false,
+"builtin": true
+},
+{
+"key": "pk_buildbattle",
+"name": "Tin klein",
+"counts": true,
+"builtin": true
+},
+{
+"key": "pk_deck",
+"name": "Themendeck",
+"counts": false,
+"builtin": true
+},
+{
+"key": "promo",
+"name": "Promo / Beilage",
+"counts": false,
+"builtin": true
+},
+{
+"key": "other",
+"name": "Sonstiges",
+"counts": false,
+"builtin": true
+},
+{
+"key": "trade",
+"name": "Tausch",
+"counts": false,
+"builtin": true
+},
+{
+"key": "purchase",
+"name": "Einzelkauf",
+"counts": false,
+"builtin": true
+},
+{
+"key": "u_custom_0",
+"name": "Kit",
+"counts": true,
+"builtin": false
+},
+{
+"key": "u_custom_2",
+"name": "Kit",
+"counts": true,
+"builtin": false
+}
+],
+"names": [
+[
+"booster",
+"Booster"
+],
+[
+"pk_blister",
+"Blister"
+],
+[
+"pk_display",
+"Booster-Display (36)"
+],
+[
+"nope",
+"nope"
+],
+[
+null,
+"Booster"
+],
+[
+"",
+"Booster"
+]
+],
+"counts": [
+[
+"booster",
+true
+],
+[
+"pk_blister",
+true
+],
+[
+"pk_display",
+false
+],
+[
+"nope",
+true
+],
+[
+null,
+true
+],
+[
+"",
+true
+]
+],
+"new_keys": [
+[
+"Über-Pack",
+"u_ber_pack"
+],
+[
+"Box",
+"u_box"
+],
+[
+"Kollektion",
+"u_kollektion"
+]
+]
+},
+{
+"game": "yugioh",
+"saved": [
+{
+"key": "jumpstart"
+},
+{
+"key": "pk_display",
+"name": "Tin klein",
+"counts": true
+},
+{
+"key": "lor_display"
+},
+{
+"key": "set",
+"name": ""
+}
+],
+"types": [
+{
+"key": "booster",
+"name": "Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "ygo_display",
+"name": "Booster-Display",
+"counts": false,
+"builtin": true
+},
+{
+"key": "ygo_structure",
+"name": "Structure Deck",
+"counts": false,
+"builtin": true
+},
+{
+"key": "ygo_tin",
+"name": "Tin",
+"counts": false,
+"builtin": true
+},
+{
+"key": "ygo_collection",
+"name": "Kollektion / Box",
+"counts": false,
+"builtin": true
+},
+{
+"key": "promo",
+"name": "Promo / Beilage",
+"counts": false,
+"builtin": true
+},
+{
+"key": "other",
+"name": "Sonstiges",
+"counts": false,
+"builtin": true
+},
+{
+"key": "trade",
+"name": "Tausch",
+"counts": false,
+"builtin": true
+},
+{
+"key": "purchase",
+"name": "Einzelkauf",
+"counts": false,
+"builtin": true
+}
+],
+"names": [
+[
+"booster",
+"Booster"
+],
+[
+"ygo_display",
+"Booster-Display"
+],
+[
+"ygo_structure",
+"Structure Deck"
+],
+[
+"nope",
+"nope"
+],
+[
+null,
+"Booster"
+],
+[
+"",
+"Booster"
+]
+],
+"counts": [
+[
+"booster",
+true
+],
+[
+"ygo_display",
+false
+],
+[
+"ygo_structure",
+false
+],
+[
+"nope",
+true
+],
+[
+null,
+true
+],
+[
+"",
+true
+]
+],
+"new_keys": [
+[
+"Prerelease-Kit",
+"u_prerelease_kit"
+],
+[
+"Mystery Box!",
+"u_mystery_box"
+],
+[
+"Über-Pack",
+"u_ber_pack"
+]
+]
+},
+{
+"game": "lorcana",
+"saved": [
+{
+"key": "pk_bundle",
+"name": "Play"
+},
+{
+"key": "u_custom_0",
+"name": "Drop"
+},
+{
+"key": "trade",
+"name": "Tin klein",
+"counts": true
+}
+],
+"types": [
+{
+"key": "booster",
+"name": "Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "lor_display",
+"name": "Booster Display (24)",
+"counts": false,
+"builtin": true
+},
+{
+"key": "lor_trove",
+"name": "Illumineer's Trove",
+"counts": false,
+"builtin": true
+},
+{
+"key": "lor_gift",
+"name": "Gift Set",
+"counts": false,
+"builtin": true
+},
+{
+"key": "lor_starter",
+"name": "Starter Deck",
+"counts": false,
+"builtin": true
+},
+{
+"key": "lor_quest",
+"name": "Illumineer's Quest",
+"counts": false,
+"builtin": true
+},
+{
+"key": "promo",
+"name": "Promo / insert",
+"counts": false,
+"builtin": true
+},
+{
+"key": "other",
+"name": "Other",
+"counts": false,
+"builtin": true
+},
+{
+"key": "trade",
+"name": "Tin klein",
+"counts": true,
+"builtin": true
+},
+{
+"key": "purchase",
+"name": "Single purchase",
+"counts": false,
+"builtin": true
+},
+{
+"key": "u_custom_0",
+"name": "Drop",
+"counts": true,
+"builtin": false
+}
+],
+"names": [
+[
+"booster",
+"Booster"
+],
+[
+"lor_display",
+"Booster Display (24)"
+],
+[
+"lor_trove",
+"Illumineer's Trove"
+],
+[
+"nope",
+"nope"
+],
+[
+null,
+"Booster"
+],
+[
+"",
+"Booster"
+]
+],
+"counts": [
+[
+"booster",
+true
+],
+[
+"lor_display",
+false
+],
+[
+"lor_trove",
+false
+],
+[
+"nope",
+true
+],
+[
+null,
+true
+],
+[
+"",
+true
+]
+],
+"new_keys": [
+[
+"u",
+"u_u"
+],
+[
+"BOX",
+"u_box"
+],
+[
+"  ",
+"u_typ"
+]
+]
+},
+{
+"game": "mtg",
+"saved": [
+{
+"key": "purchase",
+"name": "Tin klein"
+},
+{
+"key": "ygo_collection",
+"counts": null
+},
+{
+"key": "u_custom_0",
+"name": ""
+},
+{
+"key": "lor_quest",
+"name": "Play"
+},
+{
+"key": "lor_starter",
+"name": "Tin klein",
+"counts": false
+},
+{
+"key": "deck",
+"name": "Play",
+"counts": null
+},
+{
+"key": "ygo_tin",
+"name": "",
+"counts": null
+}
+],
+"types": [
+{
+"key": "booster",
+"name": "Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "play",
+"name": "Play Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "collector",
+"name": "Collector Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "set",
+"name": "Set Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "draft",
+"name": "Draft Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "jumpstart",
+"name": "Jumpstart Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "prerelease",
+"name": "Prerelease Pack",
+"counts": true,
+"builtin": true
+},
+{
+"key": "secretlair",
+"name": "Secret Lair",
+"counts": false,
+"builtin": true
+},
+{
+"key": "commander",
+"name": "Commander-Deck (Precon)",
+"counts": false,
+"builtin": true
+},
+{
+"key": "deck",
+"name": "Play",
+"counts": null,
+"builtin": true
+},
+{
+"key": "promo",
+"name": "Promo / Beilage",
+"counts": false,
+"builtin": true
+},
+{
+"key": "other",
+"name": "Sonstiges",
+"counts": false,
+"builtin": true
+},
+{
+"key": "trade",
+"name": "Tausch",
+"counts": false,
+"builtin": true
+},
+{
+"key": "purchase",
+"name": "Tin klein",
+"counts": false,
+"builtin": true
+}
+],
+"names": [
+[
+"booster",
+"Booster"
+],
+[
+"play",
+"Play Booster"
+],
+[
+"collector",
+"Collector Booster"
+],
+[
+"nope",
+"nope"
+],
+[
+null,
+"Booster"
+],
+[
+"",
+"Booster"
+]
+],
+"counts": [
+[
+"booster",
+true
+],
+[
+"play",
+true
+],
+[
+"collector",
+true
+],
+[
+"nope",
+true
+],
+[
+null,
+true
+],
+[
+"",
+true
+]
+],
+"new_keys": [
+[
+"u",
+"u_u"
+],
+[
+"BOX",
+"u_box"
+],
+[
+"box",
+"u_box"
+]
+]
+},
+{
+"game": "pokemon",
+"saved": [
+{
+"key": "u_custom_0",
+"name": "Kit",
+"counts": true
+}
+],
+"types": [
+{
+"key": "booster",
+"name": "Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "pk_blister",
+"name": "Blister",
+"counts": true,
+"builtin": true
+},
+{
+"key": "pk_display",
+"name": "Booster-Display (36)",
+"counts": false,
+"builtin": true
+},
+{
+"key": "pk_etb",
+"name": "Top-Trainer-Box",
+"counts": false,
+"builtin": true
+},
+{
+"key": "pk_bundle",
+"name": "Booster-Bundle",
+"counts": false,
+"builtin": true
+},
+{
+"key": "pk_tin",
+"name": "Tin",
+"counts": false,
+"builtin": true
+},
+{
+"key": "pk_minitin",
+"name": "Mini-Tin",
+"counts": false,
+"builtin": true
+},
+{
+"key": "pk_collection",
+"name": "Kollektion",
+"counts": false,
+"builtin": true
+},
+{
+"key": "pk_premium",
+"name": "Premium-Kollektion",
+"counts": false,
+"builtin": true
+},
+{
+"key": "pk_buildbattle",
+"name": "Build & Battle",
+"counts": false,
+"builtin": true
+},
+{
+"key": "pk_deck",
+"name": "Themendeck",
+"counts": false,
+"builtin": true
+},
+{
+"key": "promo",
+"name": "Promo / Beilage",
+"counts": false,
+"builtin": true
+},
+{
+"key": "other",
+"name": "Sonstiges",
+"counts": false,
+"builtin": true
+},
+{
+"key": "trade",
+"name": "Tausch",
+"counts": false,
+"builtin": true
+},
+{
+"key": "purchase",
+"name": "Einzelkauf",
+"counts": false,
+"builtin": true
+},
+{
+"key": "u_custom_0",
+"name": "Kit",
+"counts": true,
+"builtin": false
+}
+],
+"names": [
+[
+"booster",
+"Booster"
+],
+[
+"pk_blister",
+"Blister"
+],
+[
+"pk_display",
+"Booster-Display (36)"
+],
+[
+"nope",
+"nope"
+],
+[
+null,
+"Booster"
+],
+[
+"",
+"Booster"
+]
+],
+"counts": [
+[
+"booster",
+true
+],
+[
+"pk_blister",
+true
+],
+[
+"pk_display",
+false
+],
+[
+"nope",
+true
+],
+[
+null,
+true
+],
+[
+"",
+true
+]
+],
+"new_keys": [
+[
+"u",
+"u_u"
+],
+[
+"BOX",
+"u_box"
+],
+[
+"Secret Lair Drop",
+"u_secret_lair_drop"
+]
+]
+},
+{
+"game": "yugioh",
+"saved": [
+{
+"key": "u_custom_0",
+"name": "Drop"
+}
+],
+"types": [
+{
+"key": "booster",
+"name": "Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "ygo_display",
+"name": "Booster-Display",
+"counts": false,
+"builtin": true
+},
+{
+"key": "ygo_structure",
+"name": "Structure Deck",
+"counts": false,
+"builtin": true
+},
+{
+"key": "ygo_tin",
+"name": "Tin",
+"counts": false,
+"builtin": true
+},
+{
+"key": "ygo_collection",
+"name": "Kollektion / Box",
+"counts": false,
+"builtin": true
+},
+{
+"key": "promo",
+"name": "Promo / Beilage",
+"counts": false,
+"builtin": true
+},
+{
+"key": "other",
+"name": "Sonstiges",
+"counts": false,
+"builtin": true
+},
+{
+"key": "trade",
+"name": "Tausch",
+"counts": false,
+"builtin": true
+},
+{
+"key": "purchase",
+"name": "Einzelkauf",
+"counts": false,
+"builtin": true
+},
+{
+"key": "u_custom_0",
+"name": "Drop",
+"counts": true,
+"builtin": false
+}
+],
+"names": [
+[
+"booster",
+"Booster"
+],
+[
+"ygo_display",
+"Booster-Display"
+],
+[
+"ygo_structure",
+"Structure Deck"
+],
+[
+"nope",
+"nope"
+],
+[
+null,
+"Booster"
+],
+[
+"",
+"Booster"
+]
+],
+"counts": [
+[
+"booster",
+true
+],
+[
+"ygo_display",
+false
+],
+[
+"ygo_structure",
+false
+],
+[
+"nope",
+true
+],
+[
+null,
+true
+],
+[
+"",
+true
+]
+],
+"new_keys": [
+[
+"Bundle 2024",
+"u_bundle_2024"
+],
+[
+"box",
+"u_box"
+],
+[
+"Box",
+"u_box"
+]
+]
+},
+{
+"game": "lorcana",
+"saved": [
+{
+"key": "trade",
+"name": "Play"
+},
+{
+"key": "u_custom_1",
+"name": ""
+},
+{
+"key": "u_custom_2",
+"name": "Drop",
+"counts": true
+},
+{
+"key": "u_custom_0",
+"name": "",
+"counts": false
+},
+{
+"key": "lor_starter"
+},
+{
+"key": "pk_minitin",
+"name": ""
+},
+{
+"key": "lor_trove",
+"name": "Mein Booster",
+"counts": false
+}
+],
+"types": [
+{
+"key": "booster",
+"name": "Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "lor_display",
+"name": "Booster Display (24)",
+"counts": false,
+"builtin": true
+},
+{
+"key": "lor_trove",
+"name": "Mein Booster",
+"counts": false,
+"builtin": true
+},
+{
+"key": "lor_gift",
+"name": "Gift Set",
+"counts": false,
+"builtin": true
+},
+{
+"key": "lor_starter",
+"name": "Starter Deck",
+"counts": false,
+"builtin": true
+},
+{
+"key": "lor_quest",
+"name": "Illumineer's Quest",
+"counts": false,
+"builtin": true
+},
+{
+"key": "promo",
+"name": "Promo / insert",
+"counts": false,
+"builtin": true
+},
+{
+"key": "other",
+"name": "Other",
+"counts": false,
+"builtin": true
+},
+{
+"key": "trade",
+"name": "Play",
+"counts": false,
+"builtin": true
+},
+{
+"key": "purchase",
+"name": "Single purchase",
+"counts": false,
+"builtin": true
+},
+{
+"key": "u_custom_2",
+"name": "Drop",
+"counts": true,
+"builtin": false
+}
+],
+"names": [
+[
+"booster",
+"Booster"
+],
+[
+"lor_display",
+"Booster Display (24)"
+],
+[
+"lor_trove",
+"Mein Booster"
+],
+[
+"nope",
+"nope"
+],
+[
+null,
+"Booster"
+],
+[
+"",
+"Booster"
+]
+],
+"counts": [
+[
+"booster",
+true
+],
+[
+"lor_display",
+false
+],
+[
+"lor_trove",
+false
+],
+[
+"nope",
+true
+],
+[
+null,
+true
+],
+[
+"",
+true
+]
+],
+"new_keys": [
+[
+"Secret Lair Drop",
+"u_secret_lair_drop"
+],
+[
+"Kollektion",
+"u_kollektion"
+],
+[
+"u",
+"u_u"
+]
+]
+},
+{
+"game": "mtg",
+"saved": [
+{
+"key": "u_custom_0",
+"name": "",
+"counts": false
+},
+{
+"key": "set",
+"name": "Mein Booster",
+"counts": false
+},
+{
+"key": "u_custom_1",
+"name": "",
+"counts": true
+}
+],
+"types": [
+{
+"key": "booster",
+"name": "Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "play",
+"name": "Play Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "collector",
+"name": "Collector Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "set",
+"name": "Mein Booster",
+"counts": false,
+"builtin": true
+},
+{
+"key": "draft",
+"name": "Draft Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "jumpstart",
+"name": "Jumpstart Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "prerelease",
+"name": "Prerelease Pack",
+"counts": true,
+"builtin": true
+},
+{
+"key": "secretlair",
+"name": "Secret Lair",
+"counts": false,
+"builtin": true
+},
+{
+"key": "commander",
+"name": "Commander-Deck (Precon)",
+"counts": false,
+"builtin": true
+},
+{
+"key": "deck",
+"name": "Anderes Deck",
+"counts": false,
+"builtin": true
+},
+{
+"key": "promo",
+"name": "Promo / Beilage",
+"counts": false,
+"builtin": true
+},
+{
+"key": "other",
+"name": "Sonstiges",
+"counts": false,
+"builtin": true
+},
+{
+"key": "trade",
+"name": "Tausch",
+"counts": false,
+"builtin": true
+},
+{
+"key": "purchase",
+"name": "Einzelkauf",
+"counts": false,
+"builtin": true
+}
+],
+"names": [
+[
+"booster",
+"Booster"
+],
+[
+"play",
+"Play Booster"
+],
+[
+"collector",
+"Collector Booster"
+],
+[
+"nope",
+"nope"
+],
+[
+null,
+"Booster"
+],
+[
+"",
+"Booster"
+]
+],
+"counts": [
+[
+"booster",
+true
+],
+[
+"play",
+true
+],
+[
+"collector",
+true
+],
+[
+"nope",
+true
+],
+[
+null,
+true
+],
+[
+"",
+true
+]
+],
+"new_keys": [
+[
+"Kollektion",
+"u_kollektion"
+],
+[
+"Box",
+"u_box"
+],
+[
+"BOX",
+"u_box"
+]
+]
+},
+{
+"game": "pokemon",
+"saved": [
+{
+"key": "u_custom_0",
+"name": ""
+},
+{
+"key": "u_custom_1",
+"name": "Drop",
+"counts": false
+}
+],
+"types": [
+{
+"key": "booster",
+"name": "Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "pk_blister",
+"name": "Blister",
+"counts": true,
+"builtin": true
+},
+{
+"key": "pk_display",
+"name": "Booster-Display (36)",
+"counts": false,
+"builtin": true
+},
+{
+"key": "pk_etb",
+"name": "Top-Trainer-Box",
+"counts": false,
+"builtin": true
+},
+{
+"key": "pk_bundle",
+"name": "Booster-Bundle",
+"counts": false,
+"builtin": true
+},
+{
+"key": "pk_tin",
+"name": "Tin",
+"counts": false,
+"builtin": true
+},
+{
+"key": "pk_minitin",
+"name": "Mini-Tin",
+"counts": false,
+"builtin": true
+},
+{
+"key": "pk_collection",
+"name": "Kollektion",
+"counts": false,
+"builtin": true
+},
+{
+"key": "pk_premium",
+"name": "Premium-Kollektion",
+"counts": false,
+"builtin": true
+},
+{
+"key": "pk_buildbattle",
+"name": "Build & Battle",
+"counts": false,
+"builtin": true
+},
+{
+"key": "pk_deck",
+"name": "Themendeck",
+"counts": false,
+"builtin": true
+},
+{
+"key": "promo",
+"name": "Promo / Beilage",
+"counts": false,
+"builtin": true
+},
+{
+"key": "other",
+"name": "Sonstiges",
+"counts": false,
+"builtin": true
+},
+{
+"key": "trade",
+"name": "Tausch",
+"counts": false,
+"builtin": true
+},
+{
+"key": "purchase",
+"name": "Einzelkauf",
+"counts": false,
+"builtin": true
+},
+{
+"key": "u_custom_1",
+"name": "Drop",
+"counts": false,
+"builtin": false
+}
+],
+"names": [
+[
+"booster",
+"Booster"
+],
+[
+"pk_blister",
+"Blister"
+],
+[
+"pk_display",
+"Booster-Display (36)"
+],
+[
+"nope",
+"nope"
+],
+[
+null,
+"Booster"
+],
+[
+"",
+"Booster"
+]
+],
+"counts": [
+[
+"booster",
+true
+],
+[
+"pk_blister",
+true
+],
+[
+"pk_display",
+false
+],
+[
+"nope",
+true
+],
+[
+null,
+true
+],
+[
+"",
+true
+]
+],
+"new_keys": [
+[
+"  ",
+"u_typ"
+],
+[
+"Box",
+"u_box"
+],
+[
+"Mystery Box!",
+"u_mystery_box"
+]
+]
+},
+{
+"game": "yugioh",
+"saved": [
+{
+"key": "purchase",
+"name": "Tin klein"
+},
+{
+"key": "pk_bundle",
+"name": "Play",
+"counts": false
+},
+{
+"key": "booster",
+"name": "Mein Booster",
+"counts": true
+},
+{
+"key": "ygo_structure",
+"name": "Tin klein",
+"counts": null
+},
+{
+"key": "u_custom_0",
+"name": "Drop",
+"counts": true
+},
+{
+"key": "u_custom_1",
+"name": ""
+}
+],
+"types": [
+{
+"key": "booster",
+"name": "Mein Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "ygo_display",
+"name": "Booster-Display",
+"counts": false,
+"builtin": true
+},
+{
+"key": "ygo_structure",
+"name": "Tin klein",
+"counts": null,
+"builtin": true
+},
+{
+"key": "ygo_tin",
+"name": "Tin",
+"counts": false,
+"builtin": true
+},
+{
+"key": "ygo_collection",
+"name": "Kollektion / Box",
+"counts": false,
+"builtin": true
+},
+{
+"key": "promo",
+"name": "Promo / Beilage",
+"counts": false,
+"builtin": true
+},
+{
+"key": "other",
+"name": "Sonstiges",
+"counts": false,
+"builtin": true
+},
+{
+"key": "trade",
+"name": "Tausch",
+"counts": false,
+"builtin": true
+},
+{
+"key": "purchase",
+"name": "Tin klein",
+"counts": false,
+"builtin": true
+},
+{
+"key": "u_custom_0",
+"name": "Drop",
+"counts": true,
+"builtin": false
+}
+],
+"names": [
+[
+"booster",
+"Mein Booster"
+],
+[
+"ygo_display",
+"Booster-Display"
+],
+[
+"ygo_structure",
+"Tin klein"
+],
+[
+"nope",
+"nope"
+],
+[
+null,
+"Mein Booster"
+],
+[
+"",
+"Mein Booster"
+]
+],
+"counts": [
+[
+"booster",
+true
+],
+[
+"ygo_display",
+false
+],
+[
+"ygo_structure",
+null
+],
+[
+"nope",
+true
+],
+[
+null,
+true
+],
+[
+"",
+true
+]
+],
+"new_keys": [
+[
+"Prerelease-Kit",
+"u_prerelease_kit"
+],
+[
+"box",
+"u_box"
+],
+[
+"BOX",
+"u_box"
+]
+]
+},
+{
+"game": "lorcana",
+"saved": null,
+"types": [
+{
+"key": "booster",
+"name": "Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "lor_display",
+"name": "Booster Display (24)",
+"counts": false,
+"builtin": true
+},
+{
+"key": "lor_trove",
+"name": "Illumineer's Trove",
+"counts": false,
+"builtin": true
+},
+{
+"key": "lor_gift",
+"name": "Gift Set",
+"counts": false,
+"builtin": true
+},
+{
+"key": "lor_starter",
+"name": "Starter Deck",
+"counts": false,
+"builtin": true
+},
+{
+"key": "lor_quest",
+"name": "Illumineer's Quest",
+"counts": false,
+"builtin": true
+},
+{
+"key": "promo",
+"name": "Promo / insert",
+"counts": false,
+"builtin": true
+},
+{
+"key": "other",
+"name": "Other",
+"counts": false,
+"builtin": true
+},
+{
+"key": "trade",
+"name": "Trade",
+"counts": false,
+"builtin": true
+},
+{
+"key": "purchase",
+"name": "Single purchase",
+"counts": false,
+"builtin": true
+}
+],
+"names": [
+[
+"booster",
+"Booster"
+],
+[
+"lor_display",
+"Booster Display (24)"
+],
+[
+"lor_trove",
+"Illumineer's Trove"
+],
+[
+"nope",
+"nope"
+],
+[
+null,
+"Booster"
+],
+[
+"",
+"Booster"
+]
+],
+"counts": [
+[
+"booster",
+true
+],
+[
+"lor_display",
+false
+],
+[
+"lor_trove",
+false
+],
+[
+"nope",
+true
+],
+[
+null,
+true
+],
+[
+"",
+true
+]
+],
+"new_keys": [
+[
+"Über-Pack",
+"u_ber_pack"
+],
+[
+"  ",
+"u_typ"
+],
+[
+"Bundle 2024",
+"u_bundle_2024"
+]
+]
+},
+{
+"game": "mtg",
+"saved": [
+{
+"key": "pk_bundle",
+"counts": null
+},
+{
+"key": "pk_display",
+"name": "",
+"counts": true
+}
+],
+"types": [
+{
+"key": "booster",
+"name": "Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "play",
+"name": "Play Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "collector",
+"name": "Collector Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "set",
+"name": "Set Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "draft",
+"name": "Draft Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "jumpstart",
+"name": "Jumpstart Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "prerelease",
+"name": "Prerelease Pack",
+"counts": true,
+"builtin": true
+},
+{
+"key": "secretlair",
+"name": "Secret Lair",
+"counts": false,
+"builtin": true
+},
+{
+"key": "commander",
+"name": "Commander-Deck (Precon)",
+"counts": false,
+"builtin": true
+},
+{
+"key": "deck",
+"name": "Anderes Deck",
+"counts": false,
+"builtin": true
+},
+{
+"key": "promo",
+"name": "Promo / Beilage",
+"counts": false,
+"builtin": true
+},
+{
+"key": "other",
+"name": "Sonstiges",
+"counts": false,
+"builtin": true
+},
+{
+"key": "trade",
+"name": "Tausch",
+"counts": false,
+"builtin": true
+},
+{
+"key": "purchase",
+"name": "Einzelkauf",
+"counts": false,
+"builtin": true
+}
+],
+"names": [
+[
+"booster",
+"Booster"
+],
+[
+"play",
+"Play Booster"
+],
+[
+"collector",
+"Collector Booster"
+],
+[
+"nope",
+"nope"
+],
+[
+null,
+"Booster"
+],
+[
+"",
+"Booster"
+]
+],
+"counts": [
+[
+"booster",
+true
+],
+[
+"play",
+true
+],
+[
+"collector",
+true
+],
+[
+"nope",
+true
+],
+[
+null,
+true
+],
+[
+"",
+true
+]
+],
+"new_keys": [
+[
+"u",
+"u_u"
+],
+[
+"Mystery Box!",
+"u_mystery_box"
+],
+[
+"BOX",
+"u_box"
+]
+]
+},
+{
+"game": "pokemon",
+"saved": [
+{
+"key": "other",
+"name": "Play",
+"counts": null
+},
+{
+"key": "purchase",
+"counts": null
+},
+{
+"key": "commander",
+"name": "",
+"counts": false
+}
+],
+"types": [
+{
+"key": "booster",
+"name": "Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "pk_blister",
+"name": "Blister",
+"counts": true,
+"builtin": true
+},
+{
+"key": "pk_display",
+"name": "Booster-Display (36)",
+"counts": false,
+"builtin": true
+},
+{
+"key": "pk_etb",
+"name": "Top-Trainer-Box",
+"counts": false,
+"builtin": true
+},
+{
+"key": "pk_bundle",
+"name": "Booster-Bundle",
+"counts": false,
+"builtin": true
+},
+{
+"key": "pk_tin",
+"name": "Tin",
+"counts": false,
+"builtin": true
+},
+{
+"key": "pk_minitin",
+"name": "Mini-Tin",
+"counts": false,
+"builtin": true
+},
+{
+"key": "pk_collection",
+"name": "Kollektion",
+"counts": false,
+"builtin": true
+},
+{
+"key": "pk_premium",
+"name": "Premium-Kollektion",
+"counts": false,
+"builtin": true
+},
+{
+"key": "pk_buildbattle",
+"name": "Build & Battle",
+"counts": false,
+"builtin": true
+},
+{
+"key": "pk_deck",
+"name": "Themendeck",
+"counts": false,
+"builtin": true
+},
+{
+"key": "promo",
+"name": "Promo / Beilage",
+"counts": false,
+"builtin": true
+},
+{
+"key": "other",
+"name": "Play",
+"counts": null,
+"builtin": true
+},
+{
+"key": "trade",
+"name": "Tausch",
+"counts": false,
+"builtin": true
+},
+{
+"key": "purchase",
+"name": "Einzelkauf",
+"counts": null,
+"builtin": true
+}
+],
+"names": [
+[
+"booster",
+"Booster"
+],
+[
+"pk_blister",
+"Blister"
+],
+[
+"pk_display",
+"Booster-Display (36)"
+],
+[
+"nope",
+"nope"
+],
+[
+null,
+"Booster"
+],
+[
+"",
+"Booster"
+]
+],
+"counts": [
+[
+"booster",
+true
+],
+[
+"pk_blister",
+true
+],
+[
+"pk_display",
+false
+],
+[
+"nope",
+true
+],
+[
+null,
+true
+],
+[
+"",
+true
+]
+],
+"new_keys": [
+[
+"Box",
+"u_box"
+],
+[
+"Prerelease-Kit",
+"u_prerelease_kit"
+],
+[
+"Bundle 2024",
+"u_bundle_2024"
+]
+]
+},
+{
+"game": "yugioh",
+"saved": [
+{
+"key": "u_custom_0",
+"name": "",
+"counts": false
+},
+{
+"key": "u_custom_1",
+"name": "",
+"counts": false
+},
+{
+"key": "u_custom_2",
+"name": "Kit",
+"counts": true
+},
+{
+"key": "pk_collection",
+"name": "Mein Booster"
+}
+],
+"types": [
+{
+"key": "booster",
+"name": "Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "ygo_display",
+"name": "Booster-Display",
+"counts": false,
+"builtin": true
+},
+{
+"key": "ygo_structure",
+"name": "Structure Deck",
+"counts": false,
+"builtin": true
+},
+{
+"key": "ygo_tin",
+"name": "Tin",
+"counts": false,
+"builtin": true
+},
+{
+"key": "ygo_collection",
+"name": "Kollektion / Box",
+"counts": false,
+"builtin": true
+},
+{
+"key": "promo",
+"name": "Promo / Beilage",
+"counts": false,
+"builtin": true
+},
+{
+"key": "other",
+"name": "Sonstiges",
+"counts": false,
+"builtin": true
+},
+{
+"key": "trade",
+"name": "Tausch",
+"counts": false,
+"builtin": true
+},
+{
+"key": "purchase",
+"name": "Einzelkauf",
+"counts": false,
+"builtin": true
+},
+{
+"key": "u_custom_2",
+"name": "Kit",
+"counts": true,
+"builtin": false
+}
+],
+"names": [
+[
+"booster",
+"Booster"
+],
+[
+"ygo_display",
+"Booster-Display"
+],
+[
+"ygo_structure",
+"Structure Deck"
+],
+[
+"nope",
+"nope"
+],
+[
+null,
+"Booster"
+],
+[
+"",
+"Booster"
+]
+],
+"counts": [
+[
+"booster",
+true
+],
+[
+"ygo_display",
+false
+],
+[
+"ygo_structure",
+false
+],
+[
+"nope",
+true
+],
+[
+null,
+true
+],
+[
+"",
+true
+]
+],
+"new_keys": [
+[
+"Kollektion",
+"u_kollektion"
+],
+[
+"Secret Lair Drop",
+"u_secret_lair_drop"
+],
+[
+"Bundle 2024",
+"u_bundle_2024"
+]
+]
+},
+{
+"game": "lorcana",
+"saved": [
+{
+"key": "jumpstart",
+"counts": true
+},
+{
+"key": "promo",
+"name": "Mein Booster",
+"counts": null
+}
+],
+"types": [
+{
+"key": "booster",
+"name": "Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "lor_display",
+"name": "Booster Display (24)",
+"counts": false,
+"builtin": true
+},
+{
+"key": "lor_trove",
+"name": "Illumineer's Trove",
+"counts": false,
+"builtin": true
+},
+{
+"key": "lor_gift",
+"name": "Gift Set",
+"counts": false,
+"builtin": true
+},
+{
+"key": "lor_starter",
+"name": "Starter Deck",
+"counts": false,
+"builtin": true
+},
+{
+"key": "lor_quest",
+"name": "Illumineer's Quest",
+"counts": false,
+"builtin": true
+},
+{
+"key": "promo",
+"name": "Mein Booster",
+"counts": null,
+"builtin": true
+},
+{
+"key": "other",
+"name": "Other",
+"counts": false,
+"builtin": true
+},
+{
+"key": "trade",
+"name": "Trade",
+"counts": false,
+"builtin": true
+},
+{
+"key": "purchase",
+"name": "Single purchase",
+"counts": false,
+"builtin": true
+}
+],
+"names": [
+[
+"booster",
+"Booster"
+],
+[
+"lor_display",
+"Booster Display (24)"
+],
+[
+"lor_trove",
+"Illumineer's Trove"
+],
+[
+"nope",
+"nope"
+],
+[
+null,
+"Booster"
+],
+[
+"",
+"Booster"
+]
+],
+"counts": [
+[
+"booster",
+true
+],
+[
+"lor_display",
+false
+],
+[
+"lor_trove",
+false
+],
+[
+"nope",
+true
+],
+[
+null,
+true
+],
+[
+"",
+true
+]
+],
+"new_keys": [
+[
+"Über-Pack",
+"u_ber_pack"
+],
+[
+"u",
+"u_u"
+],
+[
+"Kollektion",
+"u_kollektion"
+]
+]
+},
+{
+"game": "mtg",
+"saved": [
+{
+"key": "lor_gift"
+},
+{
+"key": "pk_minitin",
+"counts": false
+}
+],
+"types": [
+{
+"key": "booster",
+"name": "Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "play",
+"name": "Play Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "collector",
+"name": "Collector Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "set",
+"name": "Set Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "draft",
+"name": "Draft Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "jumpstart",
+"name": "Jumpstart Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "prerelease",
+"name": "Prerelease Pack",
+"counts": true,
+"builtin": true
+},
+{
+"key": "secretlair",
+"name": "Secret Lair",
+"counts": false,
+"builtin": true
+},
+{
+"key": "commander",
+"name": "Commander-Deck (Precon)",
+"counts": false,
+"builtin": true
+},
+{
+"key": "deck",
+"name": "Anderes Deck",
+"counts": false,
+"builtin": true
+},
+{
+"key": "promo",
+"name": "Promo / Beilage",
+"counts": false,
+"builtin": true
+},
+{
+"key": "other",
+"name": "Sonstiges",
+"counts": false,
+"builtin": true
+},
+{
+"key": "trade",
+"name": "Tausch",
+"counts": false,
+"builtin": true
+},
+{
+"key": "purchase",
+"name": "Einzelkauf",
+"counts": false,
+"builtin": true
+}
+],
+"names": [
+[
+"booster",
+"Booster"
+],
+[
+"play",
+"Play Booster"
+],
+[
+"collector",
+"Collector Booster"
+],
+[
+"nope",
+"nope"
+],
+[
+null,
+"Booster"
+],
+[
+"",
+"Booster"
+]
+],
+"counts": [
+[
+"booster",
+true
+],
+[
+"play",
+true
+],
+[
+"collector",
+true
+],
+[
+"nope",
+true
+],
+[
+null,
+true
+],
+[
+"",
+true
+]
+],
+"new_keys": [
+[
+"Prerelease-Kit",
+"u_prerelease_kit"
+],
+[
+"Über-Pack",
+"u_ber_pack"
+],
+[
+"Secret Lair Drop",
+"u_secret_lair_drop"
+]
+]
+},
+{
+"game": "pokemon",
+"saved": [],
+"types": [
+{
+"key": "booster",
+"name": "Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "pk_blister",
+"name": "Blister",
+"counts": true,
+"builtin": true
+},
+{
+"key": "pk_display",
+"name": "Booster-Display (36)",
+"counts": false,
+"builtin": true
+},
+{
+"key": "pk_etb",
+"name": "Top-Trainer-Box",
+"counts": false,
+"builtin": true
+},
+{
+"key": "pk_bundle",
+"name": "Booster-Bundle",
+"counts": false,
+"builtin": true
+},
+{
+"key": "pk_tin",
+"name": "Tin",
+"counts": false,
+"builtin": true
+},
+{
+"key": "pk_minitin",
+"name": "Mini-Tin",
+"counts": false,
+"builtin": true
+},
+{
+"key": "pk_collection",
+"name": "Kollektion",
+"counts": false,
+"builtin": true
+},
+{
+"key": "pk_premium",
+"name": "Premium-Kollektion",
+"counts": false,
+"builtin": true
+},
+{
+"key": "pk_buildbattle",
+"name": "Build & Battle",
+"counts": false,
+"builtin": true
+},
+{
+"key": "pk_deck",
+"name": "Themendeck",
+"counts": false,
+"builtin": true
+},
+{
+"key": "promo",
+"name": "Promo / Beilage",
+"counts": false,
+"builtin": true
+},
+{
+"key": "other",
+"name": "Sonstiges",
+"counts": false,
+"builtin": true
+},
+{
+"key": "trade",
+"name": "Tausch",
+"counts": false,
+"builtin": true
+},
+{
+"key": "purchase",
+"name": "Einzelkauf",
+"counts": false,
+"builtin": true
+}
+],
+"names": [
+[
+"booster",
+"Booster"
+],
+[
+"pk_blister",
+"Blister"
+],
+[
+"pk_display",
+"Booster-Display (36)"
+],
+[
+"nope",
+"nope"
+],
+[
+null,
+"Booster"
+],
+[
+"",
+"Booster"
+]
+],
+"counts": [
+[
+"booster",
+true
+],
+[
+"pk_blister",
+true
+],
+[
+"pk_display",
+false
+],
+[
+"nope",
+true
+],
+[
+null,
+true
+],
+[
+"",
+true
+]
+],
+"new_keys": [
+[
+"u",
+"u_u"
+],
+[
+"Secret Lair Drop",
+"u_secret_lair_drop"
+],
+[
+"Box",
+"u_box"
+]
+]
+},
+{
+"game": "yugioh",
+"saved": [
+{
+"key": "pk_minitin",
+"counts": true
+},
+{
+"key": "u_custom_0",
+"name": "Drop",
+"counts": true
+},
+{
+"key": "pk_collection",
+"name": "Tin klein",
+"counts": true
+},
+{
+"key": "trade",
+"counts": null
+}
+],
+"types": [
+{
+"key": "booster",
+"name": "Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "ygo_display",
+"name": "Booster-Display",
+"counts": false,
+"builtin": true
+},
+{
+"key": "ygo_structure",
+"name": "Structure Deck",
+"counts": false,
+"builtin": true
+},
+{
+"key": "ygo_tin",
+"name": "Tin",
+"counts": false,
+"builtin": true
+},
+{
+"key": "ygo_collection",
+"name": "Kollektion / Box",
+"counts": false,
+"builtin": true
+},
+{
+"key": "promo",
+"name": "Promo / Beilage",
+"counts": false,
+"builtin": true
+},
+{
+"key": "other",
+"name": "Sonstiges",
+"counts": false,
+"builtin": true
+},
+{
+"key": "trade",
+"name": "Tausch",
+"counts": null,
+"builtin": true
+},
+{
+"key": "purchase",
+"name": "Einzelkauf",
+"counts": false,
+"builtin": true
+},
+{
+"key": "u_custom_0",
+"name": "Drop",
+"counts": true,
+"builtin": false
+}
+],
+"names": [
+[
+"booster",
+"Booster"
+],
+[
+"ygo_display",
+"Booster-Display"
+],
+[
+"ygo_structure",
+"Structure Deck"
+],
+[
+"nope",
+"nope"
+],
+[
+null,
+"Booster"
+],
+[
+"",
+"Booster"
+]
+],
+"counts": [
+[
+"booster",
+true
+],
+[
+"ygo_display",
+false
+],
+[
+"ygo_structure",
+false
+],
+[
+"nope",
+true
+],
+[
+null,
+true
+],
+[
+"",
+true
+]
+],
+"new_keys": [
+[
+"Bundle 2024",
+"u_bundle_2024"
+],
+[
+"box",
+"u_box"
+],
+[
+"Über-Pack",
+"u_ber_pack"
+]
+]
+},
+{
+"game": "lorcana",
+"saved": [
+{
+"key": "u_custom_2",
+"name": "Drop",
+"counts": false
+},
+{
+"key": "u_custom_0",
+"name": "Kit",
+"counts": false
+},
+{
+"key": "u_custom_1",
+"name": "Kit",
+"counts": true
+}
+],
+"types": [
+{
+"key": "booster",
+"name": "Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "lor_display",
+"name": "Booster Display (24)",
+"counts": false,
+"builtin": true
+},
+{
+"key": "lor_trove",
+"name": "Illumineer's Trove",
+"counts": false,
+"builtin": true
+},
+{
+"key": "lor_gift",
+"name": "Gift Set",
+"counts": false,
+"builtin": true
+},
+{
+"key": "lor_starter",
+"name": "Starter Deck",
+"counts": false,
+"builtin": true
+},
+{
+"key": "lor_quest",
+"name": "Illumineer's Quest",
+"counts": false,
+"builtin": true
+},
+{
+"key": "promo",
+"name": "Promo / insert",
+"counts": false,
+"builtin": true
+},
+{
+"key": "other",
+"name": "Other",
+"counts": false,
+"builtin": true
+},
+{
+"key": "trade",
+"name": "Trade",
+"counts": false,
+"builtin": true
+},
+{
+"key": "purchase",
+"name": "Single purchase",
+"counts": false,
+"builtin": true
+},
+{
+"key": "u_custom_2",
+"name": "Drop",
+"counts": false,
+"builtin": false
+},
+{
+"key": "u_custom_0",
+"name": "Kit",
+"counts": false,
+"builtin": false
+},
+{
+"key": "u_custom_1",
+"name": "Kit",
+"counts": true,
+"builtin": false
+}
+],
+"names": [
+[
+"booster",
+"Booster"
+],
+[
+"lor_display",
+"Booster Display (24)"
+],
+[
+"lor_trove",
+"Illumineer's Trove"
+],
+[
+"nope",
+"nope"
+],
+[
+null,
+"Booster"
+],
+[
+"",
+"Booster"
+]
+],
+"counts": [
+[
+"booster",
+true
+],
+[
+"lor_display",
+false
+],
+[
+"lor_trove",
+false
+],
+[
+"nope",
+true
+],
+[
+null,
+true
+],
+[
+"",
+true
+]
+],
+"new_keys": [
+[
+"Bundle 2024",
+"u_bundle_2024"
+],
+[
+"Secret Lair Drop",
+"u_secret_lair_drop"
+],
+[
+"BOX",
+"u_box"
+]
+]
+},
+{
+"game": "mtg",
+"saved": [
+{
+"key": "u_custom_0",
+"name": "",
+"counts": true
+},
+{
+"key": "commander",
+"name": "Tin klein",
+"counts": false
+},
+{
+"key": "deck"
+}
+],
+"types": [
+{
+"key": "booster",
+"name": "Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "play",
+"name": "Play Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "collector",
+"name": "Collector Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "set",
+"name": "Set Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "draft",
+"name": "Draft Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "jumpstart",
+"name": "Jumpstart Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "prerelease",
+"name": "Prerelease Pack",
+"counts": true,
+"builtin": true
+},
+{
+"key": "secretlair",
+"name": "Secret Lair",
+"counts": false,
+"builtin": true
+},
+{
+"key": "commander",
+"name": "Tin klein",
+"counts": false,
+"builtin": true
+},
+{
+"key": "deck",
+"name": "Anderes Deck",
+"counts": false,
+"builtin": true
+},
+{
+"key": "promo",
+"name": "Promo / Beilage",
+"counts": false,
+"builtin": true
+},
+{
+"key": "other",
+"name": "Sonstiges",
+"counts": false,
+"builtin": true
+},
+{
+"key": "trade",
+"name": "Tausch",
+"counts": false,
+"builtin": true
+},
+{
+"key": "purchase",
+"name": "Einzelkauf",
+"counts": false,
+"builtin": true
+}
+],
+"names": [
+[
+"booster",
+"Booster"
+],
+[
+"play",
+"Play Booster"
+],
+[
+"collector",
+"Collector Booster"
+],
+[
+"nope",
+"nope"
+],
+[
+null,
+"Booster"
+],
+[
+"",
+"Booster"
+]
+],
+"counts": [
+[
+"booster",
+true
+],
+[
+"play",
+true
+],
+[
+"collector",
+true
+],
+[
+"nope",
+true
+],
+[
+null,
+true
+],
+[
+"",
+true
+]
+],
+"new_keys": [
+[
+"Kollektion",
+"u_kollektion"
+],
+[
+"Secret Lair Drop",
+"u_secret_lair_drop"
+],
+[
+"Über-Pack",
+"u_ber_pack"
+]
+]
+},
+{
+"game": "pokemon",
+"saved": [
+{
+"key": "commander",
+"name": "Play",
+"counts": false
+},
+{
+"key": "lor_starter",
+"name": "Mein Booster"
+},
+{
+"key": "ygo_collection",
+"counts": false
+},
+{
+"key": "u_custom_0",
+"name": "Drop",
+"counts": false
+}
+],
+"types": [
+{
+"key": "booster",
+"name": "Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "pk_blister",
+"name": "Blister",
+"counts": true,
+"builtin": true
+},
+{
+"key": "pk_display",
+"name": "Booster-Display (36)",
+"counts": false,
+"builtin": true
+},
+{
+"key": "pk_etb",
+"name": "Top-Trainer-Box",
+"counts": false,
+"builtin": true
+},
+{
+"key": "pk_bundle",
+"name": "Booster-Bundle",
+"counts": false,
+"builtin": true
+},
+{
+"key": "pk_tin",
+"name": "Tin",
+"counts": false,
+"builtin": true
+},
+{
+"key": "pk_minitin",
+"name": "Mini-Tin",
+"counts": false,
+"builtin": true
+},
+{
+"key": "pk_collection",
+"name": "Kollektion",
+"counts": false,
+"builtin": true
+},
+{
+"key": "pk_premium",
+"name": "Premium-Kollektion",
+"counts": false,
+"builtin": true
+},
+{
+"key": "pk_buildbattle",
+"name": "Build & Battle",
+"counts": false,
+"builtin": true
+},
+{
+"key": "pk_deck",
+"name": "Themendeck",
+"counts": false,
+"builtin": true
+},
+{
+"key": "promo",
+"name": "Promo / Beilage",
+"counts": false,
+"builtin": true
+},
+{
+"key": "other",
+"name": "Sonstiges",
+"counts": false,
+"builtin": true
+},
+{
+"key": "trade",
+"name": "Tausch",
+"counts": false,
+"builtin": true
+},
+{
+"key": "purchase",
+"name": "Einzelkauf",
+"counts": false,
+"builtin": true
+},
+{
+"key": "u_custom_0",
+"name": "Drop",
+"counts": false,
+"builtin": false
+}
+],
+"names": [
+[
+"booster",
+"Booster"
+],
+[
+"pk_blister",
+"Blister"
+],
+[
+"pk_display",
+"Booster-Display (36)"
+],
+[
+"nope",
+"nope"
+],
+[
+null,
+"Booster"
+],
+[
+"",
+"Booster"
+]
+],
+"counts": [
+[
+"booster",
+true
+],
+[
+"pk_blister",
+true
+],
+[
+"pk_display",
+false
+],
+[
+"nope",
+true
+],
+[
+null,
+true
+],
+[
+"",
+true
+]
+],
+"new_keys": [
+[
+"u",
+"u_u"
+],
+[
+"BOX",
+"u_box"
+],
+[
+"Über-Pack",
+"u_ber_pack"
+]
+]
+},
+{
+"game": "yugioh",
+"saved": [
+{
+"key": "u_custom_0",
+"name": "Drop"
+},
+{
+"key": "pk_display",
+"counts": true
+},
+{
+"key": "pk_bundle",
+"counts": null
+},
+{
+"key": "ygo_display",
+"name": "Mein Booster",
+"counts": null
+},
+{
+"key": "pk_premium",
+"name": "Play",
+"counts": true
+},
+{
+"key": "lor_quest",
+"counts": null
+}
+],
+"types": [
+{
+"key": "booster",
+"name": "Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "ygo_display",
+"name": "Mein Booster",
+"counts": null,
+"builtin": true
+},
+{
+"key": "ygo_structure",
+"name": "Structure Deck",
+"counts": false,
+"builtin": true
+},
+{
+"key": "ygo_tin",
+"name": "Tin",
+"counts": false,
+"builtin": true
+},
+{
+"key": "ygo_collection",
+"name": "Kollektion / Box",
+"counts": false,
+"builtin": true
+},
+{
+"key": "promo",
+"name": "Promo / Beilage",
+"counts": false,
+"builtin": true
+},
+{
+"key": "other",
+"name": "Sonstiges",
+"counts": false,
+"builtin": true
+},
+{
+"key": "trade",
+"name": "Tausch",
+"counts": false,
+"builtin": true
+},
+{
+"key": "purchase",
+"name": "Einzelkauf",
+"counts": false,
+"builtin": true
+},
+{
+"key": "u_custom_0",
+"name": "Drop",
+"counts": true,
+"builtin": false
+}
+],
+"names": [
+[
+"booster",
+"Booster"
+],
+[
+"ygo_display",
+"Mein Booster"
+],
+[
+"ygo_structure",
+"Structure Deck"
+],
+[
+"nope",
+"nope"
+],
+[
+null,
+"Booster"
+],
+[
+"",
+"Booster"
+]
+],
+"counts": [
+[
+"booster",
+true
+],
+[
+"ygo_display",
+null
+],
+[
+"ygo_structure",
+false
+],
+[
+"nope",
+true
+],
+[
+null,
+true
+],
+[
+"",
+true
+]
+],
+"new_keys": [
+[
+"u",
+"u_u"
+],
+[
+"Bundle 2024",
+"u_bundle_2024"
+],
+[
+"Mystery Box!",
+"u_mystery_box"
+]
+]
+},
+{
+"game": "lorcana",
+"saved": [
+{
+"key": "trade"
+},
+{
+"key": "purchase",
+"counts": true
+},
+{
+"key": "u_custom_1",
+"name": "Kit",
+"counts": false
+},
+{
+"key": "u_custom_0",
+"name": "Drop",
+"counts": true
+},
+{
+"key": "lor_starter",
+"counts": null
+},
+{
+"key": "prerelease",
+"name": "Tin klein",
+"counts": null
+},
+{
+"key": "u_custom_2",
+"name": "Kit",
+"counts": false
+}
+],
+"types": [
+{
+"key": "booster",
+"name": "Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "lor_display",
+"name": "Booster Display (24)",
+"counts": false,
+"builtin": true
+},
+{
+"key": "lor_trove",
+"name": "Illumineer's Trove",
+"counts": false,
+"builtin": true
+},
+{
+"key": "lor_gift",
+"name": "Gift Set",
+"counts": false,
+"builtin": true
+},
+{
+"key": "lor_starter",
+"name": "Starter Deck",
+"counts": null,
+"builtin": true
+},
+{
+"key": "lor_quest",
+"name": "Illumineer's Quest",
+"counts": false,
+"builtin": true
+},
+{
+"key": "promo",
+"name": "Promo / insert",
+"counts": false,
+"builtin": true
+},
+{
+"key": "other",
+"name": "Other",
+"counts": false,
+"builtin": true
+},
+{
+"key": "trade",
+"name": "Trade",
+"counts": false,
+"builtin": true
+},
+{
+"key": "purchase",
+"name": "Single purchase",
+"counts": true,
+"builtin": true
+},
+{
+"key": "u_custom_1",
+"name": "Kit",
+"counts": false,
+"builtin": false
+},
+{
+"key": "u_custom_0",
+"name": "Drop",
+"counts": true,
+"builtin": false
+},
+{
+"key": "u_custom_2",
+"name": "Kit",
+"counts": false,
+"builtin": false
+}
+],
+"names": [
+[
+"booster",
+"Booster"
+],
+[
+"lor_display",
+"Booster Display (24)"
+],
+[
+"lor_trove",
+"Illumineer's Trove"
+],
+[
+"nope",
+"nope"
+],
+[
+null,
+"Booster"
+],
+[
+"",
+"Booster"
+]
+],
+"counts": [
+[
+"booster",
+true
+],
+[
+"lor_display",
+false
+],
+[
+"lor_trove",
+false
+],
+[
+"nope",
+true
+],
+[
+null,
+true
+],
+[
+"",
+true
+]
+],
+"new_keys": [
+[
+"Kollektion",
+"u_kollektion"
+],
+[
+"Mystery Box!",
+"u_mystery_box"
+],
+[
+"Secret Lair Drop",
+"u_secret_lair_drop"
+]
+]
+},
+{
+"game": "mtg",
+"saved": [
+{
+"key": "jumpstart",
+"name": "Tin klein"
+},
+{
+"key": "secretlair",
+"name": "Tin klein"
+},
+{
+"key": "u_custom_0",
+"name": "Drop"
+},
+{
+"key": "booster",
+"counts": null
+}
+],
+"types": [
+{
+"key": "booster",
+"name": "Booster",
+"counts": null,
+"builtin": true
+},
+{
+"key": "play",
+"name": "Play Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "collector",
+"name": "Collector Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "set",
+"name": "Set Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "draft",
+"name": "Draft Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "jumpstart",
+"name": "Tin klein",
+"counts": true,
+"builtin": true
+},
+{
+"key": "prerelease",
+"name": "Prerelease Pack",
+"counts": true,
+"builtin": true
+},
+{
+"key": "secretlair",
+"name": "Tin klein",
+"counts": false,
+"builtin": true
+},
+{
+"key": "commander",
+"name": "Commander-Deck (Precon)",
+"counts": false,
+"builtin": true
+},
+{
+"key": "deck",
+"name": "Anderes Deck",
+"counts": false,
+"builtin": true
+},
+{
+"key": "promo",
+"name": "Promo / Beilage",
+"counts": false,
+"builtin": true
+},
+{
+"key": "other",
+"name": "Sonstiges",
+"counts": false,
+"builtin": true
+},
+{
+"key": "trade",
+"name": "Tausch",
+"counts": false,
+"builtin": true
+},
+{
+"key": "purchase",
+"name": "Einzelkauf",
+"counts": false,
+"builtin": true
+},
+{
+"key": "u_custom_0",
+"name": "Drop",
+"counts": true,
+"builtin": false
+}
+],
+"names": [
+[
+"booster",
+"Booster"
+],
+[
+"play",
+"Play Booster"
+],
+[
+"collector",
+"Collector Booster"
+],
+[
+"nope",
+"nope"
+],
+[
+null,
+"Booster"
+],
+[
+"",
+"Booster"
+]
+],
+"counts": [
+[
+"booster",
+null
+],
+[
+"play",
+true
+],
+[
+"collector",
+true
+],
+[
+"nope",
+true
+],
+[
+null,
+null
+],
+[
+"",
+null
+]
+],
+"new_keys": [
+[
+"Prerelease-Kit",
+"u_prerelease_kit"
+],
+[
+"u",
+"u_u"
+],
+[
+"Kollektion",
+"u_kollektion"
+]
+]
+},
+{
+"game": "pokemon",
+"saved": [
+{
+"key": "u_custom_0",
+"name": "",
+"counts": false
+},
+{
+"key": "u_custom_1",
+"name": "Drop",
+"counts": true
+}
+],
+"types": [
+{
+"key": "booster",
+"name": "Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "pk_blister",
+"name": "Blister",
+"counts": true,
+"builtin": true
+},
+{
+"key": "pk_display",
+"name": "Booster-Display (36)",
+"counts": false,
+"builtin": true
+},
+{
+"key": "pk_etb",
+"name": "Top-Trainer-Box",
+"counts": false,
+"builtin": true
+},
+{
+"key": "pk_bundle",
+"name": "Booster-Bundle",
+"counts": false,
+"builtin": true
+},
+{
+"key": "pk_tin",
+"name": "Tin",
+"counts": false,
+"builtin": true
+},
+{
+"key": "pk_minitin",
+"name": "Mini-Tin",
+"counts": false,
+"builtin": true
+},
+{
+"key": "pk_collection",
+"name": "Kollektion",
+"counts": false,
+"builtin": true
+},
+{
+"key": "pk_premium",
+"name": "Premium-Kollektion",
+"counts": false,
+"builtin": true
+},
+{
+"key": "pk_buildbattle",
+"name": "Build & Battle",
+"counts": false,
+"builtin": true
+},
+{
+"key": "pk_deck",
+"name": "Themendeck",
+"counts": false,
+"builtin": true
+},
+{
+"key": "promo",
+"name": "Promo / Beilage",
+"counts": false,
+"builtin": true
+},
+{
+"key": "other",
+"name": "Sonstiges",
+"counts": false,
+"builtin": true
+},
+{
+"key": "trade",
+"name": "Tausch",
+"counts": false,
+"builtin": true
+},
+{
+"key": "purchase",
+"name": "Einzelkauf",
+"counts": false,
+"builtin": true
+},
+{
+"key": "u_custom_1",
+"name": "Drop",
+"counts": true,
+"builtin": false
+}
+],
+"names": [
+[
+"booster",
+"Booster"
+],
+[
+"pk_blister",
+"Blister"
+],
+[
+"pk_display",
+"Booster-Display (36)"
+],
+[
+"nope",
+"nope"
+],
+[
+null,
+"Booster"
+],
+[
+"",
+"Booster"
+]
+],
+"counts": [
+[
+"booster",
+true
+],
+[
+"pk_blister",
+true
+],
+[
+"pk_display",
+false
+],
+[
+"nope",
+true
+],
+[
+null,
+true
+],
+[
+"",
+true
+]
+],
+"new_keys": [
+[
+"Secret Lair Drop",
+"u_secret_lair_drop"
+],
+[
+"  ",
+"u_typ"
+],
+[
+"Prerelease-Kit",
+"u_prerelease_kit"
+]
+]
+},
+{
+"game": "yugioh",
+"saved": [
+{
+"key": "pk_buildbattle",
+"name": "Play",
+"counts": true
+},
+{
+"key": "u_custom_2",
+"name": "Drop",
+"counts": false
+},
+{
+"key": "ygo_structure",
+"name": "Play",
+"counts": false
+},
+{
+"key": "u_custom_1",
+"name": "Kit",
+"counts": true
+},
+{
+"key": "lor_gift",
+"name": "Tin klein",
+"counts": false
+},
+{
+"key": "deck",
+"name": "Tin klein",
+"counts": true
+},
+{
+"key": "u_custom_0",
+"name": "Drop"
+}
+],
+"types": [
+{
+"key": "booster",
+"name": "Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "ygo_display",
+"name": "Booster-Display",
+"counts": false,
+"builtin": true
+},
+{
+"key": "ygo_structure",
+"name": "Play",
+"counts": false,
+"builtin": true
+},
+{
+"key": "ygo_tin",
+"name": "Tin",
+"counts": false,
+"builtin": true
+},
+{
+"key": "ygo_collection",
+"name": "Kollektion / Box",
+"counts": false,
+"builtin": true
+},
+{
+"key": "promo",
+"name": "Promo / Beilage",
+"counts": false,
+"builtin": true
+},
+{
+"key": "other",
+"name": "Sonstiges",
+"counts": false,
+"builtin": true
+},
+{
+"key": "trade",
+"name": "Tausch",
+"counts": false,
+"builtin": true
+},
+{
+"key": "purchase",
+"name": "Einzelkauf",
+"counts": false,
+"builtin": true
+},
+{
+"key": "u_custom_2",
+"name": "Drop",
+"counts": false,
+"builtin": false
+},
+{
+"key": "u_custom_1",
+"name": "Kit",
+"counts": true,
+"builtin": false
+},
+{
+"key": "u_custom_0",
+"name": "Drop",
+"counts": true,
+"builtin": false
+}
+],
+"names": [
+[
+"booster",
+"Booster"
+],
+[
+"ygo_display",
+"Booster-Display"
+],
+[
+"ygo_structure",
+"Play"
+],
+[
+"nope",
+"nope"
+],
+[
+null,
+"Booster"
+],
+[
+"",
+"Booster"
+]
+],
+"counts": [
+[
+"booster",
+true
+],
+[
+"ygo_display",
+false
+],
+[
+"ygo_structure",
+false
+],
+[
+"nope",
+true
+],
+[
+null,
+true
+],
+[
+"",
+true
+]
+],
+"new_keys": [
+[
+"BOX",
+"u_box"
+],
+[
+"Über-Pack",
+"u_ber_pack"
+],
+[
+"Prerelease-Kit",
+"u_prerelease_kit"
+]
+]
+},
+{
+"game": "lorcana",
+"saved": [
+{
+"key": "u_custom_0",
+"name": "Drop",
+"counts": true
+}
+],
+"types": [
+{
+"key": "booster",
+"name": "Booster",
+"counts": true,
+"builtin": true
+},
+{
+"key": "lor_display",
+"name": "Booster Display (24)",
+"counts": false,
+"builtin": true
+},
+{
+"key": "lor_trove",
+"name": "Illumineer's Trove",
+"counts": false,
+"builtin": true
+},
+{
+"key": "lor_gift",
+"name": "Gift Set",
+"counts": false,
+"builtin": true
+},
+{
+"key": "lor_starter",
+"name": "Starter Deck",
+"counts": false,
+"builtin": true
+},
+{
+"key": "lor_quest",
+"name": "Illumineer's Quest",
+"counts": false,
+"builtin": true
+},
+{
+"key": "promo",
+"name": "Promo / insert",
+"counts": false,
+"builtin": true
+},
+{
+"key": "other",
+"name": "Other",
+"counts": false,
+"builtin": true
+},
+{
+"key": "trade",
+"name": "Trade",
+"counts": false,
+"builtin": true
+},
+{
+"key": "purchase",
+"name": "Single purchase",
+"counts": false,
+"builtin": true
+},
+{
+"key": "u_custom_0",
+"name": "Drop",
+"counts": true,
+"builtin": false
+}
+],
+"names": [
+[
+"booster",
+"Booster"
+],
+[
+"lor_display",
+"Booster Display (24)"
+],
+[
+"lor_trove",
+"Illumineer's Trove"
+],
+[
+"nope",
+"nope"
+],
+[
+null,
+"Booster"
+],
+[
+"",
+"Booster"
+]
+],
+"counts": [
+[
+"booster",
+true
+],
+[
+"lor_display",
+false
+],
+[
+"lor_trove",
+false
+],
+[
+"nope",
+true
+],
+[
+null,
+true
+],
+[
+"",
+true
+]
+],
+"new_keys": [
+[
+"Mystery Box!",
+"u_mystery_box"
+],
+[
+"Secret Lair Drop",
+"u_secret_lair_drop"
+],
+[
+"BOX",
+"u_box"
+]
+]
+}
+]
+}

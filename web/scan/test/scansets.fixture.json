@@ -1,0 +1,13677 @@
+{
+"cases": [
+{
+"catalog": [
+{
+"code": "s00",
+"name": "Set S00",
+"parent": null,
+"released": "2026-02-01"
+},
+{
+"code": "s01",
+"name": "Set S01",
+"parent": null,
+"released": "2025-06-01"
+},
+{
+"code": "s02",
+"name": "Set S02",
+"parent": null,
+"released": "2025-06-01"
+},
+{
+"code": "s03",
+"name": "Set S03",
+"parent": "s00",
+"released": "2025-06-01"
+},
+{
+"code": "s04",
+"name": "Set S04",
+"parent": null,
+"released": null
+},
+{
+"code": "s05",
+"name": "Set S05",
+"parent": "s02",
+"released": "2025-06-01"
+},
+{
+"code": "s06",
+"name": "Set S06",
+"parent": "s00",
+"released": "2026-02-01"
+},
+{
+"code": "s07",
+"name": "Set S07",
+"parent": "s03",
+"released": "2026-02-01"
+},
+{
+"code": "s08",
+"name": "Set S08",
+"parent": null,
+"released": "2025-06-01"
+},
+{
+"code": "s09",
+"name": "Set S09",
+"parent": null,
+"released": "2025-06-01"
+}
+],
+"steps": [
+{
+"entry": {
+"code": "s01",
+"name": "Set S01"
+},
+"sets": [
+{
+"code": "s01",
+"name": "Set S01"
+}
+]
+},
+{
+"entry": {
+"code": "s07",
+"name": "Set S07"
+},
+"sets": [
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s06",
+"name": "Set S06"
+},
+{
+"code": "s07",
+"name": "Set S07"
+}
+]
+},
+{
+"entry": {
+"code": "s03",
+"name": "Set S03"
+},
+"sets": [
+{
+"code": "s01",
+"name": "Set S01"
+}
+]
+},
+{
+"entry": {
+"code": "s07",
+"name": "Set S07"
+},
+"sets": [
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s06",
+"name": "Set S06"
+},
+{
+"code": "s07",
+"name": "Set S07"
+}
+]
+},
+{
+"entry": {
+"code": "s00",
+"name": "Set S00"
+},
+"sets": [
+{
+"code": "s01",
+"name": "Set S01"
+}
+]
+},
+{
+"entry": {
+"code": "s03",
+"name": "Set S03"
+},
+"sets": [
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s06",
+"name": "Set S06"
+},
+{
+"code": "s07",
+"name": "Set S07"
+}
+]
+}
+],
+"roots": {
+"s00": "s00",
+"s01": "s01",
+"s02": "s02",
+"s03": "s00",
+"s04": "s04",
+"s05": "s02",
+"s06": "s00",
+"s07": "s00",
+"s08": "s08",
+"s09": "s09"
+},
+"families": {
+"s00": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s06",
+"name": "Set S06"
+},
+{
+"code": "s07",
+"name": "Set S07"
+}
+],
+"s01": [
+{
+"code": "s01",
+"name": "Set S01"
+}
+],
+"s02": [
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s05",
+"name": "Set S05"
+}
+],
+"s03": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s06",
+"name": "Set S06"
+},
+{
+"code": "s07",
+"name": "Set S07"
+}
+],
+"s04": [
+{
+"code": "s04",
+"name": "Set S04"
+}
+],
+"s05": [
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s05",
+"name": "Set S05"
+}
+],
+"s06": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s06",
+"name": "Set S06"
+},
+{
+"code": "s07",
+"name": "Set S07"
+}
+],
+"s07": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s06",
+"name": "Set S06"
+},
+{
+"code": "s07",
+"name": "Set S07"
+}
+],
+"s08": [
+{
+"code": "s08",
+"name": "Set S08"
+}
+],
+"s09": [
+{
+"code": "s09",
+"name": "Set S09"
+}
+]
+},
+"groups": [
+{
+"key": "s01",
+"label": "S01",
+"name": "Set S01",
+"n": 1
+},
+{
+"key": "s00",
+"label": "S00",
+"name": "Set S00",
+"n": 4
+}
+],
+"without": [
+[
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s06",
+"name": "Set S06"
+},
+{
+"code": "s07",
+"name": "Set S07"
+}
+],
+[
+{
+"code": "s01",
+"name": "Set S01"
+}
+]
+],
+"pick": [
+{
+"code": "s01",
+"name": "Set S01",
+"on": true
+},
+{
+"code": "s00",
+"name": "Set S00",
+"on": true
+},
+{
+"code": "s02",
+"name": "Set S02",
+"on": false
+},
+{
+"code": "s08",
+"name": "Set S08",
+"on": false
+},
+{
+"code": "s09",
+"name": "Set S09",
+"on": false
+},
+{
+"code": "s04",
+"name": "Set S04",
+"on": false
+}
+],
+"focus": {
+"packs": [
+"s00",
+"s01",
+"s03",
+"s06",
+"s07"
+],
+"cards": [
+"s00",
+"s01",
+"s03",
+"s06",
+"s07"
+],
+"singles": [],
+"null": [
+"s00",
+"s01",
+"s03",
+"s06",
+"s07"
+]
+}
+},
+{
+"catalog": [
+{
+"code": "s00",
+"name": "Set S00",
+"parent": null,
+"released": null
+},
+{
+"code": "s01",
+"name": "Set S01",
+"parent": "s00",
+"released": "2026-02-01"
+},
+{
+"code": "s02",
+"name": "Set S02",
+"parent": null,
+"released": "2025-06-01"
+},
+{
+"code": "s03",
+"name": "Set S03",
+"parent": null,
+"released": "2025-06-01"
+}
+],
+"steps": [
+{
+"entry": {
+"code": "s01",
+"name": "Set S01"
+},
+"sets": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+}
+]
+},
+{
+"entry": {
+"code": "s00",
+"name": "Set S00"
+},
+"sets": []
+},
+{
+"entry": {
+"code": "s02",
+"name": "Set S02"
+},
+"sets": [
+{
+"code": "s02",
+"name": "Set S02"
+}
+]
+}
+],
+"roots": {
+"s00": "s00",
+"s01": "s00",
+"s02": "s02",
+"s03": "s03"
+},
+"families": {
+"s00": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+}
+],
+"s01": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+}
+],
+"s02": [
+{
+"code": "s02",
+"name": "Set S02"
+}
+],
+"s03": [
+{
+"code": "s03",
+"name": "Set S03"
+}
+]
+},
+"groups": [
+{
+"key": "s02",
+"label": "S02",
+"name": "Set S02",
+"n": 1
+}
+],
+"without": [
+[]
+],
+"pick": [
+{
+"code": "s02",
+"name": "Set S02",
+"on": true
+},
+{
+"code": "s03",
+"name": "Set S03",
+"on": false
+},
+{
+"code": "s00",
+"name": "Set S00",
+"on": false
+}
+],
+"focus": {
+"packs": [
+"s02"
+],
+"cards": [
+"s02"
+],
+"singles": [],
+"null": [
+"s02"
+]
+}
+},
+{
+"catalog": [
+{
+"code": "s00",
+"name": "Set S00",
+"parent": "zzz",
+"released": "2025-06-01"
+},
+{
+"code": "s01",
+"name": "Set S01",
+"parent": "zzz",
+"released": "2026-02-01"
+},
+{
+"code": "s02",
+"name": "Set S02",
+"parent": null,
+"released": "2025-06-01"
+},
+{
+"code": "s03",
+"name": "Set S03",
+"parent": null,
+"released": null
+},
+{
+"code": "s04",
+"name": "Set S04",
+"parent": null,
+"released": "2025-06-01"
+},
+{
+"code": "s05",
+"name": "Set S05",
+"parent": null,
+"released": "2024-01-01"
+},
+{
+"code": "s06",
+"name": "Set S06",
+"parent": null,
+"released": "2025-06-01"
+},
+{
+"code": "s07",
+"name": "Set S07",
+"parent": "s03",
+"released": "2026-02-01"
+},
+{
+"code": "s08",
+"name": "Set S08",
+"parent": "s01",
+"released": "2024-01-01"
+},
+{
+"code": "s09",
+"name": "Set S09",
+"parent": null,
+"released": "2025-06-01"
+},
+{
+"code": "s10",
+"name": "Set S10",
+"parent": "s02",
+"released": "2025-06-01"
+}
+],
+"steps": [
+{
+"entry": {
+"code": "s10",
+"name": "Set S10"
+},
+"sets": [
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s10",
+"name": "Set S10"
+}
+]
+},
+{
+"entry": {
+"code": "s03",
+"name": "Set S03"
+},
+"sets": [
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s10",
+"name": "Set S10"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s07",
+"name": "Set S07"
+}
+]
+}
+],
+"roots": {
+"s00": "s00",
+"s01": "s01",
+"s02": "s02",
+"s03": "s03",
+"s04": "s04",
+"s05": "s05",
+"s06": "s06",
+"s07": "s03",
+"s08": "s01",
+"s09": "s09",
+"s10": "s02"
+},
+"families": {
+"s00": [
+{
+"code": "s00",
+"name": "Set S00"
+}
+],
+"s01": [
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s08",
+"name": "Set S08"
+}
+],
+"s02": [
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s10",
+"name": "Set S10"
+}
+],
+"s03": [
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s07",
+"name": "Set S07"
+}
+],
+"s04": [
+{
+"code": "s04",
+"name": "Set S04"
+}
+],
+"s05": [
+{
+"code": "s05",
+"name": "Set S05"
+}
+],
+"s06": [
+{
+"code": "s06",
+"name": "Set S06"
+}
+],
+"s07": [
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s07",
+"name": "Set S07"
+}
+],
+"s08": [
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s08",
+"name": "Set S08"
+}
+],
+"s09": [
+{
+"code": "s09",
+"name": "Set S09"
+}
+],
+"s10": [
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s10",
+"name": "Set S10"
+}
+]
+},
+"groups": [
+{
+"key": "s02",
+"label": "S02",
+"name": "Set S02",
+"n": 2
+},
+{
+"key": "s03",
+"label": "S03",
+"name": "Set S03",
+"n": 2
+}
+],
+"without": [
+[
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s07",
+"name": "Set S07"
+}
+],
+[
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s10",
+"name": "Set S10"
+}
+]
+],
+"pick": [
+{
+"code": "s02",
+"name": "Set S02",
+"on": true
+},
+{
+"code": "s03",
+"name": "Set S03",
+"on": true
+},
+{
+"code": "s01",
+"name": "Set S01",
+"on": false
+},
+{
+"code": "s00",
+"name": "Set S00",
+"on": false
+},
+{
+"code": "s04",
+"name": "Set S04",
+"on": false
+},
+{
+"code": "s06",
+"name": "Set S06",
+"on": false
+},
+{
+"code": "s09",
+"name": "Set S09",
+"on": false
+},
+{
+"code": "s05",
+"name": "Set S05",
+"on": false
+}
+],
+"focus": {
+"packs": [
+"s02",
+"s03",
+"s07",
+"s10"
+],
+"cards": [
+"s02",
+"s03",
+"s07",
+"s10"
+],
+"singles": [],
+"null": [
+"s02",
+"s03",
+"s07",
+"s10"
+]
+}
+},
+{
+"catalog": [
+{
+"code": "s00",
+"name": "Set S00",
+"parent": null,
+"released": "2026-02-01"
+},
+{
+"code": "s01",
+"name": "Set S01",
+"parent": null,
+"released": null
+},
+{
+"code": "s02",
+"name": "Set S02",
+"parent": "zzz",
+"released": null
+},
+{
+"code": "s03",
+"name": "Set S03",
+"parent": "s01",
+"released": "2025-06-01"
+},
+{
+"code": "s04",
+"name": "Set S04",
+"parent": null,
+"released": "2025-06-01"
+},
+{
+"code": "s05",
+"name": "Set S05",
+"parent": "s04",
+"released": "2026-02-01"
+},
+{
+"code": "s06",
+"name": "Set S06",
+"parent": "s04",
+"released": null
+},
+{
+"code": "s07",
+"name": "Set S07",
+"parent": "s05",
+"released": null
+}
+],
+"steps": [
+{
+"entry": {
+"code": "s04",
+"name": "Set S04"
+},
+"sets": [
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s06",
+"name": "Set S06"
+},
+{
+"code": "s07",
+"name": "Set S07"
+}
+]
+},
+{
+"entry": {
+"code": "",
+"name": "Final Fantasy"
+},
+"sets": [
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s06",
+"name": "Set S06"
+},
+{
+"code": "s07",
+"name": "Set S07"
+},
+{
+"code": "",
+"name": "Final Fantasy"
+}
+]
+},
+{
+"entry": {
+"code": "s04",
+"name": "Set S04"
+},
+"sets": [
+{
+"code": "",
+"name": "Final Fantasy"
+}
+]
+}
+],
+"roots": {
+"s00": "s00",
+"s01": "s01",
+"s02": "s02",
+"s03": "s01",
+"s04": "s04",
+"s05": "s04",
+"s06": "s04",
+"s07": "s04"
+},
+"families": {
+"s00": [
+{
+"code": "s00",
+"name": "Set S00"
+}
+],
+"s01": [
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s03",
+"name": "Set S03"
+}
+],
+"s02": [
+{
+"code": "s02",
+"name": "Set S02"
+}
+],
+"s03": [
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s03",
+"name": "Set S03"
+}
+],
+"s04": [
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s06",
+"name": "Set S06"
+},
+{
+"code": "s07",
+"name": "Set S07"
+}
+],
+"s05": [
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s06",
+"name": "Set S06"
+},
+{
+"code": "s07",
+"name": "Set S07"
+}
+],
+"s06": [
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s06",
+"name": "Set S06"
+},
+{
+"code": "s07",
+"name": "Set S07"
+}
+],
+"s07": [
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s06",
+"name": "Set S06"
+},
+{
+"code": "s07",
+"name": "Set S07"
+}
+]
+},
+"groups": [
+{
+"key": "Final Fantasy",
+"label": "Final Fantasy",
+"name": "Final Fantasy",
+"n": 1
+}
+],
+"without": [
+[]
+],
+"pick": [
+{
+"code": "",
+"name": "Final Fantasy",
+"on": true
+},
+{
+"code": "s00",
+"name": "Set S00",
+"on": false
+},
+{
+"code": "s04",
+"name": "Set S04",
+"on": false
+},
+{
+"code": "s01",
+"name": "Set S01",
+"on": false
+},
+{
+"code": "s02",
+"name": "Set S02",
+"on": false
+}
+],
+"focus": {
+"packs": [],
+"cards": [],
+"singles": [],
+"null": []
+}
+},
+{
+"catalog": [
+{
+"code": "s00",
+"name": "Set S00",
+"parent": "zzz",
+"released": null
+},
+{
+"code": "s01",
+"name": "Set S01",
+"parent": "s00",
+"released": "2025-06-01"
+},
+{
+"code": "s02",
+"name": "Set S02",
+"parent": "s01",
+"released": "2026-02-01"
+},
+{
+"code": "s03",
+"name": "Set S03",
+"parent": "s01",
+"released": "2026-02-01"
+},
+{
+"code": "s04",
+"name": "Set S04",
+"parent": "s02",
+"released": "2025-06-01"
+},
+{
+"code": "s05",
+"name": "Set S05",
+"parent": null,
+"released": null
+},
+{
+"code": "s06",
+"name": "Set S06",
+"parent": null,
+"released": "2025-06-01"
+}
+],
+"steps": [
+{
+"entry": {
+"code": "s04",
+"name": "Set S04"
+},
+"sets": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s04",
+"name": "Set S04"
+}
+]
+},
+{
+"entry": {
+"code": "s02",
+"name": "Set S02"
+},
+"sets": []
+},
+{
+"entry": {
+"code": "s03",
+"name": "Set S03"
+},
+"sets": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s04",
+"name": "Set S04"
+}
+]
+},
+{
+"entry": {
+"code": "s06",
+"name": "Set S06"
+},
+"sets": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "s06",
+"name": "Set S06"
+}
+]
+},
+{
+"entry": {
+"code": "s00",
+"name": "Set S00"
+},
+"sets": [
+{
+"code": "s06",
+"name": "Set S06"
+}
+]
+}
+],
+"roots": {
+"s00": "s00",
+"s01": "s00",
+"s02": "s00",
+"s03": "s00",
+"s04": "s00",
+"s05": "s05",
+"s06": "s06"
+},
+"families": {
+"s00": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s04",
+"name": "Set S04"
+}
+],
+"s01": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s04",
+"name": "Set S04"
+}
+],
+"s02": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s04",
+"name": "Set S04"
+}
+],
+"s03": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s04",
+"name": "Set S04"
+}
+],
+"s04": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s04",
+"name": "Set S04"
+}
+],
+"s05": [
+{
+"code": "s05",
+"name": "Set S05"
+}
+],
+"s06": [
+{
+"code": "s06",
+"name": "Set S06"
+}
+]
+},
+"groups": [
+{
+"key": "s06",
+"label": "S06",
+"name": "Set S06",
+"n": 1
+}
+],
+"without": [
+[]
+],
+"pick": [
+{
+"code": "s06",
+"name": "Set S06",
+"on": true
+},
+{
+"code": "s00",
+"name": "Set S00",
+"on": false
+},
+{
+"code": "s05",
+"name": "Set S05",
+"on": false
+}
+],
+"focus": {
+"packs": [
+"s06"
+],
+"cards": [
+"s06"
+],
+"singles": [],
+"null": [
+"s06"
+]
+}
+},
+{
+"catalog": [
+{
+"code": "s00",
+"name": "Set S00",
+"parent": null,
+"released": "2026-02-01"
+},
+{
+"code": "s01",
+"name": "Set S01",
+"parent": null,
+"released": null
+},
+{
+"code": "s02",
+"name": "Set S02",
+"parent": "s00",
+"released": "2026-02-01"
+},
+{
+"code": "s03",
+"name": "Set S03",
+"parent": null,
+"released": "2025-06-01"
+}
+],
+"steps": [
+{
+"entry": {
+"code": "s01",
+"name": "Set S01"
+},
+"sets": [
+{
+"code": "s01",
+"name": "Set S01"
+}
+]
+},
+{
+"entry": {
+"code": "s00",
+"name": "Set S00"
+},
+"sets": [
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s02",
+"name": "Set S02"
+}
+]
+},
+{
+"entry": {
+"code": "s01",
+"name": "Set S01"
+},
+"sets": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s02",
+"name": "Set S02"
+}
+]
+}
+],
+"roots": {
+"s00": "s00",
+"s01": "s01",
+"s02": "s00",
+"s03": "s03"
+},
+"families": {
+"s00": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s02",
+"name": "Set S02"
+}
+],
+"s01": [
+{
+"code": "s01",
+"name": "Set S01"
+}
+],
+"s02": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s02",
+"name": "Set S02"
+}
+],
+"s03": [
+{
+"code": "s03",
+"name": "Set S03"
+}
+]
+},
+"groups": [
+{
+"key": "s00",
+"label": "S00",
+"name": "Set S00",
+"n": 2
+}
+],
+"without": [
+[]
+],
+"pick": [
+{
+"code": "s00",
+"name": "Set S00",
+"on": true
+},
+{
+"code": "s03",
+"name": "Set S03",
+"on": false
+},
+{
+"code": "s01",
+"name": "Set S01",
+"on": false
+}
+],
+"focus": {
+"packs": [
+"s00",
+"s02"
+],
+"cards": [
+"s00",
+"s02"
+],
+"singles": [],
+"null": [
+"s00",
+"s02"
+]
+}
+},
+{
+"catalog": [
+{
+"code": "s00",
+"name": "Set S00",
+"parent": null,
+"released": "2025-06-01"
+},
+{
+"code": "s01",
+"name": "Set S01",
+"parent": null,
+"released": "2024-01-01"
+},
+{
+"code": "s02",
+"name": "Set S02",
+"parent": null,
+"released": "2026-02-01"
+},
+{
+"code": "s03",
+"name": "Set S03",
+"parent": "s02",
+"released": null
+},
+{
+"code": "s04",
+"name": "Set S04",
+"parent": null,
+"released": "2024-01-01"
+},
+{
+"code": "s05",
+"name": "Set S05",
+"parent": "s01",
+"released": null
+},
+{
+"code": "s06",
+"name": "Set S06",
+"parent": "s02",
+"released": "2026-02-01"
+},
+{
+"code": "s07",
+"name": "Set S07",
+"parent": null,
+"released": "2025-06-01"
+}
+],
+"steps": [
+{
+"entry": {
+"code": "",
+"name": "Final Fantasy"
+},
+"sets": [
+{
+"code": "",
+"name": "Final Fantasy"
+}
+]
+},
+{
+"entry": {
+"code": "s03",
+"name": "Set S03"
+},
+"sets": [
+{
+"code": "",
+"name": "Final Fantasy"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s06",
+"name": "Set S06"
+}
+]
+},
+{
+"entry": {
+"code": "",
+"name": "Mystery"
+},
+"sets": [
+{
+"code": "",
+"name": "Final Fantasy"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s06",
+"name": "Set S06"
+},
+{
+"code": "",
+"name": "Mystery"
+}
+]
+},
+{
+"entry": {
+"code": "s01",
+"name": "Set S01"
+},
+"sets": [
+{
+"code": "",
+"name": "Final Fantasy"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s06",
+"name": "Set S06"
+},
+{
+"code": "",
+"name": "Mystery"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s05",
+"name": "Set S05"
+}
+]
+},
+{
+"entry": {
+"code": "s03",
+"name": "Set S03"
+},
+"sets": [
+{
+"code": "",
+"name": "Final Fantasy"
+},
+{
+"code": "",
+"name": "Mystery"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s05",
+"name": "Set S05"
+}
+]
+},
+{
+"entry": {
+"code": "s07",
+"name": "Set S07"
+},
+"sets": [
+{
+"code": "",
+"name": "Final Fantasy"
+},
+{
+"code": "",
+"name": "Mystery"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s07",
+"name": "Set S07"
+}
+]
+}
+],
+"roots": {
+"s00": "s00",
+"s01": "s01",
+"s02": "s02",
+"s03": "s02",
+"s04": "s04",
+"s05": "s01",
+"s06": "s02",
+"s07": "s07"
+},
+"families": {
+"s00": [
+{
+"code": "s00",
+"name": "Set S00"
+}
+],
+"s01": [
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s05",
+"name": "Set S05"
+}
+],
+"s02": [
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s06",
+"name": "Set S06"
+}
+],
+"s03": [
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s06",
+"name": "Set S06"
+}
+],
+"s04": [
+{
+"code": "s04",
+"name": "Set S04"
+}
+],
+"s05": [
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s05",
+"name": "Set S05"
+}
+],
+"s06": [
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s06",
+"name": "Set S06"
+}
+],
+"s07": [
+{
+"code": "s07",
+"name": "Set S07"
+}
+]
+},
+"groups": [
+{
+"key": "Final Fantasy",
+"label": "Final Fantasy",
+"name": "Final Fantasy",
+"n": 1
+},
+{
+"key": "Mystery",
+"label": "Mystery",
+"name": "Mystery",
+"n": 1
+},
+{
+"key": "s01",
+"label": "S01",
+"name": "Set S01",
+"n": 2
+},
+{
+"key": "s07",
+"label": "S07",
+"name": "Set S07",
+"n": 1
+}
+],
+"without": [
+[
+{
+"code": "",
+"name": "Mystery"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s07",
+"name": "Set S07"
+}
+],
+[
+{
+"code": "",
+"name": "Final Fantasy"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s07",
+"name": "Set S07"
+}
+],
+[
+{
+"code": "",
+"name": "Final Fantasy"
+},
+{
+"code": "",
+"name": "Mystery"
+},
+{
+"code": "s07",
+"name": "Set S07"
+}
+],
+[
+{
+"code": "",
+"name": "Final Fantasy"
+},
+{
+"code": "",
+"name": "Mystery"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s05",
+"name": "Set S05"
+}
+]
+],
+"pick": [
+{
+"code": "",
+"name": "Final Fantasy",
+"on": true
+},
+{
+"code": "",
+"name": "Mystery",
+"on": true
+},
+{
+"code": "s01",
+"name": "Set S01",
+"on": true
+},
+{
+"code": "s07",
+"name": "Set S07",
+"on": true
+},
+{
+"code": "s02",
+"name": "Set S02",
+"on": false
+},
+{
+"code": "s00",
+"name": "Set S00",
+"on": false
+},
+{
+"code": "s04",
+"name": "Set S04",
+"on": false
+}
+],
+"focus": {
+"packs": [
+"s01",
+"s05",
+"s07"
+],
+"cards": [
+"s01",
+"s05",
+"s07"
+],
+"singles": [],
+"null": [
+"s01",
+"s05",
+"s07"
+]
+}
+},
+{
+"catalog": [
+{
+"code": "s00",
+"name": "Set S00",
+"parent": "zzz",
+"released": "2025-06-01"
+},
+{
+"code": "s01",
+"name": "Set S01",
+"parent": null,
+"released": "2025-06-01"
+},
+{
+"code": "s02",
+"name": "Set S02",
+"parent": "s00",
+"released": "2024-01-01"
+},
+{
+"code": "s03",
+"name": "Set S03",
+"parent": null,
+"released": "2025-06-01"
+},
+{
+"code": "s04",
+"name": "Set S04",
+"parent": null,
+"released": "2025-06-01"
+},
+{
+"code": "s05",
+"name": "Set S05",
+"parent": null,
+"released": "2026-02-01"
+},
+{
+"code": "s06",
+"name": "Set S06",
+"parent": "s00",
+"released": "2024-01-01"
+},
+{
+"code": "s07",
+"name": "Set S07",
+"parent": null,
+"released": null
+},
+{
+"code": "s08",
+"name": "Set S08",
+"parent": "s06",
+"released": "2025-06-01"
+},
+{
+"code": "s09",
+"name": "Set S09",
+"parent": "s02",
+"released": "2025-06-01"
+},
+{
+"code": "s10",
+"name": "Set S10",
+"parent": "s00",
+"released": "2025-06-01"
+},
+{
+"code": "s11",
+"name": "Set S11",
+"parent": null,
+"released": null
+},
+{
+"code": "s12",
+"name": "Set S12",
+"parent": "zzz",
+"released": "2025-06-01"
+}
+],
+"steps": [
+{
+"entry": {
+"code": "s04",
+"name": "Set S04"
+},
+"sets": [
+{
+"code": "s04",
+"name": "Set S04"
+}
+]
+},
+{
+"entry": {
+"code": "",
+"name": "final fantasy"
+},
+"sets": [
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "",
+"name": "final fantasy"
+}
+]
+},
+{
+"entry": {
+"code": "",
+"name": "Mystery"
+},
+"sets": [
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "",
+"name": "final fantasy"
+},
+{
+"code": "",
+"name": "Mystery"
+}
+]
+}
+],
+"roots": {
+"s00": "s00",
+"s01": "s01",
+"s02": "s00",
+"s03": "s03",
+"s04": "s04",
+"s05": "s05",
+"s06": "s00",
+"s07": "s07",
+"s08": "s00",
+"s09": "s00",
+"s10": "s00",
+"s11": "s11",
+"s12": "s12"
+},
+"families": {
+"s00": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s06",
+"name": "Set S06"
+},
+{
+"code": "s08",
+"name": "Set S08"
+},
+{
+"code": "s09",
+"name": "Set S09"
+},
+{
+"code": "s10",
+"name": "Set S10"
+}
+],
+"s01": [
+{
+"code": "s01",
+"name": "Set S01"
+}
+],
+"s02": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s06",
+"name": "Set S06"
+},
+{
+"code": "s08",
+"name": "Set S08"
+},
+{
+"code": "s09",
+"name": "Set S09"
+},
+{
+"code": "s10",
+"name": "Set S10"
+}
+],
+"s03": [
+{
+"code": "s03",
+"name": "Set S03"
+}
+],
+"s04": [
+{
+"code": "s04",
+"name": "Set S04"
+}
+],
+"s05": [
+{
+"code": "s05",
+"name": "Set S05"
+}
+],
+"s06": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s06",
+"name": "Set S06"
+},
+{
+"code": "s08",
+"name": "Set S08"
+},
+{
+"code": "s09",
+"name": "Set S09"
+},
+{
+"code": "s10",
+"name": "Set S10"
+}
+],
+"s07": [
+{
+"code": "s07",
+"name": "Set S07"
+}
+],
+"s08": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s06",
+"name": "Set S06"
+},
+{
+"code": "s08",
+"name": "Set S08"
+},
+{
+"code": "s09",
+"name": "Set S09"
+},
+{
+"code": "s10",
+"name": "Set S10"
+}
+],
+"s09": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s06",
+"name": "Set S06"
+},
+{
+"code": "s08",
+"name": "Set S08"
+},
+{
+"code": "s09",
+"name": "Set S09"
+},
+{
+"code": "s10",
+"name": "Set S10"
+}
+],
+"s10": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s06",
+"name": "Set S06"
+},
+{
+"code": "s08",
+"name": "Set S08"
+},
+{
+"code": "s09",
+"name": "Set S09"
+},
+{
+"code": "s10",
+"name": "Set S10"
+}
+],
+"s11": [
+{
+"code": "s11",
+"name": "Set S11"
+}
+],
+"s12": [
+{
+"code": "s12",
+"name": "Set S12"
+}
+]
+},
+"groups": [
+{
+"key": "s04",
+"label": "S04",
+"name": "Set S04",
+"n": 1
+},
+{
+"key": "final fantasy",
+"label": "final fantasy",
+"name": "final fantasy",
+"n": 1
+},
+{
+"key": "Mystery",
+"label": "Mystery",
+"name": "Mystery",
+"n": 1
+}
+],
+"without": [
+[
+{
+"code": "",
+"name": "final fantasy"
+},
+{
+"code": "",
+"name": "Mystery"
+}
+],
+[
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "",
+"name": "Mystery"
+}
+],
+[
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "",
+"name": "final fantasy"
+}
+]
+],
+"pick": [
+{
+"code": "s04",
+"name": "Set S04",
+"on": true
+},
+{
+"code": "",
+"name": "final fantasy",
+"on": true
+},
+{
+"code": "",
+"name": "Mystery",
+"on": true
+},
+{
+"code": "s05",
+"name": "Set S05",
+"on": false
+},
+{
+"code": "s00",
+"name": "Set S00",
+"on": false
+},
+{
+"code": "s01",
+"name": "Set S01",
+"on": false
+},
+{
+"code": "s03",
+"name": "Set S03",
+"on": false
+},
+{
+"code": "s12",
+"name": "Set S12",
+"on": false
+},
+{
+"code": "s07",
+"name": "Set S07",
+"on": false
+},
+{
+"code": "s11",
+"name": "Set S11",
+"on": false
+}
+],
+"focus": {
+"packs": [
+"s04"
+],
+"cards": [
+"s04"
+],
+"singles": [],
+"null": [
+"s04"
+]
+}
+},
+{
+"catalog": [
+{
+"code": "s00",
+"name": "Set S00",
+"parent": null,
+"released": "2025-06-01"
+},
+{
+"code": "s01",
+"name": "Set S01",
+"parent": null,
+"released": null
+},
+{
+"code": "s02",
+"name": "Set S02",
+"parent": null,
+"released": "2025-06-01"
+},
+{
+"code": "s03",
+"name": "Set S03",
+"parent": "zzz",
+"released": "2025-06-01"
+},
+{
+"code": "s04",
+"name": "Set S04",
+"parent": null,
+"released": null
+},
+{
+"code": "s05",
+"name": "Set S05",
+"parent": "s00",
+"released": null
+},
+{
+"code": "s06",
+"name": "Set S06",
+"parent": null,
+"released": "2026-02-01"
+},
+{
+"code": "s07",
+"name": "Set S07",
+"parent": null,
+"released": "2025-06-01"
+}
+],
+"steps": [
+{
+"entry": {
+"code": "",
+"name": "Final Fantasy"
+},
+"sets": [
+{
+"code": "",
+"name": "Final Fantasy"
+}
+]
+}
+],
+"roots": {
+"s00": "s00",
+"s01": "s01",
+"s02": "s02",
+"s03": "s03",
+"s04": "s04",
+"s05": "s00",
+"s06": "s06",
+"s07": "s07"
+},
+"families": {
+"s00": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s05",
+"name": "Set S05"
+}
+],
+"s01": [
+{
+"code": "s01",
+"name": "Set S01"
+}
+],
+"s02": [
+{
+"code": "s02",
+"name": "Set S02"
+}
+],
+"s03": [
+{
+"code": "s03",
+"name": "Set S03"
+}
+],
+"s04": [
+{
+"code": "s04",
+"name": "Set S04"
+}
+],
+"s05": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s05",
+"name": "Set S05"
+}
+],
+"s06": [
+{
+"code": "s06",
+"name": "Set S06"
+}
+],
+"s07": [
+{
+"code": "s07",
+"name": "Set S07"
+}
+]
+},
+"groups": [
+{
+"key": "Final Fantasy",
+"label": "Final Fantasy",
+"name": "Final Fantasy",
+"n": 1
+}
+],
+"without": [
+[]
+],
+"pick": [
+{
+"code": "",
+"name": "Final Fantasy",
+"on": true
+},
+{
+"code": "s06",
+"name": "Set S06",
+"on": false
+},
+{
+"code": "s00",
+"name": "Set S00",
+"on": false
+},
+{
+"code": "s02",
+"name": "Set S02",
+"on": false
+},
+{
+"code": "s03",
+"name": "Set S03",
+"on": false
+},
+{
+"code": "s07",
+"name": "Set S07",
+"on": false
+},
+{
+"code": "s01",
+"name": "Set S01",
+"on": false
+},
+{
+"code": "s04",
+"name": "Set S04",
+"on": false
+}
+],
+"focus": {
+"packs": [],
+"cards": [],
+"singles": [],
+"null": []
+}
+},
+{
+"catalog": [
+{
+"code": "s00",
+"name": "Set S00",
+"parent": "s00",
+"released": "2024-01-01"
+},
+{
+"code": "s01",
+"name": "Set S01",
+"parent": null,
+"released": "2025-06-01"
+},
+{
+"code": "s02",
+"name": "Set S02",
+"parent": "s00",
+"released": null
+},
+{
+"code": "s03",
+"name": "Set S03",
+"parent": null,
+"released": null
+},
+{
+"code": "s04",
+"name": "Set S04",
+"parent": "zzz",
+"released": "2025-06-01"
+},
+{
+"code": "s05",
+"name": "Set S05",
+"parent": null,
+"released": "2025-06-01"
+},
+{
+"code": "s06",
+"name": "Set S06",
+"parent": null,
+"released": "2025-06-01"
+},
+{
+"code": "s07",
+"name": "Set S07",
+"parent": null,
+"released": "2026-02-01"
+},
+{
+"code": "s08",
+"name": "Set S08",
+"parent": null,
+"released": "2026-02-01"
+}
+],
+"steps": [
+{
+"entry": {
+"code": "s04",
+"name": "Set S04"
+},
+"sets": [
+{
+"code": "s04",
+"name": "Set S04"
+}
+]
+},
+{
+"entry": {
+"code": "s00",
+"name": "Set S00"
+},
+"sets": [
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s02",
+"name": "Set S02"
+}
+]
+},
+{
+"entry": {
+"code": "",
+"name": "final fantasy"
+},
+"sets": [
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "",
+"name": "final fantasy"
+}
+]
+},
+{
+"entry": {
+"code": "s06",
+"name": "Set S06"
+},
+"sets": [
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "",
+"name": "final fantasy"
+},
+{
+"code": "s06",
+"name": "Set S06"
+}
+]
+}
+],
+"roots": {
+"s00": "s00",
+"s01": "s01",
+"s02": "s00",
+"s03": "s03",
+"s04": "s04",
+"s05": "s05",
+"s06": "s06",
+"s07": "s07",
+"s08": "s08"
+},
+"families": {
+"s00": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s02",
+"name": "Set S02"
+}
+],
+"s01": [
+{
+"code": "s01",
+"name": "Set S01"
+}
+],
+"s02": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s02",
+"name": "Set S02"
+}
+],
+"s03": [
+{
+"code": "s03",
+"name": "Set S03"
+}
+],
+"s04": [
+{
+"code": "s04",
+"name": "Set S04"
+}
+],
+"s05": [
+{
+"code": "s05",
+"name": "Set S05"
+}
+],
+"s06": [
+{
+"code": "s06",
+"name": "Set S06"
+}
+],
+"s07": [
+{
+"code": "s07",
+"name": "Set S07"
+}
+],
+"s08": [
+{
+"code": "s08",
+"name": "Set S08"
+}
+]
+},
+"groups": [
+{
+"key": "s04",
+"label": "S04",
+"name": "Set S04",
+"n": 1
+},
+{
+"key": "s00",
+"label": "S00",
+"name": "Set S00",
+"n": 2
+},
+{
+"key": "final fantasy",
+"label": "final fantasy",
+"name": "final fantasy",
+"n": 1
+},
+{
+"key": "s06",
+"label": "S06",
+"name": "Set S06",
+"n": 1
+}
+],
+"without": [
+[
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "",
+"name": "final fantasy"
+},
+{
+"code": "s06",
+"name": "Set S06"
+}
+],
+[
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "",
+"name": "final fantasy"
+},
+{
+"code": "s06",
+"name": "Set S06"
+}
+],
+[
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s06",
+"name": "Set S06"
+}
+],
+[
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "",
+"name": "final fantasy"
+}
+]
+],
+"pick": [
+{
+"code": "s04",
+"name": "Set S04",
+"on": true
+},
+{
+"code": "s00",
+"name": "Set S00",
+"on": true
+},
+{
+"code": "",
+"name": "final fantasy",
+"on": true
+},
+{
+"code": "s06",
+"name": "Set S06",
+"on": true
+},
+{
+"code": "s07",
+"name": "Set S07",
+"on": false
+},
+{
+"code": "s08",
+"name": "Set S08",
+"on": false
+},
+{
+"code": "s01",
+"name": "Set S01",
+"on": false
+},
+{
+"code": "s05",
+"name": "Set S05",
+"on": false
+},
+{
+"code": "s03",
+"name": "Set S03",
+"on": false
+}
+],
+"focus": {
+"packs": [
+"s00",
+"s02",
+"s04",
+"s06"
+],
+"cards": [
+"s00",
+"s02",
+"s04",
+"s06"
+],
+"singles": [],
+"null": [
+"s00",
+"s02",
+"s04",
+"s06"
+]
+}
+},
+{
+"catalog": [
+{
+"code": "s00",
+"name": "Set S00",
+"parent": null,
+"released": "2026-02-01"
+},
+{
+"code": "s01",
+"name": "Set S01",
+"parent": null,
+"released": "2025-06-01"
+},
+{
+"code": "s02",
+"name": "Set S02",
+"parent": "s00",
+"released": null
+},
+{
+"code": "s03",
+"name": "Set S03",
+"parent": null,
+"released": "2025-06-01"
+},
+{
+"code": "s04",
+"name": "Set S04",
+"parent": null,
+"released": "2025-06-01"
+},
+{
+"code": "s05",
+"name": "Set S05",
+"parent": null,
+"released": "2026-02-01"
+},
+{
+"code": "s06",
+"name": "Set S06",
+"parent": null,
+"released": null
+},
+{
+"code": "s07",
+"name": "Set S07",
+"parent": "s05",
+"released": "2025-06-01"
+},
+{
+"code": "s08",
+"name": "Set S08",
+"parent": "s02",
+"released": "2025-06-01"
+},
+{
+"code": "s09",
+"name": "Set S09",
+"parent": "s03",
+"released": "2025-06-01"
+},
+{
+"code": "s10",
+"name": "Set S10",
+"parent": "s04",
+"released": "2025-06-01"
+},
+{
+"code": "s11",
+"name": "Set S11",
+"parent": null,
+"released": "2026-02-01"
+}
+],
+"steps": [
+{
+"entry": {
+"code": "s02",
+"name": "Set S02"
+},
+"sets": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s08",
+"name": "Set S08"
+}
+]
+},
+{
+"entry": {
+"code": "s05",
+"name": "Set S05"
+},
+"sets": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s08",
+"name": "Set S08"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s07",
+"name": "Set S07"
+}
+]
+}
+],
+"roots": {
+"s00": "s00",
+"s01": "s01",
+"s02": "s00",
+"s03": "s03",
+"s04": "s04",
+"s05": "s05",
+"s06": "s06",
+"s07": "s05",
+"s08": "s00",
+"s09": "s03",
+"s10": "s04",
+"s11": "s11"
+},
+"families": {
+"s00": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s08",
+"name": "Set S08"
+}
+],
+"s01": [
+{
+"code": "s01",
+"name": "Set S01"
+}
+],
+"s02": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s08",
+"name": "Set S08"
+}
+],
+"s03": [
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s09",
+"name": "Set S09"
+}
+],
+"s04": [
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "s10",
+"name": "Set S10"
+}
+],
+"s05": [
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s07",
+"name": "Set S07"
+}
+],
+"s06": [
+{
+"code": "s06",
+"name": "Set S06"
+}
+],
+"s07": [
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s07",
+"name": "Set S07"
+}
+],
+"s08": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s08",
+"name": "Set S08"
+}
+],
+"s09": [
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s09",
+"name": "Set S09"
+}
+],
+"s10": [
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "s10",
+"name": "Set S10"
+}
+],
+"s11": [
+{
+"code": "s11",
+"name": "Set S11"
+}
+]
+},
+"groups": [
+{
+"key": "s00",
+"label": "S00",
+"name": "Set S00",
+"n": 3
+},
+{
+"key": "s05",
+"label": "S05",
+"name": "Set S05",
+"n": 2
+}
+],
+"without": [
+[
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s07",
+"name": "Set S07"
+}
+],
+[
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s08",
+"name": "Set S08"
+}
+]
+],
+"pick": [
+{
+"code": "s00",
+"name": "Set S00",
+"on": true
+},
+{
+"code": "s05",
+"name": "Set S05",
+"on": true
+},
+{
+"code": "s11",
+"name": "Set S11",
+"on": false
+},
+{
+"code": "s01",
+"name": "Set S01",
+"on": false
+},
+{
+"code": "s03",
+"name": "Set S03",
+"on": false
+},
+{
+"code": "s04",
+"name": "Set S04",
+"on": false
+},
+{
+"code": "s06",
+"name": "Set S06",
+"on": false
+}
+],
+"focus": {
+"packs": [
+"s00",
+"s02",
+"s05",
+"s07",
+"s08"
+],
+"cards": [
+"s00",
+"s02",
+"s05",
+"s07",
+"s08"
+],
+"singles": [],
+"null": [
+"s00",
+"s02",
+"s05",
+"s07",
+"s08"
+]
+}
+},
+{
+"catalog": [
+{
+"code": "s00",
+"name": "Set S00",
+"parent": "zzz",
+"released": "2024-01-01"
+},
+{
+"code": "s01",
+"name": "Set S01",
+"parent": null,
+"released": null
+},
+{
+"code": "s02",
+"name": "Set S02",
+"parent": "s00",
+"released": null
+},
+{
+"code": "s03",
+"name": "Set S03",
+"parent": "s01",
+"released": "2026-02-01"
+},
+{
+"code": "s04",
+"name": "Set S04",
+"parent": "s01",
+"released": "2024-01-01"
+},
+{
+"code": "s05",
+"name": "Set S05",
+"parent": "zzz",
+"released": "2025-06-01"
+},
+{
+"code": "s06",
+"name": "Set S06",
+"parent": "s02",
+"released": "2026-02-01"
+}
+],
+"steps": [
+{
+"entry": {
+"code": "s06",
+"name": "Set S06"
+},
+"sets": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s06",
+"name": "Set S06"
+}
+]
+},
+{
+"entry": {
+"code": "s04",
+"name": "Set S04"
+},
+"sets": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s06",
+"name": "Set S06"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s04",
+"name": "Set S04"
+}
+]
+},
+{
+"entry": {
+"code": "",
+"name": "Final Fantasy"
+},
+"sets": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s06",
+"name": "Set S06"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "",
+"name": "Final Fantasy"
+}
+]
+},
+{
+"entry": {
+"code": "s06",
+"name": "Set S06"
+},
+"sets": [
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "",
+"name": "Final Fantasy"
+}
+]
+},
+{
+"entry": {
+"code": "",
+"name": "final fantasy"
+},
+"sets": [
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "",
+"name": "Final Fantasy"
+}
+]
+}
+],
+"roots": {
+"s00": "s00",
+"s01": "s01",
+"s02": "s00",
+"s03": "s01",
+"s04": "s01",
+"s05": "s05",
+"s06": "s00"
+},
+"families": {
+"s00": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s06",
+"name": "Set S06"
+}
+],
+"s01": [
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s04",
+"name": "Set S04"
+}
+],
+"s02": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s06",
+"name": "Set S06"
+}
+],
+"s03": [
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s04",
+"name": "Set S04"
+}
+],
+"s04": [
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s04",
+"name": "Set S04"
+}
+],
+"s05": [
+{
+"code": "s05",
+"name": "Set S05"
+}
+],
+"s06": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s06",
+"name": "Set S06"
+}
+]
+},
+"groups": [
+{
+"key": "s01",
+"label": "S01",
+"name": "Set S01",
+"n": 3
+},
+{
+"key": "Final Fantasy",
+"label": "Final Fantasy",
+"name": "Final Fantasy",
+"n": 1
+}
+],
+"without": [
+[
+{
+"code": "",
+"name": "Final Fantasy"
+}
+],
+[
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s04",
+"name": "Set S04"
+}
+]
+],
+"pick": [
+{
+"code": "s01",
+"name": "Set S01",
+"on": true
+},
+{
+"code": "",
+"name": "Final Fantasy",
+"on": true
+},
+{
+"code": "s05",
+"name": "Set S05",
+"on": false
+},
+{
+"code": "s00",
+"name": "Set S00",
+"on": false
+}
+],
+"focus": {
+"packs": [
+"s01",
+"s03",
+"s04"
+],
+"cards": [
+"s01",
+"s03",
+"s04"
+],
+"singles": [],
+"null": [
+"s01",
+"s03",
+"s04"
+]
+}
+},
+{
+"catalog": [
+{
+"code": "s00",
+"name": "Set S00",
+"parent": "zzz",
+"released": "2025-06-01"
+},
+{
+"code": "s01",
+"name": "Set S01",
+"parent": "s00",
+"released": null
+},
+{
+"code": "s02",
+"name": "Set S02",
+"parent": null,
+"released": "2025-06-01"
+},
+{
+"code": "s03",
+"name": "Set S03",
+"parent": null,
+"released": "2025-06-01"
+},
+{
+"code": "s04",
+"name": "Set S04",
+"parent": null,
+"released": "2026-02-01"
+},
+{
+"code": "s05",
+"name": "Set S05",
+"parent": "s01",
+"released": "2025-06-01"
+},
+{
+"code": "s06",
+"name": "Set S06",
+"parent": "s05",
+"released": "2024-01-01"
+},
+{
+"code": "s07",
+"name": "Set S07",
+"parent": null,
+"released": "2025-06-01"
+},
+{
+"code": "s08",
+"name": "Set S08",
+"parent": null,
+"released": "2025-06-01"
+},
+{
+"code": "s09",
+"name": "Set S09",
+"parent": "s06",
+"released": null
+},
+{
+"code": "s10",
+"name": "Set S10",
+"parent": "s01",
+"released": "2026-02-01"
+}
+],
+"steps": [
+{
+"entry": {
+"code": "s10",
+"name": "Set S10"
+},
+"sets": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s06",
+"name": "Set S06"
+},
+{
+"code": "s09",
+"name": "Set S09"
+},
+{
+"code": "s10",
+"name": "Set S10"
+}
+]
+},
+{
+"entry": {
+"code": "s08",
+"name": "Set S08"
+},
+"sets": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s06",
+"name": "Set S06"
+},
+{
+"code": "s09",
+"name": "Set S09"
+},
+{
+"code": "s10",
+"name": "Set S10"
+},
+{
+"code": "s08",
+"name": "Set S08"
+}
+]
+},
+{
+"entry": {
+"code": "s06",
+"name": "Set S06"
+},
+"sets": [
+{
+"code": "s08",
+"name": "Set S08"
+}
+]
+}
+],
+"roots": {
+"s00": "s00",
+"s01": "s00",
+"s02": "s02",
+"s03": "s03",
+"s04": "s04",
+"s05": "s00",
+"s06": "s00",
+"s07": "s07",
+"s08": "s08",
+"s09": "s00",
+"s10": "s00"
+},
+"families": {
+"s00": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s06",
+"name": "Set S06"
+},
+{
+"code": "s09",
+"name": "Set S09"
+},
+{
+"code": "s10",
+"name": "Set S10"
+}
+],
+"s01": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s06",
+"name": "Set S06"
+},
+{
+"code": "s09",
+"name": "Set S09"
+},
+{
+"code": "s10",
+"name": "Set S10"
+}
+],
+"s02": [
+{
+"code": "s02",
+"name": "Set S02"
+}
+],
+"s03": [
+{
+"code": "s03",
+"name": "Set S03"
+}
+],
+"s04": [
+{
+"code": "s04",
+"name": "Set S04"
+}
+],
+"s05": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s06",
+"name": "Set S06"
+},
+{
+"code": "s09",
+"name": "Set S09"
+},
+{
+"code": "s10",
+"name": "Set S10"
+}
+],
+"s06": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s06",
+"name": "Set S06"
+},
+{
+"code": "s09",
+"name": "Set S09"
+},
+{
+"code": "s10",
+"name": "Set S10"
+}
+],
+"s07": [
+{
+"code": "s07",
+"name": "Set S07"
+}
+],
+"s08": [
+{
+"code": "s08",
+"name": "Set S08"
+}
+],
+"s09": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s06",
+"name": "Set S06"
+},
+{
+"code": "s09",
+"name": "Set S09"
+},
+{
+"code": "s10",
+"name": "Set S10"
+}
+],
+"s10": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s06",
+"name": "Set S06"
+},
+{
+"code": "s09",
+"name": "Set S09"
+},
+{
+"code": "s10",
+"name": "Set S10"
+}
+]
+},
+"groups": [
+{
+"key": "s08",
+"label": "S08",
+"name": "Set S08",
+"n": 1
+}
+],
+"without": [
+[]
+],
+"pick": [
+{
+"code": "s08",
+"name": "Set S08",
+"on": true
+},
+{
+"code": "s04",
+"name": "Set S04",
+"on": false
+},
+{
+"code": "s00",
+"name": "Set S00",
+"on": false
+},
+{
+"code": "s02",
+"name": "Set S02",
+"on": false
+},
+{
+"code": "s03",
+"name": "Set S03",
+"on": false
+},
+{
+"code": "s07",
+"name": "Set S07",
+"on": false
+}
+],
+"focus": {
+"packs": [
+"s08"
+],
+"cards": [
+"s08"
+],
+"singles": [],
+"null": [
+"s08"
+]
+}
+},
+{
+"catalog": [
+{
+"code": "s00",
+"name": "Set S00",
+"parent": "zzz",
+"released": null
+},
+{
+"code": "s01",
+"name": "Set S01",
+"parent": null,
+"released": "2026-02-01"
+},
+{
+"code": "s02",
+"name": "Set S02",
+"parent": "s02",
+"released": "2026-02-01"
+},
+{
+"code": "s03",
+"name": "Set S03",
+"parent": "s01",
+"released": "2024-01-01"
+},
+{
+"code": "s04",
+"name": "Set S04",
+"parent": null,
+"released": "2025-06-01"
+},
+{
+"code": "s05",
+"name": "Set S05",
+"parent": "s02",
+"released": "2026-02-01"
+},
+{
+"code": "s06",
+"name": "Set S06",
+"parent": "s05",
+"released": "2024-01-01"
+}
+],
+"steps": [
+{
+"entry": {
+"code": "",
+"name": "Mystery"
+},
+"sets": [
+{
+"code": "",
+"name": "Mystery"
+}
+]
+},
+{
+"entry": {
+"code": "s03",
+"name": "Set S03"
+},
+"sets": [
+{
+"code": "",
+"name": "Mystery"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s03",
+"name": "Set S03"
+}
+]
+}
+],
+"roots": {
+"s00": "s00",
+"s01": "s01",
+"s02": "s02",
+"s03": "s01",
+"s04": "s04",
+"s05": "s02",
+"s06": "s02"
+},
+"families": {
+"s00": [
+{
+"code": "s00",
+"name": "Set S00"
+}
+],
+"s01": [
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s03",
+"name": "Set S03"
+}
+],
+"s02": [
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s06",
+"name": "Set S06"
+}
+],
+"s03": [
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s03",
+"name": "Set S03"
+}
+],
+"s04": [
+{
+"code": "s04",
+"name": "Set S04"
+}
+],
+"s05": [
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s06",
+"name": "Set S06"
+}
+],
+"s06": [
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s06",
+"name": "Set S06"
+}
+]
+},
+"groups": [
+{
+"key": "Mystery",
+"label": "Mystery",
+"name": "Mystery",
+"n": 1
+},
+{
+"key": "s01",
+"label": "S01",
+"name": "Set S01",
+"n": 2
+}
+],
+"without": [
+[
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s03",
+"name": "Set S03"
+}
+],
+[
+{
+"code": "",
+"name": "Mystery"
+}
+]
+],
+"pick": [
+{
+"code": "",
+"name": "Mystery",
+"on": true
+},
+{
+"code": "s01",
+"name": "Set S01",
+"on": true
+},
+{
+"code": "s02",
+"name": "Set S02",
+"on": false
+},
+{
+"code": "s04",
+"name": "Set S04",
+"on": false
+},
+{
+"code": "s00",
+"name": "Set S00",
+"on": false
+}
+],
+"focus": {
+"packs": [
+"s01",
+"s03"
+],
+"cards": [
+"s01",
+"s03"
+],
+"singles": [],
+"null": [
+"s01",
+"s03"
+]
+}
+},
+{
+"catalog": [
+{
+"code": "s00",
+"name": "Set S00",
+"parent": null,
+"released": "2024-01-01"
+},
+{
+"code": "s01",
+"name": "Set S01",
+"parent": "zzz",
+"released": "2026-02-01"
+},
+{
+"code": "s02",
+"name": "Set S02",
+"parent": "s02",
+"released": "2024-01-01"
+},
+{
+"code": "s03",
+"name": "Set S03",
+"parent": "s01",
+"released": "2024-01-01"
+},
+{
+"code": "s04",
+"name": "Set S04",
+"parent": null,
+"released": "2025-06-01"
+}
+],
+"steps": [
+{
+"entry": {
+"code": "s01",
+"name": "Set S01"
+},
+"sets": [
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s03",
+"name": "Set S03"
+}
+]
+}
+],
+"roots": {
+"s00": "s00",
+"s01": "s01",
+"s02": "s02",
+"s03": "s01",
+"s04": "s04"
+},
+"families": {
+"s00": [
+{
+"code": "s00",
+"name": "Set S00"
+}
+],
+"s01": [
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s03",
+"name": "Set S03"
+}
+],
+"s02": [
+{
+"code": "s02",
+"name": "Set S02"
+}
+],
+"s03": [
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s03",
+"name": "Set S03"
+}
+],
+"s04": [
+{
+"code": "s04",
+"name": "Set S04"
+}
+]
+},
+"groups": [
+{
+"key": "s01",
+"label": "S01",
+"name": "Set S01",
+"n": 2
+}
+],
+"without": [
+[]
+],
+"pick": [
+{
+"code": "s01",
+"name": "Set S01",
+"on": true
+},
+{
+"code": "s04",
+"name": "Set S04",
+"on": false
+},
+{
+"code": "s00",
+"name": "Set S00",
+"on": false
+},
+{
+"code": "s02",
+"name": "Set S02",
+"on": false
+}
+],
+"focus": {
+"packs": [
+"s01",
+"s03"
+],
+"cards": [
+"s01",
+"s03"
+],
+"singles": [],
+"null": [
+"s01",
+"s03"
+]
+}
+},
+{
+"catalog": [
+{
+"code": "s00",
+"name": "Set S00",
+"parent": null,
+"released": "2025-06-01"
+},
+{
+"code": "s01",
+"name": "Set S01",
+"parent": "s00",
+"released": "2025-06-01"
+},
+{
+"code": "s02",
+"name": "Set S02",
+"parent": null,
+"released": "2026-02-01"
+},
+{
+"code": "s03",
+"name": "Set S03",
+"parent": "s00",
+"released": "2025-06-01"
+},
+{
+"code": "s04",
+"name": "Set S04",
+"parent": "s00",
+"released": "2025-06-01"
+},
+{
+"code": "s05",
+"name": "Set S05",
+"parent": "s00",
+"released": "2025-06-01"
+},
+{
+"code": "s06",
+"name": "Set S06",
+"parent": "s01",
+"released": "2024-01-01"
+},
+{
+"code": "s07",
+"name": "Set S07",
+"parent": "s01",
+"released": "2025-06-01"
+},
+{
+"code": "s08",
+"name": "Set S08",
+"parent": "zzz",
+"released": null
+},
+{
+"code": "s09",
+"name": "Set S09",
+"parent": "s06",
+"released": null
+},
+{
+"code": "s10",
+"name": "Set S10",
+"parent": "s04",
+"released": "2026-02-01"
+},
+{
+"code": "s11",
+"name": "Set S11",
+"parent": "s09",
+"released": "2025-06-01"
+}
+],
+"steps": [
+{
+"entry": {
+"code": "s01",
+"name": "Set S01"
+},
+"sets": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s06",
+"name": "Set S06"
+},
+{
+"code": "s07",
+"name": "Set S07"
+},
+{
+"code": "s09",
+"name": "Set S09"
+},
+{
+"code": "s10",
+"name": "Set S10"
+},
+{
+"code": "s11",
+"name": "Set S11"
+}
+]
+},
+{
+"entry": {
+"code": "s04",
+"name": "Set S04"
+},
+"sets": []
+},
+{
+"entry": {
+"code": "s04",
+"name": "Set S04"
+},
+"sets": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s06",
+"name": "Set S06"
+},
+{
+"code": "s07",
+"name": "Set S07"
+},
+{
+"code": "s09",
+"name": "Set S09"
+},
+{
+"code": "s10",
+"name": "Set S10"
+},
+{
+"code": "s11",
+"name": "Set S11"
+}
+]
+},
+{
+"entry": {
+"code": "s01",
+"name": "Set S01"
+},
+"sets": []
+},
+{
+"entry": {
+"code": "s01",
+"name": "Set S01"
+},
+"sets": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s06",
+"name": "Set S06"
+},
+{
+"code": "s07",
+"name": "Set S07"
+},
+{
+"code": "s09",
+"name": "Set S09"
+},
+{
+"code": "s10",
+"name": "Set S10"
+},
+{
+"code": "s11",
+"name": "Set S11"
+}
+]
+},
+{
+"entry": {
+"code": "s11",
+"name": "Set S11"
+},
+"sets": []
+}
+],
+"roots": {
+"s00": "s00",
+"s01": "s00",
+"s02": "s02",
+"s03": "s00",
+"s04": "s00",
+"s05": "s00",
+"s06": "s00",
+"s07": "s00",
+"s08": "s08",
+"s09": "s00",
+"s10": "s00",
+"s11": "s00"
+},
+"families": {
+"s00": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s06",
+"name": "Set S06"
+},
+{
+"code": "s07",
+"name": "Set S07"
+},
+{
+"code": "s09",
+"name": "Set S09"
+},
+{
+"code": "s10",
+"name": "Set S10"
+},
+{
+"code": "s11",
+"name": "Set S11"
+}
+],
+"s01": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s06",
+"name": "Set S06"
+},
+{
+"code": "s07",
+"name": "Set S07"
+},
+{
+"code": "s09",
+"name": "Set S09"
+},
+{
+"code": "s10",
+"name": "Set S10"
+},
+{
+"code": "s11",
+"name": "Set S11"
+}
+],
+"s02": [
+{
+"code": "s02",
+"name": "Set S02"
+}
+],
+"s03": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s06",
+"name": "Set S06"
+},
+{
+"code": "s07",
+"name": "Set S07"
+},
+{
+"code": "s09",
+"name": "Set S09"
+},
+{
+"code": "s10",
+"name": "Set S10"
+},
+{
+"code": "s11",
+"name": "Set S11"
+}
+],
+"s04": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s06",
+"name": "Set S06"
+},
+{
+"code": "s07",
+"name": "Set S07"
+},
+{
+"code": "s09",
+"name": "Set S09"
+},
+{
+"code": "s10",
+"name": "Set S10"
+},
+{
+"code": "s11",
+"name": "Set S11"
+}
+],
+"s05": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s06",
+"name": "Set S06"
+},
+{
+"code": "s07",
+"name": "Set S07"
+},
+{
+"code": "s09",
+"name": "Set S09"
+},
+{
+"code": "s10",
+"name": "Set S10"
+},
+{
+"code": "s11",
+"name": "Set S11"
+}
+],
+"s06": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s06",
+"name": "Set S06"
+},
+{
+"code": "s07",
+"name": "Set S07"
+},
+{
+"code": "s09",
+"name": "Set S09"
+},
+{
+"code": "s10",
+"name": "Set S10"
+},
+{
+"code": "s11",
+"name": "Set S11"
+}
+],
+"s07": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s06",
+"name": "Set S06"
+},
+{
+"code": "s07",
+"name": "Set S07"
+},
+{
+"code": "s09",
+"name": "Set S09"
+},
+{
+"code": "s10",
+"name": "Set S10"
+},
+{
+"code": "s11",
+"name": "Set S11"
+}
+],
+"s08": [
+{
+"code": "s08",
+"name": "Set S08"
+}
+],
+"s09": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s06",
+"name": "Set S06"
+},
+{
+"code": "s07",
+"name": "Set S07"
+},
+{
+"code": "s09",
+"name": "Set S09"
+},
+{
+"code": "s10",
+"name": "Set S10"
+},
+{
+"code": "s11",
+"name": "Set S11"
+}
+],
+"s10": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s06",
+"name": "Set S06"
+},
+{
+"code": "s07",
+"name": "Set S07"
+},
+{
+"code": "s09",
+"name": "Set S09"
+},
+{
+"code": "s10",
+"name": "Set S10"
+},
+{
+"code": "s11",
+"name": "Set S11"
+}
+],
+"s11": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s06",
+"name": "Set S06"
+},
+{
+"code": "s07",
+"name": "Set S07"
+},
+{
+"code": "s09",
+"name": "Set S09"
+},
+{
+"code": "s10",
+"name": "Set S10"
+},
+{
+"code": "s11",
+"name": "Set S11"
+}
+]
+},
+"groups": [],
+"without": [],
+"pick": [
+{
+"code": "s02",
+"name": "Set S02",
+"on": false
+},
+{
+"code": "s00",
+"name": "Set S00",
+"on": false
+},
+{
+"code": "s08",
+"name": "Set S08",
+"on": false
+}
+],
+"focus": {
+"packs": [],
+"cards": [],
+"singles": [],
+"null": []
+}
+},
+{
+"catalog": [
+{
+"code": "s00",
+"name": "Set S00",
+"parent": "zzz",
+"released": "2026-02-01"
+},
+{
+"code": "s01",
+"name": "Set S01",
+"parent": "s00",
+"released": null
+},
+{
+"code": "s02",
+"name": "Set S02",
+"parent": null,
+"released": "2025-06-01"
+},
+{
+"code": "s03",
+"name": "Set S03",
+"parent": "s02",
+"released": null
+},
+{
+"code": "s04",
+"name": "Set S04",
+"parent": "s03",
+"released": "2025-06-01"
+},
+{
+"code": "s05",
+"name": "Set S05",
+"parent": "s03",
+"released": "2024-01-01"
+},
+{
+"code": "s06",
+"name": "Set S06",
+"parent": null,
+"released": null
+},
+{
+"code": "s07",
+"name": "Set S07",
+"parent": "s00",
+"released": "2024-01-01"
+},
+{
+"code": "s08",
+"name": "Set S08",
+"parent": null,
+"released": "2025-06-01"
+},
+{
+"code": "s09",
+"name": "Set S09",
+"parent": null,
+"released": null
+},
+{
+"code": "s10",
+"name": "Set S10",
+"parent": "s04",
+"released": "2025-06-01"
+}
+],
+"steps": [
+{
+"entry": {
+"code": "s02",
+"name": "Set S02"
+},
+"sets": [
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s10",
+"name": "Set S10"
+}
+]
+}
+],
+"roots": {
+"s00": "s00",
+"s01": "s00",
+"s02": "s02",
+"s03": "s02",
+"s04": "s02",
+"s05": "s02",
+"s06": "s06",
+"s07": "s00",
+"s08": "s08",
+"s09": "s09",
+"s10": "s02"
+},
+"families": {
+"s00": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s07",
+"name": "Set S07"
+}
+],
+"s01": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s07",
+"name": "Set S07"
+}
+],
+"s02": [
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s10",
+"name": "Set S10"
+}
+],
+"s03": [
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s10",
+"name": "Set S10"
+}
+],
+"s04": [
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s10",
+"name": "Set S10"
+}
+],
+"s05": [
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s10",
+"name": "Set S10"
+}
+],
+"s06": [
+{
+"code": "s06",
+"name": "Set S06"
+}
+],
+"s07": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s07",
+"name": "Set S07"
+}
+],
+"s08": [
+{
+"code": "s08",
+"name": "Set S08"
+}
+],
+"s09": [
+{
+"code": "s09",
+"name": "Set S09"
+}
+],
+"s10": [
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s10",
+"name": "Set S10"
+}
+]
+},
+"groups": [
+{
+"key": "s02",
+"label": "S02",
+"name": "Set S02",
+"n": 5
+}
+],
+"without": [
+[]
+],
+"pick": [
+{
+"code": "s02",
+"name": "Set S02",
+"on": true
+},
+{
+"code": "s00",
+"name": "Set S00",
+"on": false
+},
+{
+"code": "s08",
+"name": "Set S08",
+"on": false
+},
+{
+"code": "s06",
+"name": "Set S06",
+"on": false
+},
+{
+"code": "s09",
+"name": "Set S09",
+"on": false
+}
+],
+"focus": {
+"packs": [
+"s02",
+"s03",
+"s04",
+"s05",
+"s10"
+],
+"cards": [
+"s02",
+"s03",
+"s04",
+"s05",
+"s10"
+],
+"singles": [],
+"null": [
+"s02",
+"s03",
+"s04",
+"s05",
+"s10"
+]
+}
+},
+{
+"catalog": [
+{
+"code": "s00",
+"name": "Set S00",
+"parent": "zzz",
+"released": "2025-06-01"
+},
+{
+"code": "s01",
+"name": "Set S01",
+"parent": null,
+"released": "2025-06-01"
+},
+{
+"code": "s02",
+"name": "Set S02",
+"parent": "s01",
+"released": "2025-06-01"
+},
+{
+"code": "s03",
+"name": "Set S03",
+"parent": "s01",
+"released": "2024-01-01"
+},
+{
+"code": "s04",
+"name": "Set S04",
+"parent": "s01",
+"released": null
+},
+{
+"code": "s05",
+"name": "Set S05",
+"parent": "s04",
+"released": "2025-06-01"
+},
+{
+"code": "s06",
+"name": "Set S06",
+"parent": null,
+"released": "2025-06-01"
+}
+],
+"steps": [
+{
+"entry": {
+"code": "",
+"name": "Final Fantasy"
+},
+"sets": [
+{
+"code": "",
+"name": "Final Fantasy"
+}
+]
+},
+{
+"entry": {
+"code": "s03",
+"name": "Set S03"
+},
+"sets": [
+{
+"code": "",
+"name": "Final Fantasy"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "s05",
+"name": "Set S05"
+}
+]
+},
+{
+"entry": {
+"code": "s02",
+"name": "Set S02"
+},
+"sets": [
+{
+"code": "",
+"name": "Final Fantasy"
+}
+]
+}
+],
+"roots": {
+"s00": "s00",
+"s01": "s01",
+"s02": "s01",
+"s03": "s01",
+"s04": "s01",
+"s05": "s01",
+"s06": "s06"
+},
+"families": {
+"s00": [
+{
+"code": "s00",
+"name": "Set S00"
+}
+],
+"s01": [
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "s05",
+"name": "Set S05"
+}
+],
+"s02": [
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "s05",
+"name": "Set S05"
+}
+],
+"s03": [
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "s05",
+"name": "Set S05"
+}
+],
+"s04": [
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "s05",
+"name": "Set S05"
+}
+],
+"s05": [
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "s05",
+"name": "Set S05"
+}
+],
+"s06": [
+{
+"code": "s06",
+"name": "Set S06"
+}
+]
+},
+"groups": [
+{
+"key": "Final Fantasy",
+"label": "Final Fantasy",
+"name": "Final Fantasy",
+"n": 1
+}
+],
+"without": [
+[]
+],
+"pick": [
+{
+"code": "",
+"name": "Final Fantasy",
+"on": true
+},
+{
+"code": "s00",
+"name": "Set S00",
+"on": false
+},
+{
+"code": "s01",
+"name": "Set S01",
+"on": false
+},
+{
+"code": "s06",
+"name": "Set S06",
+"on": false
+}
+],
+"focus": {
+"packs": [],
+"cards": [],
+"singles": [],
+"null": []
+}
+},
+{
+"catalog": [
+{
+"code": "s00",
+"name": "Set S00",
+"parent": "zzz",
+"released": null
+},
+{
+"code": "s01",
+"name": "Set S01",
+"parent": "s00",
+"released": "2026-02-01"
+},
+{
+"code": "s02",
+"name": "Set S02",
+"parent": null,
+"released": null
+},
+{
+"code": "s03",
+"name": "Set S03",
+"parent": "s02",
+"released": "2025-06-01"
+},
+{
+"code": "s04",
+"name": "Set S04",
+"parent": "s01",
+"released": null
+},
+{
+"code": "s05",
+"name": "Set S05",
+"parent": "s04",
+"released": null
+},
+{
+"code": "s06",
+"name": "Set S06",
+"parent": null,
+"released": null
+},
+{
+"code": "s07",
+"name": "Set S07",
+"parent": "zzz",
+"released": null
+},
+{
+"code": "s08",
+"name": "Set S08",
+"parent": null,
+"released": "2025-06-01"
+},
+{
+"code": "s09",
+"name": "Set S09",
+"parent": "s03",
+"released": "2025-06-01"
+},
+{
+"code": "s10",
+"name": "Set S10",
+"parent": null,
+"released": "2026-02-01"
+},
+{
+"code": "s11",
+"name": "Set S11",
+"parent": "s05",
+"released": "2025-06-01"
+}
+],
+"steps": [
+{
+"entry": {
+"code": "s10",
+"name": "Set S10"
+},
+"sets": [
+{
+"code": "s10",
+"name": "Set S10"
+}
+]
+},
+{
+"entry": {
+"code": "s01",
+"name": "Set S01"
+},
+"sets": [
+{
+"code": "s10",
+"name": "Set S10"
+},
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s11",
+"name": "Set S11"
+}
+]
+}
+],
+"roots": {
+"s00": "s00",
+"s01": "s00",
+"s02": "s02",
+"s03": "s02",
+"s04": "s00",
+"s05": "s00",
+"s06": "s06",
+"s07": "s07",
+"s08": "s08",
+"s09": "s02",
+"s10": "s10",
+"s11": "s00"
+},
+"families": {
+"s00": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s11",
+"name": "Set S11"
+}
+],
+"s01": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s11",
+"name": "Set S11"
+}
+],
+"s02": [
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s09",
+"name": "Set S09"
+}
+],
+"s03": [
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s09",
+"name": "Set S09"
+}
+],
+"s04": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s11",
+"name": "Set S11"
+}
+],
+"s05": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s11",
+"name": "Set S11"
+}
+],
+"s06": [
+{
+"code": "s06",
+"name": "Set S06"
+}
+],
+"s07": [
+{
+"code": "s07",
+"name": "Set S07"
+}
+],
+"s08": [
+{
+"code": "s08",
+"name": "Set S08"
+}
+],
+"s09": [
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s09",
+"name": "Set S09"
+}
+],
+"s10": [
+{
+"code": "s10",
+"name": "Set S10"
+}
+],
+"s11": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s11",
+"name": "Set S11"
+}
+]
+},
+"groups": [
+{
+"key": "s10",
+"label": "S10",
+"name": "Set S10",
+"n": 1
+},
+{
+"key": "s00",
+"label": "S00",
+"name": "Set S00",
+"n": 5
+}
+],
+"without": [
+[
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s11",
+"name": "Set S11"
+}
+],
+[
+{
+"code": "s10",
+"name": "Set S10"
+}
+]
+],
+"pick": [
+{
+"code": "s10",
+"name": "Set S10",
+"on": true
+},
+{
+"code": "s00",
+"name": "Set S00",
+"on": true
+},
+{
+"code": "s08",
+"name": "Set S08",
+"on": false
+},
+{
+"code": "s02",
+"name": "Set S02",
+"on": false
+},
+{
+"code": "s06",
+"name": "Set S06",
+"on": false
+},
+{
+"code": "s07",
+"name": "Set S07",
+"on": false
+}
+],
+"focus": {
+"packs": [
+"s00",
+"s01",
+"s04",
+"s05",
+"s10",
+"s11"
+],
+"cards": [
+"s00",
+"s01",
+"s04",
+"s05",
+"s10",
+"s11"
+],
+"singles": [],
+"null": [
+"s00",
+"s01",
+"s04",
+"s05",
+"s10",
+"s11"
+]
+}
+},
+{
+"catalog": [
+{
+"code": "s00",
+"name": "Set S00",
+"parent": null,
+"released": "2025-06-01"
+},
+{
+"code": "s01",
+"name": "Set S01",
+"parent": null,
+"released": "2026-02-01"
+},
+{
+"code": "s02",
+"name": "Set S02",
+"parent": "s00",
+"released": "2025-06-01"
+},
+{
+"code": "s03",
+"name": "Set S03",
+"parent": "s00",
+"released": null
+},
+{
+"code": "s04",
+"name": "Set S04",
+"parent": "s00",
+"released": "2026-02-01"
+}
+],
+"steps": [
+{
+"entry": {
+"code": "s02",
+"name": "Set S02"
+},
+"sets": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s04",
+"name": "Set S04"
+}
+]
+},
+{
+"entry": {
+"code": "s03",
+"name": "Set S03"
+},
+"sets": []
+}
+],
+"roots": {
+"s00": "s00",
+"s01": "s01",
+"s02": "s00",
+"s03": "s00",
+"s04": "s00"
+},
+"families": {
+"s00": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s04",
+"name": "Set S04"
+}
+],
+"s01": [
+{
+"code": "s01",
+"name": "Set S01"
+}
+],
+"s02": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s04",
+"name": "Set S04"
+}
+],
+"s03": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s04",
+"name": "Set S04"
+}
+],
+"s04": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s04",
+"name": "Set S04"
+}
+]
+},
+"groups": [],
+"without": [],
+"pick": [
+{
+"code": "s01",
+"name": "Set S01",
+"on": false
+},
+{
+"code": "s00",
+"name": "Set S00",
+"on": false
+}
+],
+"focus": {
+"packs": [],
+"cards": [],
+"singles": [],
+"null": []
+}
+},
+{
+"catalog": [
+{
+"code": "s00",
+"name": "Set S00",
+"parent": null,
+"released": "2024-01-01"
+},
+{
+"code": "s01",
+"name": "Set S01",
+"parent": null,
+"released": "2025-06-01"
+},
+{
+"code": "s02",
+"name": "Set S02",
+"parent": null,
+"released": "2026-02-01"
+},
+{
+"code": "s03",
+"name": "Set S03",
+"parent": "s00",
+"released": "2024-01-01"
+},
+{
+"code": "s04",
+"name": "Set S04",
+"parent": null,
+"released": "2025-06-01"
+},
+{
+"code": "s05",
+"name": "Set S05",
+"parent": null,
+"released": "2025-06-01"
+}
+],
+"steps": [
+{
+"entry": {
+"code": "s02",
+"name": "Set S02"
+},
+"sets": [
+{
+"code": "s02",
+"name": "Set S02"
+}
+]
+},
+{
+"entry": {
+"code": "s05",
+"name": "Set S05"
+},
+"sets": [
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s05",
+"name": "Set S05"
+}
+]
+}
+],
+"roots": {
+"s00": "s00",
+"s01": "s01",
+"s02": "s02",
+"s03": "s00",
+"s04": "s04",
+"s05": "s05"
+},
+"families": {
+"s00": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s03",
+"name": "Set S03"
+}
+],
+"s01": [
+{
+"code": "s01",
+"name": "Set S01"
+}
+],
+"s02": [
+{
+"code": "s02",
+"name": "Set S02"
+}
+],
+"s03": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s03",
+"name": "Set S03"
+}
+],
+"s04": [
+{
+"code": "s04",
+"name": "Set S04"
+}
+],
+"s05": [
+{
+"code": "s05",
+"name": "Set S05"
+}
+]
+},
+"groups": [
+{
+"key": "s02",
+"label": "S02",
+"name": "Set S02",
+"n": 1
+},
+{
+"key": "s05",
+"label": "S05",
+"name": "Set S05",
+"n": 1
+}
+],
+"without": [
+[
+{
+"code": "s05",
+"name": "Set S05"
+}
+],
+[
+{
+"code": "s02",
+"name": "Set S02"
+}
+]
+],
+"pick": [
+{
+"code": "s02",
+"name": "Set S02",
+"on": true
+},
+{
+"code": "s05",
+"name": "Set S05",
+"on": true
+},
+{
+"code": "s01",
+"name": "Set S01",
+"on": false
+},
+{
+"code": "s04",
+"name": "Set S04",
+"on": false
+},
+{
+"code": "s00",
+"name": "Set S00",
+"on": false
+}
+],
+"focus": {
+"packs": [
+"s02",
+"s05"
+],
+"cards": [
+"s02",
+"s05"
+],
+"singles": [],
+"null": [
+"s02",
+"s05"
+]
+}
+},
+{
+"catalog": [
+{
+"code": "s00",
+"name": "Set S00",
+"parent": null,
+"released": "2026-02-01"
+},
+{
+"code": "s01",
+"name": "Set S01",
+"parent": null,
+"released": "2026-02-01"
+},
+{
+"code": "s02",
+"name": "Set S02",
+"parent": null,
+"released": "2025-06-01"
+},
+{
+"code": "s03",
+"name": "Set S03",
+"parent": null,
+"released": "2026-02-01"
+},
+{
+"code": "s04",
+"name": "Set S04",
+"parent": null,
+"released": "2026-02-01"
+},
+{
+"code": "s05",
+"name": "Set S05",
+"parent": "s01",
+"released": "2026-02-01"
+},
+{
+"code": "s06",
+"name": "Set S06",
+"parent": "zzz",
+"released": null
+},
+{
+"code": "s07",
+"name": "Set S07",
+"parent": null,
+"released": null
+},
+{
+"code": "s08",
+"name": "Set S08",
+"parent": null,
+"released": "2025-06-01"
+}
+],
+"steps": [
+{
+"entry": {
+"code": "s04",
+"name": "Set S04"
+},
+"sets": [
+{
+"code": "s04",
+"name": "Set S04"
+}
+]
+},
+{
+"entry": {
+"code": "",
+"name": "final fantasy"
+},
+"sets": [
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "",
+"name": "final fantasy"
+}
+]
+},
+{
+"entry": {
+"code": "s06",
+"name": "Set S06"
+},
+"sets": [
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "",
+"name": "final fantasy"
+},
+{
+"code": "s06",
+"name": "Set S06"
+}
+]
+},
+{
+"entry": {
+"code": "s08",
+"name": "Set S08"
+},
+"sets": [
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "",
+"name": "final fantasy"
+},
+{
+"code": "s06",
+"name": "Set S06"
+},
+{
+"code": "s08",
+"name": "Set S08"
+}
+]
+}
+],
+"roots": {
+"s00": "s00",
+"s01": "s01",
+"s02": "s02",
+"s03": "s03",
+"s04": "s04",
+"s05": "s01",
+"s06": "s06",
+"s07": "s07",
+"s08": "s08"
+},
+"families": {
+"s00": [
+{
+"code": "s00",
+"name": "Set S00"
+}
+],
+"s01": [
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s05",
+"name": "Set S05"
+}
+],
+"s02": [
+{
+"code": "s02",
+"name": "Set S02"
+}
+],
+"s03": [
+{
+"code": "s03",
+"name": "Set S03"
+}
+],
+"s04": [
+{
+"code": "s04",
+"name": "Set S04"
+}
+],
+"s05": [
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s05",
+"name": "Set S05"
+}
+],
+"s06": [
+{
+"code": "s06",
+"name": "Set S06"
+}
+],
+"s07": [
+{
+"code": "s07",
+"name": "Set S07"
+}
+],
+"s08": [
+{
+"code": "s08",
+"name": "Set S08"
+}
+]
+},
+"groups": [
+{
+"key": "s04",
+"label": "S04",
+"name": "Set S04",
+"n": 1
+},
+{
+"key": "final fantasy",
+"label": "final fantasy",
+"name": "final fantasy",
+"n": 1
+},
+{
+"key": "s06",
+"label": "S06",
+"name": "Set S06",
+"n": 1
+},
+{
+"key": "s08",
+"label": "S08",
+"name": "Set S08",
+"n": 1
+}
+],
+"without": [
+[
+{
+"code": "",
+"name": "final fantasy"
+},
+{
+"code": "s06",
+"name": "Set S06"
+},
+{
+"code": "s08",
+"name": "Set S08"
+}
+],
+[
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "s06",
+"name": "Set S06"
+},
+{
+"code": "s08",
+"name": "Set S08"
+}
+],
+[
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "",
+"name": "final fantasy"
+},
+{
+"code": "s08",
+"name": "Set S08"
+}
+],
+[
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "",
+"name": "final fantasy"
+},
+{
+"code": "s06",
+"name": "Set S06"
+}
+]
+],
+"pick": [
+{
+"code": "s04",
+"name": "Set S04",
+"on": true
+},
+{
+"code": "",
+"name": "final fantasy",
+"on": true
+},
+{
+"code": "s06",
+"name": "Set S06",
+"on": true
+},
+{
+"code": "s08",
+"name": "Set S08",
+"on": true
+},
+{
+"code": "s00",
+"name": "Set S00",
+"on": false
+},
+{
+"code": "s01",
+"name": "Set S01",
+"on": false
+},
+{
+"code": "s03",
+"name": "Set S03",
+"on": false
+},
+{
+"code": "s02",
+"name": "Set S02",
+"on": false
+},
+{
+"code": "s07",
+"name": "Set S07",
+"on": false
+}
+],
+"focus": {
+"packs": [
+"s04",
+"s06",
+"s08"
+],
+"cards": [
+"s04",
+"s06",
+"s08"
+],
+"singles": [],
+"null": [
+"s04",
+"s06",
+"s08"
+]
+}
+},
+{
+"catalog": [
+{
+"code": "s00",
+"name": "Set S00",
+"parent": "zzz",
+"released": "2024-01-01"
+},
+{
+"code": "s01",
+"name": "Set S01",
+"parent": "s00",
+"released": "2025-06-01"
+},
+{
+"code": "s02",
+"name": "Set S02",
+"parent": "zzz",
+"released": "2024-01-01"
+},
+{
+"code": "s03",
+"name": "Set S03",
+"parent": "s01",
+"released": "2025-06-01"
+},
+{
+"code": "s04",
+"name": "Set S04",
+"parent": "zzz",
+"released": null
+},
+{
+"code": "s05",
+"name": "Set S05",
+"parent": "s02",
+"released": "2025-06-01"
+},
+{
+"code": "s06",
+"name": "Set S06",
+"parent": "s01",
+"released": "2025-06-01"
+},
+{
+"code": "s07",
+"name": "Set S07",
+"parent": "s07",
+"released": null
+},
+{
+"code": "s08",
+"name": "Set S08",
+"parent": "s08",
+"released": "2026-02-01"
+},
+{
+"code": "s09",
+"name": "Set S09",
+"parent": null,
+"released": "2025-06-01"
+},
+{
+"code": "s10",
+"name": "Set S10",
+"parent": "s05",
+"released": null
+},
+{
+"code": "s11",
+"name": "Set S11",
+"parent": null,
+"released": "2024-01-01"
+},
+{
+"code": "s12",
+"name": "Set S12",
+"parent": null,
+"released": "2024-01-01"
+},
+{
+"code": "s13",
+"name": "Set S13",
+"parent": "s07",
+"released": null
+}
+],
+"steps": [
+{
+"entry": {
+"code": "s12",
+"name": "Set S12"
+},
+"sets": [
+{
+"code": "s12",
+"name": "Set S12"
+}
+]
+}
+],
+"roots": {
+"s00": "s00",
+"s01": "s00",
+"s02": "s02",
+"s03": "s00",
+"s04": "s04",
+"s05": "s02",
+"s06": "s00",
+"s07": "s07",
+"s08": "s08",
+"s09": "s09",
+"s10": "s02",
+"s11": "s11",
+"s12": "s12",
+"s13": "s07"
+},
+"families": {
+"s00": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s06",
+"name": "Set S06"
+}
+],
+"s01": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s06",
+"name": "Set S06"
+}
+],
+"s02": [
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s10",
+"name": "Set S10"
+}
+],
+"s03": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s06",
+"name": "Set S06"
+}
+],
+"s04": [
+{
+"code": "s04",
+"name": "Set S04"
+}
+],
+"s05": [
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s10",
+"name": "Set S10"
+}
+],
+"s06": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s06",
+"name": "Set S06"
+}
+],
+"s07": [
+{
+"code": "s07",
+"name": "Set S07"
+},
+{
+"code": "s13",
+"name": "Set S13"
+}
+],
+"s08": [
+{
+"code": "s08",
+"name": "Set S08"
+}
+],
+"s09": [
+{
+"code": "s09",
+"name": "Set S09"
+}
+],
+"s10": [
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s10",
+"name": "Set S10"
+}
+],
+"s11": [
+{
+"code": "s11",
+"name": "Set S11"
+}
+],
+"s12": [
+{
+"code": "s12",
+"name": "Set S12"
+}
+],
+"s13": [
+{
+"code": "s07",
+"name": "Set S07"
+},
+{
+"code": "s13",
+"name": "Set S13"
+}
+]
+},
+"groups": [
+{
+"key": "s12",
+"label": "S12",
+"name": "Set S12",
+"n": 1
+}
+],
+"without": [
+[]
+],
+"pick": [
+{
+"code": "s12",
+"name": "Set S12",
+"on": true
+},
+{
+"code": "s08",
+"name": "Set S08",
+"on": false
+},
+{
+"code": "s09",
+"name": "Set S09",
+"on": false
+},
+{
+"code": "s00",
+"name": "Set S00",
+"on": false
+},
+{
+"code": "s02",
+"name": "Set S02",
+"on": false
+},
+{
+"code": "s11",
+"name": "Set S11",
+"on": false
+},
+{
+"code": "s04",
+"name": "Set S04",
+"on": false
+},
+{
+"code": "s07",
+"name": "Set S07",
+"on": false
+}
+],
+"focus": {
+"packs": [
+"s12"
+],
+"cards": [
+"s12"
+],
+"singles": [],
+"null": [
+"s12"
+]
+}
+},
+{
+"catalog": [
+{
+"code": "s00",
+"name": "Set S00",
+"parent": "zzz",
+"released": "2026-02-01"
+},
+{
+"code": "s01",
+"name": "Set S01",
+"parent": "s00",
+"released": "2025-06-01"
+},
+{
+"code": "s02",
+"name": "Set S02",
+"parent": null,
+"released": "2025-06-01"
+},
+{
+"code": "s03",
+"name": "Set S03",
+"parent": null,
+"released": "2025-06-01"
+},
+{
+"code": "s04",
+"name": "Set S04",
+"parent": null,
+"released": "2025-06-01"
+},
+{
+"code": "s05",
+"name": "Set S05",
+"parent": "s00",
+"released": "2026-02-01"
+},
+{
+"code": "s06",
+"name": "Set S06",
+"parent": "s06",
+"released": null
+}
+],
+"steps": [
+{
+"entry": {
+"code": "s01",
+"name": "Set S01"
+},
+"sets": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s05",
+"name": "Set S05"
+}
+]
+},
+{
+"entry": {
+"code": "s03",
+"name": "Set S03"
+},
+"sets": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s03",
+"name": "Set S03"
+}
+]
+},
+{
+"entry": {
+"code": "s03",
+"name": "Set S03"
+},
+"sets": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s05",
+"name": "Set S05"
+}
+]
+},
+{
+"entry": {
+"code": "s01",
+"name": "Set S01"
+},
+"sets": []
+}
+],
+"roots": {
+"s00": "s00",
+"s01": "s00",
+"s02": "s02",
+"s03": "s03",
+"s04": "s04",
+"s05": "s00",
+"s06": "s06"
+},
+"families": {
+"s00": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s05",
+"name": "Set S05"
+}
+],
+"s01": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s05",
+"name": "Set S05"
+}
+],
+"s02": [
+{
+"code": "s02",
+"name": "Set S02"
+}
+],
+"s03": [
+{
+"code": "s03",
+"name": "Set S03"
+}
+],
+"s04": [
+{
+"code": "s04",
+"name": "Set S04"
+}
+],
+"s05": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s05",
+"name": "Set S05"
+}
+],
+"s06": [
+{
+"code": "s06",
+"name": "Set S06"
+}
+]
+},
+"groups": [],
+"without": [],
+"pick": [
+{
+"code": "s00",
+"name": "Set S00",
+"on": false
+},
+{
+"code": "s02",
+"name": "Set S02",
+"on": false
+},
+{
+"code": "s03",
+"name": "Set S03",
+"on": false
+},
+{
+"code": "s04",
+"name": "Set S04",
+"on": false
+},
+{
+"code": "s06",
+"name": "Set S06",
+"on": false
+}
+],
+"focus": {
+"packs": [],
+"cards": [],
+"singles": [],
+"null": []
+}
+},
+{
+"catalog": [
+{
+"code": "s00",
+"name": "Set S00",
+"parent": null,
+"released": "2025-06-01"
+},
+{
+"code": "s01",
+"name": "Set S01",
+"parent": "zzz",
+"released": "2025-06-01"
+},
+{
+"code": "s02",
+"name": "Set S02",
+"parent": null,
+"released": null
+},
+{
+"code": "s03",
+"name": "Set S03",
+"parent": "zzz",
+"released": "2026-02-01"
+},
+{
+"code": "s04",
+"name": "Set S04",
+"parent": "s02",
+"released": "2026-02-01"
+},
+{
+"code": "s05",
+"name": "Set S05",
+"parent": "s05",
+"released": "2025-06-01"
+},
+{
+"code": "s06",
+"name": "Set S06",
+"parent": "s06",
+"released": "2025-06-01"
+},
+{
+"code": "s07",
+"name": "Set S07",
+"parent": null,
+"released": "2025-06-01"
+},
+{
+"code": "s08",
+"name": "Set S08",
+"parent": "s05",
+"released": "2025-06-01"
+}
+],
+"steps": [
+{
+"entry": {
+"code": "s05",
+"name": "Set S05"
+},
+"sets": [
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s08",
+"name": "Set S08"
+}
+]
+}
+],
+"roots": {
+"s00": "s00",
+"s01": "s01",
+"s02": "s02",
+"s03": "s03",
+"s04": "s02",
+"s05": "s05",
+"s06": "s06",
+"s07": "s07",
+"s08": "s05"
+},
+"families": {
+"s00": [
+{
+"code": "s00",
+"name": "Set S00"
+}
+],
+"s01": [
+{
+"code": "s01",
+"name": "Set S01"
+}
+],
+"s02": [
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s04",
+"name": "Set S04"
+}
+],
+"s03": [
+{
+"code": "s03",
+"name": "Set S03"
+}
+],
+"s04": [
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s04",
+"name": "Set S04"
+}
+],
+"s05": [
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s08",
+"name": "Set S08"
+}
+],
+"s06": [
+{
+"code": "s06",
+"name": "Set S06"
+}
+],
+"s07": [
+{
+"code": "s07",
+"name": "Set S07"
+}
+],
+"s08": [
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s08",
+"name": "Set S08"
+}
+]
+},
+"groups": [
+{
+"key": "s05",
+"label": "S05",
+"name": "Set S05",
+"n": 2
+}
+],
+"without": [
+[]
+],
+"pick": [
+{
+"code": "s05",
+"name": "Set S05",
+"on": true
+},
+{
+"code": "s03",
+"name": "Set S03",
+"on": false
+},
+{
+"code": "s00",
+"name": "Set S00",
+"on": false
+},
+{
+"code": "s01",
+"name": "Set S01",
+"on": false
+},
+{
+"code": "s06",
+"name": "Set S06",
+"on": false
+},
+{
+"code": "s07",
+"name": "Set S07",
+"on": false
+},
+{
+"code": "s02",
+"name": "Set S02",
+"on": false
+}
+],
+"focus": {
+"packs": [
+"s05",
+"s08"
+],
+"cards": [
+"s05",
+"s08"
+],
+"singles": [],
+"null": [
+"s05",
+"s08"
+]
+}
+},
+{
+"catalog": [
+{
+"code": "s00",
+"name": "Set S00",
+"parent": "zzz",
+"released": "2024-01-01"
+},
+{
+"code": "s01",
+"name": "Set S01",
+"parent": null,
+"released": "2025-06-01"
+},
+{
+"code": "s02",
+"name": "Set S02",
+"parent": "s01",
+"released": "2026-02-01"
+},
+{
+"code": "s03",
+"name": "Set S03",
+"parent": "s02",
+"released": null
+},
+{
+"code": "s04",
+"name": "Set S04",
+"parent": null,
+"released": "2025-06-01"
+},
+{
+"code": "s05",
+"name": "Set S05",
+"parent": "s05",
+"released": "2025-06-01"
+},
+{
+"code": "s06",
+"name": "Set S06",
+"parent": "s03",
+"released": "2025-06-01"
+},
+{
+"code": "s07",
+"name": "Set S07",
+"parent": null,
+"released": "2025-06-01"
+},
+{
+"code": "s08",
+"name": "Set S08",
+"parent": "s05",
+"released": "2025-06-01"
+},
+{
+"code": "s09",
+"name": "Set S09",
+"parent": null,
+"released": "2025-06-01"
+},
+{
+"code": "s10",
+"name": "Set S10",
+"parent": null,
+"released": "2025-06-01"
+}
+],
+"steps": [
+{
+"entry": {
+"code": "",
+"name": "Mystery"
+},
+"sets": [
+{
+"code": "",
+"name": "Mystery"
+}
+]
+},
+{
+"entry": {
+"code": "s06",
+"name": "Set S06"
+},
+"sets": [
+{
+"code": "",
+"name": "Mystery"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s06",
+"name": "Set S06"
+}
+]
+}
+],
+"roots": {
+"s00": "s00",
+"s01": "s01",
+"s02": "s01",
+"s03": "s01",
+"s04": "s04",
+"s05": "s05",
+"s06": "s01",
+"s07": "s07",
+"s08": "s05",
+"s09": "s09",
+"s10": "s10"
+},
+"families": {
+"s00": [
+{
+"code": "s00",
+"name": "Set S00"
+}
+],
+"s01": [
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s06",
+"name": "Set S06"
+}
+],
+"s02": [
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s06",
+"name": "Set S06"
+}
+],
+"s03": [
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s06",
+"name": "Set S06"
+}
+],
+"s04": [
+{
+"code": "s04",
+"name": "Set S04"
+}
+],
+"s05": [
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s08",
+"name": "Set S08"
+}
+],
+"s06": [
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s06",
+"name": "Set S06"
+}
+],
+"s07": [
+{
+"code": "s07",
+"name": "Set S07"
+}
+],
+"s08": [
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s08",
+"name": "Set S08"
+}
+],
+"s09": [
+{
+"code": "s09",
+"name": "Set S09"
+}
+],
+"s10": [
+{
+"code": "s10",
+"name": "Set S10"
+}
+]
+},
+"groups": [
+{
+"key": "Mystery",
+"label": "Mystery",
+"name": "Mystery",
+"n": 1
+},
+{
+"key": "s01",
+"label": "S01",
+"name": "Set S01",
+"n": 4
+}
+],
+"without": [
+[
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s06",
+"name": "Set S06"
+}
+],
+[
+{
+"code": "",
+"name": "Mystery"
+}
+]
+],
+"pick": [
+{
+"code": "",
+"name": "Mystery",
+"on": true
+},
+{
+"code": "s01",
+"name": "Set S01",
+"on": true
+},
+{
+"code": "s04",
+"name": "Set S04",
+"on": false
+},
+{
+"code": "s05",
+"name": "Set S05",
+"on": false
+},
+{
+"code": "s07",
+"name": "Set S07",
+"on": false
+},
+{
+"code": "s09",
+"name": "Set S09",
+"on": false
+},
+{
+"code": "s10",
+"name": "Set S10",
+"on": false
+},
+{
+"code": "s00",
+"name": "Set S00",
+"on": false
+}
+],
+"focus": {
+"packs": [
+"s01",
+"s02",
+"s03",
+"s06"
+],
+"cards": [
+"s01",
+"s02",
+"s03",
+"s06"
+],
+"singles": [],
+"null": [
+"s01",
+"s02",
+"s03",
+"s06"
+]
+}
+},
+{
+"catalog": [
+{
+"code": "s00",
+"name": "Set S00",
+"parent": "zzz",
+"released": "2025-06-01"
+},
+{
+"code": "s01",
+"name": "Set S01",
+"parent": "s00",
+"released": null
+},
+{
+"code": "s02",
+"name": "Set S02",
+"parent": null,
+"released": "2026-02-01"
+},
+{
+"code": "s03",
+"name": "Set S03",
+"parent": null,
+"released": "2024-01-01"
+},
+{
+"code": "s04",
+"name": "Set S04",
+"parent": null,
+"released": "2026-02-01"
+},
+{
+"code": "s05",
+"name": "Set S05",
+"parent": "s03",
+"released": "2025-06-01"
+},
+{
+"code": "s06",
+"name": "Set S06",
+"parent": null,
+"released": "2025-06-01"
+}
+],
+"steps": [
+{
+"entry": {
+"code": "s00",
+"name": "Set S00"
+},
+"sets": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+}
+]
+},
+{
+"entry": {
+"code": "s05",
+"name": "Set S05"
+},
+"sets": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s05",
+"name": "Set S05"
+}
+]
+}
+],
+"roots": {
+"s00": "s00",
+"s01": "s00",
+"s02": "s02",
+"s03": "s03",
+"s04": "s04",
+"s05": "s03",
+"s06": "s06"
+},
+"families": {
+"s00": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+}
+],
+"s01": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+}
+],
+"s02": [
+{
+"code": "s02",
+"name": "Set S02"
+}
+],
+"s03": [
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s05",
+"name": "Set S05"
+}
+],
+"s04": [
+{
+"code": "s04",
+"name": "Set S04"
+}
+],
+"s05": [
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s05",
+"name": "Set S05"
+}
+],
+"s06": [
+{
+"code": "s06",
+"name": "Set S06"
+}
+]
+},
+"groups": [
+{
+"key": "s00",
+"label": "S00",
+"name": "Set S00",
+"n": 2
+},
+{
+"key": "s03",
+"label": "S03",
+"name": "Set S03",
+"n": 2
+}
+],
+"without": [
+[
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s05",
+"name": "Set S05"
+}
+],
+[
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+}
+]
+],
+"pick": [
+{
+"code": "s00",
+"name": "Set S00",
+"on": true
+},
+{
+"code": "s03",
+"name": "Set S03",
+"on": true
+},
+{
+"code": "s02",
+"name": "Set S02",
+"on": false
+},
+{
+"code": "s04",
+"name": "Set S04",
+"on": false
+},
+{
+"code": "s06",
+"name": "Set S06",
+"on": false
+}
+],
+"focus": {
+"packs": [
+"s00",
+"s01",
+"s03",
+"s05"
+],
+"cards": [
+"s00",
+"s01",
+"s03",
+"s05"
+],
+"singles": [],
+"null": [
+"s00",
+"s01",
+"s03",
+"s05"
+]
+}
+},
+{
+"catalog": [
+{
+"code": "s00",
+"name": "Set S00",
+"parent": "zzz",
+"released": "2024-01-01"
+},
+{
+"code": "s01",
+"name": "Set S01",
+"parent": "s00",
+"released": null
+},
+{
+"code": "s02",
+"name": "Set S02",
+"parent": null,
+"released": "2025-06-01"
+},
+{
+"code": "s03",
+"name": "Set S03",
+"parent": "s02",
+"released": "2024-01-01"
+},
+{
+"code": "s04",
+"name": "Set S04",
+"parent": null,
+"released": "2025-06-01"
+},
+{
+"code": "s05",
+"name": "Set S05",
+"parent": "s05",
+"released": "2026-02-01"
+},
+{
+"code": "s06",
+"name": "Set S06",
+"parent": "s05",
+"released": "2024-01-01"
+},
+{
+"code": "s07",
+"name": "Set S07",
+"parent": "s03",
+"released": "2026-02-01"
+},
+{
+"code": "s08",
+"name": "Set S08",
+"parent": "s08",
+"released": "2025-06-01"
+},
+{
+"code": "s09",
+"name": "Set S09",
+"parent": null,
+"released": "2025-06-01"
+}
+],
+"steps": [
+{
+"entry": {
+"code": "s01",
+"name": "Set S01"
+},
+"sets": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+}
+]
+},
+{
+"entry": {
+"code": "s01",
+"name": "Set S01"
+},
+"sets": []
+}
+],
+"roots": {
+"s00": "s00",
+"s01": "s00",
+"s02": "s02",
+"s03": "s02",
+"s04": "s04",
+"s05": "s05",
+"s06": "s05",
+"s07": "s02",
+"s08": "s08",
+"s09": "s09"
+},
+"families": {
+"s00": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+}
+],
+"s01": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+}
+],
+"s02": [
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s07",
+"name": "Set S07"
+}
+],
+"s03": [
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s07",
+"name": "Set S07"
+}
+],
+"s04": [
+{
+"code": "s04",
+"name": "Set S04"
+}
+],
+"s05": [
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s06",
+"name": "Set S06"
+}
+],
+"s06": [
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s06",
+"name": "Set S06"
+}
+],
+"s07": [
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s07",
+"name": "Set S07"
+}
+],
+"s08": [
+{
+"code": "s08",
+"name": "Set S08"
+}
+],
+"s09": [
+{
+"code": "s09",
+"name": "Set S09"
+}
+]
+},
+"groups": [],
+"without": [],
+"pick": [
+{
+"code": "s05",
+"name": "Set S05",
+"on": false
+},
+{
+"code": "s02",
+"name": "Set S02",
+"on": false
+},
+{
+"code": "s04",
+"name": "Set S04",
+"on": false
+},
+{
+"code": "s08",
+"name": "Set S08",
+"on": false
+},
+{
+"code": "s09",
+"name": "Set S09",
+"on": false
+},
+{
+"code": "s00",
+"name": "Set S00",
+"on": false
+}
+],
+"focus": {
+"packs": [],
+"cards": [],
+"singles": [],
+"null": []
+}
+},
+{
+"catalog": [
+{
+"code": "s00",
+"name": "Set S00",
+"parent": null,
+"released": null
+},
+{
+"code": "s01",
+"name": "Set S01",
+"parent": null,
+"released": "2025-06-01"
+},
+{
+"code": "s02",
+"name": "Set S02",
+"parent": "s01",
+"released": "2024-01-01"
+},
+{
+"code": "s03",
+"name": "Set S03",
+"parent": "s01",
+"released": "2024-01-01"
+},
+{
+"code": "s04",
+"name": "Set S04",
+"parent": "s03",
+"released": "2024-01-01"
+},
+{
+"code": "s05",
+"name": "Set S05",
+"parent": "s00",
+"released": "2026-02-01"
+},
+{
+"code": "s06",
+"name": "Set S06",
+"parent": null,
+"released": null
+},
+{
+"code": "s07",
+"name": "Set S07",
+"parent": null,
+"released": "2026-02-01"
+},
+{
+"code": "s08",
+"name": "Set S08",
+"parent": "zzz",
+"released": "2024-01-01"
+},
+{
+"code": "s09",
+"name": "Set S09",
+"parent": null,
+"released": null
+},
+{
+"code": "s10",
+"name": "Set S10",
+"parent": "s02",
+"released": "2025-06-01"
+},
+{
+"code": "s11",
+"name": "Set S11",
+"parent": "s10",
+"released": "2026-02-01"
+},
+{
+"code": "s12",
+"name": "Set S12",
+"parent": "s10",
+"released": "2025-06-01"
+},
+{
+"code": "s13",
+"name": "Set S13",
+"parent": "s02",
+"released": "2025-06-01"
+}
+],
+"steps": [
+{
+"entry": {
+"code": "",
+"name": "final fantasy"
+},
+"sets": [
+{
+"code": "",
+"name": "final fantasy"
+}
+]
+},
+{
+"entry": {
+"code": "s08",
+"name": "Set S08"
+},
+"sets": [
+{
+"code": "",
+"name": "final fantasy"
+},
+{
+"code": "s08",
+"name": "Set S08"
+}
+]
+}
+],
+"roots": {
+"s00": "s00",
+"s01": "s01",
+"s02": "s01",
+"s03": "s01",
+"s04": "s01",
+"s05": "s00",
+"s06": "s06",
+"s07": "s07",
+"s08": "s08",
+"s09": "s09",
+"s10": "s01",
+"s11": "s01",
+"s12": "s01",
+"s13": "s01"
+},
+"families": {
+"s00": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s05",
+"name": "Set S05"
+}
+],
+"s01": [
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "s10",
+"name": "Set S10"
+},
+{
+"code": "s11",
+"name": "Set S11"
+},
+{
+"code": "s12",
+"name": "Set S12"
+},
+{
+"code": "s13",
+"name": "Set S13"
+}
+],
+"s02": [
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "s10",
+"name": "Set S10"
+},
+{
+"code": "s11",
+"name": "Set S11"
+},
+{
+"code": "s12",
+"name": "Set S12"
+},
+{
+"code": "s13",
+"name": "Set S13"
+}
+],
+"s03": [
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "s10",
+"name": "Set S10"
+},
+{
+"code": "s11",
+"name": "Set S11"
+},
+{
+"code": "s12",
+"name": "Set S12"
+},
+{
+"code": "s13",
+"name": "Set S13"
+}
+],
+"s04": [
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "s10",
+"name": "Set S10"
+},
+{
+"code": "s11",
+"name": "Set S11"
+},
+{
+"code": "s12",
+"name": "Set S12"
+},
+{
+"code": "s13",
+"name": "Set S13"
+}
+],
+"s05": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s05",
+"name": "Set S05"
+}
+],
+"s06": [
+{
+"code": "s06",
+"name": "Set S06"
+}
+],
+"s07": [
+{
+"code": "s07",
+"name": "Set S07"
+}
+],
+"s08": [
+{
+"code": "s08",
+"name": "Set S08"
+}
+],
+"s09": [
+{
+"code": "s09",
+"name": "Set S09"
+}
+],
+"s10": [
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "s10",
+"name": "Set S10"
+},
+{
+"code": "s11",
+"name": "Set S11"
+},
+{
+"code": "s12",
+"name": "Set S12"
+},
+{
+"code": "s13",
+"name": "Set S13"
+}
+],
+"s11": [
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "s10",
+"name": "Set S10"
+},
+{
+"code": "s11",
+"name": "Set S11"
+},
+{
+"code": "s12",
+"name": "Set S12"
+},
+{
+"code": "s13",
+"name": "Set S13"
+}
+],
+"s12": [
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "s10",
+"name": "Set S10"
+},
+{
+"code": "s11",
+"name": "Set S11"
+},
+{
+"code": "s12",
+"name": "Set S12"
+},
+{
+"code": "s13",
+"name": "Set S13"
+}
+],
+"s13": [
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "s10",
+"name": "Set S10"
+},
+{
+"code": "s11",
+"name": "Set S11"
+},
+{
+"code": "s12",
+"name": "Set S12"
+},
+{
+"code": "s13",
+"name": "Set S13"
+}
+]
+},
+"groups": [
+{
+"key": "final fantasy",
+"label": "final fantasy",
+"name": "final fantasy",
+"n": 1
+},
+{
+"key": "s08",
+"label": "S08",
+"name": "Set S08",
+"n": 1
+}
+],
+"without": [
+[
+{
+"code": "s08",
+"name": "Set S08"
+}
+],
+[
+{
+"code": "",
+"name": "final fantasy"
+}
+]
+],
+"pick": [
+{
+"code": "",
+"name": "final fantasy",
+"on": true
+},
+{
+"code": "s08",
+"name": "Set S08",
+"on": true
+},
+{
+"code": "s07",
+"name": "Set S07",
+"on": false
+},
+{
+"code": "s01",
+"name": "Set S01",
+"on": false
+},
+{
+"code": "s00",
+"name": "Set S00",
+"on": false
+},
+{
+"code": "s06",
+"name": "Set S06",
+"on": false
+},
+{
+"code": "s09",
+"name": "Set S09",
+"on": false
+}
+],
+"focus": {
+"packs": [
+"s08"
+],
+"cards": [
+"s08"
+],
+"singles": [],
+"null": [
+"s08"
+]
+}
+},
+{
+"catalog": [
+{
+"code": "s00",
+"name": "Set S00",
+"parent": "zzz",
+"released": "2025-06-01"
+},
+{
+"code": "s01",
+"name": "Set S01",
+"parent": null,
+"released": null
+},
+{
+"code": "s02",
+"name": "Set S02",
+"parent": null,
+"released": "2025-06-01"
+},
+{
+"code": "s03",
+"name": "Set S03",
+"parent": null,
+"released": null
+},
+{
+"code": "s04",
+"name": "Set S04",
+"parent": null,
+"released": "2024-01-01"
+},
+{
+"code": "s05",
+"name": "Set S05",
+"parent": null,
+"released": "2026-02-01"
+},
+{
+"code": "s06",
+"name": "Set S06",
+"parent": "s03",
+"released": "2025-06-01"
+},
+{
+"code": "s07",
+"name": "Set S07",
+"parent": null,
+"released": "2026-02-01"
+}
+],
+"steps": [
+{
+"entry": {
+"code": "s02",
+"name": "Set S02"
+},
+"sets": [
+{
+"code": "s02",
+"name": "Set S02"
+}
+]
+},
+{
+"entry": {
+"code": "s07",
+"name": "Set S07"
+},
+"sets": [
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s07",
+"name": "Set S07"
+}
+]
+},
+{
+"entry": {
+"code": "s07",
+"name": "Set S07"
+},
+"sets": [
+{
+"code": "s02",
+"name": "Set S02"
+}
+]
+}
+],
+"roots": {
+"s00": "s00",
+"s01": "s01",
+"s02": "s02",
+"s03": "s03",
+"s04": "s04",
+"s05": "s05",
+"s06": "s03",
+"s07": "s07"
+},
+"families": {
+"s00": [
+{
+"code": "s00",
+"name": "Set S00"
+}
+],
+"s01": [
+{
+"code": "s01",
+"name": "Set S01"
+}
+],
+"s02": [
+{
+"code": "s02",
+"name": "Set S02"
+}
+],
+"s03": [
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s06",
+"name": "Set S06"
+}
+],
+"s04": [
+{
+"code": "s04",
+"name": "Set S04"
+}
+],
+"s05": [
+{
+"code": "s05",
+"name": "Set S05"
+}
+],
+"s06": [
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s06",
+"name": "Set S06"
+}
+],
+"s07": [
+{
+"code": "s07",
+"name": "Set S07"
+}
+]
+},
+"groups": [
+{
+"key": "s02",
+"label": "S02",
+"name": "Set S02",
+"n": 1
+}
+],
+"without": [
+[]
+],
+"pick": [
+{
+"code": "s02",
+"name": "Set S02",
+"on": true
+},
+{
+"code": "s05",
+"name": "Set S05",
+"on": false
+},
+{
+"code": "s07",
+"name": "Set S07",
+"on": false
+},
+{
+"code": "s00",
+"name": "Set S00",
+"on": false
+},
+{
+"code": "s04",
+"name": "Set S04",
+"on": false
+},
+{
+"code": "s01",
+"name": "Set S01",
+"on": false
+},
+{
+"code": "s03",
+"name": "Set S03",
+"on": false
+}
+],
+"focus": {
+"packs": [
+"s02"
+],
+"cards": [
+"s02"
+],
+"singles": [],
+"null": [
+"s02"
+]
+}
+},
+{
+"catalog": [
+{
+"code": "s00",
+"name": "Set S00",
+"parent": null,
+"released": "2025-06-01"
+},
+{
+"code": "s01",
+"name": "Set S01",
+"parent": null,
+"released": "2026-02-01"
+},
+{
+"code": "s02",
+"name": "Set S02",
+"parent": null,
+"released": "2026-02-01"
+},
+{
+"code": "s03",
+"name": "Set S03",
+"parent": null,
+"released": null
+},
+{
+"code": "s04",
+"name": "Set S04",
+"parent": "s01",
+"released": "2024-01-01"
+},
+{
+"code": "s05",
+"name": "Set S05",
+"parent": "s01",
+"released": "2025-06-01"
+},
+{
+"code": "s06",
+"name": "Set S06",
+"parent": "s03",
+"released": "2024-01-01"
+},
+{
+"code": "s07",
+"name": "Set S07",
+"parent": null,
+"released": "2025-06-01"
+},
+{
+"code": "s08",
+"name": "Set S08",
+"parent": "s01",
+"released": "2025-06-01"
+},
+{
+"code": "s09",
+"name": "Set S09",
+"parent": null,
+"released": "2026-02-01"
+},
+{
+"code": "s10",
+"name": "Set S10",
+"parent": null,
+"released": "2025-06-01"
+},
+{
+"code": "s11",
+"name": "Set S11",
+"parent": "s09",
+"released": "2025-06-01"
+},
+{
+"code": "s12",
+"name": "Set S12",
+"parent": "s09",
+"released": "2025-06-01"
+}
+],
+"steps": [
+{
+"entry": {
+"code": "s07",
+"name": "Set S07"
+},
+"sets": [
+{
+"code": "s07",
+"name": "Set S07"
+}
+]
+}
+],
+"roots": {
+"s00": "s00",
+"s01": "s01",
+"s02": "s02",
+"s03": "s03",
+"s04": "s01",
+"s05": "s01",
+"s06": "s03",
+"s07": "s07",
+"s08": "s01",
+"s09": "s09",
+"s10": "s10",
+"s11": "s09",
+"s12": "s09"
+},
+"families": {
+"s00": [
+{
+"code": "s00",
+"name": "Set S00"
+}
+],
+"s01": [
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s08",
+"name": "Set S08"
+}
+],
+"s02": [
+{
+"code": "s02",
+"name": "Set S02"
+}
+],
+"s03": [
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s06",
+"name": "Set S06"
+}
+],
+"s04": [
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s08",
+"name": "Set S08"
+}
+],
+"s05": [
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s08",
+"name": "Set S08"
+}
+],
+"s06": [
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s06",
+"name": "Set S06"
+}
+],
+"s07": [
+{
+"code": "s07",
+"name": "Set S07"
+}
+],
+"s08": [
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s08",
+"name": "Set S08"
+}
+],
+"s09": [
+{
+"code": "s09",
+"name": "Set S09"
+},
+{
+"code": "s11",
+"name": "Set S11"
+},
+{
+"code": "s12",
+"name": "Set S12"
+}
+],
+"s10": [
+{
+"code": "s10",
+"name": "Set S10"
+}
+],
+"s11": [
+{
+"code": "s09",
+"name": "Set S09"
+},
+{
+"code": "s11",
+"name": "Set S11"
+},
+{
+"code": "s12",
+"name": "Set S12"
+}
+],
+"s12": [
+{
+"code": "s09",
+"name": "Set S09"
+},
+{
+"code": "s11",
+"name": "Set S11"
+},
+{
+"code": "s12",
+"name": "Set S12"
+}
+]
+},
+"groups": [
+{
+"key": "s07",
+"label": "S07",
+"name": "Set S07",
+"n": 1
+}
+],
+"without": [
+[]
+],
+"pick": [
+{
+"code": "s07",
+"name": "Set S07",
+"on": true
+},
+{
+"code": "s01",
+"name": "Set S01",
+"on": false
+},
+{
+"code": "s02",
+"name": "Set S02",
+"on": false
+},
+{
+"code": "s09",
+"name": "Set S09",
+"on": false
+},
+{
+"code": "s00",
+"name": "Set S00",
+"on": false
+},
+{
+"code": "s10",
+"name": "Set S10",
+"on": false
+},
+{
+"code": "s03",
+"name": "Set S03",
+"on": false
+}
+],
+"focus": {
+"packs": [
+"s07"
+],
+"cards": [
+"s07"
+],
+"singles": [],
+"null": [
+"s07"
+]
+}
+},
+{
+"catalog": [
+{
+"code": "s00",
+"name": "Set S00",
+"parent": "zzz",
+"released": "2024-01-01"
+},
+{
+"code": "s01",
+"name": "Set S01",
+"parent": null,
+"released": "2026-02-01"
+},
+{
+"code": "s02",
+"name": "Set S02",
+"parent": null,
+"released": "2026-02-01"
+},
+{
+"code": "s03",
+"name": "Set S03",
+"parent": "s00",
+"released": "2026-02-01"
+},
+{
+"code": "s04",
+"name": "Set S04",
+"parent": null,
+"released": "2025-06-01"
+},
+{
+"code": "s05",
+"name": "Set S05",
+"parent": "s04",
+"released": "2026-02-01"
+}
+],
+"steps": [
+{
+"entry": {
+"code": "s02",
+"name": "Set S02"
+},
+"sets": [
+{
+"code": "s02",
+"name": "Set S02"
+}
+]
+},
+{
+"entry": {
+"code": "s02",
+"name": "Set S02"
+},
+"sets": []
+},
+{
+"entry": {
+"code": "s04",
+"name": "Set S04"
+},
+"sets": [
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "s05",
+"name": "Set S05"
+}
+]
+},
+{
+"entry": {
+"code": "s00",
+"name": "Set S00"
+},
+"sets": [
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s03",
+"name": "Set S03"
+}
+]
+}
+],
+"roots": {
+"s00": "s00",
+"s01": "s01",
+"s02": "s02",
+"s03": "s00",
+"s04": "s04",
+"s05": "s04"
+},
+"families": {
+"s00": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s03",
+"name": "Set S03"
+}
+],
+"s01": [
+{
+"code": "s01",
+"name": "Set S01"
+}
+],
+"s02": [
+{
+"code": "s02",
+"name": "Set S02"
+}
+],
+"s03": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s03",
+"name": "Set S03"
+}
+],
+"s04": [
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "s05",
+"name": "Set S05"
+}
+],
+"s05": [
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "s05",
+"name": "Set S05"
+}
+]
+},
+"groups": [
+{
+"key": "s04",
+"label": "S04",
+"name": "Set S04",
+"n": 2
+},
+{
+"key": "s00",
+"label": "S00",
+"name": "Set S00",
+"n": 2
+}
+],
+"without": [
+[
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s03",
+"name": "Set S03"
+}
+],
+[
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "s05",
+"name": "Set S05"
+}
+]
+],
+"pick": [
+{
+"code": "s04",
+"name": "Set S04",
+"on": true
+},
+{
+"code": "s00",
+"name": "Set S00",
+"on": true
+},
+{
+"code": "s01",
+"name": "Set S01",
+"on": false
+},
+{
+"code": "s02",
+"name": "Set S02",
+"on": false
+}
+],
+"focus": {
+"packs": [
+"s00",
+"s03",
+"s04",
+"s05"
+],
+"cards": [
+"s00",
+"s03",
+"s04",
+"s05"
+],
+"singles": [],
+"null": [
+"s00",
+"s03",
+"s04",
+"s05"
+]
+}
+},
+{
+"catalog": [
+{
+"code": "s00",
+"name": "Set S00",
+"parent": null,
+"released": "2024-01-01"
+},
+{
+"code": "s01",
+"name": "Set S01",
+"parent": null,
+"released": "2025-06-01"
+},
+{
+"code": "s02",
+"name": "Set S02",
+"parent": null,
+"released": "2025-06-01"
+},
+{
+"code": "s03",
+"name": "Set S03",
+"parent": null,
+"released": "2026-02-01"
+},
+{
+"code": "s04",
+"name": "Set S04",
+"parent": "s01",
+"released": "2025-06-01"
+},
+{
+"code": "s05",
+"name": "Set S05",
+"parent": null,
+"released": "2025-06-01"
+},
+{
+"code": "s06",
+"name": "Set S06",
+"parent": null,
+"released": "2024-01-01"
+},
+{
+"code": "s07",
+"name": "Set S07",
+"parent": null,
+"released": "2026-02-01"
+},
+{
+"code": "s08",
+"name": "Set S08",
+"parent": null,
+"released": "2025-06-01"
+},
+{
+"code": "s09",
+"name": "Set S09",
+"parent": null,
+"released": null
+},
+{
+"code": "s10",
+"name": "Set S10",
+"parent": null,
+"released": null
+},
+{
+"code": "s11",
+"name": "Set S11",
+"parent": null,
+"released": "2024-01-01"
+},
+{
+"code": "s12",
+"name": "Set S12",
+"parent": null,
+"released": "2025-06-01"
+},
+{
+"code": "s13",
+"name": "Set S13",
+"parent": null,
+"released": "2024-01-01"
+}
+],
+"steps": [
+{
+"entry": {
+"code": "s07",
+"name": "Set S07"
+},
+"sets": [
+{
+"code": "s07",
+"name": "Set S07"
+}
+]
+},
+{
+"entry": {
+"code": "s08",
+"name": "Set S08"
+},
+"sets": [
+{
+"code": "s07",
+"name": "Set S07"
+},
+{
+"code": "s08",
+"name": "Set S08"
+}
+]
+},
+{
+"entry": {
+"code": "s08",
+"name": "Set S08"
+},
+"sets": [
+{
+"code": "s07",
+"name": "Set S07"
+}
+]
+},
+{
+"entry": {
+"code": "s06",
+"name": "Set S06"
+},
+"sets": [
+{
+"code": "s07",
+"name": "Set S07"
+},
+{
+"code": "s06",
+"name": "Set S06"
+}
+]
+},
+{
+"entry": {
+"code": "s06",
+"name": "Set S06"
+},
+"sets": [
+{
+"code": "s07",
+"name": "Set S07"
+}
+]
+}
+],
+"roots": {
+"s00": "s00",
+"s01": "s01",
+"s02": "s02",
+"s03": "s03",
+"s04": "s01",
+"s05": "s05",
+"s06": "s06",
+"s07": "s07",
+"s08": "s08",
+"s09": "s09",
+"s10": "s10",
+"s11": "s11",
+"s12": "s12",
+"s13": "s13"
+},
+"families": {
+"s00": [
+{
+"code": "s00",
+"name": "Set S00"
+}
+],
+"s01": [
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s04",
+"name": "Set S04"
+}
+],
+"s02": [
+{
+"code": "s02",
+"name": "Set S02"
+}
+],
+"s03": [
+{
+"code": "s03",
+"name": "Set S03"
+}
+],
+"s04": [
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s04",
+"name": "Set S04"
+}
+],
+"s05": [
+{
+"code": "s05",
+"name": "Set S05"
+}
+],
+"s06": [
+{
+"code": "s06",
+"name": "Set S06"
+}
+],
+"s07": [
+{
+"code": "s07",
+"name": "Set S07"
+}
+],
+"s08": [
+{
+"code": "s08",
+"name": "Set S08"
+}
+],
+"s09": [
+{
+"code": "s09",
+"name": "Set S09"
+}
+],
+"s10": [
+{
+"code": "s10",
+"name": "Set S10"
+}
+],
+"s11": [
+{
+"code": "s11",
+"name": "Set S11"
+}
+],
+"s12": [
+{
+"code": "s12",
+"name": "Set S12"
+}
+],
+"s13": [
+{
+"code": "s13",
+"name": "Set S13"
+}
+]
+},
+"groups": [
+{
+"key": "s07",
+"label": "S07",
+"name": "Set S07",
+"n": 1
+}
+],
+"without": [
+[]
+],
+"pick": [
+{
+"code": "s07",
+"name": "Set S07",
+"on": true
+},
+{
+"code": "s03",
+"name": "Set S03",
+"on": false
+},
+{
+"code": "s01",
+"name": "Set S01",
+"on": false
+},
+{
+"code": "s02",
+"name": "Set S02",
+"on": false
+},
+{
+"code": "s05",
+"name": "Set S05",
+"on": false
+},
+{
+"code": "s08",
+"name": "Set S08",
+"on": false
+},
+{
+"code": "s12",
+"name": "Set S12",
+"on": false
+},
+{
+"code": "s00",
+"name": "Set S00",
+"on": false
+},
+{
+"code": "s06",
+"name": "Set S06",
+"on": false
+},
+{
+"code": "s11",
+"name": "Set S11",
+"on": false
+},
+{
+"code": "s13",
+"name": "Set S13",
+"on": false
+},
+{
+"code": "s09",
+"name": "Set S09",
+"on": false
+},
+{
+"code": "s10",
+"name": "Set S10",
+"on": false
+}
+],
+"focus": {
+"packs": [
+"s07"
+],
+"cards": [
+"s07"
+],
+"singles": [],
+"null": [
+"s07"
+]
+}
+},
+{
+"catalog": [
+{
+"code": "s00",
+"name": "Set S00",
+"parent": "s00",
+"released": "2026-02-01"
+},
+{
+"code": "s01",
+"name": "Set S01",
+"parent": "s00",
+"released": "2025-06-01"
+},
+{
+"code": "s02",
+"name": "Set S02",
+"parent": "s01",
+"released": "2024-01-01"
+},
+{
+"code": "s03",
+"name": "Set S03",
+"parent": "s02",
+"released": "2024-01-01"
+},
+{
+"code": "s04",
+"name": "Set S04",
+"parent": null,
+"released": "2025-06-01"
+},
+{
+"code": "s05",
+"name": "Set S05",
+"parent": "s02",
+"released": "2025-06-01"
+},
+{
+"code": "s06",
+"name": "Set S06",
+"parent": "s01",
+"released": "2024-01-01"
+},
+{
+"code": "s07",
+"name": "Set S07",
+"parent": "s01",
+"released": null
+},
+{
+"code": "s08",
+"name": "Set S08",
+"parent": "s01",
+"released": "2026-02-01"
+},
+{
+"code": "s09",
+"name": "Set S09",
+"parent": "s05",
+"released": "2025-06-01"
+},
+{
+"code": "s10",
+"name": "Set S10",
+"parent": null,
+"released": "2026-02-01"
+},
+{
+"code": "s11",
+"name": "Set S11",
+"parent": "s06",
+"released": "2024-01-01"
+},
+{
+"code": "s12",
+"name": "Set S12",
+"parent": null,
+"released": "2026-02-01"
+}
+],
+"steps": [
+{
+"entry": {
+"code": "s05",
+"name": "Set S05"
+},
+"sets": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s06",
+"name": "Set S06"
+},
+{
+"code": "s07",
+"name": "Set S07"
+},
+{
+"code": "s08",
+"name": "Set S08"
+},
+{
+"code": "s09",
+"name": "Set S09"
+},
+{
+"code": "s11",
+"name": "Set S11"
+}
+]
+},
+{
+"entry": {
+"code": "s05",
+"name": "Set S05"
+},
+"sets": []
+},
+{
+"entry": {
+"code": "s10",
+"name": "Set S10"
+},
+"sets": [
+{
+"code": "s10",
+"name": "Set S10"
+}
+]
+}
+],
+"roots": {
+"s00": "s00",
+"s01": "s00",
+"s02": "s00",
+"s03": "s00",
+"s04": "s04",
+"s05": "s00",
+"s06": "s00",
+"s07": "s00",
+"s08": "s00",
+"s09": "s00",
+"s10": "s10",
+"s11": "s00",
+"s12": "s12"
+},
+"families": {
+"s00": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s06",
+"name": "Set S06"
+},
+{
+"code": "s07",
+"name": "Set S07"
+},
+{
+"code": "s08",
+"name": "Set S08"
+},
+{
+"code": "s09",
+"name": "Set S09"
+},
+{
+"code": "s11",
+"name": "Set S11"
+}
+],
+"s01": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s06",
+"name": "Set S06"
+},
+{
+"code": "s07",
+"name": "Set S07"
+},
+{
+"code": "s08",
+"name": "Set S08"
+},
+{
+"code": "s09",
+"name": "Set S09"
+},
+{
+"code": "s11",
+"name": "Set S11"
+}
+],
+"s02": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s06",
+"name": "Set S06"
+},
+{
+"code": "s07",
+"name": "Set S07"
+},
+{
+"code": "s08",
+"name": "Set S08"
+},
+{
+"code": "s09",
+"name": "Set S09"
+},
+{
+"code": "s11",
+"name": "Set S11"
+}
+],
+"s03": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s06",
+"name": "Set S06"
+},
+{
+"code": "s07",
+"name": "Set S07"
+},
+{
+"code": "s08",
+"name": "Set S08"
+},
+{
+"code": "s09",
+"name": "Set S09"
+},
+{
+"code": "s11",
+"name": "Set S11"
+}
+],
+"s04": [
+{
+"code": "s04",
+"name": "Set S04"
+}
+],
+"s05": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s06",
+"name": "Set S06"
+},
+{
+"code": "s07",
+"name": "Set S07"
+},
+{
+"code": "s08",
+"name": "Set S08"
+},
+{
+"code": "s09",
+"name": "Set S09"
+},
+{
+"code": "s11",
+"name": "Set S11"
+}
+],
+"s06": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s06",
+"name": "Set S06"
+},
+{
+"code": "s07",
+"name": "Set S07"
+},
+{
+"code": "s08",
+"name": "Set S08"
+},
+{
+"code": "s09",
+"name": "Set S09"
+},
+{
+"code": "s11",
+"name": "Set S11"
+}
+],
+"s07": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s06",
+"name": "Set S06"
+},
+{
+"code": "s07",
+"name": "Set S07"
+},
+{
+"code": "s08",
+"name": "Set S08"
+},
+{
+"code": "s09",
+"name": "Set S09"
+},
+{
+"code": "s11",
+"name": "Set S11"
+}
+],
+"s08": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s06",
+"name": "Set S06"
+},
+{
+"code": "s07",
+"name": "Set S07"
+},
+{
+"code": "s08",
+"name": "Set S08"
+},
+{
+"code": "s09",
+"name": "Set S09"
+},
+{
+"code": "s11",
+"name": "Set S11"
+}
+],
+"s09": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s06",
+"name": "Set S06"
+},
+{
+"code": "s07",
+"name": "Set S07"
+},
+{
+"code": "s08",
+"name": "Set S08"
+},
+{
+"code": "s09",
+"name": "Set S09"
+},
+{
+"code": "s11",
+"name": "Set S11"
+}
+],
+"s10": [
+{
+"code": "s10",
+"name": "Set S10"
+}
+],
+"s11": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s06",
+"name": "Set S06"
+},
+{
+"code": "s07",
+"name": "Set S07"
+},
+{
+"code": "s08",
+"name": "Set S08"
+},
+{
+"code": "s09",
+"name": "Set S09"
+},
+{
+"code": "s11",
+"name": "Set S11"
+}
+],
+"s12": [
+{
+"code": "s12",
+"name": "Set S12"
+}
+]
+},
+"groups": [
+{
+"key": "s10",
+"label": "S10",
+"name": "Set S10",
+"n": 1
+}
+],
+"without": [
+[]
+],
+"pick": [
+{
+"code": "s10",
+"name": "Set S10",
+"on": true
+},
+{
+"code": "s00",
+"name": "Set S00",
+"on": false
+},
+{
+"code": "s12",
+"name": "Set S12",
+"on": false
+},
+{
+"code": "s04",
+"name": "Set S04",
+"on": false
+}
+],
+"focus": {
+"packs": [
+"s10"
+],
+"cards": [
+"s10"
+],
+"singles": [],
+"null": [
+"s10"
+]
+}
+},
+{
+"catalog": [
+{
+"code": "s00",
+"name": "Set S00",
+"parent": "zzz",
+"released": "2025-06-01"
+},
+{
+"code": "s01",
+"name": "Set S01",
+"parent": "s00",
+"released": "2025-06-01"
+},
+{
+"code": "s02",
+"name": "Set S02",
+"parent": "s00",
+"released": "2026-02-01"
+},
+{
+"code": "s03",
+"name": "Set S03",
+"parent": null,
+"released": "2025-06-01"
+},
+{
+"code": "s04",
+"name": "Set S04",
+"parent": "s03",
+"released": null
+},
+{
+"code": "s05",
+"name": "Set S05",
+"parent": "s03",
+"released": null
+},
+{
+"code": "s06",
+"name": "Set S06",
+"parent": null,
+"released": "2025-06-01"
+},
+{
+"code": "s07",
+"name": "Set S07",
+"parent": null,
+"released": "2024-01-01"
+},
+{
+"code": "s08",
+"name": "Set S08",
+"parent": null,
+"released": "2025-06-01"
+}
+],
+"steps": [
+{
+"entry": {
+"code": "s05",
+"name": "Set S05"
+},
+"sets": [
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "s05",
+"name": "Set S05"
+}
+]
+},
+{
+"entry": {
+"code": "",
+"name": "final fantasy"
+},
+"sets": [
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "",
+"name": "final fantasy"
+}
+]
+},
+{
+"entry": {
+"code": "s04",
+"name": "Set S04"
+},
+"sets": [
+{
+"code": "",
+"name": "final fantasy"
+}
+]
+},
+{
+"entry": {
+"code": "s02",
+"name": "Set S02"
+},
+"sets": [
+{
+"code": "",
+"name": "final fantasy"
+},
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s02",
+"name": "Set S02"
+}
+]
+},
+{
+"entry": {
+"code": "s05",
+"name": "Set S05"
+},
+"sets": [
+{
+"code": "",
+"name": "final fantasy"
+},
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "s05",
+"name": "Set S05"
+}
+]
+}
+],
+"roots": {
+"s00": "s00",
+"s01": "s00",
+"s02": "s00",
+"s03": "s03",
+"s04": "s03",
+"s05": "s03",
+"s06": "s06",
+"s07": "s07",
+"s08": "s08"
+},
+"families": {
+"s00": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s02",
+"name": "Set S02"
+}
+],
+"s01": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s02",
+"name": "Set S02"
+}
+],
+"s02": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s02",
+"name": "Set S02"
+}
+],
+"s03": [
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "s05",
+"name": "Set S05"
+}
+],
+"s04": [
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "s05",
+"name": "Set S05"
+}
+],
+"s05": [
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "s05",
+"name": "Set S05"
+}
+],
+"s06": [
+{
+"code": "s06",
+"name": "Set S06"
+}
+],
+"s07": [
+{
+"code": "s07",
+"name": "Set S07"
+}
+],
+"s08": [
+{
+"code": "s08",
+"name": "Set S08"
+}
+]
+},
+"groups": [
+{
+"key": "final fantasy",
+"label": "final fantasy",
+"name": "final fantasy",
+"n": 1
+},
+{
+"key": "s00",
+"label": "S00",
+"name": "Set S00",
+"n": 3
+},
+{
+"key": "s03",
+"label": "S03",
+"name": "Set S03",
+"n": 3
+}
+],
+"without": [
+[
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "s05",
+"name": "Set S05"
+}
+],
+[
+{
+"code": "",
+"name": "final fantasy"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "s05",
+"name": "Set S05"
+}
+],
+[
+{
+"code": "",
+"name": "final fantasy"
+},
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s02",
+"name": "Set S02"
+}
+]
+],
+"pick": [
+{
+"code": "",
+"name": "final fantasy",
+"on": true
+},
+{
+"code": "s00",
+"name": "Set S00",
+"on": true
+},
+{
+"code": "s03",
+"name": "Set S03",
+"on": true
+},
+{
+"code": "s06",
+"name": "Set S06",
+"on": false
+},
+{
+"code": "s08",
+"name": "Set S08",
+"on": false
+},
+{
+"code": "s07",
+"name": "Set S07",
+"on": false
+}
+],
+"focus": {
+"packs": [
+"s00",
+"s01",
+"s02",
+"s03",
+"s04",
+"s05"
+],
+"cards": [
+"s00",
+"s01",
+"s02",
+"s03",
+"s04",
+"s05"
+],
+"singles": [],
+"null": [
+"s00",
+"s01",
+"s02",
+"s03",
+"s04",
+"s05"
+]
+}
+},
+{
+"catalog": [
+{
+"code": "s00",
+"name": "Set S00",
+"parent": null,
+"released": "2026-02-01"
+},
+{
+"code": "s01",
+"name": "Set S01",
+"parent": "s00",
+"released": null
+},
+{
+"code": "s02",
+"name": "Set S02",
+"parent": "s01",
+"released": "2025-06-01"
+},
+{
+"code": "s03",
+"name": "Set S03",
+"parent": "s02",
+"released": "2024-01-01"
+},
+{
+"code": "s04",
+"name": "Set S04",
+"parent": null,
+"released": null
+},
+{
+"code": "s05",
+"name": "Set S05",
+"parent": "s00",
+"released": "2025-06-01"
+},
+{
+"code": "s06",
+"name": "Set S06",
+"parent": null,
+"released": null
+},
+{
+"code": "s07",
+"name": "Set S07",
+"parent": "zzz",
+"released": "2026-02-01"
+},
+{
+"code": "s08",
+"name": "Set S08",
+"parent": null,
+"released": null
+},
+{
+"code": "s09",
+"name": "Set S09",
+"parent": null,
+"released": "2025-06-01"
+},
+{
+"code": "s10",
+"name": "Set S10",
+"parent": "s03",
+"released": "2025-06-01"
+}
+],
+"steps": [
+{
+"entry": {
+"code": "s09",
+"name": "Set S09"
+},
+"sets": [
+{
+"code": "s09",
+"name": "Set S09"
+}
+]
+},
+{
+"entry": {
+"code": "s00",
+"name": "Set S00"
+},
+"sets": [
+{
+"code": "s09",
+"name": "Set S09"
+},
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s10",
+"name": "Set S10"
+}
+]
+}
+],
+"roots": {
+"s00": "s00",
+"s01": "s00",
+"s02": "s00",
+"s03": "s00",
+"s04": "s04",
+"s05": "s00",
+"s06": "s06",
+"s07": "s07",
+"s08": "s08",
+"s09": "s09",
+"s10": "s00"
+},
+"families": {
+"s00": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s10",
+"name": "Set S10"
+}
+],
+"s01": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s10",
+"name": "Set S10"
+}
+],
+"s02": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s10",
+"name": "Set S10"
+}
+],
+"s03": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s10",
+"name": "Set S10"
+}
+],
+"s04": [
+{
+"code": "s04",
+"name": "Set S04"
+}
+],
+"s05": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s10",
+"name": "Set S10"
+}
+],
+"s06": [
+{
+"code": "s06",
+"name": "Set S06"
+}
+],
+"s07": [
+{
+"code": "s07",
+"name": "Set S07"
+}
+],
+"s08": [
+{
+"code": "s08",
+"name": "Set S08"
+}
+],
+"s09": [
+{
+"code": "s09",
+"name": "Set S09"
+}
+],
+"s10": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s10",
+"name": "Set S10"
+}
+]
+},
+"groups": [
+{
+"key": "s09",
+"label": "S09",
+"name": "Set S09",
+"n": 1
+},
+{
+"key": "s00",
+"label": "S00",
+"name": "Set S00",
+"n": 6
+}
+],
+"without": [
+[
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s10",
+"name": "Set S10"
+}
+],
+[
+{
+"code": "s09",
+"name": "Set S09"
+}
+]
+],
+"pick": [
+{
+"code": "s09",
+"name": "Set S09",
+"on": true
+},
+{
+"code": "s00",
+"name": "Set S00",
+"on": true
+},
+{
+"code": "s07",
+"name": "Set S07",
+"on": false
+},
+{
+"code": "s04",
+"name": "Set S04",
+"on": false
+},
+{
+"code": "s06",
+"name": "Set S06",
+"on": false
+},
+{
+"code": "s08",
+"name": "Set S08",
+"on": false
+}
+],
+"focus": {
+"packs": [
+"s00",
+"s01",
+"s02",
+"s03",
+"s05",
+"s09",
+"s10"
+],
+"cards": [
+"s00",
+"s01",
+"s02",
+"s03",
+"s05",
+"s09",
+"s10"
+],
+"singles": [],
+"null": [
+"s00",
+"s01",
+"s02",
+"s03",
+"s05",
+"s09",
+"s10"
+]
+}
+},
+{
+"catalog": [
+{
+"code": "s00",
+"name": "Set S00",
+"parent": null,
+"released": "2025-06-01"
+},
+{
+"code": "s01",
+"name": "Set S01",
+"parent": null,
+"released": "2025-06-01"
+},
+{
+"code": "s02",
+"name": "Set S02",
+"parent": null,
+"released": "2024-01-01"
+},
+{
+"code": "s03",
+"name": "Set S03",
+"parent": null,
+"released": null
+},
+{
+"code": "s04",
+"name": "Set S04",
+"parent": null,
+"released": "2025-06-01"
+},
+{
+"code": "s05",
+"name": "Set S05",
+"parent": "s03",
+"released": "2024-01-01"
+}
+],
+"steps": [
+{
+"entry": {
+"code": "s02",
+"name": "Set S02"
+},
+"sets": [
+{
+"code": "s02",
+"name": "Set S02"
+}
+]
+}
+],
+"roots": {
+"s00": "s00",
+"s01": "s01",
+"s02": "s02",
+"s03": "s03",
+"s04": "s04",
+"s05": "s03"
+},
+"families": {
+"s00": [
+{
+"code": "s00",
+"name": "Set S00"
+}
+],
+"s01": [
+{
+"code": "s01",
+"name": "Set S01"
+}
+],
+"s02": [
+{
+"code": "s02",
+"name": "Set S02"
+}
+],
+"s03": [
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s05",
+"name": "Set S05"
+}
+],
+"s04": [
+{
+"code": "s04",
+"name": "Set S04"
+}
+],
+"s05": [
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s05",
+"name": "Set S05"
+}
+]
+},
+"groups": [
+{
+"key": "s02",
+"label": "S02",
+"name": "Set S02",
+"n": 1
+}
+],
+"without": [
+[]
+],
+"pick": [
+{
+"code": "s02",
+"name": "Set S02",
+"on": true
+},
+{
+"code": "s00",
+"name": "Set S00",
+"on": false
+},
+{
+"code": "s01",
+"name": "Set S01",
+"on": false
+},
+{
+"code": "s04",
+"name": "Set S04",
+"on": false
+},
+{
+"code": "s03",
+"name": "Set S03",
+"on": false
+}
+],
+"focus": {
+"packs": [
+"s02"
+],
+"cards": [
+"s02"
+],
+"singles": [],
+"null": [
+"s02"
+]
+}
+},
+{
+"catalog": [
+{
+"code": "s00",
+"name": "Set S00",
+"parent": "zzz",
+"released": "2026-02-01"
+},
+{
+"code": "s01",
+"name": "Set S01",
+"parent": "s00",
+"released": "2025-06-01"
+},
+{
+"code": "s02",
+"name": "Set S02",
+"parent": null,
+"released": null
+},
+{
+"code": "s03",
+"name": "Set S03",
+"parent": "s01",
+"released": "2024-01-01"
+},
+{
+"code": "s04",
+"name": "Set S04",
+"parent": null,
+"released": "2025-06-01"
+},
+{
+"code": "s05",
+"name": "Set S05",
+"parent": null,
+"released": "2026-02-01"
+},
+{
+"code": "s06",
+"name": "Set S06",
+"parent": null,
+"released": "2025-06-01"
+},
+{
+"code": "s07",
+"name": "Set S07",
+"parent": null,
+"released": "2025-06-01"
+},
+{
+"code": "s08",
+"name": "Set S08",
+"parent": "s01",
+"released": "2025-06-01"
+},
+{
+"code": "s09",
+"name": "Set S09",
+"parent": null,
+"released": null
+},
+{
+"code": "s10",
+"name": "Set S10",
+"parent": "s00",
+"released": null
+}
+],
+"steps": [
+{
+"entry": {
+"code": "",
+"name": "Mystery"
+},
+"sets": [
+{
+"code": "",
+"name": "Mystery"
+}
+]
+},
+{
+"entry": {
+"code": "s02",
+"name": "Set S02"
+},
+"sets": [
+{
+"code": "",
+"name": "Mystery"
+},
+{
+"code": "s02",
+"name": "Set S02"
+}
+]
+},
+{
+"entry": {
+"code": "",
+"name": "Final Fantasy"
+},
+"sets": [
+{
+"code": "",
+"name": "Mystery"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "",
+"name": "Final Fantasy"
+}
+]
+},
+{
+"entry": {
+"code": "s07",
+"name": "Set S07"
+},
+"sets": [
+{
+"code": "",
+"name": "Mystery"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "",
+"name": "Final Fantasy"
+},
+{
+"code": "s07",
+"name": "Set S07"
+}
+]
+},
+{
+"entry": {
+"code": "s00",
+"name": "Set S00"
+},
+"sets": [
+{
+"code": "",
+"name": "Mystery"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "",
+"name": "Final Fantasy"
+},
+{
+"code": "s07",
+"name": "Set S07"
+},
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s08",
+"name": "Set S08"
+},
+{
+"code": "s10",
+"name": "Set S10"
+}
+]
+},
+{
+"entry": {
+"code": "",
+"name": "final fantasy"
+},
+"sets": [
+{
+"code": "",
+"name": "Mystery"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "",
+"name": "Final Fantasy"
+},
+{
+"code": "s07",
+"name": "Set S07"
+},
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s08",
+"name": "Set S08"
+},
+{
+"code": "s10",
+"name": "Set S10"
+}
+]
+}
+],
+"roots": {
+"s00": "s00",
+"s01": "s00",
+"s02": "s02",
+"s03": "s00",
+"s04": "s04",
+"s05": "s05",
+"s06": "s06",
+"s07": "s07",
+"s08": "s00",
+"s09": "s09",
+"s10": "s00"
+},
+"families": {
+"s00": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s08",
+"name": "Set S08"
+},
+{
+"code": "s10",
+"name": "Set S10"
+}
+],
+"s01": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s08",
+"name": "Set S08"
+},
+{
+"code": "s10",
+"name": "Set S10"
+}
+],
+"s02": [
+{
+"code": "s02",
+"name": "Set S02"
+}
+],
+"s03": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s08",
+"name": "Set S08"
+},
+{
+"code": "s10",
+"name": "Set S10"
+}
+],
+"s04": [
+{
+"code": "s04",
+"name": "Set S04"
+}
+],
+"s05": [
+{
+"code": "s05",
+"name": "Set S05"
+}
+],
+"s06": [
+{
+"code": "s06",
+"name": "Set S06"
+}
+],
+"s07": [
+{
+"code": "s07",
+"name": "Set S07"
+}
+],
+"s08": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s08",
+"name": "Set S08"
+},
+{
+"code": "s10",
+"name": "Set S10"
+}
+],
+"s09": [
+{
+"code": "s09",
+"name": "Set S09"
+}
+],
+"s10": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s08",
+"name": "Set S08"
+},
+{
+"code": "s10",
+"name": "Set S10"
+}
+]
+},
+"groups": [
+{
+"key": "Mystery",
+"label": "Mystery",
+"name": "Mystery",
+"n": 1
+},
+{
+"key": "s02",
+"label": "S02",
+"name": "Set S02",
+"n": 1
+},
+{
+"key": "Final Fantasy",
+"label": "Final Fantasy",
+"name": "Final Fantasy",
+"n": 1
+},
+{
+"key": "s07",
+"label": "S07",
+"name": "Set S07",
+"n": 1
+},
+{
+"key": "s00",
+"label": "S00",
+"name": "Set S00",
+"n": 5
+}
+],
+"without": [
+[
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "",
+"name": "Final Fantasy"
+},
+{
+"code": "s07",
+"name": "Set S07"
+},
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s08",
+"name": "Set S08"
+},
+{
+"code": "s10",
+"name": "Set S10"
+}
+],
+[
+{
+"code": "",
+"name": "Mystery"
+},
+{
+"code": "",
+"name": "Final Fantasy"
+},
+{
+"code": "s07",
+"name": "Set S07"
+},
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s08",
+"name": "Set S08"
+},
+{
+"code": "s10",
+"name": "Set S10"
+}
+],
+[
+{
+"code": "",
+"name": "Mystery"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s07",
+"name": "Set S07"
+},
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s08",
+"name": "Set S08"
+},
+{
+"code": "s10",
+"name": "Set S10"
+}
+],
+[
+{
+"code": "",
+"name": "Mystery"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "",
+"name": "Final Fantasy"
+},
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s08",
+"name": "Set S08"
+},
+{
+"code": "s10",
+"name": "Set S10"
+}
+],
+[
+{
+"code": "",
+"name": "Mystery"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "",
+"name": "Final Fantasy"
+},
+{
+"code": "s07",
+"name": "Set S07"
+}
+]
+],
+"pick": [
+{
+"code": "",
+"name": "Mystery",
+"on": true
+},
+{
+"code": "s02",
+"name": "Set S02",
+"on": true
+},
+{
+"code": "",
+"name": "Final Fantasy",
+"on": true
+},
+{
+"code": "s07",
+"name": "Set S07",
+"on": true
+},
+{
+"code": "s00",
+"name": "Set S00",
+"on": true
+},
+{
+"code": "s05",
+"name": "Set S05",
+"on": false
+},
+{
+"code": "s04",
+"name": "Set S04",
+"on": false
+},
+{
+"code": "s06",
+"name": "Set S06",
+"on": false
+},
+{
+"code": "s09",
+"name": "Set S09",
+"on": false
+}
+],
+"focus": {
+"packs": [
+"s00",
+"s01",
+"s02",
+"s03",
+"s07",
+"s08",
+"s10"
+],
+"cards": [
+"s00",
+"s01",
+"s02",
+"s03",
+"s07",
+"s08",
+"s10"
+],
+"singles": [],
+"null": [
+"s00",
+"s01",
+"s02",
+"s03",
+"s07",
+"s08",
+"s10"
+]
+}
+},
+{
+"catalog": [
+{
+"code": "s00",
+"name": "Set S00",
+"parent": null,
+"released": null
+},
+{
+"code": "s01",
+"name": "Set S01",
+"parent": null,
+"released": "2025-06-01"
+},
+{
+"code": "s02",
+"name": "Set S02",
+"parent": "s01",
+"released": "2024-01-01"
+},
+{
+"code": "s03",
+"name": "Set S03",
+"parent": null,
+"released": "2025-06-01"
+},
+{
+"code": "s04",
+"name": "Set S04",
+"parent": null,
+"released": "2025-06-01"
+},
+{
+"code": "s05",
+"name": "Set S05",
+"parent": "s03",
+"released": "2025-06-01"
+},
+{
+"code": "s06",
+"name": "Set S06",
+"parent": "s05",
+"released": "2025-06-01"
+},
+{
+"code": "s07",
+"name": "Set S07",
+"parent": "zzz",
+"released": "2025-06-01"
+},
+{
+"code": "s08",
+"name": "Set S08",
+"parent": "s02",
+"released": null
+},
+{
+"code": "s09",
+"name": "Set S09",
+"parent": "s03",
+"released": "2024-01-01"
+},
+{
+"code": "s10",
+"name": "Set S10",
+"parent": "s06",
+"released": "2025-06-01"
+}
+],
+"steps": [
+{
+"entry": {
+"code": "s10",
+"name": "Set S10"
+},
+"sets": [
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s06",
+"name": "Set S06"
+},
+{
+"code": "s09",
+"name": "Set S09"
+},
+{
+"code": "s10",
+"name": "Set S10"
+}
+]
+}
+],
+"roots": {
+"s00": "s00",
+"s01": "s01",
+"s02": "s01",
+"s03": "s03",
+"s04": "s04",
+"s05": "s03",
+"s06": "s03",
+"s07": "s07",
+"s08": "s01",
+"s09": "s03",
+"s10": "s03"
+},
+"families": {
+"s00": [
+{
+"code": "s00",
+"name": "Set S00"
+}
+],
+"s01": [
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s08",
+"name": "Set S08"
+}
+],
+"s02": [
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s08",
+"name": "Set S08"
+}
+],
+"s03": [
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s06",
+"name": "Set S06"
+},
+{
+"code": "s09",
+"name": "Set S09"
+},
+{
+"code": "s10",
+"name": "Set S10"
+}
+],
+"s04": [
+{
+"code": "s04",
+"name": "Set S04"
+}
+],
+"s05": [
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s06",
+"name": "Set S06"
+},
+{
+"code": "s09",
+"name": "Set S09"
+},
+{
+"code": "s10",
+"name": "Set S10"
+}
+],
+"s06": [
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s06",
+"name": "Set S06"
+},
+{
+"code": "s09",
+"name": "Set S09"
+},
+{
+"code": "s10",
+"name": "Set S10"
+}
+],
+"s07": [
+{
+"code": "s07",
+"name": "Set S07"
+}
+],
+"s08": [
+{
+"code": "s01",
+"name": "Set S01"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s08",
+"name": "Set S08"
+}
+],
+"s09": [
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s06",
+"name": "Set S06"
+},
+{
+"code": "s09",
+"name": "Set S09"
+},
+{
+"code": "s10",
+"name": "Set S10"
+}
+],
+"s10": [
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s06",
+"name": "Set S06"
+},
+{
+"code": "s09",
+"name": "Set S09"
+},
+{
+"code": "s10",
+"name": "Set S10"
+}
+]
+},
+"groups": [
+{
+"key": "s03",
+"label": "S03",
+"name": "Set S03",
+"n": 5
+}
+],
+"without": [
+[]
+],
+"pick": [
+{
+"code": "s03",
+"name": "Set S03",
+"on": true
+},
+{
+"code": "s01",
+"name": "Set S01",
+"on": false
+},
+{
+"code": "s04",
+"name": "Set S04",
+"on": false
+},
+{
+"code": "s07",
+"name": "Set S07",
+"on": false
+},
+{
+"code": "s00",
+"name": "Set S00",
+"on": false
+}
+],
+"focus": {
+"packs": [
+"s03",
+"s05",
+"s06",
+"s09",
+"s10"
+],
+"cards": [
+"s03",
+"s05",
+"s06",
+"s09",
+"s10"
+],
+"singles": [],
+"null": [
+"s03",
+"s05",
+"s06",
+"s09",
+"s10"
+]
+}
+},
+{
+"catalog": [
+{
+"code": "s00",
+"name": "Set S00",
+"parent": null,
+"released": "2025-06-01"
+},
+{
+"code": "s01",
+"name": "Set S01",
+"parent": null,
+"released": "2025-06-01"
+},
+{
+"code": "s02",
+"name": "Set S02",
+"parent": "s00",
+"released": "2024-01-01"
+},
+{
+"code": "s03",
+"name": "Set S03",
+"parent": "s02",
+"released": "2026-02-01"
+},
+{
+"code": "s04",
+"name": "Set S04",
+"parent": "s03",
+"released": null
+},
+{
+"code": "s05",
+"name": "Set S05",
+"parent": "s02",
+"released": "2025-06-01"
+},
+{
+"code": "s06",
+"name": "Set S06",
+"parent": null,
+"released": "2024-01-01"
+},
+{
+"code": "s07",
+"name": "Set S07",
+"parent": null,
+"released": "2026-02-01"
+},
+{
+"code": "s08",
+"name": "Set S08",
+"parent": "s05",
+"released": null
+},
+{
+"code": "s09",
+"name": "Set S09",
+"parent": null,
+"released": "2024-01-01"
+},
+{
+"code": "s10",
+"name": "Set S10",
+"parent": null,
+"released": null
+}
+],
+"steps": [
+{
+"entry": {
+"code": "s10",
+"name": "Set S10"
+},
+"sets": [
+{
+"code": "s10",
+"name": "Set S10"
+}
+]
+},
+{
+"entry": {
+"code": "s08",
+"name": "Set S08"
+},
+"sets": [
+{
+"code": "s10",
+"name": "Set S10"
+},
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s08",
+"name": "Set S08"
+}
+]
+},
+{
+"entry": {
+"code": "s03",
+"name": "Set S03"
+},
+"sets": [
+{
+"code": "s10",
+"name": "Set S10"
+}
+]
+},
+{
+"entry": {
+"code": "",
+"name": "Mystery"
+},
+"sets": [
+{
+"code": "s10",
+"name": "Set S10"
+},
+{
+"code": "",
+"name": "Mystery"
+}
+]
+},
+{
+"entry": {
+"code": "s03",
+"name": "Set S03"
+},
+"sets": [
+{
+"code": "s10",
+"name": "Set S10"
+},
+{
+"code": "",
+"name": "Mystery"
+},
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s08",
+"name": "Set S08"
+}
+]
+}
+],
+"roots": {
+"s00": "s00",
+"s01": "s01",
+"s02": "s00",
+"s03": "s00",
+"s04": "s00",
+"s05": "s00",
+"s06": "s06",
+"s07": "s07",
+"s08": "s00",
+"s09": "s09",
+"s10": "s10"
+},
+"families": {
+"s00": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s08",
+"name": "Set S08"
+}
+],
+"s01": [
+{
+"code": "s01",
+"name": "Set S01"
+}
+],
+"s02": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s08",
+"name": "Set S08"
+}
+],
+"s03": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s08",
+"name": "Set S08"
+}
+],
+"s04": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s08",
+"name": "Set S08"
+}
+],
+"s05": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s08",
+"name": "Set S08"
+}
+],
+"s06": [
+{
+"code": "s06",
+"name": "Set S06"
+}
+],
+"s07": [
+{
+"code": "s07",
+"name": "Set S07"
+}
+],
+"s08": [
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s08",
+"name": "Set S08"
+}
+],
+"s09": [
+{
+"code": "s09",
+"name": "Set S09"
+}
+],
+"s10": [
+{
+"code": "s10",
+"name": "Set S10"
+}
+]
+},
+"groups": [
+{
+"key": "s10",
+"label": "S10",
+"name": "Set S10",
+"n": 1
+},
+{
+"key": "Mystery",
+"label": "Mystery",
+"name": "Mystery",
+"n": 1
+},
+{
+"key": "s00",
+"label": "S00",
+"name": "Set S00",
+"n": 6
+}
+],
+"without": [
+[
+{
+"code": "",
+"name": "Mystery"
+},
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s08",
+"name": "Set S08"
+}
+],
+[
+{
+"code": "s10",
+"name": "Set S10"
+},
+{
+"code": "s00",
+"name": "Set S00"
+},
+{
+"code": "s02",
+"name": "Set S02"
+},
+{
+"code": "s03",
+"name": "Set S03"
+},
+{
+"code": "s04",
+"name": "Set S04"
+},
+{
+"code": "s05",
+"name": "Set S05"
+},
+{
+"code": "s08",
+"name": "Set S08"
+}
+],
+[
+{
+"code": "s10",
+"name": "Set S10"
+},
+{
+"code": "",
+"name": "Mystery"
+}
+]
+],
+"pick": [
+{
+"code": "s10",
+"name": "Set S10",
+"on": true
+},
+{
+"code": "",
+"name": "Mystery",
+"on": true
+},
+{
+"code": "s00",
+"name": "Set S00",
+"on": true
+},
+{
+"code": "s07",
+"name": "Set S07",
+"on": false
+},
+{
+"code": "s01",
+"name": "Set S01",
+"on": false
+},
+{
+"code": "s06",
+"name": "Set S06",
+"on": false
+},
+{
+"code": "s09",
+"name": "Set S09",
+"on": false
+}
+],
+"focus": {
+"packs": [
+"s00",
+"s02",
+"s03",
+"s04",
+"s05",
+"s08",
+"s10"
+],
+"cards": [
+"s00",
+"s02",
+"s03",
+"s04",
+"s05",
+"s08",
+"s10"
+],
+"singles": [],
+"null": [
+"s00",
+"s02",
+"s03",
+"s04",
+"s05",
+"s08",
+"s10"
+]
+}
+}
+]
+}

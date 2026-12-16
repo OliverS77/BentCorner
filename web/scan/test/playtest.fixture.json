@@ -1,0 +1,4775 @@
+[
+{
+"key": "mtg",
+"rules": {
+"hand": 7,
+"mulligan": "london"
+},
+"cards": [
+{
+"name": "c0",
+"basic": false
+},
+{
+"name": "c1",
+"basic": false
+},
+{
+"name": "c2",
+"basic": false
+},
+{
+"name": "c3",
+"basic": false
+},
+{
+"name": "c4",
+"basic": false
+},
+{
+"name": "c5",
+"basic": false
+},
+{
+"name": "c6",
+"basic": false
+},
+{
+"name": "c7",
+"basic": false
+},
+{
+"name": "c8",
+"basic": false
+},
+{
+"name": "c9",
+"basic": false
+},
+{
+"name": "c10",
+"basic": false
+},
+{
+"name": "c11",
+"basic": false
+},
+{
+"name": "c12",
+"basic": false
+},
+{
+"name": "c13",
+"basic": false
+},
+{
+"name": "c14",
+"basic": false
+},
+{
+"name": "c15",
+"basic": false
+},
+{
+"name": "c16",
+"basic": false
+},
+{
+"name": "c17",
+"basic": false
+},
+{
+"name": "c18",
+"basic": false
+},
+{
+"name": "c19",
+"basic": false
+},
+{
+"name": "c20",
+"basic": false
+},
+{
+"name": "c21",
+"basic": false
+},
+{
+"name": "c22",
+"basic": false
+},
+{
+"name": "c23",
+"basic": false
+},
+{
+"name": "c24",
+"basic": false
+},
+{
+"name": "c25",
+"basic": false
+},
+{
+"name": "c26",
+"basic": false
+},
+{
+"name": "c27",
+"basic": false
+},
+{
+"name": "c28",
+"basic": false
+},
+{
+"name": "c29",
+"basic": false
+},
+{
+"name": "c30",
+"basic": false
+},
+{
+"name": "c31",
+"basic": false
+},
+{
+"name": "c32",
+"basic": false
+},
+{
+"name": "c33",
+"basic": false
+},
+{
+"name": "c34",
+"basic": false
+},
+{
+"name": "c35",
+"basic": false
+},
+{
+"name": "c36",
+"basic": false
+},
+{
+"name": "c37",
+"basic": false
+},
+{
+"name": "c38",
+"basic": false
+},
+{
+"name": "c39",
+"basic": false
+},
+{
+"name": "c40",
+"basic": false
+},
+{
+"name": "c41",
+"basic": false
+},
+{
+"name": "c42",
+"basic": false
+},
+{
+"name": "c43",
+"basic": false
+},
+{
+"name": "c44",
+"basic": false
+},
+{
+"name": "c45",
+"basic": false
+},
+{
+"name": "c46",
+"basic": false
+},
+{
+"name": "c47",
+"basic": false
+},
+{
+"name": "c48",
+"basic": false
+},
+{
+"name": "c49",
+"basic": false
+},
+{
+"name": "c50",
+"basic": false
+},
+{
+"name": "c51",
+"basic": false
+},
+{
+"name": "c52",
+"basic": false
+},
+{
+"name": "c53",
+"basic": false
+},
+{
+"name": "c54",
+"basic": false
+},
+{
+"name": "c55",
+"basic": false
+},
+{
+"name": "c56",
+"basic": false
+},
+{
+"name": "c57",
+"basic": false
+},
+{
+"name": "c58",
+"basic": false
+},
+{
+"name": "c59",
+"basic": false
+}
+],
+"script": [
+[
+"mulligan"
+],
+[
+"putBack",
+0
+],
+[
+"putBack",
+3
+],
+[
+"mulligan"
+],
+[
+"putBack",
+1
+],
+[
+"putBack",
+1
+],
+[
+"putBack",
+0
+],
+[
+"draw"
+],
+[
+"nextTurn"
+],
+[
+"move",
+"hand",
+0,
+"play"
+],
+[
+"move",
+"hand",
+9,
+"play"
+],
+[
+"move",
+"play",
+0,
+"discard"
+],
+[
+"move",
+"discard",
+0,
+"hand"
+],
+[
+"move",
+"hand",
+0,
+"nowhere"
+]
+],
+"steps": [
+{
+"library": [
+"c7",
+"c8",
+"c9",
+"c10",
+"c11",
+"c12",
+"c13",
+"c14",
+"c15",
+"c16",
+"c17",
+"c18",
+"c19",
+"c20",
+"c21",
+"c22",
+"c23",
+"c24",
+"c25",
+"c26",
+"c27",
+"c28",
+"c29",
+"c30",
+"c31",
+"c32",
+"c33",
+"c34",
+"c35",
+"c36",
+"c37",
+"c38",
+"c39",
+"c40",
+"c41",
+"c42",
+"c43",
+"c44",
+"c45",
+"c46",
+"c47",
+"c48",
+"c49",
+"c50",
+"c51",
+"c52",
+"c53",
+"c54",
+"c55",
+"c56",
+"c57",
+"c58",
+"c59"
+],
+"hand": [
+"c0",
+"c1",
+"c2",
+"c3",
+"c4",
+"c5",
+"c6"
+],
+"play": [],
+"discard": [],
+"prizes": [],
+"active": [],
+"bench": [],
+"inkwell": [],
+"aside": [],
+"turn": 1,
+"mulligans": 0,
+"toBottom": 0,
+"choosing": false,
+"swapped": 0,
+"revealed": [],
+"canMulligan": true
+},
+{
+"library": [
+"c14",
+"c15",
+"c16",
+"c17",
+"c18",
+"c19",
+"c20",
+"c21",
+"c22",
+"c23",
+"c24",
+"c25",
+"c26",
+"c27",
+"c28",
+"c29",
+"c30",
+"c31",
+"c32",
+"c33",
+"c34",
+"c35",
+"c36",
+"c37",
+"c38",
+"c39",
+"c40",
+"c41",
+"c42",
+"c43",
+"c44",
+"c45",
+"c46",
+"c47",
+"c48",
+"c49",
+"c50",
+"c51",
+"c52",
+"c53",
+"c54",
+"c55",
+"c56",
+"c57",
+"c58",
+"c59",
+"c0",
+"c1",
+"c2",
+"c3",
+"c4",
+"c5",
+"c6"
+],
+"hand": [
+"c7",
+"c8",
+"c9",
+"c10",
+"c11",
+"c12",
+"c13"
+],
+"play": [],
+"discard": [],
+"prizes": [],
+"active": [],
+"bench": [],
+"inkwell": [],
+"aside": [],
+"turn": 1,
+"mulligans": 1,
+"toBottom": 1,
+"choosing": false,
+"swapped": 0,
+"revealed": [],
+"canMulligan": true
+},
+{
+"library": [
+"c14",
+"c15",
+"c16",
+"c17",
+"c18",
+"c19",
+"c20",
+"c21",
+"c22",
+"c23",
+"c24",
+"c25",
+"c26",
+"c27",
+"c28",
+"c29",
+"c30",
+"c31",
+"c32",
+"c33",
+"c34",
+"c35",
+"c36",
+"c37",
+"c38",
+"c39",
+"c40",
+"c41",
+"c42",
+"c43",
+"c44",
+"c45",
+"c46",
+"c47",
+"c48",
+"c49",
+"c50",
+"c51",
+"c52",
+"c53",
+"c54",
+"c55",
+"c56",
+"c57",
+"c58",
+"c59",
+"c0",
+"c1",
+"c2",
+"c3",
+"c4",
+"c5",
+"c6",
+"c7"
+],
+"hand": [
+"c8",
+"c9",
+"c10",
+"c11",
+"c12",
+"c13"
+],
+"play": [],
+"discard": [],
+"prizes": [],
+"active": [],
+"bench": [],
+"inkwell": [],
+"aside": [],
+"turn": 1,
+"mulligans": 1,
+"toBottom": 0,
+"choosing": false,
+"swapped": 0,
+"revealed": [],
+"canMulligan": true
+},
+{
+"library": [
+"c14",
+"c15",
+"c16",
+"c17",
+"c18",
+"c19",
+"c20",
+"c21",
+"c22",
+"c23",
+"c24",
+"c25",
+"c26",
+"c27",
+"c28",
+"c29",
+"c30",
+"c31",
+"c32",
+"c33",
+"c34",
+"c35",
+"c36",
+"c37",
+"c38",
+"c39",
+"c40",
+"c41",
+"c42",
+"c43",
+"c44",
+"c45",
+"c46",
+"c47",
+"c48",
+"c49",
+"c50",
+"c51",
+"c52",
+"c53",
+"c54",
+"c55",
+"c56",
+"c57",
+"c58",
+"c59",
+"c0",
+"c1",
+"c2",
+"c3",
+"c4",
+"c5",
+"c6",
+"c7"
+],
+"hand": [
+"c8",
+"c9",
+"c10",
+"c11",
+"c12",
+"c13"
+],
+"play": [],
+"discard": [],
+"prizes": [],
+"active": [],
+"bench": [],
+"inkwell": [],
+"aside": [],
+"turn": 1,
+"mulligans": 1,
+"toBottom": 0,
+"choosing": false,
+"swapped": 0,
+"revealed": [],
+"canMulligan": true
+},
+{
+"library": [
+"c21",
+"c22",
+"c23",
+"c24",
+"c25",
+"c26",
+"c27",
+"c28",
+"c29",
+"c30",
+"c31",
+"c32",
+"c33",
+"c34",
+"c35",
+"c36",
+"c37",
+"c38",
+"c39",
+"c40",
+"c41",
+"c42",
+"c43",
+"c44",
+"c45",
+"c46",
+"c47",
+"c48",
+"c49",
+"c50",
+"c51",
+"c52",
+"c53",
+"c54",
+"c55",
+"c56",
+"c57",
+"c58",
+"c59",
+"c0",
+"c1",
+"c2",
+"c3",
+"c4",
+"c5",
+"c6",
+"c7",
+"c8",
+"c9",
+"c10",
+"c11",
+"c12",
+"c13"
+],
+"hand": [
+"c14",
+"c15",
+"c16",
+"c17",
+"c18",
+"c19",
+"c20"
+],
+"play": [],
+"discard": [],
+"prizes": [],
+"active": [],
+"bench": [],
+"inkwell": [],
+"aside": [],
+"turn": 1,
+"mulligans": 2,
+"toBottom": 2,
+"choosing": false,
+"swapped": 0,
+"revealed": [],
+"canMulligan": true
+},
+{
+"library": [
+"c21",
+"c22",
+"c23",
+"c24",
+"c25",
+"c26",
+"c27",
+"c28",
+"c29",
+"c30",
+"c31",
+"c32",
+"c33",
+"c34",
+"c35",
+"c36",
+"c37",
+"c38",
+"c39",
+"c40",
+"c41",
+"c42",
+"c43",
+"c44",
+"c45",
+"c46",
+"c47",
+"c48",
+"c49",
+"c50",
+"c51",
+"c52",
+"c53",
+"c54",
+"c55",
+"c56",
+"c57",
+"c58",
+"c59",
+"c0",
+"c1",
+"c2",
+"c3",
+"c4",
+"c5",
+"c6",
+"c7",
+"c8",
+"c9",
+"c10",
+"c11",
+"c12",
+"c13",
+"c15"
+],
+"hand": [
+"c14",
+"c16",
+"c17",
+"c18",
+"c19",
+"c20"
+],
+"play": [],
+"discard": [],
+"prizes": [],
+"active": [],
+"bench": [],
+"inkwell": [],
+"aside": [],
+"turn": 1,
+"mulligans": 2,
+"toBottom": 1,
+"choosing": false,
+"swapped": 0,
+"revealed": [],
+"canMulligan": true
+},
+{
+"library": [
+"c21",
+"c22",
+"c23",
+"c24",
+"c25",
+"c26",
+"c27",
+"c28",
+"c29",
+"c30",
+"c31",
+"c32",
+"c33",
+"c34",
+"c35",
+"c36",
+"c37",
+"c38",
+"c39",
+"c40",
+"c41",
+"c42",
+"c43",
+"c44",
+"c45",
+"c46",
+"c47",
+"c48",
+"c49",
+"c50",
+"c51",
+"c52",
+"c53",
+"c54",
+"c55",
+"c56",
+"c57",
+"c58",
+"c59",
+"c0",
+"c1",
+"c2",
+"c3",
+"c4",
+"c5",
+"c6",
+"c7",
+"c8",
+"c9",
+"c10",
+"c11",
+"c12",
+"c13",
+"c15",
+"c16"
+],
+"hand": [
+"c14",
+"c17",
+"c18",
+"c19",
+"c20"
+],
+"play": [],
+"discard": [],
+"prizes": [],
+"active": [],
+"bench": [],
+"inkwell": [],
+"aside": [],
+"turn": 1,
+"mulligans": 2,
+"toBottom": 0,
+"choosing": false,
+"swapped": 0,
+"revealed": [],
+"canMulligan": true
+},
+{
+"library": [
+"c21",
+"c22",
+"c23",
+"c24",
+"c25",
+"c26",
+"c27",
+"c28",
+"c29",
+"c30",
+"c31",
+"c32",
+"c33",
+"c34",
+"c35",
+"c36",
+"c37",
+"c38",
+"c39",
+"c40",
+"c41",
+"c42",
+"c43",
+"c44",
+"c45",
+"c46",
+"c47",
+"c48",
+"c49",
+"c50",
+"c51",
+"c52",
+"c53",
+"c54",
+"c55",
+"c56",
+"c57",
+"c58",
+"c59",
+"c0",
+"c1",
+"c2",
+"c3",
+"c4",
+"c5",
+"c6",
+"c7",
+"c8",
+"c9",
+"c10",
+"c11",
+"c12",
+"c13",
+"c15",
+"c16"
+],
+"hand": [
+"c14",
+"c17",
+"c18",
+"c19",
+"c20"
+],
+"play": [],
+"discard": [],
+"prizes": [],
+"active": [],
+"bench": [],
+"inkwell": [],
+"aside": [],
+"turn": 1,
+"mulligans": 2,
+"toBottom": 0,
+"choosing": false,
+"swapped": 0,
+"revealed": [],
+"canMulligan": true
+},
+{
+"library": [
+"c22",
+"c23",
+"c24",
+"c25",
+"c26",
+"c27",
+"c28",
+"c29",
+"c30",
+"c31",
+"c32",
+"c33",
+"c34",
+"c35",
+"c36",
+"c37",
+"c38",
+"c39",
+"c40",
+"c41",
+"c42",
+"c43",
+"c44",
+"c45",
+"c46",
+"c47",
+"c48",
+"c49",
+"c50",
+"c51",
+"c52",
+"c53",
+"c54",
+"c55",
+"c56",
+"c57",
+"c58",
+"c59",
+"c0",
+"c1",
+"c2",
+"c3",
+"c4",
+"c5",
+"c6",
+"c7",
+"c8",
+"c9",
+"c10",
+"c11",
+"c12",
+"c13",
+"c15",
+"c16"
+],
+"hand": [
+"c14",
+"c17",
+"c18",
+"c19",
+"c20",
+"c21"
+],
+"play": [],
+"discard": [],
+"prizes": [],
+"active": [],
+"bench": [],
+"inkwell": [],
+"aside": [],
+"turn": 1,
+"mulligans": 2,
+"toBottom": 0,
+"choosing": false,
+"swapped": 0,
+"revealed": [],
+"canMulligan": true
+},
+{
+"library": [
+"c23",
+"c24",
+"c25",
+"c26",
+"c27",
+"c28",
+"c29",
+"c30",
+"c31",
+"c32",
+"c33",
+"c34",
+"c35",
+"c36",
+"c37",
+"c38",
+"c39",
+"c40",
+"c41",
+"c42",
+"c43",
+"c44",
+"c45",
+"c46",
+"c47",
+"c48",
+"c49",
+"c50",
+"c51",
+"c52",
+"c53",
+"c54",
+"c55",
+"c56",
+"c57",
+"c58",
+"c59",
+"c0",
+"c1",
+"c2",
+"c3",
+"c4",
+"c5",
+"c6",
+"c7",
+"c8",
+"c9",
+"c10",
+"c11",
+"c12",
+"c13",
+"c15",
+"c16"
+],
+"hand": [
+"c14",
+"c17",
+"c18",
+"c19",
+"c20",
+"c21",
+"c22"
+],
+"play": [],
+"discard": [],
+"prizes": [],
+"active": [],
+"bench": [],
+"inkwell": [],
+"aside": [],
+"turn": 2,
+"mulligans": 2,
+"toBottom": 0,
+"choosing": false,
+"swapped": 0,
+"revealed": [],
+"canMulligan": true
+},
+{
+"library": [
+"c23",
+"c24",
+"c25",
+"c26",
+"c27",
+"c28",
+"c29",
+"c30",
+"c31",
+"c32",
+"c33",
+"c34",
+"c35",
+"c36",
+"c37",
+"c38",
+"c39",
+"c40",
+"c41",
+"c42",
+"c43",
+"c44",
+"c45",
+"c46",
+"c47",
+"c48",
+"c49",
+"c50",
+"c51",
+"c52",
+"c53",
+"c54",
+"c55",
+"c56",
+"c57",
+"c58",
+"c59",
+"c0",
+"c1",
+"c2",
+"c3",
+"c4",
+"c5",
+"c6",
+"c7",
+"c8",
+"c9",
+"c10",
+"c11",
+"c12",
+"c13",
+"c15",
+"c16"
+],
+"hand": [
+"c17",
+"c18",
+"c19",
+"c20",
+"c21",
+"c22"
+],
+"play": [
+"c14"
+],
+"discard": [],
+"prizes": [],
+"active": [],
+"bench": [],
+"inkwell": [],
+"aside": [],
+"turn": 2,
+"mulligans": 2,
+"toBottom": 0,
+"choosing": false,
+"swapped": 0,
+"revealed": [],
+"canMulligan": true
+},
+{
+"library": [
+"c23",
+"c24",
+"c25",
+"c26",
+"c27",
+"c28",
+"c29",
+"c30",
+"c31",
+"c32",
+"c33",
+"c34",
+"c35",
+"c36",
+"c37",
+"c38",
+"c39",
+"c40",
+"c41",
+"c42",
+"c43",
+"c44",
+"c45",
+"c46",
+"c47",
+"c48",
+"c49",
+"c50",
+"c51",
+"c52",
+"c53",
+"c54",
+"c55",
+"c56",
+"c57",
+"c58",
+"c59",
+"c0",
+"c1",
+"c2",
+"c3",
+"c4",
+"c5",
+"c6",
+"c7",
+"c8",
+"c9",
+"c10",
+"c11",
+"c12",
+"c13",
+"c15",
+"c16"
+],
+"hand": [
+"c17",
+"c18",
+"c19",
+"c20",
+"c21",
+"c22"
+],
+"play": [
+"c14"
+],
+"discard": [],
+"prizes": [],
+"active": [],
+"bench": [],
+"inkwell": [],
+"aside": [],
+"turn": 2,
+"mulligans": 2,
+"toBottom": 0,
+"choosing": false,
+"swapped": 0,
+"revealed": [],
+"canMulligan": true
+},
+{
+"library": [
+"c23",
+"c24",
+"c25",
+"c26",
+"c27",
+"c28",
+"c29",
+"c30",
+"c31",
+"c32",
+"c33",
+"c34",
+"c35",
+"c36",
+"c37",
+"c38",
+"c39",
+"c40",
+"c41",
+"c42",
+"c43",
+"c44",
+"c45",
+"c46",
+"c47",
+"c48",
+"c49",
+"c50",
+"c51",
+"c52",
+"c53",
+"c54",
+"c55",
+"c56",
+"c57",
+"c58",
+"c59",
+"c0",
+"c1",
+"c2",
+"c3",
+"c4",
+"c5",
+"c6",
+"c7",
+"c8",
+"c9",
+"c10",
+"c11",
+"c12",
+"c13",
+"c15",
+"c16"
+],
+"hand": [
+"c17",
+"c18",
+"c19",
+"c20",
+"c21",
+"c22"
+],
+"play": [],
+"discard": [
+"c14"
+],
+"prizes": [],
+"active": [],
+"bench": [],
+"inkwell": [],
+"aside": [],
+"turn": 2,
+"mulligans": 2,
+"toBottom": 0,
+"choosing": false,
+"swapped": 0,
+"revealed": [],
+"canMulligan": true
+},
+{
+"library": [
+"c23",
+"c24",
+"c25",
+"c26",
+"c27",
+"c28",
+"c29",
+"c30",
+"c31",
+"c32",
+"c33",
+"c34",
+"c35",
+"c36",
+"c37",
+"c38",
+"c39",
+"c40",
+"c41",
+"c42",
+"c43",
+"c44",
+"c45",
+"c46",
+"c47",
+"c48",
+"c49",
+"c50",
+"c51",
+"c52",
+"c53",
+"c54",
+"c55",
+"c56",
+"c57",
+"c58",
+"c59",
+"c0",
+"c1",
+"c2",
+"c3",
+"c4",
+"c5",
+"c6",
+"c7",
+"c8",
+"c9",
+"c10",
+"c11",
+"c12",
+"c13",
+"c15",
+"c16"
+],
+"hand": [
+"c17",
+"c18",
+"c19",
+"c20",
+"c21",
+"c22",
+"c14"
+],
+"play": [],
+"discard": [],
+"prizes": [],
+"active": [],
+"bench": [],
+"inkwell": [],
+"aside": [],
+"turn": 2,
+"mulligans": 2,
+"toBottom": 0,
+"choosing": false,
+"swapped": 0,
+"revealed": [],
+"canMulligan": true
+},
+{
+"library": [
+"c23",
+"c24",
+"c25",
+"c26",
+"c27",
+"c28",
+"c29",
+"c30",
+"c31",
+"c32",
+"c33",
+"c34",
+"c35",
+"c36",
+"c37",
+"c38",
+"c39",
+"c40",
+"c41",
+"c42",
+"c43",
+"c44",
+"c45",
+"c46",
+"c47",
+"c48",
+"c49",
+"c50",
+"c51",
+"c52",
+"c53",
+"c54",
+"c55",
+"c56",
+"c57",
+"c58",
+"c59",
+"c0",
+"c1",
+"c2",
+"c3",
+"c4",
+"c5",
+"c6",
+"c7",
+"c8",
+"c9",
+"c10",
+"c11",
+"c12",
+"c13",
+"c15",
+"c16"
+],
+"hand": [
+"c17",
+"c18",
+"c19",
+"c20",
+"c21",
+"c22",
+"c14"
+],
+"play": [],
+"discard": [],
+"prizes": [],
+"active": [],
+"bench": [],
+"inkwell": [],
+"aside": [],
+"turn": 2,
+"mulligans": 2,
+"toBottom": 0,
+"choosing": false,
+"swapped": 0,
+"revealed": [],
+"canMulligan": true
+}
+]
+},
+{
+"key": "pokemon",
+"rules": {
+"hand": 7,
+"mulligan": "basic",
+"prizes": 6,
+"draw_first": true,
+"bench": 5
+},
+"cards": [
+{
+"name": "c0",
+"basic": false
+},
+{
+"name": "c1",
+"basic": false
+},
+{
+"name": "c2",
+"basic": false
+},
+{
+"name": "c3",
+"basic": false
+},
+{
+"name": "c4",
+"basic": false
+},
+{
+"name": "c5",
+"basic": false
+},
+{
+"name": "c6",
+"basic": false
+},
+{
+"name": "c7",
+"basic": false
+},
+{
+"name": "c8",
+"basic": false
+},
+{
+"name": "c9",
+"basic": false
+},
+{
+"name": "c10",
+"basic": false
+},
+{
+"name": "c11",
+"basic": false
+},
+{
+"name": "c12",
+"basic": false
+},
+{
+"name": "c13",
+"basic": false
+},
+{
+"name": "c14",
+"basic": false
+},
+{
+"name": "c15",
+"basic": false
+},
+{
+"name": "c16",
+"basic": false
+},
+{
+"name": "c17",
+"basic": false
+},
+{
+"name": "c18",
+"basic": false
+},
+{
+"name": "c19",
+"basic": false
+},
+{
+"name": "c20",
+"basic": true
+},
+{
+"name": "c21",
+"basic": false
+},
+{
+"name": "c22",
+"basic": false
+},
+{
+"name": "c23",
+"basic": false
+},
+{
+"name": "c24",
+"basic": false
+},
+{
+"name": "c25",
+"basic": false
+},
+{
+"name": "c26",
+"basic": false
+},
+{
+"name": "c27",
+"basic": false
+},
+{
+"name": "c28",
+"basic": false
+},
+{
+"name": "c29",
+"basic": false
+},
+{
+"name": "c30",
+"basic": false
+},
+{
+"name": "c31",
+"basic": false
+},
+{
+"name": "c32",
+"basic": false
+},
+{
+"name": "c33",
+"basic": false
+},
+{
+"name": "c34",
+"basic": false
+},
+{
+"name": "c35",
+"basic": false
+},
+{
+"name": "c36",
+"basic": false
+},
+{
+"name": "c37",
+"basic": false
+},
+{
+"name": "c38",
+"basic": false
+},
+{
+"name": "c39",
+"basic": false
+},
+{
+"name": "c40",
+"basic": false
+},
+{
+"name": "c41",
+"basic": true
+},
+{
+"name": "c42",
+"basic": false
+},
+{
+"name": "c43",
+"basic": false
+},
+{
+"name": "c44",
+"basic": false
+},
+{
+"name": "c45",
+"basic": false
+},
+{
+"name": "c46",
+"basic": false
+},
+{
+"name": "c47",
+"basic": false
+},
+{
+"name": "c48",
+"basic": false
+},
+{
+"name": "c49",
+"basic": false
+},
+{
+"name": "c50",
+"basic": false
+},
+{
+"name": "c51",
+"basic": false
+},
+{
+"name": "c52",
+"basic": false
+},
+{
+"name": "c53",
+"basic": false
+},
+{
+"name": "c54",
+"basic": false
+},
+{
+"name": "c55",
+"basic": false
+},
+{
+"name": "c56",
+"basic": false
+},
+{
+"name": "c57",
+"basic": false
+},
+{
+"name": "c58",
+"basic": false
+},
+{
+"name": "c59",
+"basic": false
+}
+],
+"script": [
+[
+"takePrize",
+2
+],
+[
+"move",
+"hand",
+0,
+"active"
+],
+[
+"move",
+"hand",
+0,
+"active"
+],
+[
+"move",
+"hand",
+0,
+"bench"
+],
+[
+"move",
+"hand",
+0,
+"bench"
+],
+[
+"move",
+"hand",
+0,
+"bench"
+],
+[
+"move",
+"hand",
+0,
+"bench"
+],
+[
+"move",
+"hand",
+0,
+"bench"
+],
+[
+"move",
+"hand",
+0,
+"bench"
+],
+[
+"nextTurn"
+],
+[
+"mulligan"
+],
+[
+"takePrize",
+9
+]
+],
+"steps": [
+{
+"library": [
+"c28",
+"c29",
+"c30",
+"c31",
+"c32",
+"c33",
+"c34",
+"c35",
+"c36",
+"c37",
+"c38",
+"c39",
+"c40",
+"c41",
+"c42",
+"c43",
+"c44",
+"c45",
+"c46",
+"c47",
+"c48",
+"c49",
+"c50",
+"c51",
+"c52",
+"c53",
+"c54",
+"c55",
+"c56",
+"c57",
+"c58",
+"c59",
+"c0",
+"c1",
+"c2",
+"c3",
+"c4",
+"c5",
+"c6",
+"c7",
+"c8",
+"c9",
+"c10",
+"c11",
+"c12",
+"c13"
+],
+"hand": [
+"c14",
+"c15",
+"c16",
+"c17",
+"c18",
+"c19",
+"c20",
+"c27"
+],
+"play": [],
+"discard": [],
+"prizes": [
+"c21",
+"c22",
+"c23",
+"c24",
+"c25",
+"c26"
+],
+"active": [],
+"bench": [],
+"inkwell": [],
+"aside": [],
+"turn": 1,
+"mulligans": 2,
+"toBottom": 0,
+"choosing": false,
+"swapped": 0,
+"revealed": [
+"c7",
+"c8",
+"c9",
+"c10",
+"c11",
+"c12",
+"c13"
+],
+"canMulligan": false
+},
+{
+"library": [
+"c28",
+"c29",
+"c30",
+"c31",
+"c32",
+"c33",
+"c34",
+"c35",
+"c36",
+"c37",
+"c38",
+"c39",
+"c40",
+"c41",
+"c42",
+"c43",
+"c44",
+"c45",
+"c46",
+"c47",
+"c48",
+"c49",
+"c50",
+"c51",
+"c52",
+"c53",
+"c54",
+"c55",
+"c56",
+"c57",
+"c58",
+"c59",
+"c0",
+"c1",
+"c2",
+"c3",
+"c4",
+"c5",
+"c6",
+"c7",
+"c8",
+"c9",
+"c10",
+"c11",
+"c12",
+"c13"
+],
+"hand": [
+"c14",
+"c15",
+"c16",
+"c17",
+"c18",
+"c19",
+"c20",
+"c27",
+"c23"
+],
+"play": [],
+"discard": [],
+"prizes": [
+"c21",
+"c22",
+"c24",
+"c25",
+"c26"
+],
+"active": [],
+"bench": [],
+"inkwell": [],
+"aside": [],
+"turn": 1,
+"mulligans": 2,
+"toBottom": 0,
+"choosing": false,
+"swapped": 0,
+"revealed": [
+"c7",
+"c8",
+"c9",
+"c10",
+"c11",
+"c12",
+"c13"
+],
+"canMulligan": false
+},
+{
+"library": [
+"c28",
+"c29",
+"c30",
+"c31",
+"c32",
+"c33",
+"c34",
+"c35",
+"c36",
+"c37",
+"c38",
+"c39",
+"c40",
+"c41",
+"c42",
+"c43",
+"c44",
+"c45",
+"c46",
+"c47",
+"c48",
+"c49",
+"c50",
+"c51",
+"c52",
+"c53",
+"c54",
+"c55",
+"c56",
+"c57",
+"c58",
+"c59",
+"c0",
+"c1",
+"c2",
+"c3",
+"c4",
+"c5",
+"c6",
+"c7",
+"c8",
+"c9",
+"c10",
+"c11",
+"c12",
+"c13"
+],
+"hand": [
+"c15",
+"c16",
+"c17",
+"c18",
+"c19",
+"c20",
+"c27",
+"c23"
+],
+"play": [],
+"discard": [],
+"prizes": [
+"c21",
+"c22",
+"c24",
+"c25",
+"c26"
+],
+"active": [
+"c14"
+],
+"bench": [],
+"inkwell": [],
+"aside": [],
+"turn": 1,
+"mulligans": 2,
+"toBottom": 0,
+"choosing": false,
+"swapped": 0,
+"revealed": [
+"c7",
+"c8",
+"c9",
+"c10",
+"c11",
+"c12",
+"c13"
+],
+"canMulligan": false
+},
+{
+"library": [
+"c28",
+"c29",
+"c30",
+"c31",
+"c32",
+"c33",
+"c34",
+"c35",
+"c36",
+"c37",
+"c38",
+"c39",
+"c40",
+"c41",
+"c42",
+"c43",
+"c44",
+"c45",
+"c46",
+"c47",
+"c48",
+"c49",
+"c50",
+"c51",
+"c52",
+"c53",
+"c54",
+"c55",
+"c56",
+"c57",
+"c58",
+"c59",
+"c0",
+"c1",
+"c2",
+"c3",
+"c4",
+"c5",
+"c6",
+"c7",
+"c8",
+"c9",
+"c10",
+"c11",
+"c12",
+"c13"
+],
+"hand": [
+"c15",
+"c16",
+"c17",
+"c18",
+"c19",
+"c20",
+"c27",
+"c23"
+],
+"play": [],
+"discard": [],
+"prizes": [
+"c21",
+"c22",
+"c24",
+"c25",
+"c26"
+],
+"active": [
+"c14"
+],
+"bench": [],
+"inkwell": [],
+"aside": [],
+"turn": 1,
+"mulligans": 2,
+"toBottom": 0,
+"choosing": false,
+"swapped": 0,
+"revealed": [
+"c7",
+"c8",
+"c9",
+"c10",
+"c11",
+"c12",
+"c13"
+],
+"canMulligan": false
+},
+{
+"library": [
+"c28",
+"c29",
+"c30",
+"c31",
+"c32",
+"c33",
+"c34",
+"c35",
+"c36",
+"c37",
+"c38",
+"c39",
+"c40",
+"c41",
+"c42",
+"c43",
+"c44",
+"c45",
+"c46",
+"c47",
+"c48",
+"c49",
+"c50",
+"c51",
+"c52",
+"c53",
+"c54",
+"c55",
+"c56",
+"c57",
+"c58",
+"c59",
+"c0",
+"c1",
+"c2",
+"c3",
+"c4",
+"c5",
+"c6",
+"c7",
+"c8",
+"c9",
+"c10",
+"c11",
+"c12",
+"c13"
+],
+"hand": [
+"c16",
+"c17",
+"c18",
+"c19",
+"c20",
+"c27",
+"c23"
+],
+"play": [],
+"discard": [],
+"prizes": [
+"c21",
+"c22",
+"c24",
+"c25",
+"c26"
+],
+"active": [
+"c14"
+],
+"bench": [
+"c15"
+],
+"inkwell": [],
+"aside": [],
+"turn": 1,
+"mulligans": 2,
+"toBottom": 0,
+"choosing": false,
+"swapped": 0,
+"revealed": [
+"c7",
+"c8",
+"c9",
+"c10",
+"c11",
+"c12",
+"c13"
+],
+"canMulligan": false
+},
+{
+"library": [
+"c28",
+"c29",
+"c30",
+"c31",
+"c32",
+"c33",
+"c34",
+"c35",
+"c36",
+"c37",
+"c38",
+"c39",
+"c40",
+"c41",
+"c42",
+"c43",
+"c44",
+"c45",
+"c46",
+"c47",
+"c48",
+"c49",
+"c50",
+"c51",
+"c52",
+"c53",
+"c54",
+"c55",
+"c56",
+"c57",
+"c58",
+"c59",
+"c0",
+"c1",
+"c2",
+"c3",
+"c4",
+"c5",
+"c6",
+"c7",
+"c8",
+"c9",
+"c10",
+"c11",
+"c12",
+"c13"
+],
+"hand": [
+"c17",
+"c18",
+"c19",
+"c20",
+"c27",
+"c23"
+],
+"play": [],
+"discard": [],
+"prizes": [
+"c21",
+"c22",
+"c24",
+"c25",
+"c26"
+],
+"active": [
+"c14"
+],
+"bench": [
+"c15",
+"c16"
+],
+"inkwell": [],
+"aside": [],
+"turn": 1,
+"mulligans": 2,
+"toBottom": 0,
+"choosing": false,
+"swapped": 0,
+"revealed": [
+"c7",
+"c8",
+"c9",
+"c10",
+"c11",
+"c12",
+"c13"
+],
+"canMulligan": false
+},
+{
+"library": [
+"c28",
+"c29",
+"c30",
+"c31",
+"c32",
+"c33",
+"c34",
+"c35",
+"c36",
+"c37",
+"c38",
+"c39",
+"c40",
+"c41",
+"c42",
+"c43",
+"c44",
+"c45",
+"c46",
+"c47",
+"c48",
+"c49",
+"c50",
+"c51",
+"c52",
+"c53",
+"c54",
+"c55",
+"c56",
+"c57",
+"c58",
+"c59",
+"c0",
+"c1",
+"c2",
+"c3",
+"c4",
+"c5",
+"c6",
+"c7",
+"c8",
+"c9",
+"c10",
+"c11",
+"c12",
+"c13"
+],
+"hand": [
+"c18",
+"c19",
+"c20",
+"c27",
+"c23"
+],
+"play": [],
+"discard": [],
+"prizes": [
+"c21",
+"c22",
+"c24",
+"c25",
+"c26"
+],
+"active": [
+"c14"
+],
+"bench": [
+"c15",
+"c16",
+"c17"
+],
+"inkwell": [],
+"aside": [],
+"turn": 1,
+"mulligans": 2,
+"toBottom": 0,
+"choosing": false,
+"swapped": 0,
+"revealed": [
+"c7",
+"c8",
+"c9",
+"c10",
+"c11",
+"c12",
+"c13"
+],
+"canMulligan": false
+},
+{
+"library": [
+"c28",
+"c29",
+"c30",
+"c31",
+"c32",
+"c33",
+"c34",
+"c35",
+"c36",
+"c37",
+"c38",
+"c39",
+"c40",
+"c41",
+"c42",
+"c43",
+"c44",
+"c45",
+"c46",
+"c47",
+"c48",
+"c49",
+"c50",
+"c51",
+"c52",
+"c53",
+"c54",
+"c55",
+"c56",
+"c57",
+"c58",
+"c59",
+"c0",
+"c1",
+"c2",
+"c3",
+"c4",
+"c5",
+"c6",
+"c7",
+"c8",
+"c9",
+"c10",
+"c11",
+"c12",
+"c13"
+],
+"hand": [
+"c19",
+"c20",
+"c27",
+"c23"
+],
+"play": [],
+"discard": [],
+"prizes": [
+"c21",
+"c22",
+"c24",
+"c25",
+"c26"
+],
+"active": [
+"c14"
+],
+"bench": [
+"c15",
+"c16",
+"c17",
+"c18"
+],
+"inkwell": [],
+"aside": [],
+"turn": 1,
+"mulligans": 2,
+"toBottom": 0,
+"choosing": false,
+"swapped": 0,
+"revealed": [
+"c7",
+"c8",
+"c9",
+"c10",
+"c11",
+"c12",
+"c13"
+],
+"canMulligan": false
+},
+{
+"library": [
+"c28",
+"c29",
+"c30",
+"c31",
+"c32",
+"c33",
+"c34",
+"c35",
+"c36",
+"c37",
+"c38",
+"c39",
+"c40",
+"c41",
+"c42",
+"c43",
+"c44",
+"c45",
+"c46",
+"c47",
+"c48",
+"c49",
+"c50",
+"c51",
+"c52",
+"c53",
+"c54",
+"c55",
+"c56",
+"c57",
+"c58",
+"c59",
+"c0",
+"c1",
+"c2",
+"c3",
+"c4",
+"c5",
+"c6",
+"c7",
+"c8",
+"c9",
+"c10",
+"c11",
+"c12",
+"c13"
+],
+"hand": [
+"c20",
+"c27",
+"c23"
+],
+"play": [],
+"discard": [],
+"prizes": [
+"c21",
+"c22",
+"c24",
+"c25",
+"c26"
+],
+"active": [
+"c14"
+],
+"bench": [
+"c15",
+"c16",
+"c17",
+"c18",
+"c19"
+],
+"inkwell": [],
+"aside": [],
+"turn": 1,
+"mulligans": 2,
+"toBottom": 0,
+"choosing": false,
+"swapped": 0,
+"revealed": [
+"c7",
+"c8",
+"c9",
+"c10",
+"c11",
+"c12",
+"c13"
+],
+"canMulligan": false
+},
+{
+"library": [
+"c28",
+"c29",
+"c30",
+"c31",
+"c32",
+"c33",
+"c34",
+"c35",
+"c36",
+"c37",
+"c38",
+"c39",
+"c40",
+"c41",
+"c42",
+"c43",
+"c44",
+"c45",
+"c46",
+"c47",
+"c48",
+"c49",
+"c50",
+"c51",
+"c52",
+"c53",
+"c54",
+"c55",
+"c56",
+"c57",
+"c58",
+"c59",
+"c0",
+"c1",
+"c2",
+"c3",
+"c4",
+"c5",
+"c6",
+"c7",
+"c8",
+"c9",
+"c10",
+"c11",
+"c12",
+"c13"
+],
+"hand": [
+"c20",
+"c27",
+"c23"
+],
+"play": [],
+"discard": [],
+"prizes": [
+"c21",
+"c22",
+"c24",
+"c25",
+"c26"
+],
+"active": [
+"c14"
+],
+"bench": [
+"c15",
+"c16",
+"c17",
+"c18",
+"c19"
+],
+"inkwell": [],
+"aside": [],
+"turn": 1,
+"mulligans": 2,
+"toBottom": 0,
+"choosing": false,
+"swapped": 0,
+"revealed": [
+"c7",
+"c8",
+"c9",
+"c10",
+"c11",
+"c12",
+"c13"
+],
+"canMulligan": false
+},
+{
+"library": [
+"c29",
+"c30",
+"c31",
+"c32",
+"c33",
+"c34",
+"c35",
+"c36",
+"c37",
+"c38",
+"c39",
+"c40",
+"c41",
+"c42",
+"c43",
+"c44",
+"c45",
+"c46",
+"c47",
+"c48",
+"c49",
+"c50",
+"c51",
+"c52",
+"c53",
+"c54",
+"c55",
+"c56",
+"c57",
+"c58",
+"c59",
+"c0",
+"c1",
+"c2",
+"c3",
+"c4",
+"c5",
+"c6",
+"c7",
+"c8",
+"c9",
+"c10",
+"c11",
+"c12",
+"c13"
+],
+"hand": [
+"c20",
+"c27",
+"c23",
+"c28"
+],
+"play": [],
+"discard": [],
+"prizes": [
+"c21",
+"c22",
+"c24",
+"c25",
+"c26"
+],
+"active": [
+"c14"
+],
+"bench": [
+"c15",
+"c16",
+"c17",
+"c18",
+"c19"
+],
+"inkwell": [],
+"aside": [],
+"turn": 2,
+"mulligans": 2,
+"toBottom": 0,
+"choosing": false,
+"swapped": 0,
+"revealed": [
+"c7",
+"c8",
+"c9",
+"c10",
+"c11",
+"c12",
+"c13"
+],
+"canMulligan": false
+},
+{
+"library": [
+"c29",
+"c30",
+"c31",
+"c32",
+"c33",
+"c34",
+"c35",
+"c36",
+"c37",
+"c38",
+"c39",
+"c40",
+"c41",
+"c42",
+"c43",
+"c44",
+"c45",
+"c46",
+"c47",
+"c48",
+"c49",
+"c50",
+"c51",
+"c52",
+"c53",
+"c54",
+"c55",
+"c56",
+"c57",
+"c58",
+"c59",
+"c0",
+"c1",
+"c2",
+"c3",
+"c4",
+"c5",
+"c6",
+"c7",
+"c8",
+"c9",
+"c10",
+"c11",
+"c12",
+"c13"
+],
+"hand": [
+"c20",
+"c27",
+"c23",
+"c28"
+],
+"play": [],
+"discard": [],
+"prizes": [
+"c21",
+"c22",
+"c24",
+"c25",
+"c26"
+],
+"active": [
+"c14"
+],
+"bench": [
+"c15",
+"c16",
+"c17",
+"c18",
+"c19"
+],
+"inkwell": [],
+"aside": [],
+"turn": 2,
+"mulligans": 2,
+"toBottom": 0,
+"choosing": false,
+"swapped": 0,
+"revealed": [
+"c7",
+"c8",
+"c9",
+"c10",
+"c11",
+"c12",
+"c13"
+],
+"canMulligan": false
+},
+{
+"library": [
+"c29",
+"c30",
+"c31",
+"c32",
+"c33",
+"c34",
+"c35",
+"c36",
+"c37",
+"c38",
+"c39",
+"c40",
+"c41",
+"c42",
+"c43",
+"c44",
+"c45",
+"c46",
+"c47",
+"c48",
+"c49",
+"c50",
+"c51",
+"c52",
+"c53",
+"c54",
+"c55",
+"c56",
+"c57",
+"c58",
+"c59",
+"c0",
+"c1",
+"c2",
+"c3",
+"c4",
+"c5",
+"c6",
+"c7",
+"c8",
+"c9",
+"c10",
+"c11",
+"c12",
+"c13"
+],
+"hand": [
+"c20",
+"c27",
+"c23",
+"c28"
+],
+"play": [],
+"discard": [],
+"prizes": [
+"c21",
+"c22",
+"c24",
+"c25",
+"c26"
+],
+"active": [
+"c14"
+],
+"bench": [
+"c15",
+"c16",
+"c17",
+"c18",
+"c19"
+],
+"inkwell": [],
+"aside": [],
+"turn": 2,
+"mulligans": 2,
+"toBottom": 0,
+"choosing": false,
+"swapped": 0,
+"revealed": [
+"c7",
+"c8",
+"c9",
+"c10",
+"c11",
+"c12",
+"c13"
+],
+"canMulligan": false
+}
+]
+},
+{
+"key": "yugioh",
+"rules": {
+"hand": 5,
+"mulligan": null
+},
+"cards": [
+{
+"name": "c0",
+"basic": false
+},
+{
+"name": "c1",
+"basic": false
+},
+{
+"name": "c2",
+"basic": false
+},
+{
+"name": "c3",
+"basic": false
+},
+{
+"name": "c4",
+"basic": false
+},
+{
+"name": "c5",
+"basic": false
+},
+{
+"name": "c6",
+"basic": false
+},
+{
+"name": "c7",
+"basic": false
+},
+{
+"name": "c8",
+"basic": false
+},
+{
+"name": "c9",
+"basic": false
+},
+{
+"name": "c10",
+"basic": false
+},
+{
+"name": "c11",
+"basic": false
+},
+{
+"name": "c12",
+"basic": false
+},
+{
+"name": "c13",
+"basic": false
+},
+{
+"name": "c14",
+"basic": false
+},
+{
+"name": "c15",
+"basic": false
+},
+{
+"name": "c16",
+"basic": false
+},
+{
+"name": "c17",
+"basic": false
+},
+{
+"name": "c18",
+"basic": false
+},
+{
+"name": "c19",
+"basic": false
+},
+{
+"name": "c20",
+"basic": false
+},
+{
+"name": "c21",
+"basic": false
+},
+{
+"name": "c22",
+"basic": false
+},
+{
+"name": "c23",
+"basic": false
+},
+{
+"name": "c24",
+"basic": false
+},
+{
+"name": "c25",
+"basic": false
+},
+{
+"name": "c26",
+"basic": false
+},
+{
+"name": "c27",
+"basic": false
+},
+{
+"name": "c28",
+"basic": false
+},
+{
+"name": "c29",
+"basic": false
+},
+{
+"name": "c30",
+"basic": false
+},
+{
+"name": "c31",
+"basic": false
+},
+{
+"name": "c32",
+"basic": false
+},
+{
+"name": "c33",
+"basic": false
+},
+{
+"name": "c34",
+"basic": false
+},
+{
+"name": "c35",
+"basic": false
+},
+{
+"name": "c36",
+"basic": false
+},
+{
+"name": "c37",
+"basic": false
+},
+{
+"name": "c38",
+"basic": false
+},
+{
+"name": "c39",
+"basic": false
+},
+{
+"name": "c40",
+"basic": false
+},
+{
+"name": "c41",
+"basic": false
+},
+{
+"name": "c42",
+"basic": false
+},
+{
+"name": "c43",
+"basic": false
+},
+{
+"name": "c44",
+"basic": false
+},
+{
+"name": "c45",
+"basic": false
+},
+{
+"name": "c46",
+"basic": false
+},
+{
+"name": "c47",
+"basic": false
+},
+{
+"name": "c48",
+"basic": false
+},
+{
+"name": "c49",
+"basic": false
+},
+{
+"name": "c50",
+"basic": false
+},
+{
+"name": "c51",
+"basic": false
+},
+{
+"name": "c52",
+"basic": false
+},
+{
+"name": "c53",
+"basic": false
+},
+{
+"name": "c54",
+"basic": false
+},
+{
+"name": "c55",
+"basic": false
+},
+{
+"name": "c56",
+"basic": false
+},
+{
+"name": "c57",
+"basic": false
+},
+{
+"name": "c58",
+"basic": false
+},
+{
+"name": "c59",
+"basic": false
+}
+],
+"script": [
+[
+"mulligan"
+],
+[
+"draw"
+],
+[
+"nextTurn"
+],
+[
+"nextTurn"
+],
+[
+"move",
+"hand",
+2,
+"play"
+]
+],
+"steps": [
+{
+"library": [
+"c5",
+"c6",
+"c7",
+"c8",
+"c9",
+"c10",
+"c11",
+"c12",
+"c13",
+"c14",
+"c15",
+"c16",
+"c17",
+"c18",
+"c19",
+"c20",
+"c21",
+"c22",
+"c23",
+"c24",
+"c25",
+"c26",
+"c27",
+"c28",
+"c29",
+"c30",
+"c31",
+"c32",
+"c33",
+"c34",
+"c35",
+"c36",
+"c37",
+"c38",
+"c39",
+"c40",
+"c41",
+"c42",
+"c43",
+"c44",
+"c45",
+"c46",
+"c47",
+"c48",
+"c49",
+"c50",
+"c51",
+"c52",
+"c53",
+"c54",
+"c55",
+"c56",
+"c57",
+"c58",
+"c59"
+],
+"hand": [
+"c0",
+"c1",
+"c2",
+"c3",
+"c4"
+],
+"play": [],
+"discard": [],
+"prizes": [],
+"active": [],
+"bench": [],
+"inkwell": [],
+"aside": [],
+"turn": 1,
+"mulligans": 0,
+"toBottom": 0,
+"choosing": false,
+"swapped": 0,
+"revealed": [],
+"canMulligan": false
+},
+{
+"library": [
+"c5",
+"c6",
+"c7",
+"c8",
+"c9",
+"c10",
+"c11",
+"c12",
+"c13",
+"c14",
+"c15",
+"c16",
+"c17",
+"c18",
+"c19",
+"c20",
+"c21",
+"c22",
+"c23",
+"c24",
+"c25",
+"c26",
+"c27",
+"c28",
+"c29",
+"c30",
+"c31",
+"c32",
+"c33",
+"c34",
+"c35",
+"c36",
+"c37",
+"c38",
+"c39",
+"c40",
+"c41",
+"c42",
+"c43",
+"c44",
+"c45",
+"c46",
+"c47",
+"c48",
+"c49",
+"c50",
+"c51",
+"c52",
+"c53",
+"c54",
+"c55",
+"c56",
+"c57",
+"c58",
+"c59"
+],
+"hand": [
+"c0",
+"c1",
+"c2",
+"c3",
+"c4"
+],
+"play": [],
+"discard": [],
+"prizes": [],
+"active": [],
+"bench": [],
+"inkwell": [],
+"aside": [],
+"turn": 1,
+"mulligans": 0,
+"toBottom": 0,
+"choosing": false,
+"swapped": 0,
+"revealed": [],
+"canMulligan": false
+},
+{
+"library": [
+"c6",
+"c7",
+"c8",
+"c9",
+"c10",
+"c11",
+"c12",
+"c13",
+"c14",
+"c15",
+"c16",
+"c17",
+"c18",
+"c19",
+"c20",
+"c21",
+"c22",
+"c23",
+"c24",
+"c25",
+"c26",
+"c27",
+"c28",
+"c29",
+"c30",
+"c31",
+"c32",
+"c33",
+"c34",
+"c35",
+"c36",
+"c37",
+"c38",
+"c39",
+"c40",
+"c41",
+"c42",
+"c43",
+"c44",
+"c45",
+"c46",
+"c47",
+"c48",
+"c49",
+"c50",
+"c51",
+"c52",
+"c53",
+"c54",
+"c55",
+"c56",
+"c57",
+"c58",
+"c59"
+],
+"hand": [
+"c0",
+"c1",
+"c2",
+"c3",
+"c4",
+"c5"
+],
+"play": [],
+"discard": [],
+"prizes": [],
+"active": [],
+"bench": [],
+"inkwell": [],
+"aside": [],
+"turn": 1,
+"mulligans": 0,
+"toBottom": 0,
+"choosing": false,
+"swapped": 0,
+"revealed": [],
+"canMulligan": false
+},
+{
+"library": [
+"c7",
+"c8",
+"c9",
+"c10",
+"c11",
+"c12",
+"c13",
+"c14",
+"c15",
+"c16",
+"c17",
+"c18",
+"c19",
+"c20",
+"c21",
+"c22",
+"c23",
+"c24",
+"c25",
+"c26",
+"c27",
+"c28",
+"c29",
+"c30",
+"c31",
+"c32",
+"c33",
+"c34",
+"c35",
+"c36",
+"c37",
+"c38",
+"c39",
+"c40",
+"c41",
+"c42",
+"c43",
+"c44",
+"c45",
+"c46",
+"c47",
+"c48",
+"c49",
+"c50",
+"c51",
+"c52",
+"c53",
+"c54",
+"c55",
+"c56",
+"c57",
+"c58",
+"c59"
+],
+"hand": [
+"c0",
+"c1",
+"c2",
+"c3",
+"c4",
+"c5",
+"c6"
+],
+"play": [],
+"discard": [],
+"prizes": [],
+"active": [],
+"bench": [],
+"inkwell": [],
+"aside": [],
+"turn": 2,
+"mulligans": 0,
+"toBottom": 0,
+"choosing": false,
+"swapped": 0,
+"revealed": [],
+"canMulligan": false
+},
+{
+"library": [
+"c8",
+"c9",
+"c10",
+"c11",
+"c12",
+"c13",
+"c14",
+"c15",
+"c16",
+"c17",
+"c18",
+"c19",
+"c20",
+"c21",
+"c22",
+"c23",
+"c24",
+"c25",
+"c26",
+"c27",
+"c28",
+"c29",
+"c30",
+"c31",
+"c32",
+"c33",
+"c34",
+"c35",
+"c36",
+"c37",
+"c38",
+"c39",
+"c40",
+"c41",
+"c42",
+"c43",
+"c44",
+"c45",
+"c46",
+"c47",
+"c48",
+"c49",
+"c50",
+"c51",
+"c52",
+"c53",
+"c54",
+"c55",
+"c56",
+"c57",
+"c58",
+"c59"
+],
+"hand": [
+"c0",
+"c1",
+"c2",
+"c3",
+"c4",
+"c5",
+"c6",
+"c7"
+],
+"play": [],
+"discard": [],
+"prizes": [],
+"active": [],
+"bench": [],
+"inkwell": [],
+"aside": [],
+"turn": 3,
+"mulligans": 0,
+"toBottom": 0,
+"choosing": false,
+"swapped": 0,
+"revealed": [],
+"canMulligan": false
+},
+{
+"library": [
+"c8",
+"c9",
+"c10",
+"c11",
+"c12",
+"c13",
+"c14",
+"c15",
+"c16",
+"c17",
+"c18",
+"c19",
+"c20",
+"c21",
+"c22",
+"c23",
+"c24",
+"c25",
+"c26",
+"c27",
+"c28",
+"c29",
+"c30",
+"c31",
+"c32",
+"c33",
+"c34",
+"c35",
+"c36",
+"c37",
+"c38",
+"c39",
+"c40",
+"c41",
+"c42",
+"c43",
+"c44",
+"c45",
+"c46",
+"c47",
+"c48",
+"c49",
+"c50",
+"c51",
+"c52",
+"c53",
+"c54",
+"c55",
+"c56",
+"c57",
+"c58",
+"c59"
+],
+"hand": [
+"c0",
+"c1",
+"c3",
+"c4",
+"c5",
+"c6",
+"c7"
+],
+"play": [
+"c2"
+],
+"discard": [],
+"prizes": [],
+"active": [],
+"bench": [],
+"inkwell": [],
+"aside": [],
+"turn": 3,
+"mulligans": 0,
+"toBottom": 0,
+"choosing": false,
+"swapped": 0,
+"revealed": [],
+"canMulligan": false
+}
+]
+},
+{
+"key": "lorcana",
+"rules": {
+"hand": 7,
+"mulligan": "bottom_any",
+"inkwell": true
+},
+"cards": [
+{
+"name": "c0",
+"basic": false
+},
+{
+"name": "c1",
+"basic": false
+},
+{
+"name": "c2",
+"basic": false
+},
+{
+"name": "c3",
+"basic": false
+},
+{
+"name": "c4",
+"basic": false
+},
+{
+"name": "c5",
+"basic": false
+},
+{
+"name": "c6",
+"basic": false
+},
+{
+"name": "c7",
+"basic": false
+},
+{
+"name": "c8",
+"basic": false
+},
+{
+"name": "c9",
+"basic": false
+},
+{
+"name": "c10",
+"basic": false
+},
+{
+"name": "c11",
+"basic": false
+},
+{
+"name": "c12",
+"basic": false
+},
+{
+"name": "c13",
+"basic": false
+},
+{
+"name": "c14",
+"basic": false
+},
+{
+"name": "c15",
+"basic": false
+},
+{
+"name": "c16",
+"basic": false
+},
+{
+"name": "c17",
+"basic": false
+},
+{
+"name": "c18",
+"basic": false
+},
+{
+"name": "c19",
+"basic": false
+},
+{
+"name": "c20",
+"basic": false
+},
+{
+"name": "c21",
+"basic": false
+},
+{
+"name": "c22",
+"basic": false
+},
+{
+"name": "c23",
+"basic": false
+},
+{
+"name": "c24",
+"basic": false
+},
+{
+"name": "c25",
+"basic": false
+},
+{
+"name": "c26",
+"basic": false
+},
+{
+"name": "c27",
+"basic": false
+},
+{
+"name": "c28",
+"basic": false
+},
+{
+"name": "c29",
+"basic": false
+},
+{
+"name": "c30",
+"basic": false
+},
+{
+"name": "c31",
+"basic": false
+},
+{
+"name": "c32",
+"basic": false
+},
+{
+"name": "c33",
+"basic": false
+},
+{
+"name": "c34",
+"basic": false
+},
+{
+"name": "c35",
+"basic": false
+},
+{
+"name": "c36",
+"basic": false
+},
+{
+"name": "c37",
+"basic": false
+},
+{
+"name": "c38",
+"basic": false
+},
+{
+"name": "c39",
+"basic": false
+},
+{
+"name": "c40",
+"basic": false
+},
+{
+"name": "c41",
+"basic": false
+},
+{
+"name": "c42",
+"basic": false
+},
+{
+"name": "c43",
+"basic": false
+},
+{
+"name": "c44",
+"basic": false
+},
+{
+"name": "c45",
+"basic": false
+},
+{
+"name": "c46",
+"basic": false
+},
+{
+"name": "c47",
+"basic": false
+},
+{
+"name": "c48",
+"basic": false
+},
+{
+"name": "c49",
+"basic": false
+},
+{
+"name": "c50",
+"basic": false
+},
+{
+"name": "c51",
+"basic": false
+},
+{
+"name": "c52",
+"basic": false
+},
+{
+"name": "c53",
+"basic": false
+},
+{
+"name": "c54",
+"basic": false
+},
+{
+"name": "c55",
+"basic": false
+},
+{
+"name": "c56",
+"basic": false
+},
+{
+"name": "c57",
+"basic": false
+},
+{
+"name": "c58",
+"basic": false
+},
+{
+"name": "c59",
+"basic": false
+}
+],
+"script": [
+[
+"putBack",
+0
+],
+[
+"mulligan"
+],
+[
+"putBack",
+0
+],
+[
+"putBack",
+2
+],
+[
+"mulligan"
+],
+[
+"mulligan"
+],
+[
+"move",
+"hand",
+0,
+"inkwell"
+],
+[
+"nextTurn"
+]
+],
+"steps": [
+{
+"library": [
+"c7",
+"c8",
+"c9",
+"c10",
+"c11",
+"c12",
+"c13",
+"c14",
+"c15",
+"c16",
+"c17",
+"c18",
+"c19",
+"c20",
+"c21",
+"c22",
+"c23",
+"c24",
+"c25",
+"c26",
+"c27",
+"c28",
+"c29",
+"c30",
+"c31",
+"c32",
+"c33",
+"c34",
+"c35",
+"c36",
+"c37",
+"c38",
+"c39",
+"c40",
+"c41",
+"c42",
+"c43",
+"c44",
+"c45",
+"c46",
+"c47",
+"c48",
+"c49",
+"c50",
+"c51",
+"c52",
+"c53",
+"c54",
+"c55",
+"c56",
+"c57",
+"c58",
+"c59"
+],
+"hand": [
+"c0",
+"c1",
+"c2",
+"c3",
+"c4",
+"c5",
+"c6"
+],
+"play": [],
+"discard": [],
+"prizes": [],
+"active": [],
+"bench": [],
+"inkwell": [],
+"aside": [],
+"turn": 1,
+"mulligans": 0,
+"toBottom": 0,
+"choosing": false,
+"swapped": 0,
+"revealed": [],
+"canMulligan": true
+},
+{
+"library": [
+"c7",
+"c8",
+"c9",
+"c10",
+"c11",
+"c12",
+"c13",
+"c14",
+"c15",
+"c16",
+"c17",
+"c18",
+"c19",
+"c20",
+"c21",
+"c22",
+"c23",
+"c24",
+"c25",
+"c26",
+"c27",
+"c28",
+"c29",
+"c30",
+"c31",
+"c32",
+"c33",
+"c34",
+"c35",
+"c36",
+"c37",
+"c38",
+"c39",
+"c40",
+"c41",
+"c42",
+"c43",
+"c44",
+"c45",
+"c46",
+"c47",
+"c48",
+"c49",
+"c50",
+"c51",
+"c52",
+"c53",
+"c54",
+"c55",
+"c56",
+"c57",
+"c58",
+"c59"
+],
+"hand": [
+"c0",
+"c1",
+"c2",
+"c3",
+"c4",
+"c5",
+"c6"
+],
+"play": [],
+"discard": [],
+"prizes": [],
+"active": [],
+"bench": [],
+"inkwell": [],
+"aside": [],
+"turn": 1,
+"mulligans": 0,
+"toBottom": 0,
+"choosing": false,
+"swapped": 0,
+"revealed": [],
+"canMulligan": true
+},
+{
+"library": [
+"c7",
+"c8",
+"c9",
+"c10",
+"c11",
+"c12",
+"c13",
+"c14",
+"c15",
+"c16",
+"c17",
+"c18",
+"c19",
+"c20",
+"c21",
+"c22",
+"c23",
+"c24",
+"c25",
+"c26",
+"c27",
+"c28",
+"c29",
+"c30",
+"c31",
+"c32",
+"c33",
+"c34",
+"c35",
+"c36",
+"c37",
+"c38",
+"c39",
+"c40",
+"c41",
+"c42",
+"c43",
+"c44",
+"c45",
+"c46",
+"c47",
+"c48",
+"c49",
+"c50",
+"c51",
+"c52",
+"c53",
+"c54",
+"c55",
+"c56",
+"c57",
+"c58",
+"c59"
+],
+"hand": [
+"c0",
+"c1",
+"c2",
+"c3",
+"c4",
+"c5",
+"c6"
+],
+"play": [],
+"discard": [],
+"prizes": [],
+"active": [],
+"bench": [],
+"inkwell": [],
+"aside": [],
+"turn": 1,
+"mulligans": 0,
+"toBottom": 0,
+"choosing": true,
+"swapped": 0,
+"revealed": [],
+"canMulligan": true
+},
+{
+"library": [
+"c7",
+"c8",
+"c9",
+"c10",
+"c11",
+"c12",
+"c13",
+"c14",
+"c15",
+"c16",
+"c17",
+"c18",
+"c19",
+"c20",
+"c21",
+"c22",
+"c23",
+"c24",
+"c25",
+"c26",
+"c27",
+"c28",
+"c29",
+"c30",
+"c31",
+"c32",
+"c33",
+"c34",
+"c35",
+"c36",
+"c37",
+"c38",
+"c39",
+"c40",
+"c41",
+"c42",
+"c43",
+"c44",
+"c45",
+"c46",
+"c47",
+"c48",
+"c49",
+"c50",
+"c51",
+"c52",
+"c53",
+"c54",
+"c55",
+"c56",
+"c57",
+"c58",
+"c59"
+],
+"hand": [
+"c1",
+"c2",
+"c3",
+"c4",
+"c5",
+"c6"
+],
+"play": [],
+"discard": [],
+"prizes": [],
+"active": [],
+"bench": [],
+"inkwell": [],
+"aside": [
+"c0"
+],
+"turn": 1,
+"mulligans": 0,
+"toBottom": 0,
+"choosing": true,
+"swapped": 0,
+"revealed": [],
+"canMulligan": true
+},
+{
+"library": [
+"c7",
+"c8",
+"c9",
+"c10",
+"c11",
+"c12",
+"c13",
+"c14",
+"c15",
+"c16",
+"c17",
+"c18",
+"c19",
+"c20",
+"c21",
+"c22",
+"c23",
+"c24",
+"c25",
+"c26",
+"c27",
+"c28",
+"c29",
+"c30",
+"c31",
+"c32",
+"c33",
+"c34",
+"c35",
+"c36",
+"c37",
+"c38",
+"c39",
+"c40",
+"c41",
+"c42",
+"c43",
+"c44",
+"c45",
+"c46",
+"c47",
+"c48",
+"c49",
+"c50",
+"c51",
+"c52",
+"c53",
+"c54",
+"c55",
+"c56",
+"c57",
+"c58",
+"c59"
+],
+"hand": [
+"c1",
+"c2",
+"c4",
+"c5",
+"c6"
+],
+"play": [],
+"discard": [],
+"prizes": [],
+"active": [],
+"bench": [],
+"inkwell": [],
+"aside": [
+"c0",
+"c3"
+],
+"turn": 1,
+"mulligans": 0,
+"toBottom": 0,
+"choosing": true,
+"swapped": 0,
+"revealed": [],
+"canMulligan": true
+},
+{
+"library": [
+"c9",
+"c10",
+"c11",
+"c12",
+"c13",
+"c14",
+"c15",
+"c16",
+"c17",
+"c18",
+"c19",
+"c20",
+"c21",
+"c22",
+"c23",
+"c24",
+"c25",
+"c26",
+"c27",
+"c28",
+"c29",
+"c30",
+"c31",
+"c32",
+"c33",
+"c34",
+"c35",
+"c36",
+"c37",
+"c38",
+"c39",
+"c40",
+"c41",
+"c42",
+"c43",
+"c44",
+"c45",
+"c46",
+"c47",
+"c48",
+"c49",
+"c50",
+"c51",
+"c52",
+"c53",
+"c54",
+"c55",
+"c56",
+"c57",
+"c58",
+"c59",
+"c0",
+"c3"
+],
+"hand": [
+"c1",
+"c2",
+"c4",
+"c5",
+"c6",
+"c7",
+"c8"
+],
+"play": [],
+"discard": [],
+"prizes": [],
+"active": [],
+"bench": [],
+"inkwell": [],
+"aside": [],
+"turn": 1,
+"mulligans": 1,
+"toBottom": 0,
+"choosing": false,
+"swapped": 2,
+"revealed": [],
+"canMulligan": false
+},
+{
+"library": [
+"c9",
+"c10",
+"c11",
+"c12",
+"c13",
+"c14",
+"c15",
+"c16",
+"c17",
+"c18",
+"c19",
+"c20",
+"c21",
+"c22",
+"c23",
+"c24",
+"c25",
+"c26",
+"c27",
+"c28",
+"c29",
+"c30",
+"c31",
+"c32",
+"c33",
+"c34",
+"c35",
+"c36",
+"c37",
+"c38",
+"c39",
+"c40",
+"c41",
+"c42",
+"c43",
+"c44",
+"c45",
+"c46",
+"c47",
+"c48",
+"c49",
+"c50",
+"c51",
+"c52",
+"c53",
+"c54",
+"c55",
+"c56",
+"c57",
+"c58",
+"c59",
+"c0",
+"c3"
+],
+"hand": [
+"c1",
+"c2",
+"c4",
+"c5",
+"c6",
+"c7",
+"c8"
+],
+"play": [],
+"discard": [],
+"prizes": [],
+"active": [],
+"bench": [],
+"inkwell": [],
+"aside": [],
+"turn": 1,
+"mulligans": 1,
+"toBottom": 0,
+"choosing": false,
+"swapped": 2,
+"revealed": [],
+"canMulligan": false
+},
+{
+"library": [
+"c9",
+"c10",
+"c11",
+"c12",
+"c13",
+"c14",
+"c15",
+"c16",
+"c17",
+"c18",
+"c19",
+"c20",
+"c21",
+"c22",
+"c23",
+"c24",
+"c25",
+"c26",
+"c27",
+"c28",
+"c29",
+"c30",
+"c31",
+"c32",
+"c33",
+"c34",
+"c35",
+"c36",
+"c37",
+"c38",
+"c39",
+"c40",
+"c41",
+"c42",
+"c43",
+"c44",
+"c45",
+"c46",
+"c47",
+"c48",
+"c49",
+"c50",
+"c51",
+"c52",
+"c53",
+"c54",
+"c55",
+"c56",
+"c57",
+"c58",
+"c59",
+"c0",
+"c3"
+],
+"hand": [
+"c2",
+"c4",
+"c5",
+"c6",
+"c7",
+"c8"
+],
+"play": [],
+"discard": [],
+"prizes": [],
+"active": [],
+"bench": [],
+"inkwell": [
+"c1"
+],
+"aside": [],
+"turn": 1,
+"mulligans": 1,
+"toBottom": 0,
+"choosing": false,
+"swapped": 2,
+"revealed": [],
+"canMulligan": false
+},
+{
+"library": [
+"c10",
+"c11",
+"c12",
+"c13",
+"c14",
+"c15",
+"c16",
+"c17",
+"c18",
+"c19",
+"c20",
+"c21",
+"c22",
+"c23",
+"c24",
+"c25",
+"c26",
+"c27",
+"c28",
+"c29",
+"c30",
+"c31",
+"c32",
+"c33",
+"c34",
+"c35",
+"c36",
+"c37",
+"c38",
+"c39",
+"c40",
+"c41",
+"c42",
+"c43",
+"c44",
+"c45",
+"c46",
+"c47",
+"c48",
+"c49",
+"c50",
+"c51",
+"c52",
+"c53",
+"c54",
+"c55",
+"c56",
+"c57",
+"c58",
+"c59",
+"c0",
+"c3"
+],
+"hand": [
+"c2",
+"c4",
+"c5",
+"c6",
+"c7",
+"c8",
+"c9"
+],
+"play": [],
+"discard": [],
+"prizes": [],
+"active": [],
+"bench": [],
+"inkwell": [
+"c1"
+],
+"aside": [],
+"turn": 2,
+"mulligans": 1,
+"toBottom": 0,
+"choosing": false,
+"swapped": 2,
+"revealed": [],
+"canMulligan": false
+}
+]
+}
+]

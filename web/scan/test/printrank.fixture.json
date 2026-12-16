@@ -1,0 +1,9050 @@
+{
+"cases": [
+{
+"game": "yugioh",
+"rows": [
+{
+"id": "p0_0",
+"number": "97s",
+"booster": null,
+"promo_types": "",
+"eur": 0.5,
+"eur_foil": null,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": "etched",
+"set_code": "fic"
+},
+{
+"id": "p1_1",
+"number": null,
+"booster": true,
+"promo_types": "prerelease",
+"eur": 10.0,
+"eur_foil": 4.0,
+"usd": null,
+"released": "2020-01-01",
+"finishes": [
+"nonfoil",
+"foil"
+],
+"set_code": "plst"
+},
+{
+"id": "p2_0",
+"number": "★5",
+"booster": 1,
+"promo_types": "",
+"eur": 0.5,
+"eur_foil": 1.0,
+"usd": null,
+"released": "2024-08-02",
+"finishes": "",
+"set_code": "akh"
+}
+],
+"edited": {
+"id": "p0_0",
+"number": "97s",
+"booster": null,
+"promo_types": "",
+"eur": 0.5,
+"eur_foil": null,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": "etched",
+"set_code": "fic",
+"foil": false
+},
+"twins": [
+"p1"
+],
+"pick": null,
+"likes": [
+[
+true,
+true,
+true,
+false,
+0.5,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+false,
+false,
+true,
+10.0,
+"􏿍􏿏􏿍􏿏􏿒􏿏􏿎􏿒􏿏􏿎"
+],
+[
+true,
+true,
+false,
+false,
+0.5,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+]
+],
+"order": [
+0,
+1,
+2
+]
+},
+{
+"game": "mtg",
+"rows": [
+{
+"id": "p0_0",
+"set": "akh",
+"number": "97",
+"booster": null,
+"promo_types": null,
+"eur": 0.5,
+"eur_foil": 4.0,
+"usd": 1.5,
+"released": "2020-01-01",
+"finishes": "nonfoil,foil"
+},
+{
+"id": "p1_0",
+"set": "p30a",
+"number": "097",
+"booster": 0,
+"promo_types": null,
+"eur": 0.5,
+"eur_foil": 4.0,
+"usd": 1.5,
+"released": "2020-01-01",
+"finishes": null
+},
+{
+"id": "p2_1",
+"set": "plst",
+"number": "",
+"booster": true,
+"promo_types": [
+"stamped"
+],
+"eur": 2.0,
+"eur_foil": null,
+"usd": null,
+"released": "2024-08-02",
+"finishes": "foil"
+},
+{
+"id": "p3_0",
+"number": null,
+"booster": 1,
+"promo_types": [
+"stamped"
+],
+"eur": 0.5,
+"eur_foil": 4.0,
+"usd": null,
+"released": null,
+"finishes": "",
+"set_code": "akh"
+},
+{
+"id": "p4_0",
+"number": "200",
+"booster": null,
+"promo_types": "",
+"eur": 0.5,
+"eur_foil": 1.0,
+"usd": null,
+"released": "",
+"finishes": [
+"nonfoil",
+"foil"
+],
+"set_code": "plst"
+},
+{
+"id": "p5_0",
+"set": "blb",
+"number": "AKH-97",
+"booster": 0,
+"promo_types": "prerelease",
+"eur": 0.5,
+"eur_foil": 1.0,
+"usd": null,
+"released": null,
+"finishes": null
+},
+{
+"id": "p6_0",
+"set": "pblb",
+"number": "★5",
+"booster": false,
+"promo_types": [
+"stamped"
+],
+"eur": null,
+"eur_foil": 1.0,
+"usd": null,
+"released": "2024-08-02",
+"finishes": "nonfoil,foil"
+},
+{
+"id": "p7_1",
+"set": "p30a",
+"number": null,
+"booster": 0,
+"promo_types": "prerelease",
+"eur": 2.0,
+"eur_foil": 4.0,
+"usd": 1.5,
+"released": null,
+"finishes": [
+"nonfoil",
+"foil"
+]
+}
+],
+"edited": {
+"id": "p4_0",
+"number": "200",
+"booster": null,
+"promo_types": "",
+"eur": 0.5,
+"eur_foil": 1.0,
+"usd": null,
+"released": "",
+"finishes": [
+"nonfoil",
+"foil"
+],
+"set_code": "plst",
+"foil": true
+},
+"twins": [
+"p5"
+],
+"pick": "p0_0",
+"likes": [
+[
+false,
+false,
+true,
+false,
+4.0,
+"􏿍􏿏􏿍􏿏􏿒􏿏􏿎􏿒􏿏􏿎"
+],
+[
+true,
+true,
+true,
+true,
+4.0,
+"􏿍􏿏􏿍􏿏􏿒􏿏􏿎􏿒􏿏􏿎"
+],
+[
+true,
+false,
+false,
+true,
+2.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+true,
+false,
+true,
+4.0,
+""
+],
+[
+true,
+false,
+true,
+true,
+1.0,
+""
+],
+[
+true,
+true,
+true,
+true,
+1.0,
+""
+],
+[
+true,
+false,
+true,
+true,
+1.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+false,
+true,
+true,
+4.0,
+""
+]
+],
+"order": [
+4,
+5,
+2,
+0,
+6,
+7,
+3,
+1
+]
+},
+{
+"game": "mtg",
+"rows": [
+{
+"id": "p0_1",
+"number": null,
+"booster": true,
+"promo_types": "prerelease",
+"eur": 2.0,
+"eur_foil": null,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": "nonfoil,foil",
+"set_code": "sld"
+},
+{
+"id": "p1_0",
+"set": "plst",
+"number": null,
+"booster": null,
+"promo_types": "",
+"eur": 0,
+"eur_foil": null,
+"usd": null,
+"released": "2024-08-02",
+"finishes": [
+"nonfoil",
+"foil"
+]
+},
+{
+"id": "p2_0",
+"set": "plst",
+"number": "1",
+"booster": 0,
+"promo_types": [
+"stamped"
+],
+"eur": 10.0,
+"eur_foil": 1.0,
+"usd": null,
+"released": "2024-08-02",
+"finishes": "nonfoil"
+}
+],
+"edited": {
+"id": "p0_1",
+"number": null,
+"booster": true,
+"promo_types": "prerelease",
+"eur": 2.0,
+"eur_foil": null,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": "nonfoil,foil",
+"set_code": "sld",
+"foil": false
+},
+"twins": [
+"p0",
+"p1"
+],
+"pick": null,
+"likes": [
+[
+true,
+false,
+false,
+true,
+2.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+false,
+true,
+true,
+1000000000.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+false,
+true,
+true,
+10.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+]
+],
+"order": [
+0,
+1,
+2
+]
+},
+{
+"game": "mtg",
+"rows": [
+{
+"id": "p0_1",
+"set": "m10",
+"number": "12",
+"booster": false,
+"promo_types": [
+"stamped"
+],
+"eur": 10.0,
+"eur_foil": 4.0,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": "etched"
+},
+{
+"id": "p1_1",
+"set": "sld",
+"number": "★5",
+"booster": 0,
+"promo_types": [
+"stamped"
+],
+"eur": 2.0,
+"eur_foil": 1.0,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": ""
+},
+{
+"id": "p2_0",
+"set": "sld",
+"number": "",
+"booster": 1,
+"promo_types": "prerelease",
+"eur": 10.0,
+"eur_foil": 4.0,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": "etched"
+},
+{
+"id": "p3_1",
+"number": "200",
+"booster": null,
+"promo_types": null,
+"eur": 10.0,
+"eur_foil": null,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": "foil",
+"set_code": "pblb"
+},
+{
+"id": "p4_1",
+"number": "AKH-97",
+"booster": 0,
+"promo_types": "prerelease",
+"eur": 0.5,
+"eur_foil": 4.0,
+"usd": null,
+"released": "2020-01-01",
+"finishes": "etched",
+"set_code": "m10"
+}
+],
+"edited": {
+"id": "p4_1",
+"number": "AKH-97",
+"booster": 0,
+"promo_types": "prerelease",
+"eur": 0.5,
+"eur_foil": 4.0,
+"usd": null,
+"released": "2020-01-01",
+"finishes": "etched",
+"set_code": "m10",
+"foil": false
+},
+"twins": [
+"p1",
+"p2"
+],
+"pick": null,
+"likes": [
+[
+true,
+true,
+true,
+true,
+10.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+true,
+true,
+true,
+2.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+true,
+false,
+true,
+10.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+true,
+true,
+true,
+10.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+true,
+true,
+true,
+0.5,
+"􏿍􏿏􏿍􏿏􏿒􏿏􏿎􏿒􏿏􏿎"
+]
+],
+"order": [
+4,
+2,
+1,
+0,
+3
+]
+},
+{
+"game": "yugioh",
+"rows": [
+{
+"id": "p0_0",
+"number": "12",
+"booster": true,
+"promo_types": [
+"stamped"
+],
+"eur": 0,
+"eur_foil": 4.0,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": [
+"nonfoil",
+"foil"
+],
+"set_code": "dom"
+},
+{
+"id": "p1_1",
+"number": "1",
+"booster": null,
+"promo_types": [
+"stamped"
+],
+"eur": 0,
+"eur_foil": 4.0,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": "nonfoil,foil",
+"set_code": "p30a"
+},
+{
+"id": "p2_1",
+"set": "fic",
+"number": "12",
+"booster": true,
+"promo_types": "prerelease",
+"eur": 2.0,
+"eur_foil": 4.0,
+"usd": 1.5,
+"released": "",
+"finishes": "etched"
+}
+],
+"edited": {
+"id": "p0_0",
+"number": "12",
+"booster": true,
+"promo_types": [
+"stamped"
+],
+"eur": 0,
+"eur_foil": 4.0,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": [
+"nonfoil",
+"foil"
+],
+"set_code": "dom",
+"foil": false
+},
+"twins": [],
+"pick": "p0_0",
+"likes": [
+[
+false,
+false,
+false,
+true,
+1.5,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+false,
+true,
+true,
+1.5,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+true,
+false,
+true,
+2.0,
+""
+]
+],
+"order": [
+0,
+2,
+1
+]
+},
+{
+"game": "mtg",
+"rows": [
+{
+"id": "p0_0",
+"set": "plst",
+"number": "200",
+"booster": 1,
+"promo_types": null,
+"eur": 2.0,
+"eur_foil": null,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": [
+"nonfoil",
+"foil"
+]
+},
+{
+"id": "p1_0",
+"set": "akh",
+"number": "097",
+"booster": 1,
+"promo_types": "prerelease",
+"eur": 10.0,
+"eur_foil": null,
+"usd": null,
+"released": null,
+"finishes": [
+"nonfoil",
+"foil"
+]
+},
+{
+"id": "p2_0",
+"set": "plst",
+"number": "97s",
+"booster": 1,
+"promo_types": null,
+"eur": null,
+"eur_foil": null,
+"usd": 1.5,
+"released": null,
+"finishes": null
+}
+],
+"edited": {
+"id": "p2_0",
+"set": "plst",
+"number": "97s",
+"booster": 1,
+"promo_types": null,
+"eur": null,
+"eur_foil": null,
+"usd": 1.5,
+"released": null,
+"finishes": null,
+"foil": true
+},
+"twins": [
+"p0",
+"p1"
+],
+"pick": "p0_0",
+"likes": [
+[
+false,
+false,
+false,
+true,
+2.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+false,
+false,
+true,
+10.0,
+""
+],
+[
+true,
+true,
+false,
+true,
+1.5,
+""
+]
+],
+"order": [
+2,
+0,
+1
+]
+},
+{
+"game": "mtg",
+"rows": [
+{
+"id": "p0_0",
+"set": "sld",
+"number": "097",
+"booster": true,
+"promo_types": null,
+"eur": null,
+"eur_foil": 4.0,
+"usd": 1.5,
+"released": "",
+"finishes": null
+},
+{
+"id": "p1_1",
+"set": "plst",
+"number": "12",
+"booster": false,
+"promo_types": "prerelease",
+"eur": null,
+"eur_foil": 4.0,
+"usd": null,
+"released": "2024-08-02",
+"finishes": null
+},
+{
+"id": "p2_0",
+"set": "sld",
+"number": "12a",
+"booster": null,
+"promo_types": "",
+"eur": null,
+"eur_foil": null,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": null
+},
+{
+"id": "p3_1",
+"set": "fic",
+"number": "97",
+"booster": 0,
+"promo_types": "prerelease",
+"eur": 0,
+"eur_foil": 1.0,
+"usd": 1.5,
+"released": "",
+"finishes": "etched"
+},
+{
+"id": "p4_0",
+"set": "p30a",
+"number": "",
+"booster": null,
+"promo_types": "",
+"eur": 10.0,
+"eur_foil": null,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": "nonfoil"
+},
+{
+"id": "p5_1",
+"set": "dom",
+"number": "200",
+"booster": 1,
+"promo_types": null,
+"eur": 0,
+"eur_foil": 1.0,
+"usd": null,
+"released": "2020-01-01",
+"finishes": "nonfoil"
+},
+{
+"id": "p6_1",
+"number": "",
+"booster": false,
+"promo_types": "",
+"eur": 2.0,
+"eur_foil": 1.0,
+"usd": null,
+"released": "2024-08-02",
+"finishes": "foil",
+"set_code": "plst"
+},
+{
+"id": "p7_1",
+"set": "p30a",
+"number": "97s",
+"booster": 1,
+"promo_types": [
+"stamped"
+],
+"eur": null,
+"eur_foil": 4.0,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": "etched"
+},
+{
+"id": "p8_1",
+"number": "",
+"booster": 0,
+"promo_types": null,
+"eur": null,
+"eur_foil": null,
+"usd": 1.5,
+"released": "",
+"finishes": [
+"nonfoil",
+"foil"
+],
+"set_code": "m10"
+}
+],
+"edited": {
+"id": "p7_1",
+"set": "p30a",
+"number": "97s",
+"booster": 1,
+"promo_types": [
+"stamped"
+],
+"eur": null,
+"eur_foil": 4.0,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": "etched",
+"foil": false
+},
+"twins": [
+"p2",
+"p5"
+],
+"pick": "p0_0",
+"likes": [
+[
+false,
+true,
+false,
+false,
+1.5,
+""
+],
+[
+true,
+true,
+true,
+true,
+1000000000.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+true,
+true,
+false,
+1.5,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+true,
+true,
+true,
+1.5,
+""
+],
+[
+true,
+false,
+true,
+true,
+10.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+false,
+false,
+false,
+1000000000.0,
+"􏿍􏿏􏿍􏿏􏿒􏿏􏿎􏿒􏿏􏿎"
+],
+[
+true,
+true,
+true,
+true,
+2.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+true,
+false,
+true,
+1.5,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+false,
+true,
+false,
+1.5,
+""
+]
+],
+"order": [
+7,
+5,
+2,
+3,
+8,
+4,
+0,
+6,
+1
+]
+},
+{
+"game": "mtg",
+"rows": [
+{
+"id": "p0_1",
+"set": "p30a",
+"number": "1",
+"booster": 1,
+"promo_types": "prerelease",
+"eur": 0,
+"eur_foil": 1.0,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": "nonfoil,foil"
+},
+{
+"id": "p1_0",
+"set": "plst",
+"number": null,
+"booster": null,
+"promo_types": "prerelease",
+"eur": 2.0,
+"eur_foil": 4.0,
+"usd": null,
+"released": "2024-08-02",
+"finishes": "nonfoil"
+},
+{
+"id": "p2_1",
+"set": "blb",
+"number": "",
+"booster": null,
+"promo_types": null,
+"eur": null,
+"eur_foil": null,
+"usd": 1.5,
+"released": null,
+"finishes": "foil"
+},
+{
+"id": "p3_0",
+"number": "★5",
+"booster": null,
+"promo_types": null,
+"eur": 2.0,
+"eur_foil": 4.0,
+"usd": null,
+"released": "2020-01-01",
+"finishes": "etched",
+"set_code": "fic"
+}
+],
+"edited": {
+"id": "p2_1",
+"set": "blb",
+"number": "",
+"booster": null,
+"promo_types": null,
+"eur": null,
+"eur_foil": null,
+"usd": 1.5,
+"released": null,
+"finishes": "foil",
+"foil": true
+},
+"twins": [
+"p0"
+],
+"pick": null,
+"likes": [
+[
+true,
+false,
+false,
+true,
+1.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+true,
+true,
+true,
+4.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+false,
+true,
+false,
+1.5,
+""
+],
+[
+true,
+false,
+true,
+false,
+4.0,
+"􏿍􏿏􏿍􏿏􏿒􏿏􏿎􏿒􏿏􏿎"
+]
+],
+"order": [
+2,
+0,
+3,
+1
+]
+},
+{
+"game": "yugioh",
+"rows": [
+{
+"id": "p0_0",
+"number": "1",
+"booster": null,
+"promo_types": "",
+"eur": 0,
+"eur_foil": null,
+"usd": 1.5,
+"released": null,
+"finishes": "nonfoil",
+"set_code": "plst"
+},
+{
+"id": "p1_1",
+"set": "sld",
+"number": "",
+"booster": false,
+"promo_types": "",
+"eur": 10.0,
+"eur_foil": 1.0,
+"usd": 1.5,
+"released": "",
+"finishes": "etched"
+},
+{
+"id": "p2_0",
+"number": "200",
+"booster": false,
+"promo_types": "prerelease",
+"eur": 0.5,
+"eur_foil": null,
+"usd": null,
+"released": "2020-01-01",
+"finishes": null,
+"set_code": "pblb"
+},
+{
+"id": "p3_1",
+"set": "fic",
+"number": "12",
+"booster": null,
+"promo_types": "prerelease",
+"eur": 10.0,
+"eur_foil": 4.0,
+"usd": null,
+"released": "2020-01-01",
+"finishes": "nonfoil,foil"
+},
+{
+"id": "p4_0",
+"number": "★5",
+"booster": true,
+"promo_types": "prerelease",
+"eur": 2.0,
+"eur_foil": null,
+"usd": 1.5,
+"released": "2020-01-01",
+"finishes": "foil",
+"set_code": "akh"
+},
+{
+"id": "p5_1",
+"set": "dom",
+"number": "AKH-97",
+"booster": 0,
+"promo_types": "",
+"eur": 0,
+"eur_foil": null,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": null
+},
+{
+"id": "p6_1",
+"number": "97s",
+"booster": 0,
+"promo_types": "",
+"eur": 2.0,
+"eur_foil": null,
+"usd": null,
+"released": null,
+"finishes": "nonfoil,foil",
+"set_code": "sld"
+},
+{
+"id": "p7_1",
+"set": "blb",
+"number": "097",
+"booster": true,
+"promo_types": "",
+"eur": 10.0,
+"eur_foil": 4.0,
+"usd": null,
+"released": "",
+"finishes": "nonfoil,foil"
+},
+{
+"id": "p8_0",
+"set": "dom",
+"number": "97s",
+"booster": 1,
+"promo_types": null,
+"eur": 2.0,
+"eur_foil": 1.0,
+"usd": null,
+"released": "",
+"finishes": ""
+}
+],
+"edited": {
+"id": "p0_0",
+"number": "1",
+"booster": null,
+"promo_types": "",
+"eur": 0,
+"eur_foil": null,
+"usd": 1.5,
+"released": null,
+"finishes": "nonfoil",
+"set_code": "plst",
+"foil": true
+},
+"twins": [
+"p6",
+"p7"
+],
+"pick": "p0_0",
+"likes": [
+[
+false,
+true,
+true,
+true,
+1.5,
+""
+],
+[
+true,
+false,
+true,
+false,
+1.0,
+""
+],
+[
+true,
+true,
+true,
+true,
+0.5,
+"􏿍􏿏􏿍􏿏􏿒􏿏􏿎􏿒􏿏􏿎"
+],
+[
+true,
+false,
+true,
+true,
+4.0,
+"􏿍􏿏􏿍􏿏􏿒􏿏􏿎􏿒􏿏􏿎"
+],
+[
+true,
+false,
+false,
+true,
+2.0,
+"􏿍􏿏􏿍􏿏􏿒􏿏􏿎􏿒􏿏􏿎"
+],
+[
+true,
+true,
+true,
+false,
+1.5,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+false,
+true,
+false,
+2.0,
+""
+],
+[
+true,
+false,
+false,
+false,
+4.0,
+""
+],
+[
+true,
+true,
+false,
+false,
+1.0,
+""
+]
+],
+"order": [
+0,
+7,
+6,
+4,
+1,
+3,
+8,
+5,
+2
+]
+},
+{
+"game": "mtg",
+"rows": [
+{
+"id": "p0_0",
+"set": "sld",
+"number": "97s",
+"booster": true,
+"promo_types": [
+"stamped"
+],
+"eur": 0.5,
+"eur_foil": 4.0,
+"usd": null,
+"released": "2020-01-01",
+"finishes": ""
+},
+{
+"id": "p1_1",
+"set": "pblb",
+"number": "12a",
+"booster": true,
+"promo_types": [
+"stamped"
+],
+"eur": 0,
+"eur_foil": 1.0,
+"usd": 1.5,
+"released": null,
+"finishes": ""
+},
+{
+"id": "p2_1",
+"set": "plst",
+"number": "200",
+"booster": 0,
+"promo_types": "prerelease",
+"eur": 2.0,
+"eur_foil": 1.0,
+"usd": null,
+"released": "2020-01-01",
+"finishes": "etched"
+},
+{
+"id": "p3_0",
+"set": "akh",
+"number": "97",
+"booster": true,
+"promo_types": [
+"stamped"
+],
+"eur": 2.0,
+"eur_foil": null,
+"usd": null,
+"released": "2024-08-02",
+"finishes": [
+"nonfoil",
+"foil"
+]
+},
+{
+"id": "p4_0",
+"set": "p30a",
+"number": "",
+"booster": true,
+"promo_types": [
+"stamped"
+],
+"eur": 10.0,
+"eur_foil": 4.0,
+"usd": null,
+"released": "",
+"finishes": "nonfoil"
+},
+{
+"id": "p5_0",
+"number": "097",
+"booster": 0,
+"promo_types": [
+"stamped"
+],
+"eur": 2.0,
+"eur_foil": 4.0,
+"usd": 1.5,
+"released": "",
+"finishes": "",
+"set_code": "p30a"
+},
+{
+"id": "p6_0",
+"number": "97s",
+"booster": 0,
+"promo_types": null,
+"eur": null,
+"eur_foil": 4.0,
+"usd": null,
+"released": "2024-08-02",
+"finishes": "foil",
+"set_code": "dom"
+},
+{
+"id": "p7_0",
+"set": "blb",
+"number": "",
+"booster": false,
+"promo_types": "prerelease",
+"eur": 0,
+"eur_foil": 4.0,
+"usd": null,
+"released": "2024-08-02",
+"finishes": "etched"
+},
+{
+"id": "p8_1",
+"number": "097",
+"booster": false,
+"promo_types": "prerelease",
+"eur": 0,
+"eur_foil": null,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": "nonfoil",
+"set_code": "p30a"
+}
+],
+"edited": {
+"id": "p8_1",
+"number": "097",
+"booster": false,
+"promo_types": "prerelease",
+"eur": 0,
+"eur_foil": null,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": "nonfoil",
+"set_code": "p30a",
+"foil": false
+},
+"twins": [
+"p6"
+],
+"pick": "p0_0",
+"likes": [
+[
+false,
+true,
+false,
+true,
+0.5,
+"􏿍􏿏􏿍􏿏􏿒􏿏􏿎􏿒􏿏􏿎"
+],
+[
+true,
+true,
+false,
+true,
+1.5,
+""
+],
+[
+true,
+true,
+true,
+true,
+2.0,
+"􏿍􏿏􏿍􏿏􏿒􏿏􏿎􏿒􏿏􏿎"
+],
+[
+true,
+false,
+false,
+true,
+2.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+false,
+false,
+true,
+10.0,
+""
+],
+[
+true,
+true,
+true,
+true,
+2.0,
+""
+],
+[
+true,
+true,
+true,
+false,
+1000000000.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+true,
+true,
+true,
+1000000000.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+false,
+true,
+true,
+1.5,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+]
+],
+"order": [
+8,
+6,
+5,
+3,
+4,
+0,
+1,
+2,
+7
+]
+},
+{
+"game": "mtg",
+"rows": [
+{
+"id": "p0_1",
+"set": "sld",
+"number": "★5",
+"booster": null,
+"promo_types": "",
+"eur": 10.0,
+"eur_foil": 4.0,
+"usd": 1.5,
+"released": "2020-01-01",
+"finishes": ""
+},
+{
+"id": "p1_1",
+"set": "akh",
+"number": "97",
+"booster": true,
+"promo_types": [
+"stamped"
+],
+"eur": 0,
+"eur_foil": 1.0,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": "nonfoil,foil"
+},
+{
+"id": "p2_0",
+"set": "p30a",
+"number": "200",
+"booster": false,
+"promo_types": "",
+"eur": null,
+"eur_foil": null,
+"usd": 1.5,
+"released": "",
+"finishes": "nonfoil"
+},
+{
+"id": "p3_0",
+"number": "97",
+"booster": false,
+"promo_types": null,
+"eur": 2.0,
+"eur_foil": null,
+"usd": null,
+"released": null,
+"finishes": "nonfoil",
+"set_code": "blb"
+},
+{
+"id": "p4_1",
+"set": "pblb",
+"number": "1",
+"booster": true,
+"promo_types": null,
+"eur": 0.5,
+"eur_foil": 4.0,
+"usd": null,
+"released": "2024-08-02",
+"finishes": "foil"
+},
+{
+"id": "p5_1",
+"number": "",
+"booster": 1,
+"promo_types": "",
+"eur": 2.0,
+"eur_foil": null,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": "",
+"set_code": "akh"
+},
+{
+"id": "p6_1",
+"set": "akh",
+"number": "1",
+"booster": null,
+"promo_types": "prerelease",
+"eur": 0.5,
+"eur_foil": null,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": ""
+},
+{
+"id": "p7_0",
+"number": "AKH-97",
+"booster": 1,
+"promo_types": "prerelease",
+"eur": 2.0,
+"eur_foil": 4.0,
+"usd": 1.5,
+"released": "",
+"finishes": "nonfoil,foil",
+"set_code": "akh"
+},
+{
+"id": "p8_1",
+"set": "p30a",
+"number": "AKH-97",
+"booster": false,
+"promo_types": null,
+"eur": 0,
+"eur_foil": null,
+"usd": 1.5,
+"released": "",
+"finishes": [
+"nonfoil",
+"foil"
+]
+}
+],
+"edited": {
+"id": "p3_0",
+"number": "97",
+"booster": false,
+"promo_types": null,
+"eur": 2.0,
+"eur_foil": null,
+"usd": null,
+"released": null,
+"finishes": "nonfoil",
+"set_code": "blb",
+"foil": false
+},
+"twins": [],
+"pick": null,
+"likes": [
+[
+true,
+true,
+true,
+false,
+10.0,
+"􏿍􏿏􏿍􏿏􏿒􏿏􏿎􏿒􏿏􏿎"
+],
+[
+true,
+false,
+false,
+true,
+1.5,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+false,
+true,
+true,
+1.5,
+""
+],
+[
+true,
+false,
+true,
+false,
+2.0,
+""
+],
+[
+true,
+true,
+false,
+true,
+0.5,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+true,
+false,
+false,
+2.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+true,
+true,
+true,
+0.5,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+false,
+false,
+true,
+2.0,
+""
+],
+[
+true,
+false,
+true,
+true,
+1.5,
+""
+]
+],
+"order": [
+3,
+1,
+7,
+8,
+2,
+5,
+4,
+0,
+6
+]
+},
+{
+"game": "mtg",
+"rows": [
+{
+"id": "p0_1",
+"set": "blb",
+"number": "12a",
+"booster": false,
+"promo_types": [
+"stamped"
+],
+"eur": 10.0,
+"eur_foil": 4.0,
+"usd": 1.5,
+"released": "2020-01-01",
+"finishes": "foil"
+},
+{
+"id": "p1_1",
+"set": "p30a",
+"number": "097",
+"booster": 0,
+"promo_types": "prerelease",
+"eur": null,
+"eur_foil": 4.0,
+"usd": null,
+"released": "",
+"finishes": "etched"
+},
+{
+"id": "p2_1",
+"set": "m10",
+"number": "12a",
+"booster": null,
+"promo_types": null,
+"eur": 10.0,
+"eur_foil": null,
+"usd": null,
+"released": "",
+"finishes": ""
+},
+{
+"id": "p3_1",
+"set": "plst",
+"number": "1",
+"booster": false,
+"promo_types": [
+"stamped"
+],
+"eur": 2.0,
+"eur_foil": 4.0,
+"usd": 1.5,
+"released": "2020-01-01",
+"finishes": "nonfoil"
+},
+{
+"id": "p4_1",
+"set": "pblb",
+"number": "97",
+"booster": null,
+"promo_types": "prerelease",
+"eur": null,
+"eur_foil": null,
+"usd": null,
+"released": null,
+"finishes": ""
+},
+{
+"id": "p5_0",
+"set": "m10",
+"number": null,
+"booster": 0,
+"promo_types": "prerelease",
+"eur": 2.0,
+"eur_foil": 1.0,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": ""
+},
+{
+"id": "p6_1",
+"set": "p30a",
+"number": "12a",
+"booster": 1,
+"promo_types": [
+"stamped"
+],
+"eur": 2.0,
+"eur_foil": null,
+"usd": null,
+"released": "",
+"finishes": "foil"
+}
+],
+"edited": {
+"id": "p1_1",
+"set": "p30a",
+"number": "097",
+"booster": 0,
+"promo_types": "prerelease",
+"eur": null,
+"eur_foil": 4.0,
+"usd": null,
+"released": "",
+"finishes": "etched",
+"foil": true
+},
+"twins": [],
+"pick": null,
+"likes": [
+[
+true,
+false,
+true,
+true,
+4.0,
+"􏿍􏿏􏿍􏿏􏿒􏿏􏿎􏿒􏿏􏿎"
+],
+[
+true,
+false,
+true,
+true,
+4.0,
+""
+],
+[
+true,
+true,
+true,
+false,
+10.0,
+""
+],
+[
+true,
+true,
+true,
+true,
+4.0,
+"􏿍􏿏􏿍􏿏􏿒􏿏􏿎􏿒􏿏􏿎"
+],
+[
+true,
+true,
+true,
+true,
+1000000000.0,
+""
+],
+[
+true,
+true,
+true,
+true,
+1.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+false,
+false,
+true,
+2.0,
+""
+]
+],
+"order": [
+1,
+6,
+0,
+2,
+5,
+3,
+4
+]
+},
+{
+"game": "yugioh",
+"rows": [
+{
+"id": "p0_1",
+"set": "akh",
+"number": "12",
+"booster": 1,
+"promo_types": [
+"stamped"
+],
+"eur": 0,
+"eur_foil": 1.0,
+"usd": null,
+"released": "2024-08-02",
+"finishes": ""
+},
+{
+"id": "p1_1",
+"set": "pblb",
+"number": "1",
+"booster": false,
+"promo_types": null,
+"eur": 10.0,
+"eur_foil": 4.0,
+"usd": null,
+"released": "2020-01-01",
+"finishes": [
+"nonfoil",
+"foil"
+]
+},
+{
+"id": "p2_0",
+"set": "plst",
+"number": "97",
+"booster": true,
+"promo_types": "prerelease",
+"eur": 2.0,
+"eur_foil": null,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": "etched"
+}
+],
+"edited": {
+"id": "p0_1",
+"set": "akh",
+"number": "12",
+"booster": 1,
+"promo_types": [
+"stamped"
+],
+"eur": 0,
+"eur_foil": 1.0,
+"usd": null,
+"released": "2024-08-02",
+"finishes": "",
+"foil": false
+},
+"twins": [],
+"pick": null,
+"likes": [
+[
+true,
+true,
+false,
+true,
+1000000000.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+false,
+true,
+false,
+10.0,
+"􏿍􏿏􏿍􏿏􏿒􏿏􏿎􏿒􏿏􏿎"
+],
+[
+true,
+true,
+false,
+true,
+2.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+]
+],
+"order": [
+0,
+1,
+2
+]
+},
+{
+"game": "mtg",
+"rows": [
+{
+"id": "p0_1",
+"set": "plst",
+"number": null,
+"booster": false,
+"promo_types": [
+"stamped"
+],
+"eur": 10.0,
+"eur_foil": 1.0,
+"usd": 1.5,
+"released": "2020-01-01",
+"finishes": "foil"
+},
+{
+"id": "p1_1",
+"set": "akh",
+"number": "12",
+"booster": false,
+"promo_types": "prerelease",
+"eur": 2.0,
+"eur_foil": 1.0,
+"usd": 1.5,
+"released": "",
+"finishes": "etched"
+},
+{
+"id": "p2_0",
+"set": "akh",
+"number": "12",
+"booster": false,
+"promo_types": "",
+"eur": 0,
+"eur_foil": 1.0,
+"usd": null,
+"released": "2020-01-01",
+"finishes": "nonfoil"
+},
+{
+"id": "p3_0",
+"number": "200",
+"booster": null,
+"promo_types": null,
+"eur": 2.0,
+"eur_foil": null,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": null,
+"set_code": "pblb"
+},
+{
+"id": "p4_1",
+"set": "fic",
+"number": "",
+"booster": true,
+"promo_types": null,
+"eur": 10.0,
+"eur_foil": null,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": "etched"
+},
+{
+"id": "p5_0",
+"set": "dom",
+"number": "12",
+"booster": true,
+"promo_types": null,
+"eur": 10.0,
+"eur_foil": null,
+"usd": 1.5,
+"released": null,
+"finishes": [
+"nonfoil",
+"foil"
+]
+},
+{
+"id": "p6_1",
+"number": "AKH-97",
+"booster": 0,
+"promo_types": "prerelease",
+"eur": 0,
+"eur_foil": 4.0,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": "",
+"set_code": "pblb"
+},
+{
+"id": "p7_0",
+"set": "blb",
+"number": "",
+"booster": false,
+"promo_types": "prerelease",
+"eur": 10.0,
+"eur_foil": 1.0,
+"usd": 1.5,
+"released": "",
+"finishes": "nonfoil,foil"
+}
+],
+"edited": {
+"id": "p1_1",
+"set": "akh",
+"number": "12",
+"booster": false,
+"promo_types": "prerelease",
+"eur": 2.0,
+"eur_foil": 1.0,
+"usd": 1.5,
+"released": "",
+"finishes": "etched",
+"foil": false
+},
+"twins": [
+"p4",
+"p6"
+],
+"pick": null,
+"likes": [
+[
+true,
+true,
+true,
+true,
+10.0,
+"􏿍􏿏􏿍􏿏􏿒􏿏􏿎􏿒􏿏􏿎"
+],
+[
+true,
+true,
+true,
+true,
+2.0,
+""
+],
+[
+true,
+false,
+true,
+false,
+1000000000.0,
+"􏿍􏿏􏿍􏿏􏿒􏿏􏿎􏿒􏿏􏿎"
+],
+[
+true,
+true,
+true,
+true,
+2.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+true,
+false,
+false,
+10.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+false,
+false,
+false,
+10.0,
+""
+],
+[
+true,
+true,
+true,
+true,
+1.5,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+false,
+true,
+true,
+10.0,
+""
+]
+],
+"order": [
+1,
+5,
+2,
+4,
+6,
+7,
+3,
+0
+]
+},
+{
+"game": "mtg",
+"rows": [
+{
+"id": "p0_1",
+"set": "p30a",
+"number": "AKH-97",
+"booster": false,
+"promo_types": "",
+"eur": 10.0,
+"eur_foil": 4.0,
+"usd": 1.5,
+"released": "",
+"finishes": null
+},
+{
+"id": "p1_1",
+"set": "m10",
+"number": "12",
+"booster": 0,
+"promo_types": "",
+"eur": 2.0,
+"eur_foil": 4.0,
+"usd": 1.5,
+"released": "2020-01-01",
+"finishes": [
+"nonfoil",
+"foil"
+]
+},
+{
+"id": "p2_0",
+"number": "97",
+"booster": 1,
+"promo_types": null,
+"eur": null,
+"eur_foil": null,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": null,
+"set_code": "blb"
+},
+{
+"id": "p3_0",
+"number": "1",
+"booster": true,
+"promo_types": null,
+"eur": 10.0,
+"eur_foil": 1.0,
+"usd": 1.5,
+"released": "2020-01-01",
+"finishes": null,
+"set_code": "p30a"
+},
+{
+"id": "p4_0",
+"set": "plst",
+"number": "97s",
+"booster": 1,
+"promo_types": "",
+"eur": 0,
+"eur_foil": null,
+"usd": 1.5,
+"released": null,
+"finishes": "foil"
+}
+],
+"edited": {
+"id": "p4_0",
+"set": "plst",
+"number": "97s",
+"booster": 1,
+"promo_types": "",
+"eur": 0,
+"eur_foil": null,
+"usd": 1.5,
+"released": null,
+"finishes": "foil",
+"foil": true
+},
+"twins": [
+"p2"
+],
+"pick": "p0_1",
+"likes": [
+[
+false,
+true,
+true,
+true,
+4.0,
+""
+],
+[
+true,
+false,
+true,
+false,
+4.0,
+"􏿍􏿏􏿍􏿏􏿒􏿏􏿎􏿒􏿏􏿎"
+],
+[
+true,
+true,
+false,
+false,
+1.5,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+true,
+false,
+true,
+1.0,
+"􏿍􏿏􏿍􏿏􏿒􏿏􏿎􏿒􏿏􏿎"
+],
+[
+true,
+false,
+false,
+true,
+1.5,
+""
+]
+],
+"order": [
+4,
+2,
+0,
+1,
+3
+]
+},
+{
+"game": "mtg",
+"rows": [
+{
+"id": "p0_0",
+"set": "akh",
+"number": null,
+"booster": false,
+"promo_types": "",
+"eur": 2.0,
+"eur_foil": 1.0,
+"usd": 1.5,
+"released": "2020-01-01",
+"finishes": ""
+},
+{
+"id": "p1_0",
+"number": "97s",
+"booster": 1,
+"promo_types": [
+"stamped"
+],
+"eur": 0.5,
+"eur_foil": 4.0,
+"usd": null,
+"released": null,
+"finishes": [
+"nonfoil",
+"foil"
+],
+"set_code": "sld"
+}
+],
+"edited": {
+"id": "p1_0",
+"number": "97s",
+"booster": 1,
+"promo_types": [
+"stamped"
+],
+"eur": 0.5,
+"eur_foil": 4.0,
+"usd": null,
+"released": null,
+"finishes": [
+"nonfoil",
+"foil"
+],
+"set_code": "sld",
+"foil": false
+},
+"twins": [
+"p1"
+],
+"pick": null,
+"likes": [
+[
+true,
+true,
+true,
+false,
+2.0,
+"􏿍􏿏􏿍􏿏􏿒􏿏􏿎􏿒􏿏􏿎"
+],
+[
+true,
+false,
+false,
+true,
+0.5,
+""
+]
+],
+"order": [
+1,
+0
+]
+},
+{
+"game": "yugioh",
+"rows": [
+{
+"id": "p0_1",
+"number": "1",
+"booster": 1,
+"promo_types": "prerelease",
+"eur": 2.0,
+"eur_foil": 1.0,
+"usd": null,
+"released": "2024-08-02",
+"finishes": "nonfoil",
+"set_code": "blb"
+},
+{
+"id": "p1_0",
+"set": "m10",
+"number": "12a",
+"booster": null,
+"promo_types": [
+"stamped"
+],
+"eur": 0.5,
+"eur_foil": 1.0,
+"usd": null,
+"released": null,
+"finishes": "nonfoil,foil"
+},
+{
+"id": "p2_0",
+"number": "★5",
+"booster": true,
+"promo_types": [
+"stamped"
+],
+"eur": 2.0,
+"eur_foil": 4.0,
+"usd": 1.5,
+"released": "",
+"finishes": "",
+"set_code": "m10"
+},
+{
+"id": "p3_0",
+"set": "p30a",
+"number": "97s",
+"booster": 0,
+"promo_types": "prerelease",
+"eur": 2.0,
+"eur_foil": 4.0,
+"usd": null,
+"released": "2020-01-01",
+"finishes": "nonfoil"
+},
+{
+"id": "p4_1",
+"number": "1",
+"booster": null,
+"promo_types": "prerelease",
+"eur": 0,
+"eur_foil": null,
+"usd": null,
+"released": "",
+"finishes": "foil",
+"set_code": "fic"
+},
+{
+"id": "p5_1",
+"set": "fic",
+"number": "97s",
+"booster": 1,
+"promo_types": "prerelease",
+"eur": 0,
+"eur_foil": 1.0,
+"usd": 1.5,
+"released": "2020-01-01",
+"finishes": [
+"nonfoil",
+"foil"
+]
+},
+{
+"id": "p6_1",
+"number": "97",
+"booster": null,
+"promo_types": [
+"stamped"
+],
+"eur": 2.0,
+"eur_foil": 4.0,
+"usd": 1.5,
+"released": "2020-01-01",
+"finishes": "nonfoil",
+"set_code": "sld"
+}
+],
+"edited": {
+"id": "p4_1",
+"number": "1",
+"booster": null,
+"promo_types": "prerelease",
+"eur": 0,
+"eur_foil": null,
+"usd": null,
+"released": "",
+"finishes": "foil",
+"set_code": "fic",
+"foil": false
+},
+"twins": [
+"p0",
+"p6"
+],
+"pick": "p0_1",
+"likes": [
+[
+false,
+false,
+false,
+true,
+2.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+false,
+true,
+true,
+0.5,
+""
+],
+[
+true,
+true,
+false,
+true,
+2.0,
+""
+],
+[
+true,
+false,
+true,
+true,
+2.0,
+"􏿍􏿏􏿍􏿏􏿒􏿏􏿎􏿒􏿏􏿎"
+],
+[
+true,
+true,
+true,
+true,
+1000000000.0,
+""
+],
+[
+true,
+false,
+false,
+true,
+1.5,
+"􏿍􏿏􏿍􏿏􏿒􏿏􏿎􏿒􏿏􏿎"
+],
+[
+true,
+false,
+true,
+true,
+2.0,
+"􏿍􏿏􏿍􏿏􏿒􏿏􏿎􏿒􏿏􏿎"
+]
+],
+"order": [
+4,
+0,
+6,
+5,
+1,
+3,
+2
+]
+},
+{
+"game": "mtg",
+"rows": [
+{
+"id": "p0_0",
+"set": "plst",
+"number": "12a",
+"booster": true,
+"promo_types": "prerelease",
+"eur": 2.0,
+"eur_foil": null,
+"usd": null,
+"released": "2024-08-02",
+"finishes": null
+},
+{
+"id": "p1_1",
+"set": "blb",
+"number": "1",
+"booster": 1,
+"promo_types": null,
+"eur": 2.0,
+"eur_foil": 4.0,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": "foil"
+},
+{
+"id": "p2_0",
+"number": null,
+"booster": false,
+"promo_types": "prerelease",
+"eur": 2.0,
+"eur_foil": 4.0,
+"usd": 1.5,
+"released": "2020-01-01",
+"finishes": null,
+"set_code": "blb"
+}
+],
+"edited": {
+"id": "p1_1",
+"set": "blb",
+"number": "1",
+"booster": 1,
+"promo_types": null,
+"eur": 2.0,
+"eur_foil": 4.0,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": "foil",
+"foil": true
+},
+"twins": [
+"p0",
+"p1"
+],
+"pick": "p0_0",
+"likes": [
+[
+false,
+true,
+false,
+true,
+2.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+false,
+false,
+false,
+4.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+true,
+true,
+true,
+4.0,
+"􏿍􏿏􏿍􏿏􏿒􏿏􏿎􏿒􏿏􏿎"
+]
+],
+"order": [
+1,
+0,
+2
+]
+},
+{
+"game": "mtg",
+"rows": [
+{
+"id": "p0_1",
+"set": "p30a",
+"number": "12",
+"booster": true,
+"promo_types": null,
+"eur": 2.0,
+"eur_foil": 4.0,
+"usd": 1.5,
+"released": null,
+"finishes": "nonfoil,foil"
+},
+{
+"id": "p1_0",
+"set": "p30a",
+"number": "097",
+"booster": null,
+"promo_types": [
+"stamped"
+],
+"eur": 10.0,
+"eur_foil": null,
+"usd": null,
+"released": "",
+"finishes": ""
+},
+{
+"id": "p2_1",
+"set": "p30a",
+"number": "",
+"booster": null,
+"promo_types": null,
+"eur": 10.0,
+"eur_foil": 4.0,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": "nonfoil"
+}
+],
+"edited": {
+"id": "p2_1",
+"set": "p30a",
+"number": "",
+"booster": null,
+"promo_types": null,
+"eur": 10.0,
+"eur_foil": 4.0,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": "nonfoil",
+"foil": true
+},
+"twins": [
+"p1",
+"p2"
+],
+"pick": "p0_1",
+"likes": [
+[
+false,
+false,
+false,
+true,
+4.0,
+""
+],
+[
+true,
+true,
+true,
+true,
+10.0,
+""
+],
+[
+true,
+true,
+true,
+true,
+4.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+]
+],
+"order": [
+2,
+1,
+0
+]
+},
+{
+"game": "mtg",
+"rows": [
+{
+"id": "p0_0",
+"number": "1",
+"booster": null,
+"promo_types": [
+"stamped"
+],
+"eur": 2.0,
+"eur_foil": null,
+"usd": 1.5,
+"released": null,
+"finishes": "",
+"set_code": "p30a"
+},
+{
+"id": "p1_0",
+"number": "097",
+"booster": true,
+"promo_types": "",
+"eur": 2.0,
+"eur_foil": null,
+"usd": 1.5,
+"released": "",
+"finishes": null,
+"set_code": "p30a"
+},
+{
+"id": "p2_0",
+"number": "12a",
+"booster": true,
+"promo_types": [
+"stamped"
+],
+"eur": 0,
+"eur_foil": 4.0,
+"usd": null,
+"released": "2024-08-02",
+"finishes": null,
+"set_code": "fic"
+},
+{
+"id": "p3_0",
+"set": "plst",
+"number": "12a",
+"booster": 0,
+"promo_types": null,
+"eur": 2.0,
+"eur_foil": null,
+"usd": null,
+"released": "2020-01-01",
+"finishes": null
+}
+],
+"edited": {
+"id": "p2_0",
+"number": "12a",
+"booster": true,
+"promo_types": [
+"stamped"
+],
+"eur": 0,
+"eur_foil": 4.0,
+"usd": null,
+"released": "2024-08-02",
+"finishes": null,
+"set_code": "fic",
+"foil": true
+},
+"twins": [
+"p0",
+"p2"
+],
+"pick": null,
+"likes": [
+[
+true,
+true,
+true,
+true,
+2.0,
+""
+],
+[
+true,
+true,
+false,
+true,
+2.0,
+""
+],
+[
+true,
+true,
+false,
+true,
+4.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+true,
+true,
+true,
+2.0,
+"􏿍􏿏􏿍􏿏􏿒􏿏􏿎􏿒􏿏􏿎"
+]
+],
+"order": [
+2,
+0,
+3,
+1
+]
+},
+{
+"game": "yugioh",
+"rows": [
+{
+"id": "p0_0",
+"set": "pblb",
+"number": "12",
+"booster": 0,
+"promo_types": "prerelease",
+"eur": 2.0,
+"eur_foil": 4.0,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": null
+},
+{
+"id": "p1_1",
+"set": "sld",
+"number": "200",
+"booster": false,
+"promo_types": [
+"stamped"
+],
+"eur": 0,
+"eur_foil": null,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": "etched"
+},
+{
+"id": "p2_1",
+"set": "sld",
+"number": "1",
+"booster": 1,
+"promo_types": null,
+"eur": 0.5,
+"eur_foil": 4.0,
+"usd": null,
+"released": "2024-08-02",
+"finishes": "nonfoil,foil"
+},
+{
+"id": "p3_1",
+"number": "97",
+"booster": 0,
+"promo_types": "",
+"eur": 0,
+"eur_foil": null,
+"usd": null,
+"released": "2024-08-02",
+"finishes": "etched",
+"set_code": "fic"
+},
+{
+"id": "p4_1",
+"number": "12a",
+"booster": false,
+"promo_types": null,
+"eur": 0.5,
+"eur_foil": 4.0,
+"usd": null,
+"released": "2024-08-02",
+"finishes": "",
+"set_code": "fic"
+},
+{
+"id": "p5_0",
+"number": "12a",
+"booster": null,
+"promo_types": [
+"stamped"
+],
+"eur": 0.5,
+"eur_foil": 1.0,
+"usd": null,
+"released": "2024-08-02",
+"finishes": [
+"nonfoil",
+"foil"
+],
+"set_code": "plst"
+},
+{
+"id": "p6_1",
+"set": "pblb",
+"number": null,
+"booster": false,
+"promo_types": "",
+"eur": null,
+"eur_foil": 1.0,
+"usd": null,
+"released": "2020-01-01",
+"finishes": "etched"
+},
+{
+"id": "p7_1",
+"set": "dom",
+"number": "097",
+"booster": null,
+"promo_types": [
+"stamped"
+],
+"eur": 0.5,
+"eur_foil": 1.0,
+"usd": null,
+"released": "",
+"finishes": "foil"
+}
+],
+"edited": {
+"id": "p3_1",
+"number": "97",
+"booster": 0,
+"promo_types": "",
+"eur": 0,
+"eur_foil": null,
+"usd": null,
+"released": "2024-08-02",
+"finishes": "etched",
+"set_code": "fic",
+"foil": false
+},
+"twins": [],
+"pick": null,
+"likes": [
+[
+true,
+true,
+true,
+true,
+2.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+true,
+true,
+true,
+1.5,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+false,
+false,
+false,
+0.5,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+true,
+true,
+false,
+1000000000.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+true,
+true,
+false,
+0.5,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+false,
+true,
+true,
+0.5,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+true,
+true,
+false,
+1000000000.0,
+"􏿍􏿏􏿍􏿏􏿒􏿏􏿎􏿒􏿏􏿎"
+],
+[
+true,
+true,
+true,
+true,
+0.5,
+""
+]
+],
+"order": [
+3,
+2,
+5,
+4,
+6,
+7,
+1,
+0
+]
+},
+{
+"game": "mtg",
+"rows": [
+{
+"id": "p0_0",
+"set": "p30a",
+"number": "200",
+"booster": null,
+"promo_types": "prerelease",
+"eur": 10.0,
+"eur_foil": 1.0,
+"usd": null,
+"released": "2024-08-02",
+"finishes": null
+},
+{
+"id": "p1_0",
+"number": "1",
+"booster": 1,
+"promo_types": null,
+"eur": null,
+"eur_foil": 4.0,
+"usd": 1.5,
+"released": "",
+"finishes": "nonfoil",
+"set_code": "p30a"
+},
+{
+"id": "p2_0",
+"number": null,
+"booster": null,
+"promo_types": "prerelease",
+"eur": 0.5,
+"eur_foil": 4.0,
+"usd": 1.5,
+"released": null,
+"finishes": "etched",
+"set_code": "blb"
+},
+{
+"id": "p3_0",
+"set": "plst",
+"number": "97s",
+"booster": 0,
+"promo_types": [
+"stamped"
+],
+"eur": 0.5,
+"eur_foil": 1.0,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": "nonfoil,foil"
+},
+{
+"id": "p4_1",
+"set": "dom",
+"number": "12a",
+"booster": true,
+"promo_types": "",
+"eur": 10.0,
+"eur_foil": 4.0,
+"usd": 1.5,
+"released": "2020-01-01",
+"finishes": "etched"
+},
+{
+"id": "p5_1",
+"set": "plst",
+"number": "AKH-97",
+"booster": false,
+"promo_types": null,
+"eur": 2.0,
+"eur_foil": 1.0,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": "nonfoil,foil"
+},
+{
+"id": "p6_0",
+"number": "12a",
+"booster": true,
+"promo_types": [
+"stamped"
+],
+"eur": 0.5,
+"eur_foil": null,
+"usd": null,
+"released": "2024-08-02",
+"finishes": "nonfoil",
+"set_code": "sld"
+},
+{
+"id": "p7_0",
+"set": "pblb",
+"number": "97s",
+"booster": 1,
+"promo_types": [
+"stamped"
+],
+"eur": 0,
+"eur_foil": null,
+"usd": 1.5,
+"released": "2020-01-01",
+"finishes": [
+"nonfoil",
+"foil"
+]
+}
+],
+"edited": {
+"id": "p6_0",
+"number": "12a",
+"booster": true,
+"promo_types": [
+"stamped"
+],
+"eur": 0.5,
+"eur_foil": null,
+"usd": null,
+"released": "2024-08-02",
+"finishes": "nonfoil",
+"set_code": "sld",
+"foil": true
+},
+"twins": [
+"p2",
+"p4"
+],
+"pick": null,
+"likes": [
+[
+true,
+true,
+true,
+true,
+1.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+true,
+false,
+true,
+4.0,
+""
+],
+[
+true,
+false,
+true,
+true,
+4.0,
+""
+],
+[
+true,
+false,
+true,
+true,
+1.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+false,
+false,
+false,
+4.0,
+"􏿍􏿏􏿍􏿏􏿒􏿏􏿎􏿒􏿏􏿎"
+],
+[
+true,
+false,
+true,
+true,
+1.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+true,
+false,
+true,
+0.5,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+false,
+false,
+true,
+1.5,
+"􏿍􏿏􏿍􏿏􏿒􏿏􏿎􏿒􏿏􏿎"
+]
+],
+"order": [
+6,
+4,
+2,
+7,
+3,
+5,
+1,
+0
+]
+},
+{
+"game": "mtg",
+"rows": [
+{
+"id": "p0_1",
+"set": "sld",
+"number": "97",
+"booster": false,
+"promo_types": "prerelease",
+"eur": 10.0,
+"eur_foil": null,
+"usd": 1.5,
+"released": "2020-01-01",
+"finishes": "etched"
+},
+{
+"id": "p1_0",
+"set": "fic",
+"number": "",
+"booster": true,
+"promo_types": "",
+"eur": 2.0,
+"eur_foil": null,
+"usd": null,
+"released": "",
+"finishes": "nonfoil,foil"
+},
+{
+"id": "p2_1",
+"set": "pblb",
+"number": "",
+"booster": null,
+"promo_types": [
+"stamped"
+],
+"eur": 10.0,
+"eur_foil": 1.0,
+"usd": null,
+"released": "2024-08-02",
+"finishes": null
+},
+{
+"id": "p3_0",
+"number": "",
+"booster": false,
+"promo_types": "",
+"eur": 10.0,
+"eur_foil": 1.0,
+"usd": 1.5,
+"released": "",
+"finishes": "nonfoil",
+"set_code": "sld"
+},
+{
+"id": "p4_1",
+"number": "★5",
+"booster": 0,
+"promo_types": [
+"stamped"
+],
+"eur": 10.0,
+"eur_foil": 1.0,
+"usd": null,
+"released": "2024-08-02",
+"finishes": "nonfoil",
+"set_code": "dom"
+}
+],
+"edited": {
+"id": "p3_0",
+"number": "",
+"booster": false,
+"promo_types": "",
+"eur": 10.0,
+"eur_foil": 1.0,
+"usd": 1.5,
+"released": "",
+"finishes": "nonfoil",
+"set_code": "sld",
+"foil": true
+},
+"twins": [
+"p2",
+"p4"
+],
+"pick": "p0_1",
+"likes": [
+[
+false,
+false,
+true,
+true,
+10.0,
+"􏿍􏿏􏿍􏿏􏿒􏿏􏿎􏿒􏿏􏿎"
+],
+[
+true,
+false,
+false,
+false,
+2.0,
+""
+],
+[
+true,
+true,
+true,
+true,
+1.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+true,
+true,
+false,
+1.0,
+""
+],
+[
+true,
+true,
+true,
+true,
+1.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+]
+],
+"order": [
+3,
+2,
+4,
+1,
+0
+]
+},
+{
+"game": "mtg",
+"rows": [
+{
+"id": "p0_1",
+"set": "akh",
+"number": "097",
+"booster": null,
+"promo_types": "",
+"eur": null,
+"eur_foil": null,
+"usd": 1.5,
+"released": "",
+"finishes": null
+},
+{
+"id": "p1_1",
+"number": "12",
+"booster": false,
+"promo_types": [
+"stamped"
+],
+"eur": null,
+"eur_foil": 1.0,
+"usd": null,
+"released": "2024-08-02",
+"finishes": "foil",
+"set_code": "m10"
+},
+{
+"id": "p2_1",
+"set": "sld",
+"number": "1",
+"booster": 0,
+"promo_types": null,
+"eur": 2.0,
+"eur_foil": null,
+"usd": null,
+"released": "2020-01-01",
+"finishes": "nonfoil"
+},
+{
+"id": "p3_0",
+"set": "plst",
+"number": "",
+"booster": 1,
+"promo_types": "prerelease",
+"eur": 0.5,
+"eur_foil": 1.0,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": "nonfoil"
+},
+{
+"id": "p4_0",
+"number": "200",
+"booster": null,
+"promo_types": "",
+"eur": null,
+"eur_foil": 1.0,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": "nonfoil",
+"set_code": "fic"
+},
+{
+"id": "p5_0",
+"number": "97s",
+"booster": true,
+"promo_types": null,
+"eur": 10.0,
+"eur_foil": null,
+"usd": 1.5,
+"released": "2020-01-01",
+"finishes": "nonfoil",
+"set_code": "fic"
+},
+{
+"id": "p6_1",
+"set": "sld",
+"number": "12a",
+"booster": 1,
+"promo_types": "",
+"eur": 0,
+"eur_foil": 4.0,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": "foil"
+},
+{
+"id": "p7_1",
+"set": "dom",
+"number": "97s",
+"booster": true,
+"promo_types": "",
+"eur": 10.0,
+"eur_foil": 1.0,
+"usd": null,
+"released": "2020-01-01",
+"finishes": "nonfoil,foil"
+},
+{
+"id": "p8_0",
+"number": "★5",
+"booster": 1,
+"promo_types": "prerelease",
+"eur": 0,
+"eur_foil": null,
+"usd": null,
+"released": "2024-08-02",
+"finishes": "nonfoil",
+"set_code": "sld"
+}
+],
+"edited": {
+"id": "p8_0",
+"number": "★5",
+"booster": 1,
+"promo_types": "prerelease",
+"eur": 0,
+"eur_foil": null,
+"usd": null,
+"released": "2024-08-02",
+"finishes": "nonfoil",
+"set_code": "sld",
+"foil": false
+},
+"twins": [
+"p1",
+"p6"
+],
+"pick": "p0_1",
+"likes": [
+[
+false,
+true,
+true,
+false,
+1.5,
+""
+],
+[
+true,
+true,
+true,
+true,
+1000000000.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+false,
+true,
+false,
+2.0,
+"􏿍􏿏􏿍􏿏􏿒􏿏􏿎􏿒􏿏􏿎"
+],
+[
+true,
+false,
+false,
+true,
+0.5,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+false,
+true,
+false,
+1.5,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+false,
+false,
+false,
+10.0,
+"􏿍􏿏􏿍􏿏􏿒􏿏􏿎􏿒􏿏􏿎"
+],
+[
+true,
+true,
+false,
+false,
+1.5,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+false,
+false,
+false,
+10.0,
+"􏿍􏿏􏿍􏿏􏿒􏿏􏿎􏿒􏿏􏿎"
+],
+[
+true,
+false,
+false,
+true,
+1000000000.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+]
+],
+"order": [
+8,
+6,
+1,
+5,
+7,
+3,
+4,
+2,
+0
+]
+},
+{
+"game": "yugioh",
+"rows": [
+{
+"id": "p0_1",
+"set": "dom",
+"number": null,
+"booster": 1,
+"promo_types": "",
+"eur": 10.0,
+"eur_foil": 1.0,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": "nonfoil"
+},
+{
+"id": "p1_1",
+"number": "12",
+"booster": 1,
+"promo_types": "",
+"eur": 0.5,
+"eur_foil": null,
+"usd": null,
+"released": null,
+"finishes": "foil",
+"set_code": "plst"
+}
+],
+"edited": {
+"id": "p1_1",
+"number": "12",
+"booster": 1,
+"promo_types": "",
+"eur": 0.5,
+"eur_foil": null,
+"usd": null,
+"released": null,
+"finishes": "foil",
+"set_code": "plst",
+"foil": false
+},
+"twins": [
+"p0",
+"p1"
+],
+"pick": "p0_1",
+"likes": [
+[
+false,
+false,
+false,
+false,
+10.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+true,
+false,
+true,
+0.5,
+""
+]
+],
+"order": [
+1,
+0
+]
+},
+{
+"game": "mtg",
+"rows": [
+{
+"id": "p0_1",
+"number": "1",
+"booster": 0,
+"promo_types": null,
+"eur": 2.0,
+"eur_foil": 4.0,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": "etched",
+"set_code": "akh"
+},
+{
+"id": "p1_1",
+"set": "sld",
+"number": "1",
+"booster": 1,
+"promo_types": "prerelease",
+"eur": 2.0,
+"eur_foil": 4.0,
+"usd": null,
+"released": null,
+"finishes": [
+"nonfoil",
+"foil"
+]
+},
+{
+"id": "p2_1",
+"set": "p30a",
+"number": "12",
+"booster": false,
+"promo_types": [
+"stamped"
+],
+"eur": 10.0,
+"eur_foil": null,
+"usd": null,
+"released": "2024-08-02",
+"finishes": ""
+},
+{
+"id": "p3_1",
+"set": "akh",
+"number": "200",
+"booster": null,
+"promo_types": null,
+"eur": 0.5,
+"eur_foil": null,
+"usd": 1.5,
+"released": null,
+"finishes": [
+"nonfoil",
+"foil"
+]
+},
+{
+"id": "p4_0",
+"set": "plst",
+"number": "97s",
+"booster": false,
+"promo_types": "prerelease",
+"eur": 0,
+"eur_foil": 4.0,
+"usd": null,
+"released": "2020-01-01",
+"finishes": "foil"
+},
+{
+"id": "p5_0",
+"set": "sld",
+"number": "97",
+"booster": true,
+"promo_types": null,
+"eur": 0.5,
+"eur_foil": 4.0,
+"usd": null,
+"released": "2024-08-02",
+"finishes": [
+"nonfoil",
+"foil"
+]
+},
+{
+"id": "p6_0",
+"set": "fic",
+"number": "97s",
+"booster": null,
+"promo_types": [
+"stamped"
+],
+"eur": 2.0,
+"eur_foil": null,
+"usd": null,
+"released": "2020-01-01",
+"finishes": "nonfoil,foil"
+}
+],
+"edited": {
+"id": "p1_1",
+"set": "sld",
+"number": "1",
+"booster": 1,
+"promo_types": "prerelease",
+"eur": 2.0,
+"eur_foil": 4.0,
+"usd": null,
+"released": null,
+"finishes": [
+"nonfoil",
+"foil"
+],
+"foil": true
+},
+"twins": [
+"p3",
+"p4"
+],
+"pick": null,
+"likes": [
+[
+true,
+false,
+true,
+false,
+4.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+false,
+false,
+true,
+4.0,
+""
+],
+[
+true,
+true,
+true,
+true,
+10.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+false,
+true,
+false,
+0.5,
+""
+],
+[
+true,
+false,
+true,
+true,
+4.0,
+"􏿍􏿏􏿍􏿏􏿒􏿏􏿎􏿒􏿏􏿎"
+],
+[
+true,
+false,
+false,
+false,
+4.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+false,
+true,
+true,
+2.0,
+"􏿍􏿏􏿍􏿏􏿒􏿏􏿎􏿒􏿏􏿎"
+]
+],
+"order": [
+1,
+3,
+0,
+4,
+5,
+6,
+2
+]
+},
+{
+"game": "mtg",
+"rows": [
+{
+"id": "p0_0",
+"number": "★5",
+"booster": true,
+"promo_types": "",
+"eur": 0.5,
+"eur_foil": 4.0,
+"usd": null,
+"released": "2024-08-02",
+"finishes": null,
+"set_code": "plst"
+},
+{
+"id": "p1_1",
+"set": "plst",
+"number": "97",
+"booster": 1,
+"promo_types": [
+"stamped"
+],
+"eur": null,
+"eur_foil": 1.0,
+"usd": 1.5,
+"released": null,
+"finishes": null
+}
+],
+"edited": {
+"id": "p1_1",
+"set": "plst",
+"number": "97",
+"booster": 1,
+"promo_types": [
+"stamped"
+],
+"eur": null,
+"eur_foil": 1.0,
+"usd": 1.5,
+"released": null,
+"finishes": null,
+"foil": false
+},
+"twins": [
+"p1"
+],
+"pick": null,
+"likes": [
+[
+true,
+true,
+false,
+true,
+0.5,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+true,
+false,
+true,
+1.5,
+""
+]
+],
+"order": [
+1,
+0
+]
+},
+{
+"game": "mtg",
+"rows": [
+{
+"id": "p0_0",
+"set": "plst",
+"number": "12a",
+"booster": 0,
+"promo_types": "prerelease",
+"eur": 10.0,
+"eur_foil": 1.0,
+"usd": 1.5,
+"released": null,
+"finishes": "foil"
+},
+{
+"id": "p1_0",
+"number": "AKH-97",
+"booster": 1,
+"promo_types": "",
+"eur": 0,
+"eur_foil": null,
+"usd": 1.5,
+"released": "",
+"finishes": [
+"nonfoil",
+"foil"
+],
+"set_code": "p30a"
+},
+{
+"id": "p2_0",
+"set": "dom",
+"number": "200",
+"booster": 1,
+"promo_types": null,
+"eur": 10.0,
+"eur_foil": 4.0,
+"usd": null,
+"released": null,
+"finishes": [
+"nonfoil",
+"foil"
+]
+},
+{
+"id": "p3_1",
+"number": "AKH-97",
+"booster": true,
+"promo_types": null,
+"eur": null,
+"eur_foil": null,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": "etched",
+"set_code": "p30a"
+},
+{
+"id": "p4_1",
+"set": "p30a",
+"number": "AKH-97",
+"booster": 0,
+"promo_types": [
+"stamped"
+],
+"eur": null,
+"eur_foil": 1.0,
+"usd": 1.5,
+"released": "",
+"finishes": null
+}
+],
+"edited": {
+"id": "p3_1",
+"number": "AKH-97",
+"booster": true,
+"promo_types": null,
+"eur": null,
+"eur_foil": null,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": "etched",
+"set_code": "p30a",
+"foil": false
+},
+"twins": [
+"p0"
+],
+"pick": null,
+"likes": [
+[
+true,
+true,
+true,
+true,
+10.0,
+""
+],
+[
+true,
+false,
+false,
+true,
+1.5,
+""
+],
+[
+true,
+false,
+false,
+false,
+10.0,
+""
+],
+[
+true,
+true,
+false,
+true,
+1.5,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+true,
+true,
+true,
+1.5,
+""
+]
+],
+"order": [
+3,
+1,
+4,
+0,
+2
+]
+},
+{
+"game": "yugioh",
+"rows": [
+{
+"id": "p0_0",
+"set": "m10",
+"number": "AKH-97",
+"booster": false,
+"promo_types": "",
+"eur": 2.0,
+"eur_foil": null,
+"usd": 1.5,
+"released": null,
+"finishes": ""
+},
+{
+"id": "p1_0",
+"number": "12a",
+"booster": null,
+"promo_types": "prerelease",
+"eur": 0.5,
+"eur_foil": 4.0,
+"usd": 1.5,
+"released": "",
+"finishes": "nonfoil",
+"set_code": "blb"
+}
+],
+"edited": {
+"id": "p0_0",
+"set": "m10",
+"number": "AKH-97",
+"booster": false,
+"promo_types": "",
+"eur": 2.0,
+"eur_foil": null,
+"usd": 1.5,
+"released": null,
+"finishes": "",
+"foil": true
+},
+"twins": [],
+"pick": null,
+"likes": [
+[
+true,
+true,
+true,
+false,
+2.0,
+""
+],
+[
+true,
+true,
+true,
+true,
+4.0,
+""
+]
+],
+"order": [
+0,
+1
+]
+},
+{
+"game": "mtg",
+"rows": [
+{
+"id": "p0_1",
+"set": "m10",
+"number": "1",
+"booster": false,
+"promo_types": "prerelease",
+"eur": 10.0,
+"eur_foil": null,
+"usd": 1.5,
+"released": "2020-01-01",
+"finishes": "nonfoil"
+},
+{
+"id": "p1_0",
+"set": "sld",
+"number": "AKH-97",
+"booster": null,
+"promo_types": null,
+"eur": 0.5,
+"eur_foil": 4.0,
+"usd": null,
+"released": "",
+"finishes": null
+},
+{
+"id": "p2_0",
+"set": "p30a",
+"number": "200",
+"booster": true,
+"promo_types": "",
+"eur": 10.0,
+"eur_foil": 4.0,
+"usd": 1.5,
+"released": "",
+"finishes": "etched"
+},
+{
+"id": "p3_1",
+"set": "akh",
+"number": "12",
+"booster": false,
+"promo_types": [
+"stamped"
+],
+"eur": 2.0,
+"eur_foil": 1.0,
+"usd": null,
+"released": "",
+"finishes": "etched"
+}
+],
+"edited": {
+"id": "p1_0",
+"set": "sld",
+"number": "AKH-97",
+"booster": null,
+"promo_types": null,
+"eur": 0.5,
+"eur_foil": 4.0,
+"usd": null,
+"released": "",
+"finishes": null,
+"foil": false
+},
+"twins": [
+"p0"
+],
+"pick": "p0_1",
+"likes": [
+[
+false,
+false,
+true,
+true,
+10.0,
+"􏿍􏿏􏿍􏿏􏿒􏿏􏿎􏿒􏿏􏿎"
+],
+[
+true,
+true,
+true,
+false,
+0.5,
+""
+],
+[
+true,
+true,
+false,
+true,
+10.0,
+""
+],
+[
+true,
+true,
+true,
+true,
+2.0,
+""
+]
+],
+"order": [
+1,
+0,
+2,
+3
+]
+},
+{
+"game": "mtg",
+"rows": [
+{
+"id": "p0_1",
+"set": "fic",
+"number": "",
+"booster": true,
+"promo_types": [
+"stamped"
+],
+"eur": 2.0,
+"eur_foil": 1.0,
+"usd": 1.5,
+"released": "",
+"finishes": null
+},
+{
+"id": "p1_0",
+"number": "200",
+"booster": true,
+"promo_types": [
+"stamped"
+],
+"eur": 2.0,
+"eur_foil": 1.0,
+"usd": 1.5,
+"released": "",
+"finishes": "etched",
+"set_code": "akh"
+},
+{
+"id": "p2_1",
+"set": "m10",
+"number": "1",
+"booster": 1,
+"promo_types": "",
+"eur": 10.0,
+"eur_foil": 1.0,
+"usd": 1.5,
+"released": "",
+"finishes": [
+"nonfoil",
+"foil"
+]
+},
+{
+"id": "p3_1",
+"set": "m10",
+"number": "097",
+"booster": null,
+"promo_types": "",
+"eur": 2.0,
+"eur_foil": null,
+"usd": null,
+"released": "",
+"finishes": "nonfoil,foil"
+}
+],
+"edited": {
+"id": "p1_0",
+"number": "200",
+"booster": true,
+"promo_types": [
+"stamped"
+],
+"eur": 2.0,
+"eur_foil": 1.0,
+"usd": 1.5,
+"released": "",
+"finishes": "etched",
+"set_code": "akh",
+"foil": true
+},
+"twins": [
+"p1",
+"p3"
+],
+"pick": "p0_1",
+"likes": [
+[
+false,
+true,
+false,
+true,
+1.0,
+""
+],
+[
+true,
+false,
+false,
+true,
+1.0,
+""
+],
+[
+true,
+false,
+false,
+false,
+1.0,
+""
+],
+[
+true,
+false,
+true,
+false,
+2.0,
+""
+]
+],
+"order": [
+1,
+3,
+2,
+0
+]
+},
+{
+"game": "mtg",
+"rows": [
+{
+"id": "p0_1",
+"set": "p30a",
+"number": "AKH-97",
+"booster": 1,
+"promo_types": "",
+"eur": 10.0,
+"eur_foil": 4.0,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": "foil"
+},
+{
+"id": "p1_1",
+"set": "p30a",
+"number": null,
+"booster": true,
+"promo_types": [
+"stamped"
+],
+"eur": 0.5,
+"eur_foil": 4.0,
+"usd": 1.5,
+"released": null,
+"finishes": [
+"nonfoil",
+"foil"
+]
+},
+{
+"id": "p2_0",
+"set": "blb",
+"number": "97",
+"booster": false,
+"promo_types": "",
+"eur": 0,
+"eur_foil": 1.0,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": "foil"
+},
+{
+"id": "p3_1",
+"set": "pblb",
+"number": "12a",
+"booster": null,
+"promo_types": null,
+"eur": null,
+"eur_foil": 4.0,
+"usd": null,
+"released": "2024-08-02",
+"finishes": "etched"
+},
+{
+"id": "p4_1",
+"set": "m10",
+"number": "097",
+"booster": 1,
+"promo_types": null,
+"eur": 10.0,
+"eur_foil": 4.0,
+"usd": 1.5,
+"released": "",
+"finishes": null
+},
+{
+"id": "p5_0",
+"set": "pblb",
+"number": null,
+"booster": null,
+"promo_types": "",
+"eur": 2.0,
+"eur_foil": null,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": "foil"
+},
+{
+"id": "p6_0",
+"number": "200",
+"booster": 0,
+"promo_types": [
+"stamped"
+],
+"eur": null,
+"eur_foil": 1.0,
+"usd": 1.5,
+"released": null,
+"finishes": null,
+"set_code": "p30a"
+}
+],
+"edited": {
+"id": "p6_0",
+"number": "200",
+"booster": 0,
+"promo_types": [
+"stamped"
+],
+"eur": null,
+"eur_foil": 1.0,
+"usd": 1.5,
+"released": null,
+"finishes": null,
+"set_code": "p30a",
+"foil": false
+},
+"twins": [
+"p2"
+],
+"pick": "p0_1",
+"likes": [
+[
+false,
+true,
+false,
+true,
+10.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+false,
+false,
+true,
+0.5,
+""
+],
+[
+true,
+true,
+true,
+false,
+1.5,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+true,
+true,
+true,
+1000000000.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+true,
+false,
+false,
+10.0,
+""
+],
+[
+true,
+true,
+true,
+true,
+2.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+true,
+true,
+true,
+1.5,
+""
+]
+],
+"order": [
+6,
+2,
+1,
+4,
+0,
+5,
+3
+]
+},
+{
+"game": "yugioh",
+"rows": [
+{
+"id": "p0_0",
+"number": "★5",
+"booster": true,
+"promo_types": "",
+"eur": 2.0,
+"eur_foil": 1.0,
+"usd": null,
+"released": "",
+"finishes": [
+"nonfoil",
+"foil"
+],
+"set_code": "blb"
+},
+{
+"id": "p1_1",
+"set": "m10",
+"number": "12a",
+"booster": 1,
+"promo_types": "prerelease",
+"eur": null,
+"eur_foil": 4.0,
+"usd": null,
+"released": null,
+"finishes": [
+"nonfoil",
+"foil"
+]
+},
+{
+"id": "p2_0",
+"set": "blb",
+"number": "12",
+"booster": 1,
+"promo_types": "prerelease",
+"eur": 0.5,
+"eur_foil": null,
+"usd": null,
+"released": null,
+"finishes": [
+"nonfoil",
+"foil"
+]
+},
+{
+"id": "p3_0",
+"set": "p30a",
+"number": null,
+"booster": false,
+"promo_types": null,
+"eur": 10.0,
+"eur_foil": 1.0,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": [
+"nonfoil",
+"foil"
+]
+},
+{
+"id": "p4_1",
+"set": "blb",
+"number": null,
+"booster": false,
+"promo_types": "",
+"eur": 0.5,
+"eur_foil": null,
+"usd": null,
+"released": null,
+"finishes": [
+"nonfoil",
+"foil"
+]
+},
+{
+"id": "p5_1",
+"number": "1",
+"booster": true,
+"promo_types": null,
+"eur": 2.0,
+"eur_foil": 1.0,
+"usd": null,
+"released": null,
+"finishes": null,
+"set_code": "akh"
+},
+{
+"id": "p6_1",
+"set": "sld",
+"number": "200",
+"booster": 1,
+"promo_types": [
+"stamped"
+],
+"eur": 2.0,
+"eur_foil": null,
+"usd": 1.5,
+"released": null,
+"finishes": "nonfoil"
+},
+{
+"id": "p7_0",
+"number": "AKH-97",
+"booster": true,
+"promo_types": null,
+"eur": null,
+"eur_foil": 4.0,
+"usd": null,
+"released": "2024-08-02",
+"finishes": "",
+"set_code": "pblb"
+},
+{
+"id": "p8_0",
+"number": "AKH-97",
+"booster": 0,
+"promo_types": "prerelease",
+"eur": 0.5,
+"eur_foil": 4.0,
+"usd": null,
+"released": "2020-01-01",
+"finishes": "etched",
+"set_code": "dom"
+}
+],
+"edited": {
+"id": "p3_0",
+"set": "p30a",
+"number": null,
+"booster": false,
+"promo_types": null,
+"eur": 10.0,
+"eur_foil": 1.0,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": [
+"nonfoil",
+"foil"
+],
+"foil": false
+},
+"twins": [
+"p5"
+],
+"pick": null,
+"likes": [
+[
+true,
+false,
+false,
+false,
+2.0,
+""
+],
+[
+true,
+false,
+false,
+true,
+1000000000.0,
+""
+],
+[
+true,
+false,
+false,
+true,
+0.5,
+""
+],
+[
+true,
+false,
+true,
+false,
+10.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+false,
+true,
+false,
+0.5,
+""
+],
+[
+true,
+true,
+false,
+false,
+2.0,
+""
+],
+[
+true,
+false,
+false,
+true,
+2.0,
+""
+],
+[
+true,
+true,
+false,
+false,
+1000000000.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+true,
+true,
+true,
+0.5,
+"􏿍􏿏􏿍􏿏􏿒􏿏􏿎􏿒􏿏􏿎"
+]
+],
+"order": [
+3,
+5,
+0,
+2,
+6,
+1,
+4,
+7,
+8
+]
+},
+{
+"game": "mtg",
+"rows": [
+{
+"id": "p0_0",
+"number": "★5",
+"booster": true,
+"promo_types": "prerelease",
+"eur": 0,
+"eur_foil": 4.0,
+"usd": 1.5,
+"released": "2020-01-01",
+"finishes": null,
+"set_code": "plst"
+},
+{
+"id": "p1_0",
+"set": "blb",
+"number": "97",
+"booster": 1,
+"promo_types": "",
+"eur": 2.0,
+"eur_foil": null,
+"usd": null,
+"released": null,
+"finishes": null
+},
+{
+"id": "p2_0",
+"set": "akh",
+"number": null,
+"booster": null,
+"promo_types": "prerelease",
+"eur": 0.5,
+"eur_foil": 4.0,
+"usd": null,
+"released": "2024-08-02",
+"finishes": null
+},
+{
+"id": "p3_0",
+"set": "p30a",
+"number": "97",
+"booster": 1,
+"promo_types": null,
+"eur": 0,
+"eur_foil": 4.0,
+"usd": 1.5,
+"released": "2020-01-01",
+"finishes": null
+},
+{
+"id": "p4_0",
+"number": "97s",
+"booster": 0,
+"promo_types": "prerelease",
+"eur": 0.5,
+"eur_foil": 1.0,
+"usd": null,
+"released": null,
+"finishes": "nonfoil",
+"set_code": "sld"
+},
+{
+"id": "p5_1",
+"set": "p30a",
+"number": "",
+"booster": false,
+"promo_types": [
+"stamped"
+],
+"eur": 2.0,
+"eur_foil": null,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": "foil"
+},
+{
+"id": "p6_0",
+"number": "AKH-97",
+"booster": 0,
+"promo_types": "prerelease",
+"eur": 0.5,
+"eur_foil": 1.0,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": "nonfoil",
+"set_code": "p30a"
+}
+],
+"edited": {
+"id": "p0_0",
+"number": "★5",
+"booster": true,
+"promo_types": "prerelease",
+"eur": 0,
+"eur_foil": 4.0,
+"usd": 1.5,
+"released": "2020-01-01",
+"finishes": null,
+"set_code": "plst",
+"foil": true
+},
+"twins": [
+"p1"
+],
+"pick": null,
+"likes": [
+[
+true,
+true,
+false,
+true,
+4.0,
+"􏿍􏿏􏿍􏿏􏿒􏿏􏿎􏿒􏿏􏿎"
+],
+[
+true,
+true,
+false,
+false,
+2.0,
+""
+],
+[
+true,
+true,
+true,
+true,
+4.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+true,
+false,
+true,
+4.0,
+"􏿍􏿏􏿍􏿏􏿒􏿏􏿎􏿒􏿏􏿎"
+],
+[
+true,
+true,
+true,
+true,
+1.0,
+""
+],
+[
+true,
+false,
+true,
+true,
+2.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+true,
+true,
+true,
+1.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+]
+],
+"order": [
+0,
+1,
+5,
+3,
+4,
+6,
+2
+]
+},
+{
+"game": "mtg",
+"rows": [
+{
+"id": "p0_1",
+"number": "1",
+"booster": false,
+"promo_types": [
+"stamped"
+],
+"eur": 10.0,
+"eur_foil": 1.0,
+"usd": null,
+"released": "",
+"finishes": "nonfoil",
+"set_code": "fic"
+},
+{
+"id": "p1_0",
+"set": "p30a",
+"number": "12",
+"booster": false,
+"promo_types": "prerelease",
+"eur": null,
+"eur_foil": 4.0,
+"usd": 1.5,
+"released": null,
+"finishes": "nonfoil,foil"
+},
+{
+"id": "p2_1",
+"set": "fic",
+"number": "12a",
+"booster": false,
+"promo_types": "prerelease",
+"eur": null,
+"eur_foil": null,
+"usd": null,
+"released": "",
+"finishes": ""
+},
+{
+"id": "p3_0",
+"set": "pblb",
+"number": "1",
+"booster": 0,
+"promo_types": [
+"stamped"
+],
+"eur": 0,
+"eur_foil": 4.0,
+"usd": 1.5,
+"released": "",
+"finishes": "foil"
+}
+],
+"edited": {
+"id": "p1_0",
+"set": "p30a",
+"number": "12",
+"booster": false,
+"promo_types": "prerelease",
+"eur": null,
+"eur_foil": 4.0,
+"usd": 1.5,
+"released": null,
+"finishes": "nonfoil,foil",
+"foil": true
+},
+"twins": [
+"p2"
+],
+"pick": "p0_1",
+"likes": [
+[
+false,
+true,
+true,
+true,
+1.0,
+""
+],
+[
+true,
+false,
+true,
+true,
+4.0,
+""
+],
+[
+true,
+true,
+true,
+true,
+1000000000.0,
+""
+],
+[
+true,
+false,
+true,
+true,
+4.0,
+""
+]
+],
+"order": [
+1,
+2,
+3,
+0
+]
+},
+{
+"game": "mtg",
+"rows": [
+{
+"id": "p0_1",
+"set": "blb",
+"number": "97",
+"booster": null,
+"promo_types": "prerelease",
+"eur": 2.0,
+"eur_foil": 1.0,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": "etched"
+},
+{
+"id": "p1_0",
+"set": "pblb",
+"number": "",
+"booster": null,
+"promo_types": null,
+"eur": 10.0,
+"eur_foil": 4.0,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": "etched"
+},
+{
+"id": "p2_1",
+"set": "p30a",
+"number": null,
+"booster": true,
+"promo_types": "prerelease",
+"eur": 0.5,
+"eur_foil": 1.0,
+"usd": null,
+"released": "",
+"finishes": "nonfoil,foil"
+},
+{
+"id": "p3_1",
+"set": "akh",
+"number": "AKH-97",
+"booster": false,
+"promo_types": "",
+"eur": 2.0,
+"eur_foil": 1.0,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": "etched"
+}
+],
+"edited": {
+"id": "p2_1",
+"set": "p30a",
+"number": null,
+"booster": true,
+"promo_types": "prerelease",
+"eur": 0.5,
+"eur_foil": 1.0,
+"usd": null,
+"released": "",
+"finishes": "nonfoil,foil",
+"foil": false
+},
+"twins": [
+"p2",
+"p3"
+],
+"pick": "p0_1",
+"likes": [
+[
+false,
+true,
+true,
+true,
+2.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+true,
+true,
+true,
+10.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+false,
+false,
+true,
+0.5,
+""
+],
+[
+true,
+true,
+true,
+false,
+2.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+]
+],
+"order": [
+2,
+3,
+0,
+1
+]
+},
+{
+"game": "yugioh",
+"rows": [
+{
+"id": "p0_0",
+"number": "97",
+"booster": 1,
+"promo_types": null,
+"eur": 0.5,
+"eur_foil": 1.0,
+"usd": 1.5,
+"released": "2020-01-01",
+"finishes": null,
+"set_code": "akh"
+},
+{
+"id": "p1_1",
+"set": "pblb",
+"number": "097",
+"booster": true,
+"promo_types": null,
+"eur": 2.0,
+"eur_foil": 1.0,
+"usd": null,
+"released": null,
+"finishes": ""
+},
+{
+"id": "p2_1",
+"set": "akh",
+"number": "200",
+"booster": true,
+"promo_types": "",
+"eur": null,
+"eur_foil": 4.0,
+"usd": 1.5,
+"released": "2020-01-01",
+"finishes": "nonfoil,foil"
+},
+{
+"id": "p3_1",
+"set": "m10",
+"number": "097",
+"booster": true,
+"promo_types": [
+"stamped"
+],
+"eur": 0,
+"eur_foil": null,
+"usd": null,
+"released": "2024-08-02",
+"finishes": "nonfoil,foil"
+}
+],
+"edited": {
+"id": "p2_1",
+"set": "akh",
+"number": "200",
+"booster": true,
+"promo_types": "",
+"eur": null,
+"eur_foil": 4.0,
+"usd": 1.5,
+"released": "2020-01-01",
+"finishes": "nonfoil,foil",
+"foil": false
+},
+"twins": [
+"p3"
+],
+"pick": "p0_0",
+"likes": [
+[
+false,
+true,
+false,
+false,
+0.5,
+"􏿍􏿏􏿍􏿏􏿒􏿏􏿎􏿒􏿏􏿎"
+],
+[
+true,
+true,
+false,
+false,
+2.0,
+""
+],
+[
+true,
+false,
+false,
+false,
+1.5,
+"􏿍􏿏􏿍􏿏􏿒􏿏􏿎􏿒􏿏􏿎"
+],
+[
+true,
+false,
+false,
+true,
+1000000000.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+]
+],
+"order": [
+2,
+3,
+0,
+1
+]
+},
+{
+"game": "mtg",
+"rows": [
+{
+"id": "p0_1",
+"set": "sld",
+"number": "097",
+"booster": 0,
+"promo_types": [
+"stamped"
+],
+"eur": 2.0,
+"eur_foil": null,
+"usd": 1.5,
+"released": "2020-01-01",
+"finishes": "nonfoil"
+},
+{
+"id": "p1_0",
+"number": null,
+"booster": false,
+"promo_types": "prerelease",
+"eur": 0.5,
+"eur_foil": null,
+"usd": null,
+"released": "2024-08-02",
+"finishes": [
+"nonfoil",
+"foil"
+],
+"set_code": "pblb"
+},
+{
+"id": "p2_0",
+"set": "blb",
+"number": "★5",
+"booster": false,
+"promo_types": "",
+"eur": 0,
+"eur_foil": null,
+"usd": null,
+"released": "",
+"finishes": "etched"
+},
+{
+"id": "p3_1",
+"set": "sld",
+"number": null,
+"booster": 1,
+"promo_types": [
+"stamped"
+],
+"eur": 10.0,
+"eur_foil": 1.0,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": null
+},
+{
+"id": "p4_0",
+"set": "fic",
+"number": "200",
+"booster": 0,
+"promo_types": [
+"stamped"
+],
+"eur": 2.0,
+"eur_foil": 4.0,
+"usd": null,
+"released": "2024-08-02",
+"finishes": "etched"
+},
+{
+"id": "p5_0",
+"set": "akh",
+"number": "97",
+"booster": false,
+"promo_types": "",
+"eur": 10.0,
+"eur_foil": null,
+"usd": null,
+"released": null,
+"finishes": [
+"nonfoil",
+"foil"
+]
+}
+],
+"edited": {
+"id": "p5_0",
+"set": "akh",
+"number": "97",
+"booster": false,
+"promo_types": "",
+"eur": 10.0,
+"eur_foil": null,
+"usd": null,
+"released": null,
+"finishes": [
+"nonfoil",
+"foil"
+],
+"foil": true
+},
+"twins": [],
+"pick": "p0_1",
+"likes": [
+[
+false,
+true,
+true,
+true,
+2.0,
+"􏿍􏿏􏿍􏿏􏿒􏿏􏿎􏿒􏿏􏿎"
+],
+[
+true,
+false,
+true,
+true,
+0.5,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+false,
+true,
+false,
+1000000000.0,
+""
+],
+[
+true,
+true,
+false,
+true,
+1.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+false,
+true,
+true,
+4.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+false,
+true,
+false,
+10.0,
+""
+]
+],
+"order": [
+5,
+2,
+1,
+4,
+3,
+0
+]
+},
+{
+"game": "mtg",
+"rows": [
+{
+"id": "p0_0",
+"number": "097",
+"booster": true,
+"promo_types": [
+"stamped"
+],
+"eur": 2.0,
+"eur_foil": 4.0,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": "foil",
+"set_code": "dom"
+},
+{
+"id": "p1_1",
+"number": "★5",
+"booster": null,
+"promo_types": null,
+"eur": 2.0,
+"eur_foil": 4.0,
+"usd": null,
+"released": "2024-08-02",
+"finishes": "nonfoil,foil",
+"set_code": "pblb"
+},
+{
+"id": "p2_0",
+"number": null,
+"booster": 1,
+"promo_types": "prerelease",
+"eur": 0,
+"eur_foil": 1.0,
+"usd": null,
+"released": null,
+"finishes": "foil",
+"set_code": "pblb"
+},
+{
+"id": "p3_1",
+"set": "sld",
+"number": "★5",
+"booster": true,
+"promo_types": "",
+"eur": 10.0,
+"eur_foil": 1.0,
+"usd": null,
+"released": "",
+"finishes": "nonfoil"
+},
+{
+"id": "p4_1",
+"number": "★5",
+"booster": null,
+"promo_types": "prerelease",
+"eur": 2.0,
+"eur_foil": null,
+"usd": null,
+"released": "",
+"finishes": "nonfoil,foil",
+"set_code": "dom"
+},
+{
+"id": "p5_0",
+"set": "blb",
+"number": "",
+"booster": false,
+"promo_types": "",
+"eur": 0.5,
+"eur_foil": 4.0,
+"usd": null,
+"released": "2024-08-02",
+"finishes": null
+},
+{
+"id": "p6_0",
+"set": "akh",
+"number": "200",
+"booster": false,
+"promo_types": "prerelease",
+"eur": 2.0,
+"eur_foil": null,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": "nonfoil"
+}
+],
+"edited": {
+"id": "p1_1",
+"number": "★5",
+"booster": null,
+"promo_types": null,
+"eur": 2.0,
+"eur_foil": 4.0,
+"usd": null,
+"released": "2024-08-02",
+"finishes": "nonfoil,foil",
+"set_code": "pblb",
+"foil": false
+},
+"twins": [
+"p4"
+],
+"pick": "p0_0",
+"likes": [
+[
+false,
+true,
+false,
+true,
+2.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+false,
+true,
+true,
+2.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+true,
+false,
+true,
+1000000000.0,
+""
+],
+[
+true,
+false,
+false,
+false,
+10.0,
+""
+],
+[
+true,
+false,
+true,
+true,
+2.0,
+""
+],
+[
+true,
+true,
+true,
+false,
+0.5,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+false,
+true,
+true,
+2.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+]
+],
+"order": [
+1,
+3,
+4,
+6,
+0,
+2,
+5
+]
+},
+{
+"game": "mtg",
+"rows": [
+{
+"id": "p0_0",
+"set": "blb",
+"number": "1",
+"booster": null,
+"promo_types": [
+"stamped"
+],
+"eur": null,
+"eur_foil": 1.0,
+"usd": null,
+"released": "2024-08-02",
+"finishes": [
+"nonfoil",
+"foil"
+]
+},
+{
+"id": "p1_0",
+"set": "blb",
+"number": null,
+"booster": 1,
+"promo_types": "",
+"eur": 0,
+"eur_foil": 1.0,
+"usd": null,
+"released": "",
+"finishes": null
+},
+{
+"id": "p2_0",
+"set": "sld",
+"number": "097",
+"booster": null,
+"promo_types": "prerelease",
+"eur": 2.0,
+"eur_foil": 1.0,
+"usd": null,
+"released": "2020-01-01",
+"finishes": "foil"
+},
+{
+"id": "p3_1",
+"set": "akh",
+"number": "1",
+"booster": true,
+"promo_types": [
+"stamped"
+],
+"eur": 2.0,
+"eur_foil": 4.0,
+"usd": null,
+"released": "2024-08-02",
+"finishes": ""
+},
+{
+"id": "p4_1",
+"set": "blb",
+"number": "97",
+"booster": 1,
+"promo_types": [
+"stamped"
+],
+"eur": null,
+"eur_foil": 1.0,
+"usd": null,
+"released": "2024-08-02",
+"finishes": "etched"
+},
+{
+"id": "p5_0",
+"number": "AKH-97",
+"booster": false,
+"promo_types": [
+"stamped"
+],
+"eur": 0,
+"eur_foil": 1.0,
+"usd": null,
+"released": "2024-08-02",
+"finishes": "",
+"set_code": "pblb"
+},
+{
+"id": "p6_0",
+"number": "97",
+"booster": true,
+"promo_types": "prerelease",
+"eur": 2.0,
+"eur_foil": null,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": "nonfoil,foil",
+"set_code": "pblb"
+}
+],
+"edited": {
+"id": "p4_1",
+"set": "blb",
+"number": "97",
+"booster": 1,
+"promo_types": [
+"stamped"
+],
+"eur": null,
+"eur_foil": 1.0,
+"usd": null,
+"released": "2024-08-02",
+"finishes": "etched",
+"foil": true
+},
+"twins": [
+"p1",
+"p3"
+],
+"pick": "p0_0",
+"likes": [
+[
+false,
+false,
+true,
+true,
+1.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+true,
+false,
+false,
+1.0,
+""
+],
+[
+true,
+false,
+true,
+true,
+1.0,
+"􏿍􏿏􏿍􏿏􏿒􏿏􏿎􏿒􏿏􏿎"
+],
+[
+true,
+true,
+false,
+true,
+4.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+false,
+false,
+true,
+1.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+true,
+true,
+true,
+1.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+false,
+false,
+true,
+2.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+]
+],
+"order": [
+4,
+6,
+1,
+3,
+5,
+0,
+2
+]
+},
+{
+"game": "yugioh",
+"rows": [
+{
+"id": "p0_1",
+"set": "pblb",
+"number": "97",
+"booster": 0,
+"promo_types": [
+"stamped"
+],
+"eur": 2.0,
+"eur_foil": null,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": [
+"nonfoil",
+"foil"
+]
+},
+{
+"id": "p1_0",
+"set": "m10",
+"number": "AKH-97",
+"booster": 1,
+"promo_types": null,
+"eur": 10.0,
+"eur_foil": 4.0,
+"usd": 1.5,
+"released": "2020-01-01",
+"finishes": "etched"
+}
+],
+"edited": {
+"id": "p1_0",
+"set": "m10",
+"number": "AKH-97",
+"booster": 1,
+"promo_types": null,
+"eur": 10.0,
+"eur_foil": 4.0,
+"usd": 1.5,
+"released": "2020-01-01",
+"finishes": "etched",
+"foil": false
+},
+"twins": [
+"p0",
+"p1"
+],
+"pick": "p0_1",
+"likes": [
+[
+false,
+false,
+true,
+true,
+2.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+true,
+false,
+false,
+10.0,
+"􏿍􏿏􏿍􏿏􏿒􏿏􏿎􏿒􏿏􏿎"
+]
+],
+"order": [
+1,
+0
+]
+},
+{
+"game": "mtg",
+"rows": [
+{
+"id": "p0_0",
+"set": "p30a",
+"number": "12a",
+"booster": false,
+"promo_types": "",
+"eur": 10.0,
+"eur_foil": 1.0,
+"usd": null,
+"released": null,
+"finishes": "nonfoil,foil"
+},
+{
+"id": "p1_1",
+"set": "blb",
+"number": "12a",
+"booster": true,
+"promo_types": "",
+"eur": 0,
+"eur_foil": 1.0,
+"usd": null,
+"released": "2024-08-02",
+"finishes": ""
+},
+{
+"id": "p2_1",
+"number": "★5",
+"booster": 1,
+"promo_types": "",
+"eur": 10.0,
+"eur_foil": 4.0,
+"usd": 1.5,
+"released": "",
+"finishes": "nonfoil",
+"set_code": "blb"
+},
+{
+"id": "p3_0",
+"set": "p30a",
+"number": "12a",
+"booster": 0,
+"promo_types": null,
+"eur": 2.0,
+"eur_foil": 4.0,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": "foil"
+},
+{
+"id": "p4_0",
+"number": "097",
+"booster": 1,
+"promo_types": null,
+"eur": 2.0,
+"eur_foil": null,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": [
+"nonfoil",
+"foil"
+],
+"set_code": "p30a"
+},
+{
+"id": "p5_0",
+"set": "fic",
+"number": "97s",
+"booster": 0,
+"promo_types": null,
+"eur": 2.0,
+"eur_foil": 4.0,
+"usd": null,
+"released": "2020-01-01",
+"finishes": ""
+},
+{
+"id": "p6_1",
+"set": "p30a",
+"number": "",
+"booster": false,
+"promo_types": "prerelease",
+"eur": 0.5,
+"eur_foil": null,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": null
+},
+{
+"id": "p7_0",
+"set": "p30a",
+"number": "097",
+"booster": null,
+"promo_types": "prerelease",
+"eur": null,
+"eur_foil": 1.0,
+"usd": null,
+"released": "2020-01-01",
+"finishes": "nonfoil,foil"
+}
+],
+"edited": {
+"id": "p2_1",
+"number": "★5",
+"booster": 1,
+"promo_types": "",
+"eur": 10.0,
+"eur_foil": 4.0,
+"usd": 1.5,
+"released": "",
+"finishes": "nonfoil",
+"set_code": "blb",
+"foil": false
+},
+"twins": [
+"p3"
+],
+"pick": "p0_0",
+"likes": [
+[
+false,
+false,
+true,
+true,
+10.0,
+""
+],
+[
+true,
+true,
+false,
+false,
+1000000000.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+false,
+false,
+false,
+10.0,
+""
+],
+[
+true,
+true,
+true,
+true,
+2.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+false,
+false,
+true,
+2.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+true,
+true,
+false,
+2.0,
+"􏿍􏿏􏿍􏿏􏿒􏿏􏿎􏿒􏿏􏿎"
+],
+[
+true,
+true,
+true,
+true,
+0.5,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+false,
+true,
+true,
+1000000000.0,
+"􏿍􏿏􏿍􏿏􏿒􏿏􏿎􏿒􏿏􏿎"
+]
+],
+"order": [
+2,
+3,
+4,
+0,
+7,
+1,
+5,
+6
+]
+},
+{
+"game": "mtg",
+"rows": [
+{
+"id": "p0_0",
+"set": "plst",
+"number": "12",
+"booster": 1,
+"promo_types": [
+"stamped"
+],
+"eur": 0,
+"eur_foil": 1.0,
+"usd": 1.5,
+"released": "",
+"finishes": "nonfoil"
+},
+{
+"id": "p1_1",
+"set": "sld",
+"number": "12a",
+"booster": 1,
+"promo_types": "",
+"eur": 2.0,
+"eur_foil": 4.0,
+"usd": null,
+"released": "2020-01-01",
+"finishes": "nonfoil,foil"
+},
+{
+"id": "p2_0",
+"number": "12",
+"booster": 0,
+"promo_types": [
+"stamped"
+],
+"eur": 10.0,
+"eur_foil": null,
+"usd": null,
+"released": "2024-08-02",
+"finishes": "nonfoil",
+"set_code": "pblb"
+},
+{
+"id": "p3_1",
+"set": "p30a",
+"number": "1",
+"booster": true,
+"promo_types": "",
+"eur": 0.5,
+"eur_foil": null,
+"usd": null,
+"released": "2024-08-02",
+"finishes": "etched"
+},
+{
+"id": "p4_1",
+"set": "plst",
+"number": "200",
+"booster": null,
+"promo_types": null,
+"eur": 2.0,
+"eur_foil": 1.0,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": "foil"
+},
+{
+"id": "p5_0",
+"set": "pblb",
+"number": "1",
+"booster": false,
+"promo_types": "prerelease",
+"eur": 0,
+"eur_foil": 1.0,
+"usd": 1.5,
+"released": null,
+"finishes": "foil"
+}
+],
+"edited": {
+"id": "p2_0",
+"number": "12",
+"booster": 0,
+"promo_types": [
+"stamped"
+],
+"eur": 10.0,
+"eur_foil": null,
+"usd": null,
+"released": "2024-08-02",
+"finishes": "nonfoil",
+"set_code": "pblb",
+"foil": false
+},
+"twins": [
+"p3"
+],
+"pick": null,
+"likes": [
+[
+true,
+false,
+false,
+true,
+1.5,
+""
+],
+[
+true,
+false,
+false,
+false,
+2.0,
+"􏿍􏿏􏿍􏿏􏿒􏿏􏿎􏿒􏿏􏿎"
+],
+[
+true,
+false,
+true,
+true,
+10.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+true,
+false,
+true,
+0.5,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+true,
+true,
+true,
+2.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+true,
+true,
+true,
+1.5,
+""
+]
+],
+"order": [
+2,
+1,
+0,
+3,
+5,
+4
+]
+},
+{
+"game": "mtg",
+"rows": [
+{
+"id": "p0_1",
+"number": "097",
+"booster": 0,
+"promo_types": [
+"stamped"
+],
+"eur": 2.0,
+"eur_foil": null,
+"usd": null,
+"released": "",
+"finishes": "foil",
+"set_code": "m10"
+},
+{
+"id": "p1_0",
+"number": "12",
+"booster": false,
+"promo_types": "prerelease",
+"eur": 0,
+"eur_foil": 1.0,
+"usd": 1.5,
+"released": "",
+"finishes": "",
+"set_code": "m10"
+},
+{
+"id": "p2_1",
+"set": "m10",
+"number": "200",
+"booster": null,
+"promo_types": [
+"stamped"
+],
+"eur": 0,
+"eur_foil": 1.0,
+"usd": 1.5,
+"released": null,
+"finishes": ""
+},
+{
+"id": "p3_0",
+"number": "★5",
+"booster": true,
+"promo_types": "prerelease",
+"eur": null,
+"eur_foil": null,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": [
+"nonfoil",
+"foil"
+],
+"set_code": "sld"
+}
+],
+"edited": {
+"id": "p0_1",
+"number": "097",
+"booster": 0,
+"promo_types": [
+"stamped"
+],
+"eur": 2.0,
+"eur_foil": null,
+"usd": null,
+"released": "",
+"finishes": "foil",
+"set_code": "m10",
+"foil": false
+},
+"twins": [],
+"pick": "p0_1",
+"likes": [
+[
+false,
+true,
+true,
+true,
+2.0,
+""
+],
+[
+true,
+true,
+true,
+true,
+1.5,
+""
+],
+[
+true,
+true,
+true,
+true,
+1.5,
+""
+],
+[
+true,
+false,
+false,
+true,
+1.5,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+]
+],
+"order": [
+0,
+3,
+1,
+2
+]
+},
+{
+"game": "yugioh",
+"rows": [
+{
+"id": "p0_1",
+"set": "p30a",
+"number": "1",
+"booster": 1,
+"promo_types": null,
+"eur": 0,
+"eur_foil": null,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": "nonfoil"
+},
+{
+"id": "p1_1",
+"set": "akh",
+"number": "★5",
+"booster": false,
+"promo_types": [
+"stamped"
+],
+"eur": 2.0,
+"eur_foil": 4.0,
+"usd": null,
+"released": "2024-08-02",
+"finishes": "etched"
+},
+{
+"id": "p2_0",
+"set": "sld",
+"number": "12a",
+"booster": 1,
+"promo_types": null,
+"eur": 0,
+"eur_foil": null,
+"usd": null,
+"released": "",
+"finishes": [
+"nonfoil",
+"foil"
+]
+},
+{
+"id": "p3_0",
+"set": "dom",
+"number": "097",
+"booster": 1,
+"promo_types": null,
+"eur": 10.0,
+"eur_foil": null,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": null
+},
+{
+"id": "p4_0",
+"set": "dom",
+"number": null,
+"booster": 1,
+"promo_types": [
+"stamped"
+],
+"eur": 0,
+"eur_foil": 4.0,
+"usd": 1.5,
+"released": null,
+"finishes": "etched"
+}
+],
+"edited": {
+"id": "p1_1",
+"set": "akh",
+"number": "★5",
+"booster": false,
+"promo_types": [
+"stamped"
+],
+"eur": 2.0,
+"eur_foil": 4.0,
+"usd": null,
+"released": "2024-08-02",
+"finishes": "etched",
+"foil": true
+},
+"twins": [
+"p0",
+"p2"
+],
+"pick": null,
+"likes": [
+[
+true,
+true,
+false,
+false,
+1.5,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+false,
+true,
+true,
+4.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+false,
+false,
+false,
+1000000000.0,
+""
+],
+[
+true,
+true,
+false,
+false,
+10.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+false,
+false,
+true,
+4.0,
+""
+]
+],
+"order": [
+1,
+2,
+0,
+4,
+3
+]
+},
+{
+"game": "mtg",
+"rows": [
+{
+"id": "p0_0",
+"set": "fic",
+"number": "97",
+"booster": null,
+"promo_types": "prerelease",
+"eur": 2.0,
+"eur_foil": 4.0,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": null
+},
+{
+"id": "p1_1",
+"number": "12a",
+"booster": 1,
+"promo_types": "prerelease",
+"eur": 10.0,
+"eur_foil": 1.0,
+"usd": 1.5,
+"released": "2020-01-01",
+"finishes": "nonfoil,foil",
+"set_code": "pblb"
+}
+],
+"edited": {
+"id": "p1_1",
+"number": "12a",
+"booster": 1,
+"promo_types": "prerelease",
+"eur": 10.0,
+"eur_foil": 1.0,
+"usd": 1.5,
+"released": "2020-01-01",
+"finishes": "nonfoil,foil",
+"set_code": "pblb",
+"foil": false
+},
+"twins": [],
+"pick": "p0_0",
+"likes": [
+[
+false,
+true,
+true,
+true,
+2.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+false,
+false,
+true,
+10.0,
+"􏿍􏿏􏿍􏿏􏿒􏿏􏿎􏿒􏿏􏿎"
+]
+],
+"order": [
+1,
+0
+]
+},
+{
+"game": "mtg",
+"rows": [
+{
+"id": "p0_0",
+"set": "fic",
+"number": "★5",
+"booster": false,
+"promo_types": "prerelease",
+"eur": 2.0,
+"eur_foil": 4.0,
+"usd": null,
+"released": "",
+"finishes": "nonfoil,foil"
+},
+{
+"id": "p1_0",
+"set": "akh",
+"number": "12",
+"booster": 0,
+"promo_types": "",
+"eur": 2.0,
+"eur_foil": 4.0,
+"usd": null,
+"released": "2024-08-02",
+"finishes": "etched"
+},
+{
+"id": "p2_1",
+"set": "sld",
+"number": "12a",
+"booster": false,
+"promo_types": "",
+"eur": 10.0,
+"eur_foil": 1.0,
+"usd": null,
+"released": "2020-01-01",
+"finishes": null
+}
+],
+"edited": {
+"id": "p0_0",
+"set": "fic",
+"number": "★5",
+"booster": false,
+"promo_types": "prerelease",
+"eur": 2.0,
+"eur_foil": 4.0,
+"usd": null,
+"released": "",
+"finishes": "nonfoil,foil",
+"foil": true
+},
+"twins": [
+"p1"
+],
+"pick": "p0_0",
+"likes": [
+[
+false,
+false,
+true,
+true,
+4.0,
+""
+],
+[
+true,
+false,
+true,
+false,
+4.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+true,
+true,
+false,
+1.0,
+"􏿍􏿏􏿍􏿏􏿒􏿏􏿎􏿒􏿏􏿎"
+]
+],
+"order": [
+0,
+1,
+2
+]
+},
+{
+"game": "mtg",
+"rows": [
+{
+"id": "p0_0",
+"set": "m10",
+"number": "97",
+"booster": 1,
+"promo_types": "prerelease",
+"eur": 2.0,
+"eur_foil": 1.0,
+"usd": null,
+"released": "2024-08-02",
+"finishes": "nonfoil"
+},
+{
+"id": "p1_0",
+"set": "p30a",
+"number": "1",
+"booster": 0,
+"promo_types": "prerelease",
+"eur": 10.0,
+"eur_foil": null,
+"usd": 1.5,
+"released": "2020-01-01",
+"finishes": "foil"
+},
+{
+"id": "p2_0",
+"set": "fic",
+"number": "12",
+"booster": 1,
+"promo_types": [
+"stamped"
+],
+"eur": 0.5,
+"eur_foil": 1.0,
+"usd": 1.5,
+"released": "",
+"finishes": "foil"
+},
+{
+"id": "p3_1",
+"set": "akh",
+"number": "12a",
+"booster": false,
+"promo_types": [
+"stamped"
+],
+"eur": null,
+"eur_foil": null,
+"usd": null,
+"released": "2024-08-02",
+"finishes": null
+},
+{
+"id": "p4_0",
+"set": "blb",
+"number": "12a",
+"booster": null,
+"promo_types": "",
+"eur": null,
+"eur_foil": null,
+"usd": null,
+"released": "2024-08-02",
+"finishes": "nonfoil"
+},
+{
+"id": "p5_1",
+"set": "m10",
+"number": "12a",
+"booster": 0,
+"promo_types": null,
+"eur": 0.5,
+"eur_foil": 1.0,
+"usd": null,
+"released": "2020-01-01",
+"finishes": "nonfoil"
+},
+{
+"id": "p6_0",
+"set": "m10",
+"number": "",
+"booster": false,
+"promo_types": [
+"stamped"
+],
+"eur": 0,
+"eur_foil": 4.0,
+"usd": null,
+"released": "2024-08-02",
+"finishes": "nonfoil,foil"
+},
+{
+"id": "p7_0",
+"set": "blb",
+"number": "12",
+"booster": 1,
+"promo_types": "prerelease",
+"eur": 0.5,
+"eur_foil": 4.0,
+"usd": 1.5,
+"released": null,
+"finishes": "etched"
+}
+],
+"edited": {
+"id": "p6_0",
+"set": "m10",
+"number": "",
+"booster": false,
+"promo_types": [
+"stamped"
+],
+"eur": 0,
+"eur_foil": 4.0,
+"usd": null,
+"released": "2024-08-02",
+"finishes": "nonfoil,foil",
+"foil": false
+},
+"twins": [
+"p4"
+],
+"pick": null,
+"likes": [
+[
+true,
+false,
+false,
+true,
+2.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+true,
+true,
+true,
+10.0,
+"􏿍􏿏􏿍􏿏􏿒􏿏􏿎􏿒􏿏􏿎"
+],
+[
+true,
+true,
+false,
+true,
+0.5,
+""
+],
+[
+true,
+true,
+true,
+true,
+1000000000.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+false,
+true,
+false,
+1000000000.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+false,
+true,
+false,
+0.5,
+"􏿍􏿏􏿍􏿏􏿒􏿏􏿎􏿒􏿏􏿎"
+],
+[
+true,
+false,
+true,
+true,
+1000000000.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+true,
+false,
+true,
+0.5,
+""
+]
+],
+"order": [
+6,
+4,
+0,
+5,
+2,
+7,
+1,
+3
+]
+},
+{
+"game": "yugioh",
+"rows": [
+{
+"id": "p0_1",
+"number": "1",
+"booster": false,
+"promo_types": [
+"stamped"
+],
+"eur": 2.0,
+"eur_foil": null,
+"usd": 1.5,
+"released": "2020-01-01",
+"finishes": "",
+"set_code": "blb"
+},
+{
+"id": "p1_1",
+"set": "sld",
+"number": "12",
+"booster": false,
+"promo_types": null,
+"eur": null,
+"eur_foil": 1.0,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": "nonfoil,foil"
+},
+{
+"id": "p2_0",
+"set": "sld",
+"number": "97s",
+"booster": 1,
+"promo_types": "prerelease",
+"eur": null,
+"eur_foil": null,
+"usd": 1.5,
+"released": "2020-01-01",
+"finishes": "etched"
+},
+{
+"id": "p3_0",
+"set": "dom",
+"number": "97",
+"booster": null,
+"promo_types": "prerelease",
+"eur": 0.5,
+"eur_foil": 4.0,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": [
+"nonfoil",
+"foil"
+]
+},
+{
+"id": "p4_1",
+"set": "pblb",
+"number": null,
+"booster": true,
+"promo_types": "prerelease",
+"eur": 2.0,
+"eur_foil": null,
+"usd": null,
+"released": "2020-01-01",
+"finishes": ""
+}
+],
+"edited": {
+"id": "p0_1",
+"number": "1",
+"booster": false,
+"promo_types": [
+"stamped"
+],
+"eur": 2.0,
+"eur_foil": null,
+"usd": 1.5,
+"released": "2020-01-01",
+"finishes": "",
+"set_code": "blb",
+"foil": true
+},
+"twins": [],
+"pick": "p0_1",
+"likes": [
+[
+false,
+true,
+true,
+true,
+2.0,
+"􏿍􏿏􏿍􏿏􏿒􏿏􏿎􏿒􏿏􏿎"
+],
+[
+true,
+false,
+true,
+false,
+1.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+false,
+false,
+true,
+1.5,
+"􏿍􏿏􏿍􏿏􏿒􏿏􏿎􏿒􏿏􏿎"
+],
+[
+true,
+false,
+true,
+true,
+4.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+true,
+false,
+true,
+2.0,
+"􏿍􏿏􏿍􏿏􏿒􏿏􏿎􏿒􏿏􏿎"
+]
+],
+"order": [
+0,
+2,
+1,
+3,
+4
+]
+},
+{
+"game": "mtg",
+"rows": [
+{
+"id": "p0_0",
+"number": "200",
+"booster": true,
+"promo_types": null,
+"eur": 0,
+"eur_foil": 1.0,
+"usd": null,
+"released": "2020-01-01",
+"finishes": "",
+"set_code": "m10"
+},
+{
+"id": "p1_1",
+"number": "12a",
+"booster": 0,
+"promo_types": null,
+"eur": 2.0,
+"eur_foil": null,
+"usd": 1.5,
+"released": null,
+"finishes": null,
+"set_code": "dom"
+},
+{
+"id": "p2_0",
+"set": "pblb",
+"number": "97",
+"booster": 0,
+"promo_types": [
+"stamped"
+],
+"eur": 0,
+"eur_foil": 4.0,
+"usd": null,
+"released": "2024-08-02",
+"finishes": "etched"
+},
+{
+"id": "p3_1",
+"number": "",
+"booster": null,
+"promo_types": "",
+"eur": 0.5,
+"eur_foil": 4.0,
+"usd": 1.5,
+"released": null,
+"finishes": "foil",
+"set_code": "m10"
+},
+{
+"id": "p4_0",
+"set": "dom",
+"number": "AKH-97",
+"booster": 1,
+"promo_types": "",
+"eur": 10.0,
+"eur_foil": 4.0,
+"usd": null,
+"released": null,
+"finishes": null
+},
+{
+"id": "p5_1",
+"set": "akh",
+"number": "1",
+"booster": true,
+"promo_types": "",
+"eur": 2.0,
+"eur_foil": 1.0,
+"usd": null,
+"released": null,
+"finishes": "nonfoil,foil"
+},
+{
+"id": "p6_0",
+"set": "dom",
+"number": "★5",
+"booster": 1,
+"promo_types": "prerelease",
+"eur": 10.0,
+"eur_foil": 4.0,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": null
+}
+],
+"edited": {
+"id": "p4_0",
+"set": "dom",
+"number": "AKH-97",
+"booster": 1,
+"promo_types": "",
+"eur": 10.0,
+"eur_foil": 4.0,
+"usd": null,
+"released": null,
+"finishes": null,
+"foil": false
+},
+"twins": [
+"p1"
+],
+"pick": null,
+"likes": [
+[
+true,
+true,
+false,
+false,
+1000000000.0,
+"􏿍􏿏􏿍􏿏􏿒􏿏􏿎􏿒􏿏􏿎"
+],
+[
+true,
+true,
+true,
+false,
+2.0,
+""
+],
+[
+true,
+true,
+true,
+true,
+1000000000.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+true,
+true,
+false,
+0.5,
+""
+],
+[
+true,
+true,
+false,
+false,
+10.0,
+""
+],
+[
+true,
+false,
+false,
+false,
+2.0,
+""
+],
+[
+true,
+true,
+false,
+true,
+10.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+]
+],
+"order": [
+4,
+1,
+2,
+5,
+0,
+6,
+3
+]
+},
+{
+"game": "mtg",
+"rows": [
+{
+"id": "p0_1",
+"set": "m10",
+"number": "",
+"booster": 0,
+"promo_types": [
+"stamped"
+],
+"eur": 0,
+"eur_foil": 4.0,
+"usd": null,
+"released": "",
+"finishes": "nonfoil"
+},
+{
+"id": "p1_0",
+"set": "plst",
+"number": "12a",
+"booster": false,
+"promo_types": "prerelease",
+"eur": null,
+"eur_foil": 1.0,
+"usd": null,
+"released": "2024-08-02",
+"finishes": "etched"
+},
+{
+"id": "p2_0",
+"set": "dom",
+"number": "",
+"booster": false,
+"promo_types": "prerelease",
+"eur": 10.0,
+"eur_foil": 1.0,
+"usd": null,
+"released": "2024-08-02",
+"finishes": [
+"nonfoil",
+"foil"
+]
+},
+{
+"id": "p3_1",
+"set": "blb",
+"number": "12",
+"booster": true,
+"promo_types": [
+"stamped"
+],
+"eur": 0,
+"eur_foil": 1.0,
+"usd": null,
+"released": "2024-08-02",
+"finishes": null
+},
+{
+"id": "p4_1",
+"number": null,
+"booster": null,
+"promo_types": "",
+"eur": 2.0,
+"eur_foil": 4.0,
+"usd": null,
+"released": null,
+"finishes": "nonfoil",
+"set_code": "m10"
+},
+{
+"id": "p5_1",
+"set": "p30a",
+"number": "1",
+"booster": 0,
+"promo_types": "",
+"eur": null,
+"eur_foil": 1.0,
+"usd": null,
+"released": "2024-08-02",
+"finishes": [
+"nonfoil",
+"foil"
+]
+},
+{
+"id": "p6_1",
+"number": "097",
+"booster": null,
+"promo_types": [
+"stamped"
+],
+"eur": null,
+"eur_foil": 4.0,
+"usd": null,
+"released": "2024-08-02",
+"finishes": "etched",
+"set_code": "pblb"
+},
+{
+"id": "p7_1",
+"number": "AKH-97",
+"booster": true,
+"promo_types": "prerelease",
+"eur": 0.5,
+"eur_foil": 4.0,
+"usd": 1.5,
+"released": "",
+"finishes": "nonfoil,foil",
+"set_code": "plst"
+}
+],
+"edited": {
+"id": "p4_1",
+"number": null,
+"booster": null,
+"promo_types": "",
+"eur": 2.0,
+"eur_foil": 4.0,
+"usd": null,
+"released": null,
+"finishes": "nonfoil",
+"set_code": "m10",
+"foil": true
+},
+"twins": [],
+"pick": null,
+"likes": [
+[
+true,
+true,
+true,
+true,
+4.0,
+""
+],
+[
+true,
+false,
+true,
+true,
+1.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+false,
+true,
+true,
+1.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+true,
+false,
+true,
+1.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+true,
+true,
+false,
+4.0,
+""
+],
+[
+true,
+false,
+true,
+true,
+1.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+false,
+true,
+true,
+4.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+false,
+false,
+true,
+4.0,
+""
+]
+],
+"order": [
+4,
+7,
+1,
+2,
+5,
+6,
+3,
+0
+]
+},
+{
+"game": "mtg",
+"rows": [
+{
+"id": "p0_0",
+"set": "blb",
+"number": "1",
+"booster": false,
+"promo_types": "",
+"eur": 0,
+"eur_foil": 1.0,
+"usd": null,
+"released": "2020-01-01",
+"finishes": "etched"
+},
+{
+"id": "p1_0",
+"set": "dom",
+"number": "12",
+"booster": 0,
+"promo_types": "prerelease",
+"eur": 10.0,
+"eur_foil": 1.0,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": "nonfoil,foil"
+},
+{
+"id": "p2_0",
+"number": "★5",
+"booster": true,
+"promo_types": [
+"stamped"
+],
+"eur": 0,
+"eur_foil": 1.0,
+"usd": null,
+"released": "2024-08-02",
+"finishes": [
+"nonfoil",
+"foil"
+],
+"set_code": "blb"
+},
+{
+"id": "p3_1",
+"set": "blb",
+"number": "",
+"booster": 0,
+"promo_types": "",
+"eur": 2.0,
+"eur_foil": null,
+"usd": null,
+"released": "2024-08-02",
+"finishes": [
+"nonfoil",
+"foil"
+]
+},
+{
+"id": "p4_1",
+"set": "dom",
+"number": "AKH-97",
+"booster": 1,
+"promo_types": "prerelease",
+"eur": 0,
+"eur_foil": 4.0,
+"usd": null,
+"released": "2024-08-02",
+"finishes": "etched"
+},
+{
+"id": "p5_0",
+"set": "sld",
+"number": null,
+"booster": false,
+"promo_types": "prerelease",
+"eur": 2.0,
+"eur_foil": 4.0,
+"usd": null,
+"released": null,
+"finishes": "nonfoil,foil"
+},
+{
+"id": "p6_1",
+"number": "★5",
+"booster": true,
+"promo_types": null,
+"eur": 10.0,
+"eur_foil": 1.0,
+"usd": null,
+"released": "",
+"finishes": null,
+"set_code": "plst"
+}
+],
+"edited": {
+"id": "p3_1",
+"set": "blb",
+"number": "",
+"booster": 0,
+"promo_types": "",
+"eur": 2.0,
+"eur_foil": null,
+"usd": null,
+"released": "2024-08-02",
+"finishes": [
+"nonfoil",
+"foil"
+],
+"foil": true
+},
+"twins": [
+"p0"
+],
+"pick": null,
+"likes": [
+[
+true,
+false,
+true,
+false,
+1.0,
+"􏿍􏿏􏿍􏿏􏿒􏿏􏿎􏿒􏿏􏿎"
+],
+[
+true,
+false,
+true,
+true,
+1.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+false,
+false,
+true,
+1.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+false,
+true,
+false,
+2.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+false,
+false,
+true,
+4.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+false,
+true,
+true,
+4.0,
+""
+],
+[
+true,
+true,
+false,
+true,
+1.0,
+""
+]
+],
+"order": [
+3,
+0,
+2,
+4,
+1,
+5,
+6
+]
+},
+{
+"game": "yugioh",
+"rows": [
+{
+"id": "p0_0",
+"set": "blb",
+"number": "97s",
+"booster": 0,
+"promo_types": "prerelease",
+"eur": 2.0,
+"eur_foil": 1.0,
+"usd": null,
+"released": "2024-08-02",
+"finishes": ""
+},
+{
+"id": "p1_0",
+"set": "blb",
+"number": "12a",
+"booster": false,
+"promo_types": "",
+"eur": 0.5,
+"eur_foil": 4.0,
+"usd": null,
+"released": null,
+"finishes": null
+},
+{
+"id": "p2_1",
+"set": "fic",
+"number": "97s",
+"booster": true,
+"promo_types": "",
+"eur": null,
+"eur_foil": null,
+"usd": 1.5,
+"released": null,
+"finishes": "nonfoil"
+},
+{
+"id": "p3_1",
+"set": "sld",
+"number": "12",
+"booster": 1,
+"promo_types": "prerelease",
+"eur": 2.0,
+"eur_foil": null,
+"usd": null,
+"released": "2020-01-01",
+"finishes": ""
+},
+{
+"id": "p4_1",
+"number": "200",
+"booster": 1,
+"promo_types": "",
+"eur": 0,
+"eur_foil": null,
+"usd": 1.5,
+"released": null,
+"finishes": "foil",
+"set_code": "blb"
+},
+{
+"id": "p5_1",
+"set": "pblb",
+"number": "97",
+"booster": true,
+"promo_types": null,
+"eur": 2.0,
+"eur_foil": null,
+"usd": null,
+"released": "2020-01-01",
+"finishes": "etched"
+},
+{
+"id": "p6_0",
+"number": "200",
+"booster": true,
+"promo_types": [
+"stamped"
+],
+"eur": 2.0,
+"eur_foil": null,
+"usd": null,
+"released": "2024-08-02",
+"finishes": "etched",
+"set_code": "fic"
+},
+{
+"id": "p7_1",
+"set": "fic",
+"number": "1",
+"booster": 1,
+"promo_types": null,
+"eur": 0.5,
+"eur_foil": 1.0,
+"usd": null,
+"released": "2024-08-02",
+"finishes": "etched"
+},
+{
+"id": "p8_0",
+"set": "pblb",
+"number": "97s",
+"booster": false,
+"promo_types": "prerelease",
+"eur": 10.0,
+"eur_foil": null,
+"usd": null,
+"released": null,
+"finishes": "etched"
+}
+],
+"edited": {
+"id": "p1_0",
+"set": "blb",
+"number": "12a",
+"booster": false,
+"promo_types": "",
+"eur": 0.5,
+"eur_foil": 4.0,
+"usd": null,
+"released": null,
+"finishes": null,
+"foil": false
+},
+"twins": [
+"p2",
+"p4"
+],
+"pick": null,
+"likes": [
+[
+true,
+true,
+true,
+true,
+2.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+true,
+true,
+false,
+0.5,
+""
+],
+[
+true,
+false,
+false,
+false,
+1.5,
+""
+],
+[
+true,
+true,
+false,
+true,
+2.0,
+"􏿍􏿏􏿍􏿏􏿒􏿏􏿎􏿒􏿏􏿎"
+],
+[
+true,
+true,
+false,
+false,
+1.5,
+""
+],
+[
+true,
+true,
+false,
+false,
+2.0,
+"􏿍􏿏􏿍􏿏􏿒􏿏􏿎􏿒􏿏􏿎"
+],
+[
+true,
+true,
+false,
+true,
+2.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+true,
+false,
+false,
+0.5,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+true,
+true,
+true,
+10.0,
+""
+]
+],
+"order": [
+1,
+2,
+4,
+3,
+7,
+5,
+6,
+0,
+8
+]
+},
+{
+"game": "mtg",
+"rows": [
+{
+"id": "p0_1",
+"set": "akh",
+"number": null,
+"booster": null,
+"promo_types": null,
+"eur": null,
+"eur_foil": 1.0,
+"usd": 1.5,
+"released": "",
+"finishes": "foil"
+},
+{
+"id": "p1_1",
+"set": "dom",
+"number": "097",
+"booster": true,
+"promo_types": [
+"stamped"
+],
+"eur": 10.0,
+"eur_foil": null,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": "nonfoil"
+},
+{
+"id": "p2_0",
+"number": "97s",
+"booster": null,
+"promo_types": "",
+"eur": null,
+"eur_foil": null,
+"usd": null,
+"released": "",
+"finishes": "nonfoil",
+"set_code": "sld"
+},
+{
+"id": "p3_1",
+"set": "dom",
+"number": null,
+"booster": 1,
+"promo_types": null,
+"eur": 2.0,
+"eur_foil": 1.0,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": ""
+},
+{
+"id": "p4_1",
+"set": "fic",
+"number": "AKH-97",
+"booster": 0,
+"promo_types": null,
+"eur": null,
+"eur_foil": null,
+"usd": null,
+"released": "",
+"finishes": "nonfoil"
+},
+{
+"id": "p5_1",
+"number": "AKH-97",
+"booster": true,
+"promo_types": "prerelease",
+"eur": 2.0,
+"eur_foil": null,
+"usd": null,
+"released": "2024-08-02",
+"finishes": null,
+"set_code": "plst"
+},
+{
+"id": "p6_1",
+"set": "dom",
+"number": "AKH-97",
+"booster": null,
+"promo_types": null,
+"eur": 2.0,
+"eur_foil": null,
+"usd": null,
+"released": null,
+"finishes": [
+"nonfoil",
+"foil"
+]
+}
+],
+"edited": {
+"id": "p6_1",
+"set": "dom",
+"number": "AKH-97",
+"booster": null,
+"promo_types": null,
+"eur": 2.0,
+"eur_foil": null,
+"usd": null,
+"released": null,
+"finishes": [
+"nonfoil",
+"foil"
+],
+"foil": false
+},
+"twins": [
+"p6"
+],
+"pick": null,
+"likes": [
+[
+true,
+true,
+true,
+false,
+1.5,
+""
+],
+[
+true,
+false,
+false,
+true,
+10.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+false,
+true,
+false,
+1000000000.0,
+""
+],
+[
+true,
+true,
+false,
+false,
+2.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+false,
+true,
+false,
+1000000000.0,
+""
+],
+[
+true,
+true,
+false,
+true,
+2.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+false,
+true,
+false,
+2.0,
+""
+]
+],
+"order": [
+6,
+2,
+4,
+5,
+1,
+3,
+0
+]
+},
+{
+"game": "mtg",
+"rows": [
+{
+"id": "p0_1",
+"number": "12a",
+"booster": false,
+"promo_types": [
+"stamped"
+],
+"eur": null,
+"eur_foil": null,
+"usd": null,
+"released": "2020-01-01",
+"finishes": "etched",
+"set_code": "sld"
+},
+{
+"id": "p1_1",
+"number": "200",
+"booster": true,
+"promo_types": "",
+"eur": null,
+"eur_foil": 4.0,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": [
+"nonfoil",
+"foil"
+],
+"set_code": "p30a"
+},
+{
+"id": "p2_1",
+"set": "blb",
+"number": "AKH-97",
+"booster": null,
+"promo_types": "",
+"eur": 0,
+"eur_foil": 4.0,
+"usd": null,
+"released": "",
+"finishes": "etched"
+},
+{
+"id": "p3_1",
+"number": null,
+"booster": 0,
+"promo_types": null,
+"eur": null,
+"eur_foil": null,
+"usd": null,
+"released": null,
+"finishes": "",
+"set_code": "blb"
+},
+{
+"id": "p4_0",
+"number": "12a",
+"booster": true,
+"promo_types": null,
+"eur": 2.0,
+"eur_foil": 1.0,
+"usd": null,
+"released": null,
+"finishes": "nonfoil,foil",
+"set_code": "p30a"
+},
+{
+"id": "p5_0",
+"set": "fic",
+"number": "★5",
+"booster": null,
+"promo_types": "",
+"eur": 2.0,
+"eur_foil": 1.0,
+"usd": 1.5,
+"released": null,
+"finishes": ""
+},
+{
+"id": "p6_0",
+"set": "pblb",
+"number": "97",
+"booster": 1,
+"promo_types": [
+"stamped"
+],
+"eur": 10.0,
+"eur_foil": null,
+"usd": null,
+"released": "2024-08-02",
+"finishes": "nonfoil,foil"
+},
+{
+"id": "p7_1",
+"number": "97s",
+"booster": false,
+"promo_types": "prerelease",
+"eur": 10.0,
+"eur_foil": 4.0,
+"usd": null,
+"released": "2020-01-01",
+"finishes": [
+"nonfoil",
+"foil"
+],
+"set_code": "pblb"
+}
+],
+"edited": {
+"id": "p4_0",
+"number": "12a",
+"booster": true,
+"promo_types": null,
+"eur": 2.0,
+"eur_foil": 1.0,
+"usd": null,
+"released": null,
+"finishes": "nonfoil,foil",
+"set_code": "p30a",
+"foil": true
+},
+"twins": [],
+"pick": "p0_1",
+"likes": [
+[
+false,
+false,
+true,
+true,
+1000000000.0,
+"􏿍􏿏􏿍􏿏􏿒􏿏􏿎􏿒􏿏􏿎"
+],
+[
+true,
+false,
+false,
+true,
+4.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+false,
+true,
+false,
+4.0,
+""
+],
+[
+true,
+true,
+true,
+false,
+1000000000.0,
+""
+],
+[
+true,
+false,
+false,
+true,
+1.0,
+""
+],
+[
+true,
+true,
+true,
+false,
+1.0,
+""
+],
+[
+true,
+false,
+false,
+true,
+10.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+false,
+true,
+true,
+4.0,
+"􏿍􏿏􏿍􏿏􏿒􏿏􏿎􏿒􏿏􏿎"
+]
+],
+"order": [
+4,
+0,
+1,
+6,
+2,
+7,
+5,
+3
+]
+},
+{
+"game": "mtg",
+"rows": [
+{
+"id": "p0_0",
+"set": "plst",
+"number": "1",
+"booster": null,
+"promo_types": [
+"stamped"
+],
+"eur": 10.0,
+"eur_foil": 4.0,
+"usd": 1.5,
+"released": "2020-01-01",
+"finishes": ""
+},
+{
+"id": "p1_0",
+"set": "blb",
+"number": "97",
+"booster": null,
+"promo_types": "prerelease",
+"eur": 2.0,
+"eur_foil": 1.0,
+"usd": null,
+"released": "2024-08-02",
+"finishes": [
+"nonfoil",
+"foil"
+]
+},
+{
+"id": "p2_0",
+"number": "AKH-97",
+"booster": 0,
+"promo_types": null,
+"eur": 10.0,
+"eur_foil": null,
+"usd": null,
+"released": null,
+"finishes": "etched",
+"set_code": "fic"
+},
+{
+"id": "p3_0",
+"set": "m10",
+"number": null,
+"booster": 1,
+"promo_types": null,
+"eur": 10.0,
+"eur_foil": null,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": "foil"
+},
+{
+"id": "p4_0",
+"number": "200",
+"booster": false,
+"promo_types": null,
+"eur": 2.0,
+"eur_foil": null,
+"usd": null,
+"released": "",
+"finishes": [
+"nonfoil",
+"foil"
+],
+"set_code": "akh"
+},
+{
+"id": "p5_1",
+"set": "sld",
+"number": "1",
+"booster": 1,
+"promo_types": null,
+"eur": 10.0,
+"eur_foil": null,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": "etched"
+}
+],
+"edited": {
+"id": "p5_1",
+"set": "sld",
+"number": "1",
+"booster": 1,
+"promo_types": null,
+"eur": 10.0,
+"eur_foil": null,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": "etched",
+"foil": false
+},
+"twins": [
+"p0"
+],
+"pick": null,
+"likes": [
+[
+true,
+true,
+true,
+true,
+10.0,
+"􏿍􏿏􏿍􏿏􏿒􏿏􏿎􏿒􏿏􏿎"
+],
+[
+true,
+false,
+true,
+true,
+2.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+true,
+true,
+false,
+10.0,
+""
+],
+[
+true,
+true,
+false,
+false,
+10.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+false,
+true,
+false,
+2.0,
+""
+],
+[
+true,
+true,
+false,
+false,
+10.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+]
+],
+"order": [
+5,
+0,
+4,
+1,
+3,
+2
+]
+},
+{
+"game": "yugioh",
+"rows": [
+{
+"id": "p0_0",
+"set": "dom",
+"number": "12",
+"booster": 0,
+"promo_types": "",
+"eur": 0.5,
+"eur_foil": 1.0,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": ""
+},
+{
+"id": "p1_1",
+"set": "fic",
+"number": "200",
+"booster": null,
+"promo_types": null,
+"eur": null,
+"eur_foil": 1.0,
+"usd": null,
+"released": "2020-01-01",
+"finishes": ""
+},
+{
+"id": "p2_1",
+"number": "97s",
+"booster": 1,
+"promo_types": "",
+"eur": null,
+"eur_foil": 4.0,
+"usd": null,
+"released": null,
+"finishes": [
+"nonfoil",
+"foil"
+],
+"set_code": "fic"
+},
+{
+"id": "p3_0",
+"set": "p30a",
+"number": "",
+"booster": 1,
+"promo_types": "prerelease",
+"eur": 2.0,
+"eur_foil": null,
+"usd": null,
+"released": "2024-08-02",
+"finishes": "nonfoil,foil"
+},
+{
+"id": "p4_0",
+"set": "fic",
+"number": "★5",
+"booster": null,
+"promo_types": [
+"stamped"
+],
+"eur": 2.0,
+"eur_foil": null,
+"usd": null,
+"released": "2024-08-02",
+"finishes": "nonfoil,foil"
+},
+{
+"id": "p5_1",
+"set": "blb",
+"number": "97",
+"booster": null,
+"promo_types": null,
+"eur": 2.0,
+"eur_foil": 1.0,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": "etched"
+},
+{
+"id": "p6_1",
+"set": "blb",
+"number": "97",
+"booster": false,
+"promo_types": [
+"stamped"
+],
+"eur": 2.0,
+"eur_foil": null,
+"usd": 1.5,
+"released": "2020-01-01",
+"finishes": ""
+},
+{
+"id": "p7_0",
+"number": "97s",
+"booster": 1,
+"promo_types": null,
+"eur": 10.0,
+"eur_foil": 1.0,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": "nonfoil",
+"set_code": "plst"
+}
+],
+"edited": {
+"id": "p5_1",
+"set": "blb",
+"number": "97",
+"booster": null,
+"promo_types": null,
+"eur": 2.0,
+"eur_foil": 1.0,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": "etched",
+"foil": false
+},
+"twins": [],
+"pick": null,
+"likes": [
+[
+true,
+true,
+true,
+false,
+0.5,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+true,
+true,
+false,
+1000000000.0,
+"􏿍􏿏􏿍􏿏􏿒􏿏􏿎􏿒􏿏􏿎"
+],
+[
+true,
+false,
+false,
+false,
+1000000000.0,
+""
+],
+[
+true,
+false,
+false,
+true,
+2.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+false,
+true,
+true,
+2.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+true,
+true,
+false,
+2.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+true,
+true,
+true,
+2.0,
+"􏿍􏿏􏿍􏿏􏿒􏿏􏿎􏿒􏿏􏿎"
+],
+[
+true,
+false,
+false,
+true,
+10.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+]
+],
+"order": [
+5,
+2,
+7,
+6,
+3,
+4,
+0,
+1
+]
+},
+{
+"game": "mtg",
+"rows": [
+{
+"id": "p0_1",
+"set": "plst",
+"number": null,
+"booster": true,
+"promo_types": null,
+"eur": 2.0,
+"eur_foil": 1.0,
+"usd": null,
+"released": "2024-08-02",
+"finishes": "foil"
+},
+{
+"id": "p1_0",
+"set": "blb",
+"number": "1",
+"booster": true,
+"promo_types": [
+"stamped"
+],
+"eur": 2.0,
+"eur_foil": 4.0,
+"usd": null,
+"released": null,
+"finishes": ""
+},
+{
+"id": "p2_0",
+"set": "blb",
+"number": "AKH-97",
+"booster": 1,
+"promo_types": null,
+"eur": 0.5,
+"eur_foil": 1.0,
+"usd": null,
+"released": "2024-08-02",
+"finishes": ""
+},
+{
+"id": "p3_0",
+"number": "",
+"booster": null,
+"promo_types": "",
+"eur": 2.0,
+"eur_foil": 4.0,
+"usd": null,
+"released": "2024-08-02",
+"finishes": null,
+"set_code": "p30a"
+},
+{
+"id": "p4_0",
+"number": "97",
+"booster": 0,
+"promo_types": [
+"stamped"
+],
+"eur": 0.5,
+"eur_foil": 4.0,
+"usd": null,
+"released": null,
+"finishes": "nonfoil",
+"set_code": "akh"
+},
+{
+"id": "p5_0",
+"set": "pblb",
+"number": "97",
+"booster": 1,
+"promo_types": null,
+"eur": 0.5,
+"eur_foil": null,
+"usd": null,
+"released": "",
+"finishes": "nonfoil"
+},
+{
+"id": "p6_1",
+"set": "blb",
+"number": "97s",
+"booster": false,
+"promo_types": "prerelease",
+"eur": 10.0,
+"eur_foil": null,
+"usd": null,
+"released": "2024-08-02",
+"finishes": "nonfoil,foil"
+}
+],
+"edited": {
+"id": "p5_0",
+"set": "pblb",
+"number": "97",
+"booster": 1,
+"promo_types": null,
+"eur": 0.5,
+"eur_foil": null,
+"usd": null,
+"released": "",
+"finishes": "nonfoil",
+"foil": true
+},
+"twins": [
+"p2",
+"p5"
+],
+"pick": "p0_1",
+"likes": [
+[
+false,
+false,
+false,
+true,
+1.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+true,
+false,
+true,
+4.0,
+""
+],
+[
+true,
+true,
+false,
+false,
+1.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+true,
+true,
+true,
+4.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+true,
+true,
+true,
+4.0,
+""
+],
+[
+true,
+true,
+false,
+true,
+0.5,
+""
+],
+[
+true,
+false,
+true,
+true,
+10.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+]
+],
+"order": [
+5,
+6,
+2,
+4,
+0,
+1,
+3
+]
+},
+{
+"game": "mtg",
+"rows": [
+{
+"id": "p0_1",
+"number": "",
+"booster": 1,
+"promo_types": [
+"stamped"
+],
+"eur": 0.5,
+"eur_foil": 1.0,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": "nonfoil,foil",
+"set_code": "p30a"
+},
+{
+"id": "p1_1",
+"set": "fic",
+"number": "12",
+"booster": 0,
+"promo_types": "prerelease",
+"eur": 2.0,
+"eur_foil": null,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": "nonfoil"
+},
+{
+"id": "p2_0",
+"set": "akh",
+"number": "97s",
+"booster": 0,
+"promo_types": [
+"stamped"
+],
+"eur": 2.0,
+"eur_foil": 1.0,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": "etched"
+},
+{
+"id": "p3_1",
+"number": "97",
+"booster": false,
+"promo_types": null,
+"eur": 2.0,
+"eur_foil": 1.0,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": "",
+"set_code": "blb"
+}
+],
+"edited": {
+"id": "p3_1",
+"number": "97",
+"booster": false,
+"promo_types": null,
+"eur": 2.0,
+"eur_foil": 1.0,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": "",
+"set_code": "blb",
+"foil": false
+},
+"twins": [],
+"pick": "p0_1",
+"likes": [
+[
+false,
+false,
+false,
+true,
+0.5,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+false,
+true,
+true,
+2.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+true,
+true,
+true,
+2.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+true,
+true,
+false,
+2.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+]
+],
+"order": [
+3,
+2,
+0,
+1
+]
+},
+{
+"game": "mtg",
+"rows": [
+{
+"id": "p0_0",
+"set": "dom",
+"number": "",
+"booster": 0,
+"promo_types": "",
+"eur": 2.0,
+"eur_foil": 1.0,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": "foil"
+},
+{
+"id": "p1_1",
+"set": "dom",
+"number": "12a",
+"booster": false,
+"promo_types": null,
+"eur": 2.0,
+"eur_foil": 4.0,
+"usd": 1.5,
+"released": null,
+"finishes": null
+},
+{
+"id": "p2_1",
+"set": "plst",
+"number": "12a",
+"booster": 1,
+"promo_types": "",
+"eur": 0,
+"eur_foil": null,
+"usd": null,
+"released": "2024-08-02",
+"finishes": null
+},
+{
+"id": "p3_1",
+"number": "12",
+"booster": 1,
+"promo_types": [
+"stamped"
+],
+"eur": 0.5,
+"eur_foil": 4.0,
+"usd": null,
+"released": "2020-01-01",
+"finishes": [
+"nonfoil",
+"foil"
+],
+"set_code": "fic"
+},
+{
+"id": "p4_1",
+"set": "fic",
+"number": "097",
+"booster": 0,
+"promo_types": "prerelease",
+"eur": 0.5,
+"eur_foil": null,
+"usd": 1.5,
+"released": "2024-08-02",
+"finishes": null
+},
+{
+"id": "p5_0",
+"set": "akh",
+"number": "97",
+"booster": null,
+"promo_types": "",
+"eur": 2.0,
+"eur_foil": 4.0,
+"usd": 1.5,
+"released": "2020-01-01",
+"finishes": null
+},
+{
+"id": "p6_1",
+"set": "p30a",
+"number": "AKH-97",
+"booster": null,
+"promo_types": "",
+"eur": 0.5,
+"eur_foil": 4.0,
+"usd": 1.5,
+"released": "2020-01-01",
+"finishes": "etched"
+}
+],
+"edited": {
+"id": "p3_1",
+"number": "12",
+"booster": 1,
+"promo_types": [
+"stamped"
+],
+"eur": 0.5,
+"eur_foil": 4.0,
+"usd": null,
+"released": "2020-01-01",
+"finishes": [
+"nonfoil",
+"foil"
+],
+"set_code": "fic",
+"foil": false
+},
+"twins": [],
+"pick": null,
+"likes": [
+[
+true,
+true,
+true,
+false,
+2.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+true,
+true,
+false,
+2.0,
+""
+],
+[
+true,
+true,
+false,
+true,
+1000000000.0,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+false,
+false,
+true,
+0.5,
+"􏿍􏿏􏿍􏿏􏿒􏿏􏿎􏿒􏿏􏿎"
+],
+[
+true,
+true,
+true,
+true,
+0.5,
+"􏿍􏿏􏿍􏿋􏿒􏿏􏿇􏿒􏿏􏿍"
+],
+[
+true,
+true,
+true,
+false,
+2.0,
+"􏿍􏿏􏿍􏿏􏿒􏿏􏿎􏿒􏿏􏿎"
+],
+[
+true,
+true,
+true,
+true,
+0.5,
+"􏿍􏿏􏿍􏿏􏿒􏿏􏿎􏿒􏿏􏿎"
+]
+],
+"order": [
+3,
+2,
+1,
+0,
+5,
+4,
+6
+]
+}
+]
+}

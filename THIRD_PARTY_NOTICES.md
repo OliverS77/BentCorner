@@ -5,7 +5,7 @@ Das Programm und dieses Repository enthalten folgende Komponenten Dritter. Sie g
 behalten ihre eigenen Lizenzen. Der Quellcode von Bent°Corner selbst steht unter der GPL-3.0 mit Zusatzbedingungen
 nach § 7 (`LICENSE`); Marken-Assets in `brand/` sind ausgenommen (`brand/BRAND.md`).
 
-Direkt im Repository liegen davon nur die Schriften in `fonts/` (mit `OFL-Inter.txt`, `OFL-Barlow.txt` bzw.
+Von den Teilen der Desktop-App liegen direkt im Repository nur die Schriften in `fonts/` (mit `OFL-Inter.txt`, `OFL-Barlow.txt` bzw.
 `OFL-Noto.txt`). Das Bildmodell DINOv2-small lädt `build.ps1` beim Bauen von Hugging Face (gepackte und
 fp16-Fassung, feste Version, Prüfsumme); beide Fassungen stecken im Programm. Die Bibliotheken
 werden über `requirements.txt` (feste Versionen) installiert und beim Bauen in die .exe gepackt. Diese Datei,
@@ -91,6 +91,23 @@ Jahre nach der letzten Weitergabe dieser Version. Text der LGPL-2.1 unter `licen
 
 ⁷ **setuptools** wird von PyInstaller mit eingepackt, Bent°Corner nutzt es nicht selbst.
 
+## Web app (web/scan)
+
+The web app's notices are in `web/scan/LICENSES.txt` (in the app: Help → Licences).
+Of these, this repository contains:
+
+| Component | Version | Licence (SPDX) | Files |
+|---|---|---|---|
+| libsodium.js ("sumo") | 0.7.15 (libsodium 1.0.20) | ISC | `web/scan/vendor/sodium-sumo-0.7.15.mjs`, `vendor/LICENSE-libsodium.txt` |
+| Font Inter | – | OFL-1.1 | `web/scan/fonts/Inter_18pt-*.ttf`, `fonts/OFL-Inter.txt` |
+| Font Barlow Semi Condensed | – | OFL-1.1 | `web/scan/fonts/BarlowSemiCondensed-SemiBold.ttf`, `fonts/OFL-Barlow.txt` |
+| Font BC Symbols (subset of Noto Sans Symbols/Symbols 2/Math) | – | OFL-1.1 | `web/scan/fonts/BCSymbols-Regular.woff2`, `fonts/OFL-Noto.txt` |
+| Word lists zxcvbn-ts (extract) | common 4.1.3, de/en 4.1.1 | MIT; commonWords ODC-BY (OPUS, https://opendatacommons.org/licenses/by/1-0/) | `web/scan/assets/codewords.txt.gz` |
+| Notices for ONNX Runtime | 1.30.0 | – (file by Microsoft, unchanged) | `web/scan/vendor/ThirdPartyNotices-onnxruntime.txt` |
+
+Not in this repository, only in the packaged web app: ONNX Runtime Web 1.30.0 (MIT), DINOv2 small (Apache-2.0),
+PP-OCRv4 / RapidOCR (Apache-2.0) – their notices are also in `web/scan/LICENSES.txt`.
+
 ## Frühere Versionen
 
 Frühere Versionen: 0.9.4 und 0.9.5 enthielten zusätzlich OpenSSL 3 (libcrypto-3-x64.dll, libssl-3-x64.dll;
@@ -172,7 +189,7 @@ Nachnamen).
   > OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
   > DEALINGS IN THE SOFTWARE.
 
-- **commonWords:** OpenSubtitles 2024 via OPUS (Helsinki-NLP), ODC-BY – https://opus.nlpl.eu/. Die Daten gehen auf die
+- **commonWords:** OpenSubtitles 2024 via OPUS (Helsinki-NLP), ODC-BY (https://opendatacommons.org/licenses/by/1-0/) – https://opus.nlpl.eu/. Die Daten gehen auf die
   Untertitel-Beitragenden und Rechteinhaber zurück; enthalten ist eine verarbeitete Ableitung (zerlegt,
   Häufigkeiten, normiert, gefiltert). (NOTICE.md von language-de/-en)
 

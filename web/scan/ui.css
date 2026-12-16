@@ -1,0 +1,1203 @@
+/* Bent°Corner Scan – the app's grayscale look (website palette), no accent. Keys = "B · OP-XY knapp". */
+@font-face { font-family: "Inter"; src: url("./fonts/Inter_18pt-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("./fonts/Inter_18pt-Medium.ttf") format("truetype"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Barlow"; src: url("./fonts/BarlowSemiCondensed-SemiBold.ttf") format("truetype"); font-weight: 600; font-display: swap; }
+/* BC Symbols (desktop 0.9.7.23, Noto subsets, OFL – fonts/OFL-Noto.txt): the symbols Inter/Barlow lack (⇄ ✦ ⚙ …), from our
+   own server only. Added to the two families by unicode-range, so every font stack keeps working; Inter keeps its own
+   glyphs. Same weights as the faces above (a weight range would lose against them). Loads only when a symbol shows. */
+@font-face { font-family: "BC Symbols"; src: url("./fonts/BCSymbols-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Barlow"; src: url("./fonts/BCSymbols-Regular.woff2") format("woff2"); font-weight: 600; font-display: swap; unicode-range: U+2016, U+2190-2195, U+2197, U+21B6-21B7, U+21BA-21BB, U+21C4-21C6, U+22EE-22EF, U+2315, U+24D8, U+2500, U+25A3, U+25A6, U+25AD, U+25B2, U+25B4, U+25B8, U+25BC, U+25BE, U+25C6, U+25C8-25C9, U+25CB, U+25CF, U+2605-2606, U+2630, U+2665, U+2691, U+2699, U+26A0, U+26C9, U+270E, U+2713, U+2715, U+2717, U+2726, U+273A, U+2744, U+27F2-27F3, U+2912, U+2B06, U+2B21, U+FF0B; }
+@font-face { font-family: "Inter"; src: url("./fonts/BCSymbols-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+21B6-21B7, U+21C4-21C6, U+22EE-22EF, U+2315, U+24D8, U+2500, U+25A3, U+25A6, U+25AD, U+25B4, U+25B8, U+25BE, U+25C8-25C9, U+2630, U+2691, U+2699, U+26C9, U+270E, U+2715, U+2726, U+273A, U+2744, U+27F2-27F3, U+2912, U+2B21, U+FF0B; }
+@font-face { font-family: "Inter"; src: url("./fonts/BCSymbols-Regular.woff2") format("woff2"); font-weight: 500; font-display: swap; unicode-range: U+21B6-21B7, U+21C4-21C6, U+22EE-22EF, U+2315, U+24D8, U+2500, U+25A3, U+25A6, U+25AD, U+25B4, U+25B8, U+25BE, U+25C8-25C9, U+2630, U+2691, U+2699, U+26C9, U+270E, U+2715, U+2726, U+273A, U+2744, U+27F2-27F3, U+2912, U+2B21, U+FF0B; }
+:root {
+  --bg: #141416; --light: #202023; --dark: #060607; --surface: #18181a; --line: #2a2a2c; --line2: #3d3d40;
+  --text: #ededed; --text2: #b5b5b5; --muted: #8e8e8e; --dim: #686868; --hi: #ffffff;
+  --glow: rgba(255,255,255,.9); --sel-bg: #d9d9d9; --sel-fg: #111; --sk1: #1c1c1e; --sk2: #252528; --edge: rgba(255,255,255,.06); --well: #060607; --logo: #f2f2f3; --gbar-bg: #070708;
+  --mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, "BC Symbols", monospace;
+  --safe-t: env(safe-area-inset-top, 0px); --safe-b: env(safe-area-inset-bottom, 0px);
+  --gbar: 34px;
+  --corner: 118px;                        /* top right: Orbit + profile key (14 + 44 + 8 + 44 + 8) – rows end before it */                           /* the game bar at the very top (Oliver 29.11.2026) */
+  --tabs: calc(var(--safe-t) + var(--gbar));   /* the screens start below the phone's status bar and the game bar … */
+  --nav: calc(68px + var(--safe-b));      /* … and end above the bottom nav */
+  --ease: cubic-bezier(.2,.9,.3,1); --spring: cubic-bezier(.3,1.35,.5,1);
+}
+/* light (Settings → Appearance, or the phone's own setting): the same grays turned over – selection stays contrast,
+   i.e. the darkest here. The camera screen keeps the dark look (it lies over the picture). */
+:root[data-theme="light"] { --bg: #ececee; --light: #ffffff; --dark: #c9c9ce; --surface: #e4e4e7; --line: #d6d6da;
+  --line2: #bdbdc2; --text: #161618; --text2: #46464a; --muted: #6e6e73; --dim: #98989d; --hi: #000000;
+  --glow: rgba(0,0,0,.35); --sel-bg: #1d1d1f; --sel-fg: #f2f2f2; --sk1: #e1e1e4; --sk2: #d5d5d9; --edge: rgba(255,255,255,.7); --well: #f7f7f8; --logo: #2c2c2f; --gbar-bg: #d6d6da; }
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) { --bg: #ececee; --light: #ffffff; --dark: #c9c9ce; --surface: #e4e4e7; --line: #d6d6da;
+  --line2: #bdbdc2; --text: #161618; --text2: #46464a; --muted: #6e6e73; --dim: #98989d; --hi: #000000;
+  --glow: rgba(0,0,0,.35); --sel-bg: #1d1d1f; --sel-fg: #f2f2f2; --sk1: #e1e1e4; --sk2: #d5d5d9; --edge: rgba(255,255,255,.7); --well: #f7f7f8; --logo: #2c2c2f; --gbar-bg: #d6d6da; }
+}
+#scan, .nav.cam, .gbar.cam { --bg: #141416; --light: #202023; --dark: #060607; --surface: #18181a; --line: #2a2a2c; --line2: #3d3d40;
+  --text: #ededed; --text2: #b5b5b5; --muted: #8e8e8e; --dim: #686868; --hi: #ffffff;
+  --glow: rgba(255,255,255,.9); --sel-bg: #d9d9d9; --sel-fg: #111; --sk1: #1c1c1e; --sk2: #252528; --edge: rgba(255,255,255,.06); --well: #060607; --logo: #f2f2f3; --gbar-bg: #070708; color: var(--text); }
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; background: var(--bg); color: var(--text); overflow: hidden; overflow-x: clip; overscroll-behavior: none;
+             transition: background-color .25s; }
+body { font: 15px/1.4 "Inter", system-ui, sans-serif; -webkit-user-select: none; user-select: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+[hidden] { display: none !important; }
+.screen { position: fixed; inset: 0; }
+
+/* keys */
+.key { min-width: 52px; height: 52px; border-radius: 12px; background: var(--bg); flex: none; display: grid; place-items: center;
+       box-shadow: 3px 3px 6px var(--dark), -3px -3px 6px var(--light), inset 0 1px 0 var(--edge);
+       color: var(--text); font: 600 13px "Barlow"; letter-spacing: .1em; text-transform: uppercase; }
+.key:active { transform: translateY(1px);
+              box-shadow: 1px 1px 2px var(--dark), -1px -1px 2px var(--light), inset 0 1px 0 rgba(255,255,255,.03); }
+.key:disabled { color: var(--dim); box-shadow: 0 0 0 1px var(--line); }
+.key.on:disabled { color: var(--text); }   /* done ("AI ready"): flat but at full brightness */
+.key svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.6; }
+.key.wide { flex: 1; padding: 0 18px; min-height: 44px; }   /* flex: 1 = basis 0: in a column it would give its height away */
+.key.big { width: 100%; height: 60px; font-size: 15px; }
+.key .ld { position: absolute; margin: -30px 0 0 30px; width: 6px; height: 6px; border-radius: 50%; background: var(--dim); }
+.key.on .ld { background: var(--hi); box-shadow: 0 0 6px var(--glow); }
+.key { position: relative; }
+.row { display: flex; gap: 12px; margin-top: 14px; }
+.row .key { height: 56px; }
+.row .key.sq { width: 56px; }
+
+/* bottom nav: five keys, the lit one bright (icon + word), the rest dim; Scan the big round key in the middle, raised
+   like the app's keys; the lamp (° of Bent°Corner) over the lit key wanders along */
+.nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 3; height: var(--nav); padding: 6px 8px var(--safe-b);
+       display: flex; align-items: flex-start; background: var(--bg); border-top: 1px solid var(--line); transition: background-color .25s; }
+/* every word on one line at the bottom (Oliver 16.11.2026, v2: the same room above the Scan key and below the words) */
+.nav button { flex: 1; height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; padding-bottom: 2px;
+              color: var(--dim); font: 600 10.5px "Barlow"; letter-spacing: .12em; text-transform: uppercase; transition: color .2s; }
+.nav button svg { width: 23px; height: 23px; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
+                  transition: transform .3s var(--spring); }
+.nav button > span { text-align: center; line-height: 1.15; }   /* "Lists | Orbit": two lines like the PC's Logs/Stats */
+.nav button.on { color: var(--hi); }
+.nav button.on svg { transform: translateY(-1px) scale(1.06); }
+.nav button:active svg { transform: scale(.9); }
+svg .f { fill: currentColor; stroke: none; }
+.nav .orb-run { transform-box: view-box; transform-origin: 12px 12px; }
+.nav .lap .orb-run { animation: orb-lap .78s cubic-bezier(.33, 1, .68, 1); }
+@keyframes orb-lap { to { transform: rotate(-360deg); } }
+/* Oliver 16.11.2026 (v2): the Scan key in the middle, as high as wide (40 × 40), raised like the app's keys (neumorph) –
+   the other icons stay flat; inside the bar's height, 7 px above it as below the words */
+.nav .big { gap: 2px; }   /* 40 + 2 + the word fit the 56 px column: the key keeps its full 40 × 40 */
+.nav .big svg { flex: none; box-sizing: border-box; width: 40px; height: 40px; padding: 9px; margin: 0; border-radius: 13px; background: var(--bg); color: var(--text);
+                box-shadow: 3px 3px 7px var(--dark), -2px -2px 5px var(--light), inset 0 1px 0 var(--edge), 0 0 0 1px var(--line); }
+.nav .big.on svg { color: var(--hi); transform: none; box-shadow: 3px 3px 7px var(--dark), -2px -2px 5px var(--light), inset 0 1px 0 var(--edge),
+                   0 0 0 1.5px var(--hi), 0 0 10px var(--glow); }
+.nav .big:active svg { transform: scale(.94); }
+.navdot { position: absolute; left: -3px; top: 3px; width: 6px; height: 6px; border-radius: 50%; background: var(--hi); box-shadow: 0 0 8px var(--glow);
+          transition: transform .45s var(--spring), opacity .2s; }
+.navdot.off { opacity: 0; }
+
+/* page transitions (shell.js): the new screen slides in from the side its key sits on, or rises a little */
+.in-r { animation: in-r .32s var(--ease); }
+.in-l { animation: in-l .32s var(--ease); }
+.in-up { animation: in-up .28s var(--ease); }
+.in-over { animation: in-over .36s var(--ease); }   /* without View Transitions: the life counter comes up */
+.in-under { animation: in-up .28s var(--ease); }
+@keyframes in-over { from { transform: translateY(100%); } }
+@keyframes in-r { from { transform: translateX(28px); opacity: 0; } }
+@keyframes in-l { from { transform: translateX(-28px); opacity: 0; } }
+@keyframes in-up { from { transform: translateY(14px); opacity: 0; } }
+
+/* home */
+.start { position: absolute; inset: var(--tabs) 0 var(--nav) 0; padding: 40px 28px 24px;   /* the Scan key stays inside the nav (Oliver 16.11.2026) – no extra room under the button */
+         display: flex; flex-direction: column; overflow-y: auto; }
+.lang { position: absolute; right: var(--corner); top: calc(var(--tabs) + 16px); display: flex; gap: 4px; z-index: 1; }
+.lang button { padding: 10px 12px; border-radius: 8px; color: var(--dim); font: 600 12px "Barlow"; letter-spacing: .14em; }
+.lang button.on { color: var(--hi); box-shadow: 0 0 0 1px var(--line2); }
+/* the logo's card as an SVG (Oliver 29.11.: the mark drawn from two CSS boxes let the grey flap stick out over the
+   card's outline) – the flap sits in the fold; same box as before (64 × 86), the tilted corners may reach over it */
+.logo { display: block; width: 64px; height: 86px; margin-bottom: 26px; flex: none; overflow: visible; }
+.logo .c { fill: var(--logo); }
+.logo .b { fill: #8a8a8e; }
+.start h1 { font: 600 34px/1.05 "Barlow"; text-transform: uppercase; letter-spacing: .02em; }
+.start p { color: var(--text2); margin-top: 14px; }
+.start .sec { margin-top: 28px; font: 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); font-weight: 400; }
+.start .sec + .spec { margin-top: 8px; }
+.spec div b.dim { color: var(--muted); }
+.spec a.lic { color: var(--muted); }
+.spec { margin-top: 26px; border-top: 1px solid var(--line); }
+.spec div { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line);
+            font: 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.spec div b { color: var(--text); font-weight: 400; white-space: nowrap; }
+.bar { height: 6px; border-radius: 3px; background: var(--well); box-shadow: inset 0 0 0 1px var(--line); margin-top: 10px; overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: var(--hi); transition: width .2s; }
+.start .hint { font-size: 13px; color: var(--muted); margin-top: 12px; }
+.start .err { font-size: 14px; color: var(--hi); margin-top: 14px; padding: 12px 14px; border-radius: 10px; box-shadow: 0 0 0 1px var(--line2); }
+.start .go { margin-top: auto; padding-top: 28px; position: relative; }   /* relative: the loading card's place above the key */
+.start .rs-fold { margin-top: 6px; }
+.start .rs-fold .sec:first-of-type { margin-top: 10px; }
+
+/* scanning */
+#video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #0c0c0d; }
+.frame { position: absolute; }
+/* the found card (scanner's quad): a faint outline, its top edge a little stronger – the only thing drawn over the
+   camera (no frame: where the card lies doesn't matter, Oliver 04.11.2026); it fades in and out */
+.quad { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; transition: opacity .25s; }
+.quad.off { opacity: 0; }
+.quad polygon { fill: rgba(255,255,255,.03); stroke: rgba(255,255,255,.55); stroke-width: 1.5; stroke-linejoin: round; }
+.quad polyline { fill: none; stroke: rgba(255,255,255,.8); stroke-width: 3; stroke-linecap: round; }
+.quad.hit polygon { fill: rgba(255,255,255,.28); }
+/* a hit (Settings → "Hit from"): the glow stays brighter and fades slowly (the desktop's tile glow, 1.4 s) */
+.quad.bighit polygon { animation: bighitq 1.4s ease-out both; }
+@keyframes bighitq { from { fill: rgba(255,255,255,.4); } to { fill: rgba(255,255,255,.05); } }
+/* "+1 · counted": a key of the app with its lamp lit */
+.chip { position: absolute; left: 50%; transform: translateX(-50%); padding: 0 16px 0 14px; height: 40px; border-radius: 12px;
+        display: flex; align-items: center; gap: 10px; white-space: nowrap; background: var(--bg); color: var(--hi);
+        box-shadow: 3px 3px 6px var(--dark), -3px -3px 6px var(--light), inset 0 1px 0 var(--edge);
+        font: 600 14px "Barlow"; letter-spacing: .12em; text-transform: uppercase; animation: pop .24s cubic-bezier(.3,1.6,.5,1); }
+.chip::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--hi); box-shadow: 0 0 8px var(--glow); }
+@keyframes pop { from { transform: translateX(-50%) scale(.85); opacity: 0; } }
+.top { position: absolute; left: 0; right: 0; top: var(--tabs); padding: 12px 16px 0; display: flex; align-items: center; gap: 10px;
+       justify-content: flex-end; }
+#scan .top { padding-right: var(--corner); }   /* the profile button holds the right corner (14 + 44 px): no key under it (14.11.) */
+/* the status bar (logic/stagebar.js – the desktop's status tile): on top of the bottom panel, always the same height,
+   so nothing moves when it changes; only opacity and transform animate. The chain: one column per step, its word over
+   a segment – reached ones lit, skipped ones dim, the current one with a light running along it. */
+.stagebar { position: absolute; left: 16px; right: 16px; bottom: calc(100% + 10px); height: 54px; padding: 8px 14px 0;
+            border-radius: 16px; background: rgba(20,20,22,.78); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+            box-shadow: 0 0 0 1px var(--line); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.stagebar { transition: opacity .2s; }
+.stagebar.away { opacity: 0; pointer-events: none; }
+.stagebar .chain { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px; transition: opacity .25s; }
+.stagebar .chain.off { opacity: 0; }
+.stagebar .st { min-width: 0; }
+.stagebar .st b { display: block; font: 600 9px "Barlow"; letter-spacing: .07em; text-transform: uppercase; color: var(--text2);
+                  white-space: nowrap; overflow: hidden; text-overflow: clip; opacity: .35; transition: opacity .25s; }
+.stagebar .st i { position: relative; display: block; height: 3px; margin-top: 3px; border-radius: 1px; overflow: hidden;
+                  background: rgba(255,255,255,.12); }
+.stagebar .st i::before { content: ""; position: absolute; inset: 0; background: rgba(255,255,255,.85); opacity: 0; transition: opacity .25s; }
+.stagebar .st i::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 34%; opacity: 0;
+                         background: linear-gradient(90deg, rgba(255,255,255,0), #fff, rgba(255,255,255,0)); }
+.stagebar .st.done b, .stagebar .st.now b { opacity: 1; }
+.stagebar .st.done i::before { opacity: 1; }
+.stagebar .st.now i::before { opacity: .55; }
+.stagebar .st.now i::after { opacity: 1; animation: runner .9s linear infinite; }
+@keyframes runner { from { transform: translateX(-100%); } to { transform: translateX(300%); } }
+.stagebar .line { display: flex; align-items: center; gap: 10px; height: 22px; margin-top: 4px;
+                  font: 11px var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--text2); white-space: nowrap; }
+.stagebar .how { overflow: hidden; text-overflow: ellipsis; transition: opacity .12s; }
+.stagebar .how.fade { opacity: 0; }
+.stagebar .tms { margin-left: auto; color: var(--dim); flex: none; }   /* not .ms: that is the mana symbol */
+.stagebar .tms:empty { display: none; }
+.stagebar .lamp { margin-top: 0; }
+@media (max-width: 380px) { .stagebar .line { font-size: 10px; letter-spacing: .02em; } }   /* SE: the desktop's long texts fit */
+@media (prefers-reduced-motion: reduce) { .stagebar .st.now i::after { animation: none; transform: translateX(100%); } }
+/* the lamp is the ° of Bent°Corner: a ring while looking, a lit dot on a hit */
+.lamp { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--muted); flex: none; margin-top: -6px;
+        transition: background .2s, box-shadow .2s, border-color .2s; }
+.lamp.on { background: var(--hi); border-color: var(--hi); box-shadow: 0 0 8px var(--glow); }
+.lamp.busy { border-color: var(--hi); }
+/* debug display at the top (tap the status bar) */
+.diag { position: absolute; left: 16px; right: 16px; top: calc(var(--tabs) + 64px); z-index: 2; padding: 10px 14px;
+        border-radius: 14px; background: rgba(20,20,22,.9); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+        box-shadow: 0 0 0 1px var(--line2); font: 11px var(--mono); letter-spacing: .06em; color: var(--muted); }
+.diag b { color: var(--hi); font-weight: 400; }
+.diag .hd { color: var(--text); text-transform: uppercase; }
+.diag .rates { display: flex; gap: 14px; margin-top: 6px; flex-wrap: wrap; }
+.diag .st { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px 10px; margin-top: 8px;
+            padding-top: 8px; border-top: 1px solid var(--line); }
+.diag .st div { display: flex; justify-content: space-between; gap: 6px; }
+.diag .st .sum span { color: var(--text); }
+.diag .rd { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.diag .rd.cam { white-space: normal; }
+/* the thread buttons (debug display): dimmed, the stored one at full brightness (no ticks – the house style) */
+.diag .rd.thr button { margin-left: 6px; padding: 2px 10px; font: inherit; color: inherit; background: transparent;
+  border: 1px solid var(--line); border-radius: 6px; opacity: 0.55; cursor: pointer; }
+.diag .rd.thr button.on { opacity: 1; }   /* the camera line wraps: the user reads it out to us */
+.diag .lg { margin-top: 6px; font-size: 10px; color: var(--dim); }
+.diag .lg div { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.diag .ft { margin-top: 8px; color: var(--dim); font-size: 10px; }
+.bottom { position: absolute; left: 0; right: 0; bottom: var(--nav); padding: 14px 16px 16px; background: var(--bg);
+          border-top: 1px solid var(--line); border-radius: 24px 24px 0 0; }
+.last { display: flex; align-items: center; gap: 12px; height: 76px; }
+/* paused (the desktop's bar item: icon and text #ff5252 while paused) */
+#pause .pl { display: none; }
+#pause.on { color: #ff5252; }
+#pause.on .ps { display: none; }
+#pause.on .pl { display: inline; }
+.lamp.off { border-color: #ff5252; }
+/* the biggest hit: one quiet row over the last card – grey like the desktop's tile (strongest text for the price) */
+.tophit { display: flex; align-items: center; gap: 10px; width: 100%; height: 40px; margin: -4px 0 8px; padding: 0 2px;
+          border-bottom: 1px solid var(--line); color: var(--text); text-align: left; position: relative; }
+.tophit .lb { font: 10px var(--mono); letter-spacing: .14em; color: var(--dim); text-transform: uppercase; flex: none; }
+.tophit .thumb { width: 22px; height: 31px; border-radius: 3px; }
+.tophit .nm { flex: 1; min-width: 0; font-size: 14px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tophit .pr { flex: none; font: 600 17px "Barlow"; color: var(--hi); }
+.tophit.empty .nm { color: var(--dim); font-weight: 400; }
+.tophit.empty .thumb { display: none; }
+/* a new biggest hit: the desktop's jump – here a white glow that fades (no colour) */
+.tophit::after { content: ""; position: absolute; inset: -2px -6px; border-radius: 8px; pointer-events: none; opacity: 0;
+                 box-shadow: 0 0 0 1px rgba(255,255,255,.5), 0 0 18px rgba(255,255,255,.25); }
+.tophit.new::after { animation: tophit 2s ease-out both; }
+@keyframes tophit { from { opacity: 1; } to { opacity: 0; } }
+
+/* card image: thumb / NoImage (crossed-out card, like the app) / shimmer while loading */
+.thumb { width: 52px; height: 72px; border-radius: 5px; flex: none; position: relative; overflow: hidden; background: var(--surface); }
+.thumb img, .tile .img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* NoImage (qml NoImage.qml, the user's design 26.10.): a solid card outline and a solid diagonal from bottom left to top
+   right in the text colour at 55 %, a breath of fill – in tiles, strips and lists never text. Not "still loading"
+   (the shimmer below). */
+.none { background: color-mix(in srgb, var(--text) 2.5%, transparent) !important; }
+.none::before { content: ""; position: absolute; inset: 0; border: 1.2px solid color-mix(in srgb, var(--text) 55%, transparent);
+                border-radius: inherit; }
+.none::after { content: ""; position: absolute; inset: 3px;
+               background: linear-gradient(to bottom right, transparent calc(50% - .7px), color-mix(in srgb, var(--text) 55%, transparent)
+                           calc(50% - .6px) calc(50% + .6px), transparent calc(50% + .7px)); }
+.loading { background: linear-gradient(100deg, var(--sk1) 30%, var(--sk2) 50%, var(--sk1) 70%) !important; background-size: 300% 100% !important;
+           animation: shimmer 1.4s linear infinite; }
+@keyframes shimmer { from { background-position: 100% 0; } to { background-position: 0 0; } }
+.meta { flex: 1; min-width: 0; }
+.meta .nm { font-weight: 500; font-size: 16px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.meta .sub { font: 11px var(--mono); letter-spacing: .08em; color: var(--muted); text-transform: uppercase; margin-top: 3px; }
+.meta .sub b { color: var(--text2); font-weight: 400; }
+.meta.empty .nm { color: var(--dim); font-weight: 400; }
+.count { text-align: right; flex: none; }
+.count .num { font: 600 44px/1 "Barlow"; color: var(--hi); letter-spacing: -.01em; }
+.count .lb { font: 10px var(--mono); letter-spacing: .14em; color: var(--dim); text-transform: uppercase; }
+
+/* sheets */
+.veil { position: fixed; inset: 0; z-index: 4; background: rgba(6,6,7,.62); }
+.sheet { position: fixed; z-index: 5; left: 0; right: 0; bottom: 0; max-height: 88dvh; display: flex; flex-direction: column;
+         background: var(--bg); border-radius: 26px 26px 0 0; box-shadow: 0 -1px 0 var(--line2);
+         padding: 10px 16px calc(18px + var(--safe-b)); animation: up .22s cubic-bezier(.2,.9,.3,1); }
+@keyframes up { from { transform: translateY(40%); opacity: 0; } }
+.grab { width: 40px; height: 4px; border-radius: 2px; background: var(--line2); margin: 0 auto 14px; flex: none; }
+.sheet h2 { font: 600 20px "Barlow"; letter-spacing: .08em; text-transform: uppercase; color: var(--hi); }
+.sheet .why { font-size: 13px; color: var(--muted); margin: 4px 0 14px; }
+.tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; overflow-y: auto; min-height: 0; padding: 2px; }
+.tile { border-radius: 14px; background: var(--surface); box-shadow: 0 0 0 1px var(--line); padding: 10px; text-align: left; min-width: 0; }
+.tile .img img { object-fit: contain; }   /* art series & co. aren't 63:88 – show them whole */
+.tile:active { box-shadow: 0 0 0 2px var(--hi); }
+.tile .img { aspect-ratio: 63 / 88; max-height: 190px; margin: 0 auto; border-radius: 7px; position: relative; overflow: hidden; background: var(--surface); }
+.tile .nm { font-weight: 500; font-size: 14px; margin-top: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tile .sub { font: 11px var(--mono); color: var(--muted); letter-spacing: .06em; text-transform: uppercase; margin-top: 2px; }
+
+/* list */
+.page { position: absolute; inset: var(--tabs) 0 var(--nav) 0; padding: 14px 16px 0; display: flex; flex-direction: column; }
+.head { display: flex; align-items: center; gap: 12px; flex: none; }
+.head h1 { font: 600 24px "Barlow"; letter-spacing: .06em; text-transform: uppercase; flex: 1; }
+/* the first row is never lower than the keys top right (Orbit + profile): what follows starts below them (Oliver 29.11.) */
+.page .head { min-height: 44px; }
+#page-card .head h1 { font-size: 19px; line-height: 1.18; letter-spacing: .05em; }   /* a card's long name: a size smaller (Oliver 29.11.) */
+.head .tot { font: 11px var(--mono); color: var(--muted); letter-spacing: .1em; text-transform: uppercase; }
+.rule { height: 1px; background: var(--line); margin-top: 14px; flex: none; }
+.rows { overflow-y: auto; flex: 1; padding-bottom: 150px; }
+.li { display: flex; align-items: center; gap: 12px; height: 84px; border-bottom: 1px solid var(--line); }
+.li .thumb { width: 44px; height: 61px; }
+.pback { display: block; flex: none; box-shadow: 0 0 0 1px var(--line2); image-rendering: auto; }   /* the card back (logic/backs.backThumb, PixelBack.qml) */
+.qty { display: flex; align-items: center; gap: 6px; flex: none; }
+.qty .key { min-width: 44px; width: 44px; height: 44px; border-radius: 10px; font-size: 18px; }
+.qty .q { width: 28px; text-align: center; font: 600 20px "Barlow"; color: var(--hi); }
+.empty-list { color: var(--dim); margin-top: 24px; }
+.listfoot { position: absolute; left: 0; right: 0; bottom: var(--nav); padding: 14px 16px 14px; background: var(--bg); border-top: 1px solid var(--line); }
+.listfoot .row { margin-top: 0; }
+.note { font-size: 12px; color: var(--dim); margin-bottom: 12px; }
+.toast { position: fixed; z-index: 6; left: 50%; transform: translateX(-50%); bottom: calc(var(--nav) + max(170px, var(--selbar, 0px) + 16px));   /* above the library's choice bar */
+         padding: 10px 16px; border-radius: 12px;
+         background: var(--surface); box-shadow: 0 0 0 1px var(--line2); font-size: 14px; max-width: calc(100vw - 32px); width: max-content; text-align: center; }
+/* "Licenses" (LICENSES.txt of the build): quiet, underlined like the website's footer links */
+.lic { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line2); }
+
+/* library (lib.js): like the desktop app's Bibliothek – pills for modes and the not-yet parts, tiles per print */
+.tabs .tab { padding: 0 6px; gap: 8px; }
+.pill { height: 32px; padding: 0 14px; border-radius: 16px; box-shadow: 0 0 0 1px var(--line2); color: var(--text2);
+        font-size: 13px; white-space: nowrap; flex: none; }
+.pill.on { background: var(--sel-bg); color: var(--sel-fg); box-shadow: none; font-weight: 500; }
+.pill[data-soon] { color: var(--muted); }
+.modes, .chipbar { display: flex; gap: 8px; margin-top: 12px; flex: none; overflow-x: auto; scrollbar-width: none;
+                   margin-left: -16px; margin-right: -16px; padding: 0 16px; }
+.modes::-webkit-scrollbar, .chipbar::-webkit-scrollbar { display: none; }
+.chipbar .pill { height: 30px; font-size: 12px; border-style: dashed; }
+.tools { display: flex; gap: 8px; margin-top: 12px; flex: none; }
+.search { flex: 1; min-width: 0; height: 44px; min-height: 44px; border-radius: 12px; border: 0; background: var(--well); color: var(--text);
+          box-shadow: inset 0 0 0 1px var(--line); padding: 0 14px; font: 16px "Inter", system-ui, sans-serif; outline: none;   /* 16 px: iOS zooms into smaller fields on a tap and stays zoomed – then every page slides sideways (iPhone, 04.11.) */
+          -webkit-user-select: text; user-select: text; }
+.search:focus { box-shadow: inset 0 0 0 1px var(--line2); }
+.search::placeholder { color: var(--dim); }
+.sel { height: 44px; border-radius: 12px; border: 0; background: var(--bg); color: var(--text); padding: 0 10px;
+       box-shadow: 0 0 0 1px var(--line2); font: 13px "Inter", system-ui, sans-serif; max-width: 42vw; }
+.tools .key.cols { min-width: 44px; width: 44px; height: 44px; border-radius: 12px; }
+.tools .key.dir svg { transition: transform .2s var(--ease); }   /* the sort's direction: ↓ normal, ↑ reversed */
+.tools .key.dir.up svg { transform: rotate(180deg); }
+.libgrid { --cols: 3; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 14px 10px;
+           overflow-y: auto; flex: 1; min-height: 0; margin-top: 14px; padding: 2px 2px 76px; align-content: start; }
+.ct { text-align: left; min-width: 0; }
+.ct .im { position: relative; }
+.ct .img { aspect-ratio: 63 / 88; border-radius: 6%/4.3%; position: relative; overflow: hidden; background: var(--surface); }
+.ct .img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ct:active .img { box-shadow: 0 0 0 2px var(--hi); }
+/* marks over the card image never over artist/copyright (legal 05.11.): nothing in the bottom 12 %, 12.5 % clear of the
+   right edge (planes and split cards carry artist and copyright there) – the same places as the desktop's CardTile */
+.ct .cc { position: absolute; right: 12.5%; top: 30%; display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
+.ct .cc span, .ct .cd { font: 600 10px "Barlow"; letter-spacing: .06em; color: #fff; background: rgba(14,14,15,.86);
+                        padding: 2px 6px; border-radius: 6px; box-shadow: 0 0 0 1px rgba(255,255,255,.12); white-space: nowrap; }
+.ct .cd { position: absolute; left: 9%; bottom: 20%; color: #b5b5b5; }   /* over the card image: always light on dark */
+.ct .nm { font-weight: 500; font-size: 13px; margin-top: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ct .sub { font: 10px var(--mono); color: var(--muted); letter-spacing: .06em; text-transform: uppercase; margin-top: 1px;
+           white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ct .sub b { color: var(--text2); font-weight: 400; }
+.libgrid[style*="--cols: 4"] .ct .nm { font-size: 11px; }
+.libgrid[style*="--cols: 4"] .ct .cc span { font-size: 9px; padding: 1px 4px; }
+.lib-empty { margin-top: 28px; color: var(--text2); }
+.lib-empty .key { margin-top: 18px; width: 100%; height: 56px; }
+.libfoot { position: absolute; left: 0; right: 0; bottom: var(--nav); padding: 10px 16px 14px;   /* the Scan key no longer sticks up (Oliver 16.11.2026) */
+           background: var(--bg);
+           border-top: 1px solid var(--line); font: 10px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
+           white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.libfoot:has(span:empty) { display: none; }
+
+/* the card (sheet): image beside name, the copies, the parts still to come */
+.sheet.card { height: 88dvh; }
+.lc-top { display: flex; gap: 14px; flex: none; }
+.lc-img { width: 42%; max-width: 200px; aspect-ratio: 63 / 88; border-radius: 6%/4.3%; overflow: hidden; position: relative;
+          background: var(--surface); flex: none; }
+.lc-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.lc-meta { min-width: 0; display: flex; flex-direction: column; gap: 6px; padding-top: 4px; }
+.lc-meta h2 { font-size: 22px; line-height: 1.1; text-transform: none; letter-spacing: .02em; }
+.lc-meta .sub { font: 11px var(--mono); letter-spacing: .08em; color: var(--muted); text-transform: uppercase; }
+.lc-meta .sub b { color: var(--text2); font-weight: 400; }
+.lc-meta .lic { font-size: 13px; color: var(--text2); margin-top: auto; }
+.lc-scroll { overflow-y: auto; min-height: 0; flex: 1; margin-top: 8px; }
+.sheet .sec { margin-top: 18px; font: 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); font-weight: 400; }
+.cp { display: flex; align-items: center; gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.cp .sel { height: 40px; padding: 0 6px; }
+.cp .pill { height: 40px; border-radius: 12px; padding: 0 12px; }
+.cp .qty { margin-left: auto; }
+.cp .qty .key { min-width: 40px; width: 40px; height: 40px; }
+.addcp { width: 100%; height: 48px; margin-top: 12px; }
+.soonlist { border-top: 1px solid var(--line); margin-top: 8px; }
+.soonlist button { width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 14px 2px;
+                   border-bottom: 1px solid var(--line); color: var(--text2); font-size: 15px; }
+.soonlist b { font: 10px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); font-weight: 400;
+              padding: 3px 8px; border-radius: 8px; box-shadow: 0 0 0 1px var(--line); }
+.soonbadge { display: flex; align-items: center; gap: 10px; font: 600 13px "Barlow"; letter-spacing: .14em; text-transform: uppercase;
+             color: var(--text2); margin: 4px 0 6px; }
+.soonbadge .lamp { margin-top: 0; animation: breathe 1.4s ease-in-out infinite; }
+
+/* ---------- the shell's pages (shell.js) ---------- */
+.page > .why { color: var(--text2); font-size: 14px; line-height: 1.5; margin-top: 8px; flex: none; }
+/* rows of a list: heading + divider, no boxes */
+.list .lrow { width: 100%; min-height: 56px; display: flex; align-items: center; gap: 12px; padding: 8px 2px; border-bottom: 1px solid var(--line);
+              color: var(--text); font-size: 15px; text-align: left; text-decoration: none; }
+.list .lrow > span:not(.lamp):not(.seg) { flex: 1; }
+.list .lrow b { font: 10px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); font-weight: 400; }
+.list .lrow b.chev { font-size: 12px; letter-spacing: .08em; color: var(--muted); }
+.list .lrow.dim, .list .lrow:not(.on) .lamp + span { color: var(--muted); }
+.list .lrow .lamp { margin-top: 0; }
+.list .lrow.on span { color: var(--hi); }
+/* a choice of few (language, appearance): the chosen one bright, the rest dim */
+.seg { display: flex; gap: 2px; padding: 3px; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--line); }
+.seg button { height: 34px; padding: 0 12px; border-radius: 9px; color: var(--dim); font: 600 12px "Barlow"; letter-spacing: .1em;
+              text-transform: uppercase; transition: color .2s, background-color .2s; }
+.seg button.on { color: var(--hi); background: var(--surface); box-shadow: 0 0 0 1px var(--line2); }
+/* the dot before the chosen option in every choice row (library: like the top bar's tab) */
+.seg button.on::before { content: ""; display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: currentColor;
+                          margin-right: 6px; vertical-align: middle; transform: translateY(-1px); }
+
+/* skeleton: grey shapes of what's coming, a slow quiet shimmer, the rows arriving one after another */
+.sk { display: block; flex: none; border-radius: 6px; background: linear-gradient(100deg, var(--sk1) 30%, var(--sk2) 50%, var(--sk1) 70%);
+      background-size: 300% 100%; animation: shimmer 2.6s linear infinite; }
+.sk.ln { height: 10px; border-radius: 5px; } .sk.ln.sm { height: 8px; margin-top: 8px; opacity: .7; }
+.sk.card { width: 40px; aspect-ratio: 63 / 88; border-radius: 4px; } .sk.card.sm { width: 30px; }
+.sk.ava { width: 40px; height: 40px; border-radius: 50%; } .sk.ava.big { width: 72px; height: 72px; }
+.sk.ico { width: 40px; height: 40px; border-radius: 10px; }
+.sk.pill { width: 64px; height: 28px; border-radius: 14px; } .sk.pill.sm { width: 48px; height: 24px; }
+.sk.bar { width: 6px; border-radius: 2px; } .sk.num { width: 64px; height: 26px; margin-bottom: 8px; }
+.sl { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.skrow { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--line);
+         animation: rise .5s var(--ease) both; animation-delay: calc(var(--i, 0) * 60ms + 80ms); }
+@keyframes rise { from { transform: translateY(10px); opacity: 0; } }
+.curve { display: flex; align-items: flex-end; gap: 3px; height: 26px; }
+.skseg { display: flex; gap: 8px; margin: 12px 0 4px; }
+.skstats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0; }
+.skchart { display: flex; align-items: flex-end; justify-content: space-between; height: 80px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.skchart .bar { width: 7%; }
+.sktable { position: relative; height: 150px; display: grid; place-items: center; margin: 12px 0; border-bottom: 1px solid var(--line); }
+.sktable .sk.card { position: absolute; width: 58px; box-shadow: 0 0 0 1px var(--bg); }
+.skprof { display: flex; align-items: center; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.skbinder { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 280px; margin: 16px auto 0; }
+.skbinder .sk.card { width: 100%; }
+
+/* "More": the rest of the app, one row each, arriving one after another; the sheet springs up and drops away */
+.sheet.more { bottom: var(--nav); padding-bottom: 8px; animation: up .38s var(--spring); }
+.nav.lift { z-index: 6; }   /* over the veil while "More" is open: Mehr lit, a tap on any key closes it */
+.sheet.more h2 { margin-bottom: 6px; }
+.sheet.more.out { animation: down .17s ease-in forwards; }
+.veil { transition: opacity .17s; animation: fade .2s ease-out; }
+.veil.out { opacity: 0; }
+.veil.clear { background: transparent; }   /* "More": no dimming, the sheet stands out by its shadow */
+.sheet.more { box-shadow: 0 -10px 30px rgba(0,0,0,.28); }
+/* the PC's group gap in "More": a short space with a grey dot in the middle */
+.morelist .msep { display: block; height: 14px; position: relative; }
+.morelist .msep::after { content: ""; position: absolute; left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px; border-radius: 50%;
+                         background: var(--line2); }
+@keyframes down { to { transform: translateY(60%); opacity: 0; } }
+@keyframes fade { from { opacity: 0; } }
+.morelist { overflow-y: auto; min-height: 0; scrollbar-width: none; }   /* no bar flashing while the rows rise (Oliver 12.12.2026, phone) – it still scrolls */
+.morelist::-webkit-scrollbar { display: none; }
+.morelist button { width: 100%; display: flex; align-items: center; gap: 16px; height: 54px; border-bottom: 1px solid var(--line);
+                   color: var(--text); font-size: 15px; text-align: left; animation: rise .36s var(--ease) both; animation-delay: calc(var(--i) * 32ms); }
+.morelist button span { flex: 1; }
+.morelist button svg { width: 22px; height: 22px; stroke: var(--muted); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.morelist button b { font: 10px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); font-weight: 400; }
+.morelist button b.chev { font-size: 16px; color: var(--muted); }
+.morelist button:active { color: var(--hi); }
+/* the public beta's mark under the rows (shell.js openMore, logic/version.js BETA) */
+.morelist .mbeta { display: grid; gap: 4px; margin: 0; padding: 16px 0 4px; color: var(--muted); font-size: 13px; line-height: 1.45; }
+/* „Beta“ at the name – More and the setup's first page */
+.betaname { color: var(--text); font-size: 14px; }
+.betamark { font: 10px var(--mono); letter-spacing: .14em; text-transform: uppercase; font-weight: 400; color: var(--text);
+  border: 1px solid var(--line2); border-radius: 6px; padding: 2px 6px; margin-left: 6px; vertical-align: 1px; }
+.morelist button:disabled { color: var(--dim); }   /* Undo / Redo with nothing to do */
+.morelist button:disabled svg { stroke: var(--dim); }
+#more-undo b, #more-redo b { text-transform: none; letter-spacing: .04em; }
+/* the hint never runs into the edge (lead 14.11.): the row keeps room from the scroll bar, the hint shortens with … */
+.morelist button { padding-right: 12px; box-sizing: border-box; }
+.morelist button span { min-width: 0; }
+.morelist button b { flex: 0 1 auto; min-width: 0; max-width: 45%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Update (update.js): a lamp on the "More" key and in the row when a newer version is on the server */
+.nav [data-nav="more"] { position: relative; }
+:root { --lamp: #ffa24a; }   /* notifications: orange like the PC's (Btn.qml) – unlike the white lamps (30.11.2026) */
+.upddot { position: absolute; top: 9px; left: calc(50% + 10px); width: 7px; height: 7px; border-radius: 50%; background: var(--lamp, #ffa24a);
+          box-shadow: 0 0 8px color-mix(in srgb, var(--lamp, #ffa24a) 70%, transparent); opacity: 0; transform: scale(.4); transition: opacity .3s, transform .4s var(--spring); }
+.nav.upd .upddot, .nav.bkp .upddot, .nav.cards .upddot { opacity: 1; transform: none; }
+/* „Karten aktuell halten“ (pages/settings.js drawCards): the box on top of Settings → Data */
+.ka { margin: 4px 0 18px; padding: 14px; border-radius: 14px; background: var(--well); box-shadow: 0 0 0 1px var(--line2); }
+#page-settings .ka h3.sec, .ka h3.sec { margin-top: 0; }
+.ka-ln { margin-top: 8px; font-size: 14px; line-height: 1.45; color: var(--text); }
+.ka-ok { margin-top: 8px; font-size: 14px; color: var(--text2); }
+.ka .key.wide { width: 100%; margin-top: 12px; height: 48px; flex: none; }
+.ka-row { display: flex; align-items: center; gap: 12px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.ka-row > span { flex: 1; min-width: 0; font-size: 14px; line-height: 1.35; color: var(--text); }
+.ka-row small { display: block; margin-top: 3px; font-size: 12px; color: var(--dim); }
+.ka-row .sh-sw { flex: none; width: 48px; height: 44px; display: grid; place-items: center; }
+.ka-row .sh-sw i { width: 40px; height: 24px; border-radius: 12px; background: var(--line2); position: relative; transition: background .15s; }
+.ka-row .sh-sw i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: var(--dim); transition: transform .15s, background .15s; }
+.ka-row .sh-sw.on i { background: var(--text2); }
+.ka-row .sh-sw.on i::after { transform: translateX(16px); background: var(--bg); }
+@media (prefers-reduced-motion: reduce) { .ka-row .sh-sw i, .ka-row .sh-sw i::after { transition: none; } }
+#more-upd b { text-transform: none; }
+/* the Settings row's lamp (Oliver 30.11.2026: orange like the PC) in front of its › */
+.morelist button.new b.chev::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 10px; vertical-align: middle;
+  border-radius: 50%; background: var(--lamp, #ffa24a); box-shadow: 0 0 8px color-mix(in srgb, var(--lamp, #ffa24a) 70%, transparent); }
+.morelist button svg .f { fill: var(--muted); }
+
+/* Page changes (shell.js showScreen): the PC's "slide" – the old page glides out, the new one in from the side of the
+   key that was tapped; only transform/opacity, the nav stays where it is. data-vt = r | l | up */
+.nav { view-transition-name: nav; }
+.gbar { view-transition-name: gbar; }
+/* the card zoom (Oliver 29.11.2026, shell.js): the tapped tile's picture becomes the card page's big card. Starts at once
+   (no wind-up), slow – very fast in the middle – slow, a small overshoot at the end; the rest fades out, the new page in */
+html[data-vt="zoom"] #lib .ct.zoomsrc .img, html[data-vt="zoom"] #page-card:not([hidden]) .cd-hero { view-transition-name: card-hero; }
+html[data-vt="zoom"]::view-transition-group(card-hero) { animation-duration: .5s; animation-timing-function: cubic-bezier(.7, 0, .22, 1.12); }
+html[data-vt="zoom"]::view-transition-old(card-hero), html[data-vt="zoom"]::view-transition-new(card-hero) { animation-duration: .5s; height: 100%; object-fit: contain; }
+html[data-vt="zoom"]::view-transition-old(root) { animation: .2s ease-in both bcz-out; }
+html[data-vt="zoom"]::view-transition-new(root) { animation: .26s ease-out .24s both bcz-in; }
+@keyframes bcz-out { to { opacity: 0; } }
+@keyframes bcz-in { from { opacity: 0; } }   /* the game bar stays put while the page below slides (Oliver 29.11.) */
+::view-transition-group(root) { animation-duration: .34s; animation-timing-function: var(--ease); }
+html[data-vt="r"]::view-transition-old(root) { animation: .34s var(--ease) both vt-out-l; }
+html[data-vt="r"]::view-transition-new(root) { animation: .34s var(--ease) both vt-in-r; }
+html[data-vt="l"]::view-transition-old(root) { animation: .34s var(--ease) both vt-out-r; }
+html[data-vt="l"]::view-transition-new(root) { animation: .34s var(--ease) both vt-in-l; }
+html[data-vt="up"]::view-transition-old(root) { animation: .22s ease-out both vt-fade-out; }
+html[data-vt="up"]::view-transition-new(root) { animation: .3s var(--ease) both vt-in-up; }
+@keyframes vt-out-l { to { transform: translateX(-22%); opacity: 0; } }
+@keyframes vt-out-r { to { transform: translateX(22%); opacity: 0; } }
+@keyframes vt-in-r { from { transform: translateX(30%); opacity: 0; } }
+@keyframes vt-in-l { from { transform: translateX(-30%); opacity: 0; } }
+@keyframes vt-in-up { from { transform: translateY(14px); opacity: 0; } }
+/* the life counter (Oliver 30.11.2026): slides up over the page, which stays; back: slides down off it */
+html[data-vt="over"]::view-transition-old(root) { animation: none; }
+html[data-vt="over"]::view-transition-new(root) { animation: .36s var(--ease) both vt-in-over; }
+html[data-vt="under"]::view-transition-new(root) { animation: none; }
+html[data-vt="under"]::view-transition-old(root) { animation: .3s var(--ease) both vt-out-under; z-index: 1; }
+@keyframes vt-in-over { from { transform: translateY(100%); } }
+@keyframes vt-out-under { to { transform: translateY(100%); } }
+@keyframes vt-fade-out { to { opacity: 0; } }
+/* a tap answers: keys and rows give way a little (transform only – nothing around them moves) */
+.key, .lrow, .chip, .seg button { transition: transform .18s var(--spring), background-color .2s, color .2s, opacity .2s; }
+.key:active, .lrow:active, .chip:active, .seg button:active { transform: scale(.97); }
+
+/* fold (ui.js foldHtml/wireFolds) – the desktop's Fold.qml: heading with a divider, grey extra while closed, the arrow
+   turns, the height grows softly; no frame ("no boxes in boxes") */
+.fold { border-top: 1px solid var(--line); }
+.fold:last-child { border-bottom: 1px solid var(--line); }
+.fold-h { width: 100%; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 6px 2px; color: var(--text); font-size: 16px; text-align: left; }
+.fold-t { flex: none; }
+.fold-s { flex: 1; min-width: 0; font: 11px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: right; }
+.fold.open .fold-s { opacity: 0; }   /* the extra says what's inside – open you see it */
+.fold-h svg { flex: none; width: 18px; height: 18px; fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s var(--ease); }
+.fold.open .fold-h svg { transform: rotate(180deg); stroke: var(--hi); }
+.fold.open .fold-h { color: var(--hi); }
+.fold.soon .fold-h { color: var(--muted); }
+.fold-b { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .32s var(--ease); }
+.fold.open .fold-b { grid-template-rows: 1fr; }
+.fold-i { overflow: hidden; min-height: 0; }
+.fold.open .fold-i { padding-bottom: 14px; }
+.fold-i > .mnote:first-child { margin-top: 0; }
+
+/* calmer for those who asked their phone for less motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0ms !important; transition-duration: .01ms !important; }
+}
+
+/* pages from PAGES.md (shell.js makes their section): the body scrolls under the fixed head */
+.page .pbody { overflow-y: auto; flex: 1; min-height: 0; padding: 4px 0 24px; }
+.page .head .back[hidden] + h1 { margin-left: 0; }
+/* main tabs (Decks, Lists, Orbit) show their title again (Oliver 29.11.2026: "fk it" – it is the row next to the keys top
+   right, so they always have room; was hidden since lead 02.11.: "the nav names them"). Their rule line stays hidden. */
+.page .head:has(.back[hidden]) + .rule { display: none; }
+.list .lrow:disabled { cursor: default; }
+/* switch game: the order (shell.js drawGames) – ↑ ↓ at the ready games, 44 px keys */
+.list .gm-row > .gm-keys { display: flex; gap: 8px; flex: none; margin-left: auto; }
+.gm-row .gm-keys .key { width: 44px; height: 44px; min-height: 44px; }
+.gm-hint { margin: 12px 0 8px; }
+.gm-foot { display: flex; justify-content: flex-end; }
+.gm-foot .key { min-height: 44px; }
+.list .lwhy { font-size: 13px; color: var(--muted); padding: 0 2px 12px 22px; margin-top: -4px; border-bottom: 1px solid var(--line); }
+.sheet .sbody { overflow-y: auto; min-height: 0; }
+/* secret codes (ui.secret): blurred until tapped – nothing leaks on a stream */
+.secret { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 12px; }
+.secret .slabel { font-size: 12px; color: var(--dim); }
+.secret .scode { font: 600 26px "Barlow", system-ui, sans-serif; letter-spacing: .12em; color: var(--hi); background: var(--well);
+                 border: 0; border-radius: 12px; padding: 12px 18px; box-shadow: inset 0 0 0 1px var(--line);
+                 overflow: hidden; -webkit-user-select: none; user-select: none; }
+.secret .scode span { display: inline-block; filter: blur(9px); transition: filter .25s ease; }
+.secret.shown .scode { -webkit-user-select: text; user-select: text; }
+.secret.shown .scode span { filter: none; }
+.secret .spic { width: 100%; max-width: 420px; border: 0; background: none; color: var(--hi); padding: 0; overflow: hidden; border-radius: 12px; }
+.secret .spic > * { display: block; width: 100%; height: auto; filter: blur(14px); transition: filter .25s ease; }
+.secret.shown .spic > * { filter: none; }
+.secret .shint { font-size: 12px; color: var(--dim); }
+.secret .snew { height: 36px; padding: 0 14px; border-radius: 10px; font-size: 13px; }
+@media (prefers-reduced-motion: reduce) { .secret .scode span, .secret .spic > * { transition: none; } }
+/* choices (ui.choices): chips opening below their field instead of a native dropdown */
+.dd { display: inline-flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 64px; text-align: left; }
+.dd span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dd svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round;
+          stroke-linejoin: round; opacity: .6; transition: transform .2s ease; }
+.dd.open svg { transform: rotate(180deg); }
+/* a drop-down over the page (ui.choices, Oliver 29.11.2026): under its row, as wide; nothing below moves */
+.choices { position: fixed; z-index: 6; display: flex; flex-direction: column; padding: 4px 14px; border-radius: 14px; overflow-y: auto;
+           overscroll-behavior: contain; background: var(--gbar-bg); box-shadow: 0 0 0 1px var(--line2), 0 16px 34px rgba(0,0,0,.5);
+           animation: chIn .18s ease-out; transform-origin: top; }
+.choices .chrow { width: 100%; min-height: 46px; flex: none; display: flex; align-items: center; gap: 12px; padding: 0 2px; text-align: left;
+                  color: var(--muted); border-bottom: 1px solid var(--line2); }
+.choices .chrow:last-of-type { border-bottom: 0; }
+.choices .chrow.on { color: var(--hi); }
+.choices .chrow .lamp { margin-top: 0; }
+.choices .chrow[data-soon] { opacity: .5; }
+/* the dimming while a drop-down is open (ui.spot): a catcher for taps + a hole over the key, its shadow dims the rest */
+.spotc { position: fixed; inset: 0; z-index: 5; }
+.spoth { position: fixed; z-index: 5; pointer-events: none; box-shadow: 0 0 0 200vmax rgba(6,6,7,.7); animation: spotIn .2s ease-out; }
+@keyframes spotIn { from { box-shadow: 0 0 0 200vmax rgba(6,6,7,0); } }
+@media (prefers-reduced-motion: reduce) { .spoth { animation: none; } }
+.choices .sortdesc { padding: 6px 2px 10px; border-top: 1px solid var(--line2); }
+@keyframes chIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .choices { animation: none; } .dd svg { transition: none; } }
+/* "More about the card" (cardmore.js): rows opening right below themselves */
+.morelist { border-top: 1px solid var(--line); margin-top: 8px; }
+.morelist button:not([hidden]):not(:has(~ button:not([hidden]))) { border-bottom: 0; }   /* no divider under the last shown row (Oliver 29.11.2026; Update/Backup rows wait hidden at the end) */
+.mrow { width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 14px 2px;
+        border-bottom: 1px solid var(--line); color: var(--text2); font-size: 15px; text-align: left; }
+.mrow.open { color: var(--hi); }
+.mrow svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+            opacity: .6; transition: transform .2s ease; }
+.mrow.open svg { transform: rotate(180deg); }
+.mrow b { font: 10px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); font-weight: 400;
+          padding: 3px 8px; border-radius: 8px; box-shadow: 0 0 0 1px var(--line); }
+.mrow.soon { color: var(--muted); }
+.mpanel { padding: 10px 10px 16px 2px; border-bottom: 1px solid var(--line); animation: chIn .18s ease-out; }
+.mnote { font-size: 12px; color: var(--dim); margin-top: 8px; }
+.mnote.martist { display: flex; align-items: center; min-height: 44px; margin-top: 2px; text-align: left; color: var(--muted); }   /* tap: all cards by the artist */
+/* Pokémon's prices: the grey line to Cardmarket instead of an empty € row (cardmore.js, legal 03.11.) – a plain link, 44 px */
+.mnote.mcm { display: flex; align-items: center; min-height: 44px; color: var(--text2); text-decoration: underline; text-underline-offset: 3px; }
+.mpanel > .mnote:first-child { margin-top: 0; }
+.mkv { display: grid; grid-template-columns: 1fr 80px 80px; gap: 8px; padding: 6px 0; font-size: 14px; }
+.mkv b { text-align: right; font-weight: 500; color: var(--hi); font-variant-numeric: tabular-nums; }
+.mkv.head { font: 10px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--dim); padding-top: 0; }
+.mkv.head b { color: var(--dim); font-weight: 400; }
+.mtext { font-size: 14px; line-height: 1.45; color: var(--text); }
+.mtext p { margin: 6px 0 0; }
+.mt-head { display: flex; justify-content: space-between; gap: 10px; }
+.mt-head span, .mt-stats { font: 12px var(--mono); color: var(--text2); }
+.mt-type { color: var(--text2); font-size: 13px; margin-top: 2px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+.mt-stats { text-align: right; margin-top: 8px; }
+.mt-flavor { font-style: italic; color: var(--text2); font-size: 13px; margin-top: 10px; }
+.mt-flavor p { margin: 4px 0 0; }
+.mlegal { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 14px; }
+.mlegal + .mnote { margin-top: 12px; line-height: 1.5; }
+.lg { display: flex; justify-content: space-between; font-size: 13px; padding: 5px 0; border-bottom: 1px solid var(--line); }
+.lg b { font: 10px var(--mono); letter-spacing: .08em; text-transform: uppercase; font-weight: 400; color: var(--dim); align-self: center; }
+.lg.legal b { color: var(--hi); }
+.lg.banned b, .lg.restricted b { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+.mprint { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: baseline; padding: 8px 0;
+          border-bottom: 1px solid var(--line); font-size: 13px; }
+.mprint .dim { color: var(--dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; }
+.mprint > b { font-weight: 500; font-variant-numeric: tabular-nums; }
+.mprint.me { color: var(--hi); }
+.mprint.me span:first-child::before { content: "● "; font-size: 9px; vertical-align: 2px; }
+.mall { margin-top: 12px; }
+@media (prefers-reduced-motion: reduce) { .mpanel { animation: none; } .mrow svg { transition: none; } }
+/* Settings → Storage */
+.storage { display: flex; flex-direction: column; gap: 10px; }
+.storage .why { margin: 0 0 4px; flex: none; }
+.storage .key { flex: none; min-height: 52px; }
+.key.danger { color: var(--text2); }
+/* mana and other symbols in card text ({T}, {2}, {U}): small grey marks */
+.ms { display: inline-flex; align-items: center; justify-content: center; min-width: 17px; height: 17px; padding: 0 3px; margin: 0 1px;
+      border-radius: 9px; background: var(--sel-bg); color: var(--sel-fg); font: 600 10px "Barlow", system-ui, sans-serif; font-style: normal;
+      vertical-align: 1px; line-height: 1; }
+.ms.w { border-radius: 5px; }
+.mcost { display: inline-flex; gap: 1px; align-items: center; }
+
+/* ---------- THE loading sign (ui.js deck() = logic/loadcard.js <bc-loadcard>, the desktop's Loading.qml): the PC's
+   loading card, drawn in its own thread (Oliver 10.12.2026, 0.9.15 m). Its place is 108 x 144 like Loading.qml's box;
+   the drawing (canvas) and the still picture (img) reach beyond it. The small one (46 x 61) gets a smaller drawing.
+   Only one card draws, the others show the still picture standing; no WebGL: it floats (lcard-float). ---------- */
+bc-loadcard { display: block; pointer-events: none; }
+bc-loadcard > canvas, bc-loadcard > img { position: absolute; left: 50%; top: 50%; }
+bc-loadcard > canvas { width: 238px; height: 238px; margin: -119px 0 0 -119px; }
+bc-loadcard > img { width: 183px; height: 183px; margin: -91.5px 0 0 -91.5px; }
+.deck { position: relative; width: 108px; height: 144px; margin: 0 auto; }
+.deck.small { width: 46px; height: 61px; }
+.deck.small > canvas { width: 100px; height: 100px; margin: -50px 0 0 -50px; }
+.deck.small > img { width: 77px; height: 77px; margin: -38.5px 0 0 -38.5px; }
+.loadline { display: grid; justify-items: center; gap: 10px; padding: 14px 0; color: var(--muted); font-size: 13px; }
+/* a moment of work: the deck in a small card over the page (no veil – it is no question) */
+#busy { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; background: transparent; }
+#busy[hidden] { display: none; }
+#busy .bcard { display: grid; justify-items: center; gap: 8px; padding: 16px 26px 14px; border-radius: 16px;
+  background: var(--surface); border: 1px solid var(--line2); color: var(--muted); font-size: 12px; min-width: 180px; }
+
+/* ---------- the PC's loading card while SCAN° starts (logic/loadcard.js, 0.9.11.117): its place is as big as the card
+   (108 x 144, like Loading.qml's box), always absolute – it never moves anything; the drawing reaches beyond it. Start
+   page: in the free room above the key; scan page: over the middle of the camera frame (left/top from loadcard.js).
+   The still picture floats only without WebGL2 (like the PC's software fallback) – fixed px keyframes (compositor). */
+.lcard { position: absolute; width: 108px; height: 144px; pointer-events: none; z-index: 2; }
+.lcard[hidden] { display: none; }
+.start .go > .lcard { left: 50%; bottom: 100%; margin-left: -54px; }
+.lcard.small { transform: scale(.42); transform-origin: 50% 100%; }
+bc-loadcard > img.float { animation: lcard-float 2.4s infinite; will-change: transform; }
+@keyframes lcard-float {
+  0% { transform: translateY(0); animation-timing-function: cubic-bezier(.61, 1, .88, 1); }
+  25% { transform: translateY(-5px); animation-timing-function: cubic-bezier(.37, 0, .63, 1); }
+  75% { transform: translateY(5px); animation-timing-function: cubic-bezier(.12, 0, .39, 0); }
+  100% { transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { bc-loadcard > img.float { animation: none; } }
+html.calm bc-loadcard > img.float { animation: none; }
+
+/* the scan screen's panel (scanpanel.js): grows in the bottom bar, the camera frame makes room – nothing dims.
+   Also a list row's editor (.led.panel) right under its row. Selection = brightness. */
+.spanel { max-height: 52dvh; display: flex; flex-direction: column; margin: -2px 0 12px; padding-bottom: 12px;
+          border-bottom: 1px solid var(--line); animation: grow .22s cubic-bezier(.2,.9,.3,1); }
+@keyframes grow { from { opacity: 0; transform: translateY(12px); } }
+.panel .ph { display: flex; align-items: center; gap: 10px; flex: none; }
+.panel .ph h2 { flex: 1; font: 600 18px "Barlow"; letter-spacing: .08em; text-transform: uppercase; color: var(--hi);
+                white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.panel .key.sm { min-width: 44px; width: 44px; height: 44px; border-radius: 10px; }
+.panel .why { font-size: 13px; color: var(--muted); margin: 2px 0 8px; flex: none; }
+.panel .pbody { overflow-y: auto; min-height: 0; flex: 1; }
+.panel .pkeys { margin-top: 10px; flex: none; }
+.panel .pkeys .key { height: 52px; }
+.panel .psec { margin: 12px 0 6px; font: 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+.panel .chips { display: flex; gap: 8px; overflow-x: auto; padding: 2px; scrollbar-width: none; }
+.panel .chips .pill { height: 44px; }   /* small keys at least 44 (querblick B1) */
+.panel .pnote { font-size: 12px; color: var(--dim); margin: 8px 0 0; }
+.panel .search { width: 100%; }
+.panel .ptiles { display: flex; gap: 10px; overflow-x: auto; padding: 2px; scrollbar-width: none; }
+.panel .ptiles .tile { width: 132px; flex: none; }
+.panel .ptiles .tile .img { max-height: 150px; }
+.panel .pr { font: 12px var(--mono); color: var(--text2); letter-spacing: .04em; margin-top: 2px; }
+.panel .pcard { display: flex; align-items: center; gap: 12px; }
+.panel .pcard .thumb { width: 44px; height: 61px; }
+.panel .pcard .pr { margin-left: auto; font-size: 14px; color: var(--hi); }
+.panel .plist { margin-top: 8px; }
+.panel .prow { display: flex; align-items: center; gap: 12px; width: 100%; padding: 8px 0; border-bottom: 1px solid var(--line); text-align: left; }
+.panel .prow .thumb { width: 36px; height: 50px; }
+.panel .prow .pr { margin-left: auto; }
+.panel .prow2 { display: flex; align-items: center; gap: 12px; margin-top: 10px; }
+.panel .prow2 > span { flex: 1; color: var(--text2); font-size: 14px; }
+.panel .prow2 .search { width: 60%; flex: none; }
+.panel .prow2 .search.num { width: 30%; text-align: right; }
+.panel .pgrade { display: flex; gap: 8px; margin-top: 8px; }
+.panel .pgrade select { height: 40px; border-radius: 10px; background: var(--surface); color: var(--text); border: 0;
+                        box-shadow: 0 0 0 1px var(--line2); padding: 0 10px; }
+.panel .seg button { flex: 1; }
+/* the last card: tap = its editor; the finish chip = the desktop's F */
+.lastcard { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; text-align: left; }
+.fchip { height: 36px; min-width: 44px; padding: 0 10px; border-radius: 18px; flex: none; font: 600 13px "Barlow";
+         letter-spacing: .08em; color: var(--dim); box-shadow: 0 0 0 1px var(--line2); }
+.fchip.on { color: var(--hi); box-shadow: 0 0 0 1px var(--hi); }
+.count .val { font: 11px var(--mono); color: var(--text2); letter-spacing: .04em; margin-top: 2px; white-space: nowrap; }
+/* list rows: chips between card and ±, the editor right below */
+.li .lcard { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; text-align: left; height: 100%; }
+.lchips { display: flex; flex-direction: column; gap: 4px; flex: none; align-items: flex-end; }
+.pill.sm { height: 24px; padding: 0 8px; font-size: 11px; border-radius: 12px; }
+.led.panel { padding: 10px 0 14px; border-bottom: 1px solid var(--line); animation: grow .22s cubic-bezier(.2,.9,.3,1); }
+.toast.act { display: flex; align-items: center; gap: 14px; }
+.toast.act button { color: var(--hi); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+/* step 1 review: the frame steps aside while a panel needs the room; list rows: chips under the name */
+.frame.away, .chip.away { visibility: hidden; }
+.li { height: auto; min-height: 84px; padding: 8px 0; align-items: center; }
+.li .lcol { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.li .lcard { height: auto; }
+.lchips { flex-direction: row; align-items: center; gap: 6px; padding-left: 56px; }
+.led .pcard { display: none; }
+.panel .pbody, .rows { scrollbar-width: none; }
+.panel .ptiles .tile { width: 116px; padding: 8px; }
+.panel .ptiles .tile .img { max-height: 116px; }
+/* lead's review of step 1: chips wrap (every choice reachable), a toast with keys reads left-aligned */
+.panel .chips { flex-wrap: wrap; overflow-x: visible; }
+.toast.act { text-align: left; }
+
+/* Settings → Less motion (logic/prefs reduce_motion; app.js sets html.calm): no animations, no transitions */
+html.calm *, html.calm *::before, html.calm *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+
+/* the print strip (ui.js printStripHtml – the desktop's PrintStrip): small cards side by side, the current one lit (a bright
+   border, its text brighter); the card page, the log and the deck editor share it */
+.pstrip { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x proximity; padding: 4px 16px 10px; margin: 0 -16px;
+          scroll-padding: 0 16px;   /* the edge fade lies in the padding: at rest the first card stands whole */
+          scrollbar-width: none; mask-image: linear-gradient(90deg, transparent, #000 14px, #000 calc(100% - 14px), transparent); }
+.pstrip::-webkit-scrollbar { display: none; }
+.pst { flex: none; width: 96px; scroll-snap-align: start; display: flex; flex-direction: column; gap: 5px; color: var(--muted); text-align: left;
+       transition: transform .18s var(--spring), opacity .2s; }
+.pst:active { transform: scale(.97); }
+.pst-img { display: block; width: 96px; aspect-ratio: 63 / 88; border-radius: 6% / 4.3%; overflow: hidden; background: var(--surface);
+           box-shadow: 0 0 0 1px var(--line); position: relative; transition: box-shadow .2s; }
+.pst-img img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.pst.me .pst-img { outline: 2px solid var(--hi); outline-offset: -2px; }   /* inside: never cut at the page edge */
+.pst.me { color: var(--text); }
+.pst-set { font: 10px var(--mono); letter-spacing: .08em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pst-pr { font: 500 12px "Barlow"; color: var(--text2); }
+.pst.me .pst-pr { color: var(--hi); }
+html.calm .pst, html.calm .pst-img { transition: none; }
+
+/* opening boosters: the scan list per pack (ScanTiles.qml – a head per pack, the current one open) */
+.lpack { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 10px 2px 6px; margin-top: 4px;
+         border-top: 1px solid var(--line); color: var(--text2); font: 600 11px "Barlow"; letter-spacing: .14em; }
+.lpack.cur { border-top-color: var(--line2); color: var(--text); }
+.lpack span:last-child { font: 400 12px var(--mono, monospace); letter-spacing: 0; color: var(--muted); }
+.lpack .ses-chev { font-style: normal; margin-right: 6px; }
+.lpack-empty { color: var(--muted); font-size: 13px; padding: 6px 2px 10px; }
+/* the log settings: "Packs  3 / [10]", the pack types' editor (dialogs.pack_types_dialog, here in the panel) */
+.prow2 .pnum { color: var(--text2); font-family: var(--mono, monospace); margin-left: auto; }
+.ptrow { display: flex; gap: 6px; align-items: center; margin: 6px 0; }
+.ptrow .search { flex: 1; min-width: 0; }
+.ptrow .pill { flex: none; }
+.seg button.off { opacity: .4; }
+/* the trade scan: a copy given away (core.toggle_out), the warning before booking out */
+.lchips .lout { border-color: var(--text2); color: var(--text); }
+.pwarn, .pnote.pwarn { color: #d9b46a; }   /* the desktop's warning colour (qdeckmore, brew.diagnose_html) */
+/* "Only these sets" (ScanTiles.qml): the ⓘ next to the heading, the picker's sets */
+.pinfo { width: 18px; height: 18px; border-radius: 50%; border: 1px solid var(--line2); color: var(--dim);
+         font: 600 11px "Inter", sans-serif; margin-left: 6px; vertical-align: middle; }
+.pinfo.on { color: var(--text); border-color: var(--text2); }
+.psets { margin-top: 10px; max-height: 50vh; overflow-y: auto; }
+.psets .pill b { font-family: var(--mono, monospace); font-weight: 600; margin-right: 4px; }
+/* the print question: the stamp's place, enlarged from the camera frame (stamp twins, Magic – aiscan loupe) */
+.ploupe { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+.ploupe img { width: 100%; max-height: 96px; object-fit: contain; border-radius: 8px; border: 1px solid var(--line2); background: #000; }
+.ploupe span { color: var(--muted); font-size: 12px; }
+/* Fortune Card (fortune.js = qml FortuneCard.qml): card 64×90 at the right, the slip unrolls to the left over it.
+   Fixed colours like the desktop's; only transform/opacity move; html.calm: no wobble, no shimmer, no rolling */
+.fortune { position: relative; height: 150px; width: 100%; max-width: 380px; margin-left: auto; }
+.fortune .fc-hold { position: absolute; right: 26px; top: 30px; width: 64px; height: 90px; transform-origin: 50% 80%;
+  animation: fc-wob 3.8s linear infinite; transition: opacity .6s cubic-bezier(.33, 1, .68, 1); }
+.fortune.touched .fc-hold { animation: none; }
+.fortune[data-phase="gone"] .fc-hold { opacity: 0; }
+.fortune .fc-card { position: absolute; inset: 0; padding: 0; border: 0; background: none; perspective: 420px; cursor: pointer; }
+.fortune .fc-card:disabled { cursor: default; }
+.fortune .fc-flip { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotate(-7deg) rotateY(180deg);
+  transition: transform .76s cubic-bezier(.34, 1.45, .64, 1); }
+.fortune[data-phase="open"] .fc-flip { transform: rotate(-7deg) rotateY(0deg); }
+.fortune .fc-face { position: absolute; inset: 0; border-radius: 3px; backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden; }
+/* the front: the corner top right folded over (darkened); the back (mirrored): the corner top left cut off */
+.fortune .fc-front { background: linear-gradient(145deg, #f6f6f6, #d2d2d5); clip-path: polygon(0 0, 70% 0, 100% 21%, 100% 100%, 0 100%); }
+.fortune .fc-ear { position: absolute; left: 70%; top: 0; width: 30%; height: 21%; background: #8a8a8e; clip-path: polygon(0 0, 100% 100%, 0 100%); }
+.fortune .fc-back { transform: rotateY(180deg); background: linear-gradient(145deg, #e9e9ea, #c4c4c8); clip-path: polygon(30% 0, 100% 0, 100% 100%, 0 100%, 0 21%); }
+.fortune .fc-shine { position: absolute; inset: -10% -60%; background: linear-gradient(115deg, transparent 42%, rgba(255, 255, 255, .8) 50%, transparent 58%);
+  transform: translateX(-70%); animation: fc-shine 3.8s ease-out infinite; }
+.fortune.touched .fc-shine { animation: none; opacity: 0; }
+/* every 3.8 s (the desktop's timer): wobble -9 7 -5 3 0 in 760 ms, the shimmer runs across in 1.1 s */
+@keyframes fc-wob { 0%, 80% { transform: rotate(0); } 83.5% { transform: rotate(-9deg); } 87% { transform: rotate(7deg); }
+  90.6% { transform: rotate(-5deg); } 94.2% { transform: rotate(3deg); } 100% { transform: rotate(0); } }
+@keyframes fc-shine { 0%, 71% { transform: translateX(-70%); } 100% { transform: translateX(70%); } }
+/* the slip: over the card, its right edge just past it; it unrolls leftwards (outer clips, middle slides, inner stays) */
+.fortune .fc-slip { position: absolute; right: 14px; top: 64px; z-index: 2; overflow: hidden; border-radius: 4px;
+  transform: rotate(-3deg); transform-origin: right center; pointer-events: none; }
+.fortune.out .fc-slip { pointer-events: auto; }
+.fortune .fc-roll { overflow: hidden; border-radius: 4px; }   /* what shows = this box ∩ the slip's box */
+.fortune .fc-roll, .fortune .fc-paper { transform: translateX(100%); transition: transform .52s cubic-bezier(.32, 0, .67, 0); }
+.fortune .fc-paper { transform: translateX(-100%); display: block; min-width: 240px; height: 64px; padding: 11px 20px 0; border: 0; border-radius: 4px;
+  background: #ededed; text-align: right; cursor: pointer; white-space: nowrap; }
+.fortune.out .fc-roll, .fortune.out .fc-paper { transform: none; transition: transform .62s cubic-bezier(.34, 1.3, .64, 1); }
+.fortune .fc-paper b { display: block; color: #121214; font: italic 700 17px/22px Inter, system-ui, sans-serif; }
+.fortune .fc-paper small { display: block; margin-top: 8px; color: #8a8a8e; font: 600 9px/1 Barlow, Inter, sans-serif;
+  letter-spacing: 2px; text-transform: uppercase; }
+
+/* iPhone (Oliver via lead 04.11., labs/web-iphone/probe.mjs):
+   - no text field under 16 px – iOS zooms into it on a tap and keeps the zoom, afterwards every page can be pushed
+     sideways (zooming itself stays allowed: no maximum-scale, accessibility)
+   - a scroll box that reaches its end must not hand the swipe on to the page (iOS then bounces the whole screen) */
+input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]), textarea, select { font-size: max(16px, 1em); }
+.page .pbody, #lib-grid, .start { overscroll-behavior: contain; }
+
+/* Bent°Corner Orbit slider (pages/orbitslider.js – the desktop's OrbitSlider.qml/OrbitIcon.qml, lead 04.11.): only transform and
+   opacity move, all from --lv (0 Core … 2 Full, in between while dragging); selection = brightness */
+.os { --lv: 1; display: flex; flex-direction: column; gap: 14px; margin-top: 16px; flex: none; }
+.os.compact { gap: 10px; }
+.os-pic { display: block; width: 116px; height: 116px; align-self: center; overflow: visible; }
+.os.compact .os-pic { width: 76px; height: 76px; }
+.os-core, .os-planet { fill: var(--text); }
+.os-pic path { fill: none; stroke-width: 4.2; stroke-linecap: round; }
+.os-ring path { stroke: var(--text); }
+.os-ghost { stroke: var(--line2); }
+/* a track appears while the level grows, and its planet runs a little way along to its place (0.9 rad ≈ 51.6°) */
+.os-ring { transform-box: view-box; transform-origin: 60px 60px; }
+.os-r1 { opacity: clamp(0, var(--lv), 1); transform: rotate(calc((1 - clamp(0, var(--lv), 1)) * -51.6deg)); }
+.os-r2 { opacity: clamp(0, calc(var(--lv) - 1), 1); transform: rotate(calc((1 - clamp(0, calc(var(--lv) - 1), 1)) * -51.6deg)); }
+.os-g1 { opacity: calc(.5 * (1 - clamp(0, var(--lv), 1))); }
+.os-g2 { opacity: calc(.5 * (1 - clamp(0, calc(var(--lv) - 1), 1))); }
+
+/* the track: 44 px to touch, its three stops exactly over the middle of the three columns */
+.os-track { position: relative; height: 44px; touch-action: pan-y; cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent;
+            user-select: none; -webkit-user-select: none; overflow: hidden; }   /* the shifted handle box must not widen the page */
+.os-line, .os-fill { position: absolute; left: 16.667%; width: 66.667%; top: 21px; height: 2px; border-radius: 1px; background: var(--line2); }
+.os-fill { background: var(--text2); transform-origin: 0 50%; transform: scaleX(calc(var(--lv) / 2)); }
+.os-stop { position: absolute; top: 18px; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: var(--line2); }
+.os-stop i { position: absolute; inset: 0; border-radius: 50%; background: var(--text2); opacity: 0; }
+.os-s0 i { opacity: 1; }
+.os-s1 i { opacity: clamp(0, calc((var(--lv) - .99) * 100), 1); }
+.os-s2 i { opacity: clamp(0, calc((var(--lv) - 1.99) * 100), 1); }
+/* the handle: one track-wide box shifted by thirds – its middle is the handle (Core: 1/6, Near: 1/2, Full: 5/6) */
+.os-run { position: absolute; inset: 0; transform: translateX(calc((var(--lv) - 1) * 100% / 3)); pointer-events: none; }
+.os-hdl { position: absolute; left: 50%; top: 11px; width: 22px; height: 22px; margin-left: -11px; border-radius: 50%;
+          background: var(--hi); box-shadow: 0 0 0 1px var(--line2); transition: transform .12s; }
+.os.drag .os-hdl { transform: scale(1.08); }
+.os-track:focus-visible .os-hdl { box-shadow: 0 0 0 1px var(--line2), 0 0 0 4px var(--line); }
+
+/* three columns of fixed width, each under its stop – nothing in a column comes or goes */
+.os-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.os-col { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 0 6px; text-align: center; min-width: 0;
+          opacity: .45; transition: opacity .16s; cursor: pointer; -webkit-tap-highlight-color: transparent;
+          overflow-wrap: break-word; hyphens: manual; }   /* breaks only at the soft hyphen ("Nutzungs-/bedingungen", SE) */
+.os.compact .os-col { gap: 4px; }
+.os-col.on { opacity: 1; cursor: default; }
+@media (hover: hover) { .os-col:not(.on):hover { opacity: .7; } }
+.os-col b { font-size: 15px; font-weight: 600; color: var(--hi); overflow-wrap: anywhere; }
+.os.compact .os-col b { font-size: 14px; }
+.os-short { font-size: 14px; color: var(--text); line-height: 1.3; margin-bottom: 2px; }
+.os.compact .os-short { font-size: 13px; }
+.os-pt { font-size: 13px; color: var(--text2); line-height: 1.3; }
+.os-col a { color: inherit; text-decoration: underline; text-decoration-color: var(--line2); text-underline-offset: 3px; }
+
+/* the tiles (Oliver 30.11.2026): one level each, swiped sideways, the chosen one in the middle; the dots say where */
+.os.os-tilemode { gap: 10px; }   /* not "tiles": that is the start page's grid (overflow-y: auto) */
+.os-tiles { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain;
+            padding: 4px 7%; -webkit-overflow-scrolling: touch; }
+.os-tiles::-webkit-scrollbar { display: none; }
+.os-tile { flex: 0 0 86%; scroll-snap-align: center; display: flex; flex-direction: column; align-items: center; gap: 6px;
+           padding: 16px 16px 20px; border-radius: 18px; background: var(--surface); box-shadow: 0 0 0 1px var(--line);
+           text-align: center; opacity: .45; transition: opacity .25s, box-shadow .25s; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.os-tile.on { opacity: 1; box-shadow: 0 0 0 1.5px var(--line2); cursor: default; }
+.os-tile:focus-visible { outline: 2px solid var(--text2); outline-offset: 2px; }
+.os-tile b { font-size: 18px; font-weight: 600; color: var(--hi); }
+.os-tile a { color: inherit; text-decoration: underline; text-decoration-color: var(--line2); text-underline-offset: 3px; }
+.os-tpic { display: block; margin-bottom: 4px; }
+.os-tile .os-pic { width: 88px; height: 88px; }
+.os-dots { display: flex; justify-content: center; gap: 9px; }
+.os-dots i { width: 7px; height: 7px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--line2); transition: background .2s; }
+.os-dots i.on { background: var(--hi); box-shadow: 0 0 6px var(--glow); }
+@media (prefers-reduced-motion: reduce) { .os-tile, .os-dots i { transition: none; } }
+
+/* the way up to Full Orbit (orbitslider.js joinHtml, Oliver/legal 30.11.2026, like the PC's consent line): two framed
+   blocks, a switch each, never on beforehand – profile and setup */
+.orb-consent { margin-top: 12px; padding: 12px 14px 10px; border-radius: 14px; box-shadow: 0 0 0 1px var(--line2); flex: none; }
+.orb-consent .orb-terms { margin-top: 0; }
+.orb-see { color: var(--text); font-size: 14px; line-height: 1.5; margin: 8px 0 4px; }
+.orb-consent .orb-see:first-child { margin-top: 0; }
+.orb-pausedline { margin: 0 0 10px; }
+.orb-agego { color: var(--hi); font-weight: 600; white-space: nowrap; }
+/* the library's strip: above the bottom nav, over the grid's last row – never a pop-up, a tap leads to the 13+ block */
+.agestrip { position: fixed; left: 8px; right: 8px; bottom: calc(var(--nav) + 6px); z-index: 3; display: flex; align-items: center; gap: 10px;
+  padding: 10px 14px; border-radius: 14px; background: var(--bg); border: 1px solid var(--line2); box-shadow: 0 4px 14px var(--dark);
+  color: var(--text); font-size: 14px; line-height: 1.35; text-decoration: none; }
+.agestrip[hidden] { display: none; }
+/* the strip covers nothing: inside the pages everything that ends at the nav ends above the strip (app.js sets --strip);
+   the nav itself and the strip stay outside the sections, on the root's --nav */
+body.strip-on .screen:not(#scan) { --nav: calc(68px + var(--safe-b) + var(--strip, 0px)); }
+body:has(#lib.selbar-on) .agestrip { display: none; }   /* the choice bar's keys stay free */
+/* where the page itself says it (account, profile, Data > Online backup: .orb-pausedline) the strip stays away – never twice */
+body:has(.screen:not([hidden]) .orb-pausedline) #age-strip { display: none; }
+body.strip-on:has(#age-strip:not([hidden])):has(.screen:not([hidden]) .orb-pausedline) .screen:not(#scan) { --nav: calc(68px + var(--safe-b)); }
+/* „tap → hint“ (boxgate): one quiet line with a link, stays until the next tap elsewhere – no pop-up, nothing to close */
+.gatehint { display: block; z-index: 4; }
+.gatehint a { color: var(--hi); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.agestrip span { flex: 1; min-width: 0; }
+.agestrip b { flex: none; color: var(--hi); font-weight: 600; white-space: nowrap; }
+/* L4b: the storage waits for another tab – at the top, above the veil and every sheet; „Reload“ right beside (app.js dbWaitLine) */
+.dbwait { top: calc(var(--safe-t, 0px) + 8px); bottom: auto; z-index: 9; justify-content: space-between; }
+.dbwait-go { flex: none; min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--line2); color: var(--hi); font-weight: 600; white-space: nowrap; }
+.orb-consent .orb-paused:first-child { margin-top: 0; }
+.orb-paused { color: var(--text); font-size: 14px; line-height: 1.5; font-weight: 600; margin: 0 0 6px; }   /* legal 12.12.2026: sync is paused until the age is answered */
+.orb-sw { display: flex; align-items: center; gap: 12px; min-height: 48px; cursor: pointer; color: var(--hi); font-size: 15px;
+                        font-weight: 500; line-height: 1.4; position: relative; -webkit-tap-highlight-color: transparent; }
+.orb-sw input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.orb-sw i { flex: none; width: 40px; height: 24px; border-radius: 12px; background: var(--line2); position: relative; transition: background .15s; }
+.orb-sw i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%;
+                                 background: var(--dim); transition: transform .15s, background .15s; }
+.orb-sw input:checked + i { background: var(--text2); }
+.orb-sw input:checked + i::after { transform: translateX(16px); background: var(--bg); }
+.orb-sw input:focus-visible + i { outline: 2px solid var(--text2); outline-offset: 2px; }
+.orb-consent .orb-agenote { margin-top: 2px; }
+.orb-consent .orb-joinhint { margin-top: 2px; }
+.orb-seenote { margin-top: 12px; text-align: center; }   /* Full Orbit, age answered: legal's sentence for good (30.11.2026) */
+.orb-consent.flash { animation: orb-flash 1.2s ease-in-out 1; }
+@keyframes orb-flash { 0%, 50%, 100% { box-shadow: 0 0 0 1px var(--line2); } 25%, 75% { box-shadow: 0 0 0 2px var(--hi), 0 0 16px var(--glow); } }
+@media (prefers-reduced-motion: reduce) { .orb-consent.flash { animation: none; box-shadow: 0 0 0 2px var(--hi); } }
+html.calm .orb-consent.flash { animation: none; box-shadow: 0 0 0 2px var(--hi); }
+
+/* leaving Full Orbit: a reserved place – the sentence (and the question) only fade */
+.os-leave { opacity: 0; visibility: hidden; transition: opacity .2s, visibility 0s .2s; text-align: center; }
+.os-leave.shown { opacity: 1; visibility: visible; transition: opacity .2s; }
+.os-leave p { color: var(--text2); font-size: 12px; line-height: 1.45; }
+.os-leave p + p { margin-top: 6px; }
+.os-ask { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin-top: 10px; }
+.os-ask + .os-ask { margin-top: 8px; }
+.os-ask span { color: var(--text); font-size: 13px; }
+.os-ask .pill { height: 44px; }
+.os-leave .os-err { color: var(--text); margin-top: 8px; }
+
+/* one shared line, small, with "More about it ›" – the details open right below */
+.os-foot { color: var(--dim); font-size: 12px; line-height: 1.5; text-align: center; }
+.os-foot .os-more { display: block; margin: 8px auto 0; font: inherit; font-size: 13px; }   /* framed key (above), under the line */
+.os-details p { color: var(--muted); font-size: 12px; line-height: 1.5; }
+.os-details p + p { margin-top: 6px; }
+.os-details b { color: var(--text2); font-weight: 500; }
+.os-details a { color: var(--text2); text-decoration: underline; text-decoration-color: var(--line2); text-underline-offset: 3px; }
+/* the ticket camera's booking in the scan panel (trade-book.js bookingHtml – its look on the Orbit page is css/trade.css,
+   scoped to #page-trade: the same few rules here, for the panel only) */
+.panel[data-mode="ticket"] .tr-cttl { display: block; font: 600 16px "Barlow"; color: var(--text); }
+.panel[data-mode="ticket"] .tr-info { margin-top: 8px; white-space: pre-wrap; color: var(--text2); font-size: 12.5px; line-height: 1.55; }
+.panel[data-mode="ticket"] .tr-opts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.panel[data-mode="ticket"] .tr-opts .pill { height: auto; min-height: 44px; padding: 6px 12px; text-align: left; line-height: 1.3; white-space: normal; max-width: 100%; box-sizing: border-box; }
+.panel[data-mode="ticket"] .tr-fkeys { display: flex; gap: 8px; margin-top: 12px; }
+.panel[data-mode="ticket"] .tr-fkeys .key { flex: 1 1 0; min-width: 0; min-height: 52px; padding: 0 14px; }
+/* the booking needs its keys in view on a small phone (SE): the ticket panel may take more of the screen than a question */
+.spanel[data-mode="ticket"] { max-height: 78dvh; }
+
+/* Web-B (veil.js): the note in place of prices / friends – part of the page, greys only, the key ≥ 44 px */
+.orb-veil { flex: none; height: auto; min-height: 0; align-self: stretch; margin: 12px 0; padding: 22px 18px; border-radius: 14px;
+        border: 1px solid var(--line); background: var(--surface); display: flex; flex-direction: column; align-items: center;
+        gap: 14px; text-align: center; }
+.orb-veil p { margin: 0; color: var(--text2); font-size: 14px; line-height: 1.4; max-width: 34em; }
+.orb-veil .veil-key { flex: none; height: 48px; min-height: 44px; padding: 0 22px; display: inline-grid; place-items: center;
+                  text-decoration: none; }
+.veil-short { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); font-size: 12px; text-decoration: none; }
+.veil-short:active { color: var(--text); }
+/* „Daten online sichern, verschlüsselt“ (pages/rescue-ui.js): greys only, keys ≥ 44 px, nothing jumps */
+/* the switch: like the age row – selection = brightness (off dimmed, on bright, not available faint) */
+.rs-switch { display: block; width: 100%; min-height: 48px; margin-top: 14px; padding: 12px 14px; border-radius: 12px; text-align: left;
+             box-shadow: 0 0 0 1px var(--line2); color: var(--text); font-size: 14px; line-height: 1.45; opacity: .55; flex: none; }
+.rs-switch.on { opacity: 1; box-shadow: 0 0 0 1px var(--text2); }
+.rs-switch[disabled] { opacity: .3; }
+.rs-note { color: var(--dim); font-size: 13px; line-height: 1.5; margin: 10px 0 0; flex: none; }
+.rs-note.dim { opacity: .45; }
+/* folded rare parts of the backup boxes (library PLAN-EINFACH C): one quiet line, the content right below. One arrow
+   everywhere, PC = web (lead 05.12., docs/entscheidungen/einstellungen-freunde.md): closed ▾, open ▴ – never „‹“; the
+   opened text in a small frame right under its key (ui/moretext.py) */
+.rs-fold { margin-top: 14px; }
+.rs-fold > summary { list-style: none; cursor: pointer; color: var(--text2); font-size: 14px; padding: 8px 0; }
+.rs-fold > summary::-webkit-details-marker { display: none; }
+.rs-fold > summary::after { content: "▾"; display: inline-block; margin-left: 6px; color: var(--muted); }
+.rs-fold[open] > summary::after { content: "▴"; }
+.rs-fold[open] > .rs-fold-in, .os-details { max-width: 600px; border: 1px solid var(--line2); border-radius: 8px;
+  padding: 8px 12px; background: rgba(127, 127, 127, .06); box-sizing: border-box; }
+.start .rs-fold[open] > .rs-fold-in { border: 0; padding: 0; background: none; max-width: none; }   /* setup: whole sections */
+/* the key itself: a small framed button like the PC's (lead 05.12.) – the Orbit page's .os-more the same */
+.rs-fold > summary, .os-more { display: inline-block; width: fit-content; border: 1px solid var(--line2); border-radius: 8px;
+  padding: 5px 10px; margin: 2px 0; color: var(--text2); font-size: 13px; text-decoration: none; background: transparent; cursor: pointer; }
+.start .rs-fold > summary { display: block; width: auto; border: 0; padding: 8px 0; font-size: 14px; }
+.rs-fold-in > p:first-child { margin-top: 0; }
+.rs-fold-in > p:last-child { margin-bottom: 0; }
+.st-online:not(:empty) + .sec { margin-top: 30px; }
+.st-two { display: flex; gap: 10px; flex-wrap: wrap; }   /* „Save backup“ / „Load backup“ side by side, wrap when narrow */
+.st-two .key { flex: 1 1 140px; }   /* „Offline backups“: its own box below the online one */
+.rs-fold-in { padding-bottom: 4px; }
+.os-details { margin: 8px auto 0; text-align: left; }
+/* Weniger Text Runde 2 (30.11.2026): „More about it ›“ / ⓘ right under its short line */
+.rs-fold.lt-more, .rs-fold.lt-info { margin-top: 2px; }
+.rs-fold.lt-more > summary, .rs-fold.lt-info > summary { font-size: 13px; }
+.rs-fold.lt-info > summary::after { content: none; }
+.rs-text { color: var(--text2); font-size: 14px; line-height: 1.5; margin: 10px 0 0; }
+/* the online backup group ends: a group's space before „This page uses … MB“ (lead 07.11.) */
+.st-online:not(:empty) + .st-used { margin-top: 26px; }
+.rs-keys { display: flex; gap: 8px; margin-top: 14px; flex: none; }
+.rs-keys .key { flex: 1 1 auto; min-width: 0; min-height: 48px; padding: 0 14px; }
+.rs-code { margin: 10px 0 4px; font: 600 22px var(--mono); letter-spacing: .08em; color: var(--text); word-break: break-word; }
+.rs-field { display: grid; gap: 6px; margin: 12px 0; }
+.rs-field span { color: var(--text2); font-size: 13px; }
+.rs-field input { min-height: 48px; font: 600 18px var(--mono); letter-spacing: .3em; text-transform: uppercase; }
+/* U2 (11.11.): shown with [Zeigen] the code reads exactly as typed – an own code knows upper/lower case */
+.rs-field input[type="text"] { text-transform: none; letter-spacing: .04em; }
+.rs-err .pill { margin-left: 8px; }
+.orb-card { margin: 10px 0 14px; padding: 16px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); }
+.orb-card p { margin: 0 0 12px; color: var(--text2); font-size: 14px; line-height: 1.4; }
+
+/* the round profile button: Profile · Edit · Devices (profilemenu.js, Oliver 07.11.) */
+.pm-btn svg, .pm-btn img { display: block; }
+/* Oliver 29.11.2026: square raised keys like the PC's (and the Scan key) – Orbit left, the profile in the corner;
+   a lamp under the key whose area is open */
+.pm-btn, .pm-orb { position: fixed; z-index: 3; top: calc(var(--tabs) + 14px); width: 44px; height: 44px; border-radius: 12px;
+          display: grid; place-items: center; background: var(--bg); color: var(--text2);
+          box-shadow: 3px 3px 6px var(--dark), -3px -3px 6px var(--light), inset 0 1px 0 var(--edge); }
+.pm-btn { right: 14px; }
+.pm-orb { right: 66px; }
+.pm-orb svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.6; }
+.pm-orb svg .f { fill: currentColor; stroke: none; }
+.pm-btn:active, .pm-orb:active { transform: translateY(1px); box-shadow: 1px 1px 2px var(--dark), -1px -1px 2px var(--light), inset 0 1px 0 rgba(255,255,255,.03); }
+.pm-btn[aria-expanded="true"] { box-shadow: 0 0 0 1.5px var(--text2); }
+/* the lamp in the key's top right corner like the PC's keys (.key .ld) – under the key it stood in the next row */
+.pm-btn::after, .pm-orb::after { content: ""; position: absolute; right: 5px; top: 5px; width: 5px; height: 5px;
+          border-radius: 50%; background: var(--hi); box-shadow: 0 0 6px var(--glow); opacity: 0; transition: opacity .2s; }
+.pm-btn.here::after, .pm-orb.here::after { opacity: 1; }
+.pm-orb.here { color: var(--hi); }
+.pm-btn, .pm-orb { transition: opacity .15s ease, transform .18s var(--spring); }
+.pm-btn.away, .pm-orb.away { opacity: 0; pointer-events: none; }   /* the screen is scrolled: nothing under it gets covered */
+@media (prefers-reduced-motion: reduce) { .pm-btn, .pm-orb { transition: none; } }
+html.lf-on .pm-orb { display: none !important; }
+.pm-box { position: fixed; z-index: 7; top: calc(var(--tabs) + 64px); right: 14px; width: 200px; padding: 6px; border-radius: 14px;
+          background: var(--surface); box-shadow: 0 0 0 1px var(--line2), 0 10px 30px rgba(0,0,0,.35); display: grid; gap: 4px; }
+.pm-item { min-height: 48px; padding: 0 14px; border-radius: 10px; text-align: left; color: var(--text); font-size: 15px; }
+.pm-item:active { background: var(--light); }
+/* a „code lost“ request runs (legal A5, pages/reqnote.js): big, first on Your devices and Settings → Online backup, framed */
+.dv-req { display: flex; flex-direction: column; gap: 10px; padding: 14px; border: 1.5px solid var(--hi); border-radius: 14px;
+          background: var(--surface); margin-bottom: 10px; }
+.dv-req > p { color: var(--hi); font: 600 17px/1.45 "Barlow"; }
+.dv-req .dv-err { color: var(--text); font-size: 14px; line-height: 1.45; }
+/* a „code lost“ request from another device runs (legal A5): a dot at the button and at „Devices“ (profilemenu.js) */
+.pm-dot { position: fixed; z-index: 4; top: calc(var(--tabs) + 12px); right: 12px; width: 12px; height: 12px; border-radius: 50%;
+          background: var(--lamp, #ffa24a); box-shadow: 0 0 0 2px var(--bg); pointer-events: none; transition: opacity .15s ease; }   /* a notice: orange like the PC (30.11.2026) */
+.pm-dot.away { opacity: 0; }
+/* a request runs (another device's „Code verloren“ / a new device): the dot pulses (lead 07.11.); calm motion: steady */
+.pm-dot.pulse { animation: pmpulse 1.6s ease-in-out infinite; }
+@keyframes pmpulse { 0%, 100% { box-shadow: 0 0 0 2px var(--bg), 0 0 0 0 var(--lamp, #ffa24a); } 50% { box-shadow: 0 0 0 2px var(--bg), 0 0 0 7px transparent; } }
+@media (prefers-reduced-motion: reduce) { .pm-dot.pulse { animation: none; } }
+html.calm .pm-dot.pulse { animation: none; }
+.pm-item.dot.pulse::after { animation: pmpulse 1.6s ease-in-out infinite; }
+/* the online backup's expiry warning at the start (pages/expirynote.js): at the top, no pop-up – the screens and the
+   profile button move down by its height (--xn); never over the Scan page (hidden there) */
+.xnote { position: fixed; z-index: 5; top: 0; left: 0; right: 0; padding: calc(var(--safe-t) + 12px) 14px 12px;
+         background: var(--surface); border-bottom: 1.5px solid var(--hi); display: flex; flex-direction: column; gap: 10px; }
+.xnote[hidden] { display: none; }
+.xnote > p { color: var(--hi); font: 600 15px/1.45 "Barlow"; }
+.xnote-keys { display: flex; gap: 8px; flex-wrap: wrap; }
+.xnote-keys .key:not(.xnote-x) { padding: 0 16px; }   /* the text keys get the inner space of the other keys (lead 15.12.) */
+.pu-row .st-two { margin-top: 8px; }   /* „Before the update“: a little air between the copy line and its key (0.9.15 d) */
+html.xn .screen:not(#scan) { top: var(--xn); }
+html.xn .pm-btn, html.xn .pm-orb { top: calc(var(--xn) + 14px); }
+html.xn .pm-dot { top: calc(var(--xn) + 12px); }
+.pm-item.dot::after { content: ""; display: inline-block; width: 8px; height: 8px; margin-left: 8px; border-radius: 50%;
+                      background: var(--hi); vertical-align: middle; }
+.page .head h1, #lib-row1, :is(#page-trade, #page-orbit) .tr-sub,
+:is(#page-trade, #page-orbit) .tr-orbit { padding-right: var(--corner); }   /* the first row of every screen keeps clear of it */
+
+/* coupling with data on both devices (pages/joinchoice-ui.js, lead 07.11.): three keys that look the same, none chosen */
+.jc-count { margin: 6px 0 0; color: var(--text); font-size: 14px; }
+.jc-state { margin: 12px 0 0; color: var(--text); font-size: 14px; }
+.jc-opt { margin-top: 14px; }
+.jc-key { display: block; width: 100%; min-height: 48px; padding: 0 14px; }
+.jc-key[disabled], .jc [data-jc="cancel"][disabled] { opacity: .4; }
+/* the protection code: three equal keys, the own code's strength in greys (pages/rescue-ui.js, 07.11.) */
+.rs-three { flex-direction: column; }
+.rs-three .key { width: 100%; }
+.rs-strength { display: flex; align-items: center; gap: 10px; margin: 8px 0 0; color: var(--text2); font-size: 13px; }
+.rs-bar { display: inline-flex; gap: 4px; }
+.rs-bar i { width: 22px; height: 8px; border-radius: 2px; background: var(--line2); }
+.rs-bar i.on { background: var(--text2); }
+/* „Code verloren?“ (A4/A5): the key inside the line still ≥ 44 px to tap */
+.gr-lost .pill { min-height: 44px; padding-inline: 14px; }
+/* the delete choice (A7): the key not taken is dimmed, almost normal on hover (selection = brightness) */
+.fg .key.fg-dim { opacity: .45; }
+.fg .key.fg-dim:hover { opacity: .85; }
+.fg { margin-top: 8px; }
+
+/* „Deine Geräte“ einfach (PLAN-EINFACH B): one row per device – name line, platform · version grey, keys at the end */
+.dl-row { display: flex; align-items: center; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.dl-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; color: var(--text); font-size: 15px; }
+.dl-sub { color: var(--dim); font-size: 12px; }
+.dl-keys { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.dl-edit { flex-direction: column; align-items: stretch; }
+.dl-status { margin-top: 10px; }
+.dl-add .key { flex: 1 1 140px; }
+.dl-add .key.on { color: var(--hi); border-color: var(--hi); }
+.dl-cmp { width: 100%; border-collapse: collapse; margin: 6px 0 14px; font-size: 14px; }
+.dl-cmp th, .dl-cmp td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); }
+.dl-cmp th { color: var(--text); font-weight: 600; }
+.dl-cmp td:first-child { color: var(--muted); }
+.dl-row { flex-wrap: wrap; }
+.dl-txt { flex: 1 1 170px; }
+.dl-confirm { align-items: center; }
+
+/* box headings 16 px (library PLAN-EINFACH D, lead „größere Überschriften“) */
+#page-settings h3.sec { font: 600 16px/1.3 "Inter", system-ui, sans-serif; letter-spacing: normal; text-transform: none; color: var(--text); margin: 22px 0 8px; }
+/* restoring with data on both sides (backup section): the four keys one under the other, full width, like Your devices */
+.rs-ask3 .dl-choice { display: grid; grid-template-columns: 1fr; gap: 8px; }
+.rs-ask3 .dl-choice .key, .rs-ask3 .dl-confirm .key { width: 100%; }
+
+/* wish card hit (0.9.9, wishbar.js): a bar over the camera image, Orbit sign + "Orbit" on top; dragged up and down,
+   no ✕, dims after 8 s and stays; a new hit lights it again */
+.wishbar { position: absolute; left: 12px; right: 12px; z-index: 2; padding: 8px 12px 10px; border-radius: 14px;
+           background: rgba(6,6,7,.78); color: #ededed; box-shadow: 0 0 0 1px rgba(255,255,255,.14), 0 6px 18px rgba(0,0,0,.4);
+           touch-action: none; user-select: none; -webkit-user-select: none; transition: opacity .6s; }
+.wishbar.new { animation: wb-in .35s var(--ease); }
+.wishbar.dim { opacity: .55; }
+@keyframes wb-in { from { transform: translateY(-6px); opacity: 0; } to { transform: none; opacity: 1; } }
+.wishbar .wb-head { display: flex; align-items: center; gap: 6px; font: 11px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: #b5b5b5; }
+.wishbar .wb-head svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.6; }
+.wishbar .wb-head svg .f { fill: currentColor; stroke: none; }
+.wishbar .wb-line { margin: 4px 0 0; font-size: 14px; line-height: 1.4; }
+.wishbar .wb-link { background: none; border: 0; padding: 6px 2px; margin: -6px 0; color: #fff; font: inherit; font-weight: 600;
+                    text-decoration: underline; text-underline-offset: 3px; min-height: 32px; }
+.wishbar .wb-done { color: #b5b5b5; }
+.wishbar .wb-tail { white-space: nowrap; }
+/* „Ton“: the key with its level; open, a vertical slider 0–10 right below it (part of the key, not a window) */
+.sndk { position: relative; display: flex; flex-direction: column; align-items: center; }
+.sndk .key b { position: absolute; right: 5px; bottom: 3px; font: 600 11px "Barlow"; color: var(--text2); letter-spacing: 0; }
+.sndk.off .key { color: var(--dim); }
+.sndk.off .key .w1, .sndk.off .key .w2 { display: none; }
+.sndk.open .key { box-shadow: 0 0 0 1px var(--line2); }
+.sndcol { position: absolute; top: 58px; width: 52px; height: 180px; border-radius: 14px; background: var(--bg);
+          box-shadow: 0 0 0 1px var(--line2); display: grid; place-items: center; }
+.sndcol { grid-template-rows: 1fr auto; padding: 10px 0 8px; height: 196px; box-sizing: border-box; }
+.sndcol input { writing-mode: vertical-lr; direction: rtl; width: 32px; height: 150px; accent-color: var(--text); }
+.sndcol small { font: 11px var(--mono); letter-spacing: .08em; color: var(--muted); }
+/* the game bar (shell.js drawGameBar, Oliver 29.11.2026): the open game at the very top, a tap folds the games open
+   under it (an overlay – nothing below moves); the life counter's table lies over it (z-index 7) */
+.gbar { position: fixed; z-index: 4; top: 0; left: 0; right: 0; padding-top: var(--safe-t); background: var(--gbar-bg); color: var(--text); }
+#gbar-b { width: 100%; height: var(--gbar); display: flex; align-items: center; justify-content: center; gap: 8px;
+          font: 600 12px "Barlow"; letter-spacing: .18em; text-transform: uppercase; color: var(--text2); }
+#gbar-b:active, #gbar-b[aria-expanded="true"] { color: var(--hi); }
+.gbar-ch { width: 7px; height: 7px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+           transform: translateY(-2px) rotate(45deg); transition: transform .26s var(--ease); }
+#gbar-b[aria-expanded="true"] .gbar-ch { transform: translateY(2px) rotate(225deg); }
+.gbar-fold { position: absolute; left: 0; right: 0; top: 100%; display: grid; grid-template-rows: 0fr; visibility: hidden;
+             background: var(--gbar-bg); transition: grid-template-rows .26s var(--ease), visibility 0s .26s; }
+.gbar-fold.open { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows .26s var(--ease), visibility 0s;
+                  box-shadow: 0 1.5px 0 var(--line2), 0 16px 34px rgba(0,0,0,.5); }   /* a clear edge against the screen below (Oliver 29.11.) */
+.gbar-in { overflow: hidden; min-height: 0; }
+.gbar-in .list { padding: 0 16px; }   /* the last game as far from the bottom edge as from the divider above it (Oliver 29.11.) */
+.gbar-in .list .lrow { min-height: 50px; }
+.gbar-in .list .lrow { border-bottom-color: var(--line2); }   /* stronger dividers on the darker ground (Oliver 29.11.) */
+.gbar-in .list .lrow:last-child { border-bottom: 0; }   /* nothing below it to divide from (Oliver 29.11.) */
+/* the name sits in the middle of the bar: trimmed to its capitals (the font's room above them pushed it up) */
+#gbar-name { text-box: trim-both cap alphabetic; }
+/* open: the rest of the screen dims; a tap on it folds the bar again (shell.js) – under the bar, over everything else */
+.gbar-veil { position: fixed; inset: 0; z-index: -1; background: rgba(6,6,7,.7); opacity: 0; pointer-events: none; transition: opacity .26s var(--ease); }
+.gbar.open .gbar-veil { opacity: 1; pointer-events: auto; }
+html.calm .gbar-veil { transition: none; }
+html.calm .gbar-fold, html.calm .gbar-ch { transition: none; }

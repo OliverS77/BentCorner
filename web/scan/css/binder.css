@@ -1,0 +1,70 @@
+/* pages/binder.js – a binder for the phone (the desktop's BinderView): one page at a time, swiped sideways */
+#page-binder .pbody { padding-bottom: 92px; scroll-padding-bottom: 92px; overflow-x: hidden; scrollbar-width: none; }   /* the Scan key stays inside the nav (Oliver 16.11.2026) */
+#page-binder .pbody::-webkit-scrollbar { display: none; }
+.bnd-top { display: flex; gap: 8px; margin-top: 6px; }
+.bnd-top .search { flex: 1; }
+.bnd-top .key.sq { width: 44px; min-width: 44px; height: 44px; padding: 0; font-size: 18px; }
+.bnd-top .key.sq:not(.on) { color: var(--text2); }
+.bnd-manage { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }   /* three keys don't fit 360 px: they wrap */
+.bnd-manage .search { flex: 1; }
+.bnd-manage .key { height: 44px; padding: 0 14px; font-size: 13px; }
+/* the pages: a strip that snaps, one page wide */
+.bnd-pages { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 14px 0 0;   /* W2: inside the margins – iOS Safari's back swipe starts at the edge */
+             overscroll-behavior-x: contain; }
+.bnd-pages::-webkit-scrollbar { display: none; }
+.bnd-page { flex: 0 0 100%; scroll-snap-align: start; padding: 0; display: grid; gap: 8px;
+            grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); align-content: start; }
+/* a pocket: the card 63:88; still missing = dimmed; empty = a grey outline; held = bright, the others step back */
+.pk { position: relative; aspect-ratio: 63 / 88; border-radius: 6% / 4.3%; padding: 0; overflow: hidden; background: var(--surface);
+      -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; touch-action: pan-x pan-y;
+      transition: transform .18s var(--spring), opacity .2s, box-shadow .2s; }
+.pk .img { position: absolute; inset: 0; }
+.pk .img img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; -webkit-user-drag: none; }
+.pk.miss .img { opacity: .32; }   /* only fainter – card images are never desaturated (legal 15.11.) */
+.pk.empty { background: transparent; box-shadow: inset 0 0 0 1px var(--line2); }
+.pk .plus { position: absolute; inset: 0; display: grid; place-items: center; color: var(--dim); font-size: 20px; }
+.pk:active { transform: scale(.97); }
+/* the found / last moved and the held pocket: the frame drawn INSIDE (the page cuts what stands out at its edges –
+   lead 03.11., like the library's choice); held = bright, the others step back */
+.pk.hl::after, .pk.held::after { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; pointer-events: none;
+                                 box-shadow: inset 0 0 0 2px var(--text2), inset 0 0 0 4px var(--bg); }
+.pk.held::after { box-shadow: inset 0 0 0 2px var(--hi), inset 0 0 0 4px var(--bg); }
+.bnd.selecting .pk:not(.held) { opacity: .5; }
+.pk.held { z-index: 1; opacity: 1; }
+.bnd-dots { display: flex; justify-content: center; gap: 6px; margin-top: 12px; }
+.bnd-dots span { width: 6px; height: 6px; border-radius: 3px; background: var(--line2); transition: background-color .2s, width .2s; }
+.bnd-dots span.on { width: 16px; background: var(--text2); }
+.bnd-line { margin-top: 12px; font: 10px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); line-height: 1.5; }
+.bnd-hint, .bnd-note { margin-top: 10px; font-size: 13px; color: var(--muted); line-height: 1.45; }
+/* "Cards into the binder": in place under the pages */
+.bnd-add { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; }
+.bnd-add .search { flex: none; height: 44px; }   /* (.search grows with flex: 1 – in a column that took its height) */
+.bnd-add .sec { font: 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+.bnd-res { display: flex; flex-direction: column; max-height: 44dvh; overflow-y: auto; overscroll-behavior: contain; }
+.bnd-r { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-height: 48px; padding: 7px 2px;
+         border-bottom: 1px solid var(--line); text-align: left; color: var(--dim); }
+.bnd-r .n { font-size: 14px; } .bnd-r .m { font: 10px var(--mono); letter-spacing: .06em; color: var(--dim); }
+.bnd-r.on { color: var(--text); } .bnd-r.on .m { color: var(--text2); }   /* selection = brightness */
+.bnd-addkeys { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+.bnd-addkeys .key { height: 44px; padding: 0 14px; font-size: 13px; }
+/* held: the row of what to do, over the nav */
+.bnd-bar { position: fixed; left: 0; right: 0; bottom: var(--nav); z-index: 6; padding: 10px 16px 14px; background: var(--bg);
+           border-top: 1px solid var(--line); box-shadow: 0 -8px 20px rgba(0,0,0,.18); animation: bnd-up .22s var(--ease); }
+.bnd-bar p { font-size: 13px; color: var(--text2); margin-bottom: 8px; }
+.bnd-keys { display: flex; gap: 8px; justify-content: flex-end; }
+.bnd-keys .key { height: 44px; padding: 0 14px; font-size: 13px; }
+@keyframes bnd-up { from { transform: translateY(100%); } to { transform: none; } }
+html.calm .bnd-bar { animation: none; } html.calm .pk, html.calm .bnd-dots span { transition: none; }
+
+.bnd-mode { margin-bottom: 8px; }   /* holding: what a tap on another pocket does – swap or insert before it */
+.bnd-mode button { min-height: 40px; }
+/* the view (library 03.11.): "Edit" beside the search; an empty pocket only an outline */
+.bnd-editrow { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.bnd-editrow .bnd-hint { flex: 1 1 160px; margin: 0; }
+.bnd-editrow .bnd-edit { flex: none; min-height: 44px; margin-left: auto; }
+.bnd.viewing .pk.empty { cursor: default; }
+
+/* W2: "Cards into the binder" – my collection first, then all prints; a friend's pocket without a picture: set + number */
+.bnd-sec { margin: 10px 0 2px; font: 10px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+.bnd-own { font: 11px var(--mono); color: var(--text2); }
+.pk .pk-t { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; font: 10px/1.3 var(--mono); color: var(--muted); }

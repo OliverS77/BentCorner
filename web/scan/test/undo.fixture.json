@@ -1,0 +1,485 @@
+{
+ "MAX": 5,
+ "GROUP_S": 2.0,
+ "start": {
+  "a": "a0",
+  "b": "b0"
+ },
+ "steps": [
+  {
+   "op": [
+    "write",
+    0.0,
+    "a",
+    "Sammlung",
+    "a1"
+   ],
+   "result": null,
+   "files": {
+    "a": "a1",
+    "b": "b0",
+    "c": null,
+    "d": null,
+    "e": null,
+    "f": null,
+    "g": null
+   }
+  },
+  {
+   "op": [
+    "write",
+    1.0,
+    "b",
+    "Decks",
+    "b1"
+   ],
+   "result": null,
+   "files": {
+    "a": "a1",
+    "b": "b1",
+    "c": null,
+    "d": null,
+    "e": null,
+    "f": null,
+    "g": null
+   }
+  },
+  {
+   "op": [
+    "write",
+    2.5,
+    "a",
+    "",
+    "a2"
+   ],
+   "result": null,
+   "files": {
+    "a": "a2",
+    "b": "b1",
+    "c": null,
+    "d": null,
+    "e": null,
+    "f": null,
+    "g": null
+   }
+  },
+  {
+   "op": [
+    "write",
+    5.0,
+    "c",
+    "Listen",
+    "c1"
+   ],
+   "result": null,
+   "files": {
+    "a": "a2",
+    "b": "b1",
+    "c": "c1",
+    "d": null,
+    "e": null,
+    "f": null,
+    "g": null
+   }
+  },
+  {
+   "op": [
+    "undo"
+   ],
+   "result": {
+    "keys": [
+     "c"
+    ],
+    "label": "Listen"
+   },
+   "files": {
+    "a": "a2",
+    "b": "b1",
+    "c": null,
+    "d": null,
+    "e": null,
+    "f": null,
+    "g": null
+   }
+  },
+  {
+   "op": [
+    "redo"
+   ],
+   "result": {
+    "keys": [
+     "c"
+    ],
+    "label": "Listen"
+   },
+   "files": {
+    "a": "a2",
+    "b": "b1",
+    "c": "c1",
+    "d": null,
+    "e": null,
+    "f": null,
+    "g": null
+   }
+  },
+  {
+   "op": [
+    "undo"
+   ],
+   "result": {
+    "keys": [
+     "c"
+    ],
+    "label": "Listen"
+   },
+   "files": {
+    "a": "a2",
+    "b": "b1",
+    "c": null,
+    "d": null,
+    "e": null,
+    "f": null,
+    "g": null
+   }
+  },
+  {
+   "op": [
+    "undo"
+   ],
+   "result": {
+    "keys": [
+     "a",
+     "b"
+    ],
+    "label": "Sammlung"
+   },
+   "files": {
+    "a": "a0",
+    "b": "b0",
+    "c": null,
+    "d": null,
+    "e": null,
+    "f": null,
+    "g": null
+   }
+  },
+  {
+   "op": [
+    "undo"
+   ],
+   "result": null,
+   "files": {
+    "a": "a0",
+    "b": "b0",
+    "c": null,
+    "d": null,
+    "e": null,
+    "f": null,
+    "g": null
+   }
+  },
+  {
+   "op": [
+    "write",
+    20.0,
+    "a",
+    "Freunde",
+    "a3"
+   ],
+   "result": null,
+   "files": {
+    "a": "a3",
+    "b": "b0",
+    "c": null,
+    "d": null,
+    "e": null,
+    "f": null,
+    "g": null
+   }
+  },
+  {
+   "op": [
+    "redo"
+   ],
+   "result": null,
+   "files": {
+    "a": "a3",
+    "b": "b0",
+    "c": null,
+    "d": null,
+    "e": null,
+    "f": null,
+    "g": null
+   }
+  },
+  {
+   "op": [
+    "write",
+    30.0,
+    "b",
+    "",
+    "b2"
+   ],
+   "result": null,
+   "files": {
+    "a": "a3",
+    "b": "b2",
+    "c": null,
+    "d": null,
+    "e": null,
+    "f": null,
+    "g": null
+   }
+  },
+  {
+   "op": [
+    "write",
+    33.0,
+    "d",
+    "Wunschliste",
+    "d1"
+   ],
+   "result": null,
+   "files": {
+    "a": "a3",
+    "b": "b2",
+    "c": null,
+    "d": "d1",
+    "e": null,
+    "f": null,
+    "g": null
+   }
+  },
+  {
+   "op": [
+    "write",
+    36.0,
+    "e",
+    "Binder",
+    "e1"
+   ],
+   "result": null,
+   "files": {
+    "a": "a3",
+    "b": "b2",
+    "c": null,
+    "d": "d1",
+    "e": "e1",
+    "f": null,
+    "g": null
+   }
+  },
+  {
+   "op": [
+    "write",
+    39.0,
+    "f",
+    "Tausch",
+    "f1"
+   ],
+   "result": null,
+   "files": {
+    "a": "a3",
+    "b": "b2",
+    "c": null,
+    "d": "d1",
+    "e": "e1",
+    "f": "f1",
+    "g": null
+   }
+  },
+  {
+   "op": [
+    "write",
+    42.0,
+    "g",
+    "Decks",
+    "g1"
+   ],
+   "result": null,
+   "files": {
+    "a": "a3",
+    "b": "b2",
+    "c": null,
+    "d": "d1",
+    "e": "e1",
+    "f": "f1",
+    "g": "g1"
+   }
+  },
+  {
+   "op": [
+    "write",
+    45.0,
+    "a",
+    "Sammlung",
+    "a4"
+   ],
+   "result": null,
+   "files": {
+    "a": "a4",
+    "b": "b2",
+    "c": null,
+    "d": "d1",
+    "e": "e1",
+    "f": "f1",
+    "g": "g1"
+   }
+  },
+  {
+   "op": [
+    "undo"
+   ],
+   "result": {
+    "keys": [
+     "a"
+    ],
+    "label": "Sammlung"
+   },
+   "files": {
+    "a": "a3",
+    "b": "b2",
+    "c": null,
+    "d": "d1",
+    "e": "e1",
+    "f": "f1",
+    "g": "g1"
+   }
+  },
+  {
+   "op": [
+    "undo"
+   ],
+   "result": {
+    "keys": [
+     "g"
+    ],
+    "label": "Decks"
+   },
+   "files": {
+    "a": "a3",
+    "b": "b2",
+    "c": null,
+    "d": "d1",
+    "e": "e1",
+    "f": "f1",
+    "g": null
+   }
+  },
+  {
+   "op": [
+    "undo"
+   ],
+   "result": {
+    "keys": [
+     "f"
+    ],
+    "label": "Tausch"
+   },
+   "files": {
+    "a": "a3",
+    "b": "b2",
+    "c": null,
+    "d": "d1",
+    "e": "e1",
+    "f": null,
+    "g": null
+   }
+  },
+  {
+   "op": [
+    "undo"
+   ],
+   "result": {
+    "keys": [
+     "e"
+    ],
+    "label": "Binder"
+   },
+   "files": {
+    "a": "a3",
+    "b": "b2",
+    "c": null,
+    "d": "d1",
+    "e": null,
+    "f": null,
+    "g": null
+   }
+  },
+  {
+   "op": [
+    "undo"
+   ],
+   "result": {
+    "keys": [
+     "d"
+    ],
+    "label": "Wunschliste"
+   },
+   "files": {
+    "a": "a3",
+    "b": "b2",
+    "c": null,
+    "d": null,
+    "e": null,
+    "f": null,
+    "g": null
+   }
+  },
+  {
+   "op": [
+    "undo"
+   ],
+   "result": null,
+   "files": {
+    "a": "a3",
+    "b": "b2",
+    "c": null,
+    "d": null,
+    "e": null,
+    "f": null,
+    "g": null
+   }
+  },
+  {
+   "op": [
+    "redo"
+   ],
+   "result": {
+    "keys": [
+     "d"
+    ],
+    "label": "Wunschliste"
+   },
+   "files": {
+    "a": "a3",
+    "b": "b2",
+    "c": null,
+    "d": "d1",
+    "e": null,
+    "f": null,
+    "g": null
+   }
+  },
+  {
+   "op": [
+    "redo"
+   ],
+   "result": {
+    "keys": [
+     "e"
+    ],
+    "label": "Binder"
+   },
+   "files": {
+    "a": "a3",
+    "b": "b2",
+    "c": null,
+    "d": "d1",
+    "e": "e1",
+    "f": null,
+    "g": null
+   }
+  }
+ ]
+}

@@ -1,0 +1,685 @@
+/* Life counter (pages/life.js) – the whole screen for the table: the app's head and bottom keys stay hidden underneath;
+   every field turned toward its player; greyscale like the app, the commander's picture unfiltered behind its own
+   half-transparent plates (legal 13.11.: no filters on the art) */
+#page-life .lf { position: fixed; inset: 0; z-index: 7; display: grid; gap: 0;
+                 padding: calc(3px + var(--safe-t)) 3px calc(3px + var(--safe-b)); background: var(--bg); box-sizing: border-box;
+                 touch-action: manipulation; user-select: none; -webkit-user-select: none;
+                 transition: grid-template-rows .26s var(--ease), grid-template-columns .26s var(--ease); }   /* round 2: room is made, softly */
+@media (prefers-reduced-motion: reduce) { #page-life .lf { transition: none; } }
+#page-life .lf-cell { position: relative; overflow: hidden; margin: 3px; min-width: 0; min-height: 0; border-radius: 16px; background: var(--surface); box-shadow: 0 0 0 1px var(--line); }
+#page-life .lf-in { --plate: rgba(10,10,12,.58); --ink: #f4f4f5; --ink2: #c9c9cd;
+                    position: absolute; top: 50%; left: 50%; display: flex; flex-direction: column; padding: 8px 10px;
+                    box-sizing: border-box; color: var(--ink); transition: box-shadow .3s; }
+#page-life .lf-in.glow { box-shadow: inset 0 0 0 3px var(--ink), inset 0 0 40px rgba(255,255,255,.35); }
+
+/* the picture (or its colour) fills the field in the field's own reading direction; two commanders side by side, no line */
+#page-life .lf-art { position: absolute; inset: 0; display: flex; overflow: hidden; }
+#page-life .lf-art img { flex: 1; min-width: 0; height: 100%; object-fit: cover; display: block; }
+#page-life .lf-art:has(img)::after { content: ""; position: absolute; inset: 0; background: rgba(8,8,10,.55); pointer-events: none; }   /* R3b 1b (Oliver 14.11.) */
+#page-life .lf-art.two img + img { margin-left: -2px; }   /* two commanders: the pictures overlap a little – no seam (lead 14.11.) */
+
+#page-life .lf-top, #page-life .lf-mid, #page-life .lf-out, #page-life .lf-row, #page-life .lf-credit, #page-life .lf-panel { position: relative; }
+#page-life .lf-top { display: flex; justify-content: flex-start; align-items: center; gap: 8px; min-height: 30px; z-index: 2; }
+/* the round key in the middle: the top row keeps clear of it (lead/Gordon 14.11.) */
+#page-life .lf-in[data-hub="start"] .lf-top { padding-left: 40px; }
+#page-life .lf-in[data-hub="end"] .lf-top { padding-right: 40px; }
+#page-life .lf-in[data-hub="mid"] .lf-top > * { max-width: calc(50% - 38px); }
+#page-life .lf-name { min-height: 36px; padding: 0 12px; border-radius: 12px; background: var(--plate); color: var(--ink);
+                      font: 600 16px "Inter", system-ui, sans-serif; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+                      min-width: 3.2em; border: 0; }   /* R3b 2: bigger; never cut to one letter */
+
+/* the life: a big number on its plate; the left half of the field is −, the right half + */
+#page-life .lf-mid { flex: 1; display: grid; place-items: center; min-height: 0; }
+/* the tap areas: the field's halves (left −, right +), invisible – the signs stand beside the number (R3b, Oliver 14.11.) */
+#page-life .lf-tap { position: absolute; top: 0; bottom: 0; width: 50%; z-index: 1; background: none; border: 0; padding: 0; }
+#page-life .lf-tap.minus { left: 0; }
+#page-life .lf-tap.plus { right: 0; }
+#page-life .lf-num { position: relative; display: flex; align-items: center; gap: .18em; pointer-events: none;
+                     font: 600 clamp(44px, min(31cqmin, 20cqh), 116px)/1.05 "Barlow"; }   /* (Oliver 15.11.: bigger – where the field has the height) */   /* never smaller than 44 px (lead: the number is never shrunk) */
+#page-life .lf-g { font-style: normal; font-size: .62em; color: var(--ink); opacity: .85; width: 1em; text-align: center;
+                   text-shadow: 0 1px 4px rgba(0,0,0,.8); }
+#page-life .lf-life { position: relative; pointer-events: none; padding: 0 .2em; border-radius: 16px; background: var(--plate);
+                      font: inherit; font-variant-numeric: tabular-nums; }
+/* every change: the whole field lights up briefly (holding: once per step) */
+#page-life .lf-in::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; border-radius: inherit;
+                           background: rgba(255,255,255,.16); opacity: 0; }
+#page-life .lf-in.flash::after { animation: lf-flash .32s ease-out; }
+@keyframes lf-flash { from { opacity: 1; } to { opacity: 0; } }
+/* a narrow field (8 at the table on a small phone): the signs give way – smaller, closer; the number keeps its size */
+@container (max-width: 170px) { #page-life .lf-num { gap: .04em; } #page-life .lf-g { font-size: .42em; width: .7em; } #page-life .lf-life { padding: 0 .08em; } }
+@media (prefers-reduced-motion: reduce) { #page-life .lf-in.flash::after { animation-duration: .12s; } }
+#page-life .lf-delta { position: absolute; top: 0; left: 50%; transform: translateX(-50%); pointer-events: none; font-style: normal;
+                       font: 600 15px "Barlow"; color: var(--ink); text-shadow: 0 1px 3px rgba(0,0,0,.8); }
+/* one line kept free (nothing jumps, round 2); in a narrow field the line breaks in two instead of being cut (lead 14.11.) */
+#page-life .lf-out { min-height: 20px; margin: 2px auto; padding: 2px 8px; border-radius: 8px; text-align: center; font-size: 12px; line-height: 16px;
+                     color: var(--ink); z-index: 2; pointer-events: none; white-space: normal; text-wrap: balance; overflow-wrap: anywhere;
+                     max-width: calc(100% - 4px); box-sizing: border-box; flex: none;
+                     display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+#page-life .lf-out:empty { visibility: hidden; }
+#page-life .lf-out:not(:empty) { background: var(--plate); }
+
+#page-life .lf-row { display: flex; gap: 6px; z-index: 2; flex-wrap: wrap; min-height: 32px; flex: none; }   /* chips wrap, never cut (lead 14.11.) */
+
+#page-life .lf-badge { flex: none; }
+#page-life .lf-badge .dot { width: 9px; height: 9px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(255,255,255,.55); }
+#page-life .lf-badge.hot { box-shadow: 0 0 0 2px var(--ink); color: var(--ink); }
+#page-life .lf-badge { min-height: 36px; padding: 0 12px; border-radius: 12px; background: var(--plate); color: var(--ink2);
+                       font: 600 16px "Barlow"; display: flex; align-items: center; gap: 5px; border: 0; }
+#page-life .lf-badge.on { color: var(--ink); }
+#page-life .lf-ic { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.8; flex: none; }
+/* the artist line: never cut off – it wraps instead (lead 14.11.) */
+#page-life .lf-credit { align-self: flex-start; max-width: 100%; margin-top: 4px; padding: 2px 8px; border-radius: 6px; border: 0;
+                        background: rgba(8,8,10,.72); color: var(--ink2); font: 10px/1.4 "Inter", system-ui, sans-serif; text-align: left;
+                        white-space: nowrap; overflow: hidden; text-overflow: ellipsis; z-index: 2; }   /* legal 14.11.: one line, ≥ 10 px */
+#page-life .lf-credit.open { white-space: normal; overflow-wrap: anywhere; }
+#page-life .lf-in.noimg .lf-credit { display: none; }
+#page-life .lf-flash { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); margin: 0; z-index: 3;
+                       padding: 8px 14px; border-radius: 12px; background: var(--plate); font: 600 18px "Barlow"; white-space: nowrap; }
+
+/* inside a field: commander damage, the other counters, name & commander – a scrolling list instead of the number */
+#page-life .lf-panel { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: grid; align-content: start;
+                       grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); gap: 4px; z-index: 2; scrollbar-width: none; }
+#page-life .lf-panel > :not(.lf-pm) { grid-column: 1 / -1; }   /* the title, the keys, the fields over the whole width; the ± rows side by side */
+#page-life .lf-panel::-webkit-scrollbar { display: none; }
+#page-life .lf-ph { margin: 0; padding: 2px 8px; border-radius: 8px; background: var(--plate); font-size: 12px; color: var(--ink2); flex: none; }
+#page-life .lf-ph.hot, #page-life .lf-pm.hot b { color: var(--ink); font-weight: 600; }
+#page-life .lf-pm { flex: none; display: flex; align-items: stretch; min-height: 46px; border-radius: 12px; background: var(--plate); overflow: hidden; }
+#page-life .lf-pm button { flex: 1 1 0; min-width: 44px; background: none; border: 0; color: var(--ink); font: 600 24px "Barlow"; }
+#page-life .lf-pm button:active { background: rgba(255,255,255,.1); }
+#page-life .lf-pm span { flex: 2 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; }
+#page-life .lf-pm small { font-size: 11px; color: var(--ink2); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#page-life .lf-pm b { font: 600 20px "Barlow"; }
+#page-life .lf-keys { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; flex: none; }
+#page-life .lf-keys .key { min-height: 44px; height: auto; padding: 0 14px; display: flex; align-items: center; gap: 6px; }
+#page-life .lf-panel .key { background: var(--plate); color: var(--ink); box-shadow: 0 0 0 1px rgba(255,255,255,.18); }
+#page-life .lf-panel .key.on { background: var(--ink); color: #111; }
+#page-life .lf-done { flex: none; min-height: 44px; }
+#page-life .lf-has { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 4px 4px 10px; border-radius: 10px; background: var(--plate); flex: none; }
+#page-life .lf-hits { display: flex; flex-direction: column; gap: 4px; flex: none; }
+#page-life .lf-hit { min-height: 44px; text-align: left; padding: 0 12px; border-radius: 10px; border: 0; background: var(--plate); color: var(--ink); font-size: 14px; }
+#page-life .lf-colors { display: flex; flex-wrap: wrap; gap: 8px; flex: none; }
+#page-life .lf-colors button { width: 44px; height: 44px; border-radius: 12px; border: 0; box-shadow: 0 0 0 1px rgba(255,255,255,.25); }
+#page-life .lf-colors button.on { box-shadow: 0 0 0 3px var(--ink); }
+
+/* the round key sits on the menu's track (0 px when closed, so on the line between the fields); the menu is a track of its
+   own – it pushes in, the fields make room (lead 14.11.), nothing lies on top */
+#page-life .lf-hub { align-self: center; justify-self: center; position: relative; z-index: 3; width: 56px; height: 56px; border-radius: 50%;
+                     border: 0; background: var(--bg); box-shadow: 0 0 0 2px var(--line2), 0 2px 8px rgba(0,0,0,.4); display: grid; place-items: center;
+                     transition: opacity .2s, transform .26s var(--ease); }
+#page-life .lf-hub svg { width: 30px; height: 30px; fill: none; stroke: var(--text); stroke-width: 1.6; stroke-linejoin: round; }   /* R3b: a gear */
+#page-life .banded .lf-hub, #page-life .bigopen .lf-hub { opacity: 0; transform: scale(.6); pointer-events: none; }
+#page-life .lf-menu { min-height: 0; overflow: hidden; margin: 0 3px; }
+#page-life .lf-menu-in { padding: 8px 6px; display: flex; flex-direction: column; gap: 10px; }
+#page-life .lf-res { margin: 0; display: flex; justify-content: center; gap: 28px; }
+#page-life .lf-res b { font: 600 32px/1 "Barlow"; color: var(--hi); }
+#page-life .lf-res b.flip { transform: rotate(180deg); }
+#page-life .lf-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+#page-life .lf-ownstart { display: flex; align-items: center; gap: 8px; }
+#page-life .lf-ownstart input { width: 64px; min-height: 30px; border: 0; border-radius: 8px; padding: 0 6px; background: var(--surface); color: var(--text); font-size: 16px; }
+/* while the counter is open the app's bottom keys and profile button are not drawn over the table */
+html.lf-on .nav, html.lf-on .pm-btn { display: none !important; }
+/* … and at the bottom edge (all facing one way): the chips and the artist line keep clear of it too */
+#page-life .lf-in[data-hubb="start"] .lf-row, #page-life .lf-in[data-hubb="start"] .lf-credit { margin-left: 40px; max-width: calc(100% - 40px); }
+#page-life .lf-in[data-hubb="end"] .lf-row, #page-life .lf-in[data-hubb="end"] .lf-credit { margin-right: 40px; max-width: calc(100% - 40px); }
+#page-life .lf-in[data-hubb="mid"] .lf-row, #page-life .lf-in[data-hubb="mid"] .lf-credit { max-width: calc(50% - 38px); }
+/* the number follows its own field's size (round 2: a field can be small while another is big) */
+#page-life .lf-in { container-type: size; }
+
+/* ---------- round 3 (lead 14.11.) ---------- */
+/* all facing up: the menu in the middle turns with the table */
+#page-life .lf.upside .lf-menu-in { transform: rotate(180deg); }
+/* the little table in the corner: one small field per opponent where that one sits (seen from this seat) – only the number */
+/* round 3: the row holds the little table and the chip for poison/tax beside it (never a second line – the chip wraps
+   its own content instead), both at the bottom */
+#page-life .lf-row { flex-wrap: wrap; align-items: flex-end; row-gap: 6px; }   /* (R3b 4: a narrow tall field – the chips go below the table) */
+#page-life .lf-row .lf-badge[data-act="more"] { flex: 0 1 auto; min-width: 0; flex-wrap: wrap; justify-content: center; padding: 4px 10px; }
+#page-life .lf-mapk { flex: none; display: flex; padding: 2px; border: 0; border-radius: 10px; background: var(--plate); color: var(--ink); }
+#page-life .lf-map { display: grid; gap: 2px; }
+#page-life .lf-mc { min-width: 30px; min-height: 22px; display: flex; align-items: stretch; border-radius: 5px; overflow: hidden;
+                    font: 600 14px/22px "Barlow"; font-style: normal; font-variant-numeric: tabular-nums; color: var(--ink);
+                    box-shadow: none; }
+#page-life .lf-mc b { flex: 1 1 0; min-width: 0; text-align: center; font-weight: 600; }
+#page-life .lf-mc.two b + b { box-shadow: -1px 0 0 rgba(255,255,255,.4); }
+#page-life .lf-mc.du { background: none; box-shadow: none; outline: 1px dashed rgba(255,255,255,.45); outline-offset: -1px;
+                       justify-content: center; align-items: center; font: 11px "Inter", system-ui, sans-serif; color: var(--ink2); }
+#page-life .lf-mc.hot { box-shadow: inset 0 0 0 2px var(--ink); }
+/* too narrow for the little table: one row of numbers in table order instead */
+#page-life .lf-mapl { display: none; gap: 2px; flex-wrap: wrap; }
+#page-life .lf-mapl b { min-width: 20px; padding: 0 3px; border-radius: 4px; text-align: center; font: 600 12px/18px "Barlow";
+                        box-shadow: none; }
+#page-life .lf-mapl b.hot { box-shadow: inset 0 0 0 2px var(--ink); }
+/* a short field (8 at the table): smaller little fields, a tighter out line – the life number keeps its room */
+@container (max-height: 200px) {
+  #page-life .lf-mc { min-width: 24px; min-height: 17px; font-size: 12px; line-height: 17px; }
+  #page-life .lf-top, #page-life .lf-name { min-height: 30px; }
+  #page-life .lf-badge { min-height: 30px; }
+  #page-life .lf-row { flex-wrap: nowrap; }   /* a short field: one line – the row stays low */
+  #page-life .lf-row .lf-badge[data-act="more"] { flex-wrap: nowrap; white-space: nowrap; padding: 0 7px; font-size: 13px; gap: 3px; }   /* one line – the row stays low */
+  #page-life .lf-row .lf-badge .lf-ic { width: 13px; height: 13px; }
+  #page-life .lf-out { min-height: 16px; padding: 0 6px; font-size: 11px; line-height: 15px; margin: 1px auto; }
+  #page-life .lf-row { min-height: 0; }
+  /* (R3b: the number is never shrunk here – lead 14.11.) */
+}
+/* a field made very small while another one is big: only name and life – the little table comes back with „Fertig“ */
+@container (max-height: 140px) {
+  #page-life .bigopen .lf-row { display: none; }   /* only while another field is big (R3b: a small phone keeps its tables) */
+}
+
+/* a short field (8 at the table on a small phone): the little table gives way to its one-line form (the same numbers in
+   table order) – the number never does (lead 14.11.) */
+#page-life .lf-out .ls { display: none; }
+#page-life .lf-mapc { display: none; align-items: center; gap: 4px; padding: 0 8px; min-height: 26px; font: 600 14px "Barlow"; }
+#page-life .lf-mapc.hot { box-shadow: inset 0 0 0 2px var(--ink); border-radius: 8px; }
+@container (max-height: 160px) {   /* (content box: the field's padding not counted) */
+  /* (stronger than the narrow-width rule below: in a short field only the chip) */
+  #page-life .lf-row .lf-mapk .lf-map:not(.big), #page-life .lf-row .lf-mapk .lf-mapl { display: none; }
+  #page-life .lf-row .lf-mapk .lf-mapc { display: flex; }
+  #page-life .lf-row .lf-badge[data-act="more"] { min-height: 26px; padding: 2px 8px; font-size: 13px; }
+}
+/* short AND narrow (8 across): the little table can't sit beside the chip – its one-chip form too */
+@container (max-height: 180px) and (max-width: 200px) {
+  #page-life .lf-row .lf-mapk .lf-map:not(.big), #page-life .lf-row .lf-mapk .lf-mapl { display: none; }
+  #page-life .lf-row .lf-mapk .lf-mapc { display: flex; }
+}
+/* the out line's short form a little earlier than the chip (8 across: fields just above it) */
+@container (max-height: 180px) and (max-width: 260px) { #page-life .lf-out .lo { display: none; } #page-life .lf-out .ls { display: inline; } }
+/* the middle open (it pushes the fields together): a very short field keeps only name and number until „Fertig“ */
+@container (max-height: 180px) { #page-life .banded .lf-out, #page-life .banded .lf-row { visibility: hidden; } }
+@container (max-width: 150px) {
+  #page-life .lf-map:not(.big) { display: none; }
+  #page-life .lf-mapl { display: flex; }
+}
+/* the big view: the same places, + on the upper half, − on the lower, hold for ±10; a partner: two halves side by side */
+#page-life .lf-map.big { grid-column: 1 / -1; gap: 6px; }
+#page-life .lf-mc.big { position: relative; flex-direction: column; border-radius: 12px; font: 600 13px "Barlow"; }
+#page-life .lf-mc.big small { position: absolute; top: 3px; left: 0; right: 0; z-index: 2; pointer-events: none; padding: 0 22px; font: 500 11px "Inter", system-ui, sans-serif; color: var(--ink); text-align: center;
+                              overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-shadow: 0 1px 2px rgba(0,0,0,.7); }
+#page-life .lf-mh { flex: 1; display: flex; min-height: 0; }
+#page-life .lf-mx { position: relative; flex: 1 1 0; min-width: 0; display: grid; place-items: center; }
+#page-life .lf-mx + .lf-mx { box-shadow: -1px 0 0 rgba(255,255,255,.4); }
+#page-life .lf-mx b { position: relative; z-index: 1; pointer-events: none; padding: 0 10px; border-radius: 10px; background: var(--plate);
+                      font: 600 28px/1.15 "Barlow"; font-variant-numeric: tabular-nums; }
+#page-life .lf-mx sup { position: absolute; right: 6px; bottom: 4px; z-index: 1; pointer-events: none; font-size: 12px; color: var(--ink2); }
+#page-life .lf-mt { position: absolute; left: 0; right: 0; height: 50%; border: 0; background: none; color: var(--ink2); font: 600 18px "Barlow";
+                    display: flex; padding: 0 8px; }
+#page-life .lf-mt.plus { top: 0; align-items: flex-start; justify-content: flex-end; }
+#page-life .lf-mt.minus { bottom: 0; align-items: flex-end; justify-content: flex-start; }
+#page-life .lf-mt:active { background: rgba(255,255,255,.1); }
+/* a partner: each half's + and − at its outer edge – the middle stays free for the name */
+#page-life .lf-mc.two .lf-mx:first-child .lf-mt { justify-content: flex-start; }
+#page-life .lf-mc.two .lf-mx:last-child .lf-mt { justify-content: flex-end; }
+/* the big view fills the field; one's own place holds „Fertig“ and the out hint */
+#page-life .lf-panel.cmd { display: flex; flex-direction: column; }
+#page-life .lf-panel.cmd .lf-map.big { flex: 1; min-height: 0; }
+#page-life .lf-cmdout { margin: 0; padding: 1px 6px; border-radius: 6px; background: var(--plate); color: var(--ink); text-align: center;
+                        font: 600 11px/1.3 "Inter", system-ui, sans-serif; }
+#page-life .lf-cmdout[hidden] { display: none; }
+
+/* round 3: „Runde einrichten“ – an ordinary upright page over the table (the device's own keyboard) */
+#page-life .lfs { position: fixed; inset: 0; z-index: 8; overflow-y: auto; overscroll-behavior: contain; background: var(--bg);
+                  padding: calc(10px + var(--safe-t)) 14px calc(24px + var(--safe-b)); box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; }
+#page-life .lfs-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+#page-life .lfs-head h2 { margin: 0; font: 600 20px "Barlow"; color: var(--text); }
+#page-life .lfs-g, #page-life .lfs-p { display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 14px; background: var(--surface);
+                                       box-shadow: 0 0 0 1px var(--line); }
+#page-life .lfs-p { border-left: 6px solid var(--seat); }
+#page-life .lfs-h { font: 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+#page-life .lfs-f { display: flex; flex-direction: column; gap: 4px; }
+#page-life .lfs-f small { font: 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+#page-life .lfs-f input { min-height: 44px; border: 0; border-radius: 10px; padding: 0 12px; background: var(--bg); color: var(--text);
+                          font-size: 16px; box-shadow: 0 0 0 1px var(--line2); }
+#page-life .lfs .key { min-height: 44px; height: auto; display: inline-flex; align-items: center; justify-content: center; }
+#page-life .lfs-note { margin: 0; font-size: 13px; color: var(--muted); }
+#page-life .lfs .pill { min-height: 44px; height: auto; padding: 6px 14px; text-align: left; align-self: flex-start; }
+#page-life .lfs .lf-has { background: var(--bg); color: var(--text); }
+#page-life .lfs .lf-hit { background: var(--bg); color: var(--text); box-shadow: 0 0 0 1px var(--line2); }
+#page-life .lfs .lf-colors button.on { box-shadow: 0 0 0 3px var(--text); }
+/* changing seats on the table: the other places as keys, where they sit */
+#page-life .lf-swap { border: 0; color: var(--ink); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 4px; }
+#page-life .lf-swap b { position: static; font: 600 18px "Barlow"; padding: 2px 10px; border-radius: 10px; background: var(--plate);
+                        max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#page-life .lf-mc.lf-swap small { position: static; padding: 0 6px; }
+#page-life .lf-mc.lf-swap b { flex: none; }
+#page-life .lf-swap:active { filter: brightness(1.2); }
+
+/* ---------- R3b 3 (Oliver 14.11.): flat and dark like the scan page's overlays (.stagebar) – dark glass, a fine edge,
+   no raised or sunken keys on the table ---------- */
+#page-life .lf-in { --plate: rgba(20,20,22,.78); --edge: rgba(255,255,255,.12); }
+#page-life .lf-name, #page-life .lf-crowns i, #page-life .lf-badge, #page-life .lf-mapk, #page-life .lf-life, #page-life .lf-out:not(:empty),
+#page-life .lf-pm, #page-life .lf-ph, #page-life .lf-cmdout {
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: inset 0 0 0 1px var(--edge); }
+#page-life .lf-badge.hot, #page-life .lf-mc.hot, #page-life .lf-mapc.hot { box-shadow: inset 0 0 0 2px var(--ink); }
+/* keys on the table and in the middle: flat – the scan page's quiet labels, no shadow, no press-down */
+#page-life .lf-panel .key, #page-life .lf-menu .key {
+  background: rgba(20,20,22,.82); color: var(--ink, #f4f4f5); box-shadow: none;
+  font: 600 13px "Barlow"; letter-spacing: .06em; text-transform: uppercase; border-radius: 12px; transform: none; }
+#page-life .lf-panel .key:active, #page-life .lf-menu .key:active { background: rgba(60,60,64,.9); transform: none; }
+#page-life .lf-panel .key.on, #page-life .lf-menu .key.on { background: var(--ink, #f4f4f5); color: #111; box-shadow: none; }
+#page-life .lf-menu-in { background: rgba(20,20,22,.78); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+                         border-radius: 16px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); }
+/* the gear: a flat dark round key with a fine edge */
+#page-life .lf-hub { background: rgba(20,20,22,.9); box-shadow: none; }
+
+/* ---------- R3b 4 (Oliver 14.11.): counters as chips bottom right; tapped – the field big with „− Tax +“, coming up
+   from behind like the app's pages ---------- */
+#page-life .lf-panel { animation: lf-back .3s var(--ease, ease-out); transform-origin: 50% 60%; }
+@keyframes lf-back { from { transform: scale(.94) translateY(10px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { #page-life .lf-panel { animation: none; } }
+#page-life .lf-pm.big { min-height: 84px; border-radius: 16px; }
+#page-life .lf-pm.big button { font-size: 36px; }
+#page-life .lf-pm.big small { font: 600 13px "Barlow"; letter-spacing: .08em; text-transform: uppercase; }
+#page-life .lf-pm.big b { font: 600 40px/1.1 "Barlow"; font-variant-numeric: tabular-nums; }
+#page-life .lf-panel:not(.cmd) .lf-pm.big { min-height: 64px; }   /* the player's menu (Oliver 15.11.): the counters two to a line – „Fertig“ stays in the field */
+@container (max-height: 200px) { #page-life .lf-pm.big { min-height: 60px; } #page-life .lf-pm.big b { font-size: 30px; } #page-life .lf-pm.big button { font-size: 28px; } }
+
+/* ---------- R3b 4b (Oliver 14.11.): the commander-damage view – the focus on one person ---------- */
+/* the other fields stay, strongly dimmed: only name and number (the number never shrunk); a tap there goes back */
+#page-life .lf-cell::before { content: ""; position: absolute; inset: 0; z-index: 6; pointer-events: none; border-radius: inherit;
+                           background: rgba(4,4,6,.72); opacity: 0; transition: opacity .25s ease-out; }   /* (legal 13.11.: no filter on the art) */
+#page-life :is(.lf.focus, .lf.banded) .lf-cell:not(.isbig)::before { opacity: 1; }   /* (Oliver 15.11.: the open round menu dims the fields the same way) */
+#page-life :is(.lf.focus, .lf.banded) .lf-cell:not(.isbig) .lf-in > * { pointer-events: none; }
+#page-life :is(.lf.focus, .lf.banded) .lf-cell:not(.isbig) :is(.lf-row, .lf-out, .lf-credit) { visibility: hidden; }
+/* one's own field very dark – the opponents' tiles carry the light */
+#page-life .lf.focus .lf-cell.isbig .lf-art::after { content: ""; position: absolute; inset: 0; background: rgba(6,6,8,.86); pointer-events: none; }
+#page-life .lf-mc.big.du { background: rgba(0,0,0,.55); }
+/* a tile: the opponent's commander (darkened), − left / + right beside the number, the whole half a tap area */
+#page-life .lf-mx { overflow: hidden; }
+#page-life .lf-mart { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+#page-life .lf-mx:has(.lf-mart)::after { content: ""; position: absolute; inset: 0; background: rgba(8,8,10,.58); pointer-events: none; }   /* darkened by a plate, never a filter (legal 13.11.) */
+#page-life .lf-mt { top: 0; bottom: 0; height: auto; width: 50%; padding: 0; }
+#page-life .lf-mt.minus { left: 0; right: auto; }
+#page-life .lf-mt.plus { right: 0; left: auto; }
+#page-life .lf-mnum { position: relative; z-index: 1; pointer-events: none; display: flex; align-items: center; gap: .25em;
+                      font: 600 28px/1.15 "Barlow"; }
+#page-life .lf-mnum i { font-style: normal; font-size: 1.15em; font-weight: 600; width: .8em; text-align: center; color: var(--ink); opacity: .85; text-shadow: 0 1px 4px rgba(0,0,0,.8); }
+#page-life .lf-mc.big.hot { outline: 2px solid var(--ink); outline-offset: -2px; }
+#page-life .lf-mc.big small { background: none; }
+#page-life .lf-mc.big.two small { text-align: left; padding: 0 10px; }   /* a partner: the name in the corner, clear of the upper number */
+/* a change: the tile lights up briefly, then normal again */
+#page-life .lf-mc.big::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: rgba(255,255,255,.18); opacity: 0; }
+#page-life .lf-mc.big.flash::after { animation: lf-flash .32s ease-out; }
+/* a very narrow tile (8 seats on a small phone: under 88 px, the halves would be under 44): + above / − below the number
+   instead – every tap area stays at least 44 px */
+#page-life .lf-mc.big { container-type: inline-size; }   /* (a partner's tile is twice as wide – its halves stay left / right) */
+@container (max-width: 87px) {
+  #page-life .lf-mt.plus, #page-life .lf-mt.minus { width: auto; left: 0; right: 0; height: 50%; }
+  #page-life .lf-mt.plus { top: 0; bottom: auto; }
+  #page-life .lf-mt.minus { bottom: 0; top: auto; }
+  #page-life .lf-mnum { flex-direction: column-reverse; gap: 0; line-height: 1; }
+  #page-life .lf-mnum i { font-size: .55em; line-height: 1; }
+  #page-life .lf-mx b { line-height: 1.05; padding: 0 6px; }
+  #page-life .lf-mc.big small { padding: 0 3px; font-size: 10px; text-overflow: clip; }
+}
+
+/* ---------- R3b 5 (Oliver 14.11.): seats change by dragging – A the grip, B hold the name ---------- */
+#page-life .lf-name { touch-action: none; }   /* (B: the hold on the name may move) */
+#page-life .lf-cell { transition: transform .22s ease-out; }
+#page-life .lf-cell.lift { z-index: 20; transition: none; box-shadow: 0 18px 40px rgba(0,0,0,.7), 0 0 0 1px var(--line); }
+#page-life .lf-cell.slot { box-shadow: 0 0 0 2px var(--ink, #f4f4f5); }
+#page-life .lf-cell.wig .lf-in { animation: lf-wig .3s ease-in-out infinite alternate; }
+@keyframes lf-wig { from { rotate: -.7deg; } to { rotate: .7deg; } }
+@media (prefers-reduced-motion: reduce) { #page-life .lf-cell.wig .lf-in { animation: none; } }
+
+/* ---------- R3b (Oliver 15.11.): bigger numbers; „Fertig“ fills one's own tile; ± lights up from the pressed side ---------- */
+/* the little table: bigger fields and numbers */
+#page-life .lf-mc { min-width: 36px; min-height: 26px; font-size: 17px; line-height: 26px; }
+@container (max-height: 240px) { #page-life .lf-mc { min-width: 31px; min-height: 21px; font-size: 15px; line-height: 21px; } }
+@container (max-height: 200px) { #page-life .lf-mc { min-width: 26px; min-height: 17px; font-size: 13px; line-height: 17px; } }   /* a short field: as before – the number keeps its room */
+/* the commander-damage view: the numbers and the names bigger */
+#page-life .lf-mnum { font-size: 40px; }
+#page-life .lf-mc.big small { top: 4px; font: 600 14px "Inter", system-ui, sans-serif; }
+@container (max-width: 87px) { #page-life .lf-mnum { font-size: 30px; } #page-life .lf-mc.big small { font-size: 11px; } }
+/* one's own (dark) tile: „Fertig“ fills it */
+/* a change on a big ± row or tile: light from the pressed side, running out into nothing (the other side stays clear) */
+#page-life .lf-pm { position: relative; }
+#page-life .lf-pm.big button:active { background: none; }
+#page-life .lf-pm::after, #page-life .lf-mx::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; border-radius: inherit; }
+#page-life [data-side="minus"]::after, #page-life .lf-mx[data-side="minus"]::before { background: linear-gradient(to right, rgba(255,255,255,.3), rgba(255,255,255,0) 60%); }
+#page-life [data-side="plus"]::after, #page-life .lf-mx[data-side="plus"]::before { background: linear-gradient(to left, rgba(255,255,255,.3), rgba(255,255,255,0) 60%); }
+#page-life .lf-pm.flash::after, #page-life .lf-mx.flash::before { animation: lf-flash .5s ease-out; }
+#page-life .lf-mc.big.flash::after { animation: none; }
+/* (the panel comes up from behind only when it opens – not on every change) */
+
+/* (Oliver 15.11.) „2 Commander“ top right in each opponent's tile – the name moves to the left */
+#page-life .lf-mc.big:has(.lf-two) small { text-align: left; padding: 0 10px; right: 40%; }
+#page-life .lf-two { position: absolute; top: 4px; right: 4px; z-index: 3; min-height: 26px; padding: 0 8px; border: 0; border-radius: 9px;
+                     background: rgba(10,10,12,.72); color: var(--ink, #f4f4f5); font: 600 11px "Inter", system-ui, sans-serif; white-space: nowrap;
+                     box-shadow: none; }
+#page-life .lf-two::before { content: ""; position: absolute; inset: -9px -4px; }   /* the touch area 44 px high */
+#page-life .lf-two[aria-pressed="true"] { background: var(--ink, #f4f4f5); color: #111; box-shadow: none; }
+#page-life .lf-two .ls { display: none; }
+#page-life .lf-mc.big.two:has(.lf-two) .lf-mh { margin-top: 30px; }   /* a split tile with the key: its own header line (name left, key right) – nothing on the numbers */
+@container (max-width: 120px) { #page-life .lf-two .lo { display: none; } #page-life .lf-two .ls { display: inline; } }
+
+/* ---------- R3b (Oliver 15.11.): the name in the middle over the number, bigger; no outlines on plates and chips, the
+   plates darker; the artist line in the middle under the number, quiet ---------- */
+#page-life .lf-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, max-content) minmax(0, 1fr); }
+#page-life .lf-who { grid-column: 2; display: flex; align-items: center; gap: 6px; min-width: 0; }
+#page-life .lf-name { min-height: 40px; font-size: 19px; }
+@container (max-height: 200px) { #page-life .lf-name { min-height: 30px; font-size: 16px; } }
+/* the gear above the middle of the line: the name steps aside as before (the gear never on it) */
+#page-life .lf-in[data-hub="mid"] .lf-top { display: flex; }
+#page-life .lf-in[data-hub="start"] .lf-top, #page-life .lf-in[data-hub="end"] .lf-top { padding-left: 40px; padding-right: 40px; }   /* the gear in a top corner: the same room on both sides – the name stays in the middle (Oliver 15.11.) */
+#page-life .lf-in[data-hub="mid"] .lf-who { max-width: calc(50% - 38px); }
+/* plates and chips: no edge, a little darker (the „hot“ marks keep theirs – they say something) */
+#page-life .lf-in { --plate: rgba(12,12,14,.86); }
+#page-life :is(.lf-name, .lf-crowns i, .lf-badge:not(.hot), .lf-mapk, .lf-life, .lf-out, .lf-pm, .lf-ph, .lf-cmdout, .lf-two, .lf-mc:not(.hot):not(.du)) { box-shadow: none; }
+#page-life .lf-panel .key:not(.on), #page-life .lf-menu .key:not(.on) { background: rgba(12,12,14,.9); box-shadow: none; }
+#page-life .lf-menu-in { background: rgba(12,12,14,.86); box-shadow: none; }
+#page-life .lf-hub { background: rgba(12,12,14,.94); box-shadow: none; }
+/* the artist line: the footer at the bottom edge, in the middle, grey, quiet – still readable (≥ 10 px, a plate behind it);
+   beside the gear centred in the room left (the gear never on it) */
+#page-life .lf-credit { align-self: center; margin-top: 4px; max-width: 100%;
+  background: rgba(8,8,10,.5); color: rgba(244,244,245,.62); font-size: 10.5px; text-align: center; box-shadow: none; }
+#page-life .lf-in[data-hubb="mid"] .lf-credit { align-self: flex-start; }
+#page-life .lf-credit.open { color: var(--ink2); }
+
+/* ---------- R3b (Oliver 15.11.): no backgrounds behind anything in the field – only type and signs on it, with a soft
+   shadow; the picture a little darker as a whole (a plate, no filter – legal 13.11.); the tap areas stay as they were ---------- */
+#page-life .lf-in { --plate: transparent; text-shadow: 0 1px 3px rgba(0,0,0,.9), 0 0 10px rgba(0,0,0,.55); }
+#page-life .lf-art:has(img)::after { background: rgba(6,6,8,.68); }
+#page-life .lf-mx:has(.lf-mart)::after { background: rgba(6,6,8,.64); }
+#page-life :is(.lf-name, .lf-crowns i, .lf-badge, .lf-mapk, .lf-life, .lf-out, .lf-out:not(:empty), .lf-pm, .lf-ph, .lf-cmdout, .lf-credit, .lf-mx b) {
+  background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+#page-life :is(.lf-name, .lf-crowns i, .lf-badge:not(.hot), .lf-mapk, .lf-credit) { box-shadow: none; }
+#page-life .lf-in .lf-ic { filter: drop-shadow(0 1px 2px rgba(0,0,0,.9)); }   /* (the signs only – never the art) */
+/* the footer: in the bottom row between the little table and the chips, darker, no plate – one bottom edge with them */
+#page-life .lf-row .lf-credit { order: 0; flex: 1 1 0; min-width: 0; align-self: flex-end; margin: 0 6px; padding: 0 0 2px;
+  color: rgba(244,244,245,.42); font-size: 10.5px; text-align: center; }
+#page-life .lf-row .lf-credit.open { color: rgba(244,244,245,.7); }
+
+/* ---------- R3b (Oliver 15.11.): the grip at the left edge, quieter; the footer greyer; the life number as big as the
+   middle of the field allows (it can't reach the name, the footer or the ±: the middle is its own measure) ---------- */
+#page-life .lf-row .lf-credit { color: rgba(244,244,245,.3); }
+#page-life .lf-row .lf-credit.open { color: rgba(244,244,245,.6); }
+#page-life .lf-mid { container-type: size; flex: 1 1 0; padding-top: 12px; }   /* a little away from the name (Oliver 15.11.) */
+@container (max-height: 200px) { #page-life .lf-mid { padding-top: 0; } }   /* a short field (8 seats): the number needs that room */
+#page-life :is(.lf.focus, .lf.banded) .lf-cell:not(.isbig) .lf-mid { padding: 0; }   /* a dimmed field counts nothing: the number gets all its room */
+#page-life .lf-num { font-size: clamp(44px, min(32cqw, 95cqh), 320px); }   /* never under 44 px (lead) */
+
+/* (Oliver 15.11.) a thin dark outline round the name, the ± and the chips' type and signs – readable on the picture, no boxes */
+/* (Oliver 15.11. evening) no outlines round words, signs or keys any more – they looked like shadows */
+
+/* ---------- R3b (Oliver 15.11.): the whole field is the ± area (its halves), except the keys (name, chips, little table) ---------- */
+/* the lines over the field let a tap through to it – only their keys take it (and the artist line: a tap shows it whole, legal 14.11.) */
+#page-life :is(.lf-top, .lf-row, .lf-out, .lf-who) { pointer-events: none; }
+#page-life :is(.lf-name, .lf-mapk, .lf-credit) { pointer-events: auto; }
+
+/* ---------- R3b (Oliver 15.11.): the grip zone round the table's middle – in each field's corner towards the gear, out to
+   twice its radius; the sign quiet in it; the gear stays on top (a key); not while a field is big or the menu is open ---------- */
+#page-life .lf-grip { position: absolute; z-index: 3; padding: 0; border: 0; border-radius: 50%; background: none; touch-action: none; }
+#page-life .lf-grip[hidden], #page-life .bigopen .lf-grip, #page-life .banded .lf-grip { display: none; }
+#page-life .lf-grip span { position: absolute; transform: translate(-50%, -50%); font: 600 20px/1 system-ui, sans-serif; color: rgba(244,244,245,.6);
+                           transition: opacity .3s; pointer-events: none; }
+#page-life .lf.fresh .lf-grip span { opacity: .85; }
+#page-life .lf:not(.fresh) .lf-grip span { opacity: .4; }
+
+/* ---------- R3b (Oliver 15.11.): the running sum („+10“) under the number, between it and the footer, bigger – in the free
+   room under the middle (where the out line would stand); the number keeps its whole height ---------- */
+#page-life .lf-delta { top: auto; bottom: -27px; z-index: 2; font-size: 21px; line-height: 26px; }
+
+/* ---------- R3b (Oliver 15.11.): one's own place in the big view IS the „Fertig“ key; a split tile's halves side by side
+   (¹ left, ² right, the line upright as the player reads it), each half its own measure ---------- */
+#page-life .lf-mc.big.du { outline: none; border: 0; padding: 6px; border-radius: 12px; background: rgba(12,12,14,.9); color: var(--ink, #f4f4f5);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  font: 600 20px "Barlow", sans-serif; letter-spacing: .06em; text-transform: uppercase; text-shadow: none; }
+#page-life .lf-mc.big.du:active { background: rgba(60,60,64,.9); }
+#page-life .lf-mc.big.du .lf-cmdout { font: 500 12px/1.3 "Inter", system-ui, sans-serif; letter-spacing: 0; text-transform: none; background: none; }
+#page-life .lf-mx { container-type: inline-size; }   /* (− left / + right, or + above / − below when a half is very narrow) */
+
+/* ---------- R3b (Oliver 15.11.): the round menu in the middle – square and big, a thin circle, four groups resting on its
+   rim (never turning), flat and dark like the scan overlays; a group's points in the middle for now ---------- */
+#page-life .lf-menu-in { align-items: center; }
+#page-life .lf-radial { position: relative; width: min(92%, 52vh, 400px); aspect-ratio: 1; flex: none; container-type: size; }   /* (step 3: the circle a little smaller, the keys bigger) */
+#page-life .lf-ring { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#page-life .lf-ring circle { fill: none; stroke: rgba(244,244,245,.35); stroke-width: .4; }
+#page-life :is(.lf-rk, .lf-rs, .lf-rhub) { position: absolute; transform: translate(-50%, -50%); width: 60px; height: 60px; padding: 0; border: 0; background: none;
+                    color: var(--ink, #f4f4f5); }   /* (step 5) the key is its round icon, centred on its place; the word hangs below */
+#page-life :is(.lf-rk, .lf-rs, .lf-rhub) i { width: 100%; height: 100%; border-radius: 50%; display: grid; place-items: center; background: rgba(12,12,14,.92);
+                      box-shadow: none; }
+#page-life :is(.lf-rk, .lf-rs) svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+/* (Oliver 15.11. late: calmer) every word on one line under its icon, the same way everywhere; at the circle's sides it moves
+   inwards (towards the middle) so the circle line never runs through it – no backing, the line stays whole */
+#page-life :is(.lf-rk, .lf-rs) span { position: absolute; top: calc(100% + 5px); left: 50%; transform: translateX(-50%); white-space: nowrap;
+                         font: 600 16px/1 "Barlow", sans-serif; letter-spacing: .04em; text-transform: uppercase; text-shadow: 0 1px 3px rgba(0,0,0,.9);
+                         transition: transform .45s cubic-bezier(.42, 0, .58, 1); }
+#page-life :is(.lf-rk, .lf-rs):not(.on)[data-lx="r"] span, #page-life :is(.lf-rk, .lf-rs).on[data-lxs="r"] span { transform: translateX(calc(-100% - 20px)); }
+#page-life :is(.lf-rk, .lf-rs):not(.on)[data-lx="l"] span, #page-life :is(.lf-rk, .lf-rs).on[data-lxs="l"] span { transform: translateX(20px); }
+#page-life :is(.lf-rk, .lf-rs).on i { background: var(--ink, #f4f4f5); color: #111; box-shadow: none; transition: background .3s ease-in-out, color .3s ease-in-out; }
+/* „Plätze tauschen“ from the menu: the grip zones light up briefly */
+#page-life .lf.showgrip .lf-grip span { opacity: 1; animation: lf-gripshow .6s ease-in-out 3; }
+@keyframes lf-gripshow { 50% { transform: translate(-50%, -50%) scale(1.5); } }
+@media (prefers-reduced-motion: reduce) { #page-life .lf.showgrip .lf-grip span { animation: none; } }
+
+/* ---------- R3b step 3 (Oliver 15.11. evening, replaces the zoom): the camera only PANS – the whole world (main circle,
+   its groups, each group's own circle round it) glides linearly, ease-in-out, so the tapped group sits in the middle; it
+   stays lit, its icon fades to a back arrow; only that group's circle shows. Only transform + opacity move. ---------- */
+#page-life .lf-radial { --cx: 0%; --cy: 0%; overflow: hidden; }
+#page-life .lf-world { position: absolute; inset: 0; transform: translate(var(--cx), var(--cy)); will-change: transform;
+  transition: transform .45s cubic-bezier(.42, 0, .58, 1); }
+#page-life .lf-world > .lf-ring { transition: opacity .45s ease-in-out; }
+#page-life .lf-radial[data-g]:not([data-g=""]) .lf-world > .lf-ring { opacity: 0; }
+#page-life .lf-rk { transition: opacity .3s ease-in-out; }
+#page-life .lf-radial[data-g]:not([data-g=""]) .lf-rk:not(.on) { opacity: 0; }
+#page-life :is(.lf-rk, .lf-rs) i { position: relative; }
+#page-life :is(.lf-rk, .lf-rs) i b { position: absolute; inset: 0; display: grid; place-items: center; transition: opacity .25s ease-in-out; }
+#page-life :is(.lf-rk, .lf-rs) .lf-back { opacity: 0; }
+#page-life :is(.lf-rk, .lf-rs).on .lf-back { opacity: 1; }
+#page-life :is(.lf-rk, .lf-rs).on .lf-ico { opacity: 0; }
+#page-life .lf-sub { position: absolute; inset: 0; transform: translate(var(--sx), var(--sy)); opacity: 0; pointer-events: none;
+  transition: opacity .3s ease-in-out; }
+#page-life .lf-sub.on { opacity: 1; transition-delay: .15s; pointer-events: auto; }
+#page-life .lf-sub .lf-ring { pointer-events: none; }
+#page-life .lf-radial.still :is(.lf-world, .lf-world > .lf-ring, .lf-rk, .lf-rk i b, .lf-rk span, .lf-sub, .lf-rhub) { transition: none; }
+#page-life [inert] :is(.lf-rk, .lf-rs), #page-life .lf-rk[inert] { pointer-events: none; }
+#page-life .lf-rs:disabled { color: rgba(244,244,245,.35); }
+#page-life .lf-rs:active i, #page-life .lf-rk:active i { background: rgba(60,60,64,.95); }
+#page-life .lf-rk.on:active i { background: #d4d4d8; }
+#page-life .lf-rres { position: absolute; transform: translate(-50%, -50%); margin: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; pointer-events: none; }
+#page-life .lf-rr { font: 600 24px/1 "Barlow", sans-serif; color: var(--hi, #fff); white-space: nowrap; text-shadow: 0 1px 3px rgba(0,0,0,.9); }
+#page-life .lf-rr.flip { transform: rotate(180deg); }
+#page-life .lf-subin { position: absolute; inset: 0; }
+@media (prefers-reduced-motion: reduce) { #page-life .lf-world { transition: transform .2s linear; } }
+
+/* a small round menu (landscape, small phones): a little tighter – the result once, the keys lower, the labels smaller */
+@container (max-width: 300px) {
+  #page-life :is(.lf-rk, .lf-rs, .lf-rhub) { width: 50px; height: 50px; }
+  #page-life :is(.lf-rk, .lf-rs) span { font-size: 13px; }
+  #page-life .lf-rr { font-size: 18px; }
+  #page-life .lf-rr.flip { display: none; }
+}
+
+/* ---------- R3b step 4 (Oliver 15.11. late): the menu builds itself when opened from the gear – first the groups' icons from
+   12 o'clock clockwise, then the circle line draws itself from 12 o'clock clockwise, then the words; the three overlap,
+   staggered; all in ≤ 400 ms. --lf-t stretches the timing (1 = real; the test films it slowed). Only scale + opacity. ---------- */
+#page-life .lf-radial { --lf-t: 1; --lf-d: 280ms; }   /* (Oliver 15.11. evening) --lf-d: wait until the room is open */
+#page-life .lf-radial.intro .lf-rk i { animation: lf-in-ico calc(var(--lf-t) * 150ms) cubic-bezier(.2, .8, .3, 1) both; }
+#page-life .lf-radial.intro .lf-rk span { animation: lf-in-txt calc(var(--lf-t) * 120ms) ease-out both; }
+#page-life .lf-radial.intro .lf-world > .lf-ring circle { stroke-dasharray: 100 100; animation: lf-in-line calc(var(--lf-t) * 240ms) cubic-bezier(.4, 0, .2, 1) calc(var(--lf-d) + var(--lf-t) * 70ms) both; }
+#page-life .lf-radial.intro .lf-rk[data-at="0"] i { animation-delay: var(--lf-d); }
+#page-life .lf-radial.intro .lf-rk[data-at="1"] i { animation-delay: calc(var(--lf-d) + var(--lf-t) * 35ms); }
+#page-life .lf-radial.intro .lf-rk[data-at="2"] i { animation-delay: calc(var(--lf-d) + var(--lf-t) * 70ms); }
+#page-life .lf-radial.intro .lf-rk[data-at="3"] i { animation-delay: calc(var(--lf-d) + var(--lf-t) * 105ms); }
+#page-life .lf-radial.intro .lf-rk[data-at="0"] span { animation-delay: calc(var(--lf-d) + var(--lf-t) * 180ms); }
+#page-life .lf-radial.intro .lf-rk[data-at="1"] span { animation-delay: calc(var(--lf-d) + var(--lf-t) * 205ms); }
+#page-life .lf-radial.intro .lf-rk[data-at="2"] span { animation-delay: calc(var(--lf-d) + var(--lf-t) * 230ms); }
+#page-life .lf-radial.intro .lf-rk[data-at="3"] span { animation-delay: calc(var(--lf-d) + var(--lf-t) * 255ms); }
+@keyframes lf-in-ico { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: none; } }
+@keyframes lf-in-txt { from { opacity: 0; } to { opacity: 1; } }
+@keyframes lf-in-line { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { #page-life .lf-radial.intro :is(.lf-rk i, .lf-rk span, .lf-ring circle) { animation: none; } }
+
+/* ---------- R3b step 5 (Oliver 15.11. late): Rotate's icon – a circle with an arrow at its end, the current orientation's
+   number inside (1/4 …) ---------- */
+#page-life .lf-rot { position: relative; }
+#page-life .lf-rot svg { width: 44px; height: 44px; stroke-width: 1.1; }
+#page-life .lf-rot em { position: absolute; inset: 0; display: grid; place-items: center; font: 600 12px/1 "Barlow", sans-serif; font-style: normal; letter-spacing: 0; }
+
+/* the visible way back to the game. 2 (default): a lit gear in the ring's middle, part of the ring – it pans away with it
+   (a group's circle keeps its middle for the RNG result); 1: the gear stays where it is, inverted, and closes the menu */
+#page-life .lf-rhub { left: 50%; top: 50%; transition: opacity .3s ease-in-out; }
+#page-life .lf-rhub i { background: var(--ink, #f4f4f5); color: #111; box-shadow: none; }
+#page-life .lf-rhub svg { width: 30px; height: 30px; stroke-width: 1.6; fill: none; stroke: currentColor; stroke-linejoin: round; }
+#page-life .lf-rhub:active i { background: #d4d4d8; }
+#page-life .lf-radial[data-g]:not([data-g=""]) .lf-rhub { opacity: 0; pointer-events: none; }
+#page-life .lf-radial.intro .lf-rhub i { animation: lf-in-ico calc(var(--lf-t) * 150ms) cubic-bezier(.2, .8, .3, 1) calc(var(--lf-d) + var(--lf-t) * 140ms) both; }
+#page-life .lf.back-1.banded .lf-hub { opacity: 1; transform: none; pointer-events: auto; background: var(--ink, #f4f4f5); box-shadow: none; }
+#page-life .lf.back-1.banded .lf-hub svg { stroke: #111; }
+#page-life .lf.back-1 .lf-rres { gap: 64px; }   /* (1: the gear sits in the middle – the result above and below it) */
+#page-life .lf.back-1 .lf-rr { font-size: 18px; }
+
+/* ---------- (Oliver 15.11. evening) the setup slides up from below over the table and back down; its head stays on top
+   (Cancel · New · Done) ---------- */
+#page-life .lfs { transform: translateY(100%); transition: transform .32s cubic-bezier(.2, .8, .2, 1); will-change: transform; }
+#page-life .lfs.in { transform: none; }
+#page-life .lfs-head { position: sticky; top: calc(-10px - var(--safe-t)); z-index: 2; margin: calc(-10px - var(--safe-t)) -14px 0;
+                       padding: calc(10px + var(--safe-t)) 14px 10px; background: var(--bg); }
+#page-life .lfs-head .pill { min-height: 44px; padding: 0 18px; }
+#page-life .lfs .lf-keys { display: flex; gap: 8px; }
+#page-life .lfs .lf-keys .key { flex: 1; }
+@media (prefers-reduced-motion: reduce) { #page-life .lfs { transition: none; } }
+
+/* ---------- (Oliver 15.11. evening) who begins: a wheel of fortune in the table's middle ---------- */
+#page-life :is(.lf.focus, .lf.banded, .lf.spin) .lf-cell:not(.isbig)::before { opacity: 1; }
+#page-life .lf.spin .lf-hub { opacity: 0; pointer-events: none; }
+#page-life .lf-wheel { position: fixed; z-index: 30; width: min(80vmin, 340px); aspect-ratio: 1; transform: translate(-50%, -50%);
+                       animation: lf-wheel-in .25s ease-out both; }
+#page-life .lf-wheel.out { opacity: 0; transition: opacity .6s ease-in-out; }
+#page-life .lf-wh { width: 100%; height: 100%; transition: transform 3.2s cubic-bezier(.12, .65, .08, 1); }
+#page-life .lf-wh svg { width: 100%; height: 100%; display: block; }
+#page-life .lf-ws path { stroke: rgba(12,12,14,.9); stroke-width: .6; transition: opacity .4s ease-in-out; }
+#page-life .lf-ws text { font: 600 6px "Barlow", sans-serif; fill: var(--ink, #f4f4f5); text-anchor: middle; dominant-baseline: middle;
+                         letter-spacing: .04em; text-transform: uppercase; }
+#page-life .lf-wheel.won .lf-ws:not(.on) { opacity: .35; }
+#page-life .lf-wrim { fill: none; stroke: rgba(244,244,245,.35); stroke-width: .4; }
+#page-life .lf-wmid { fill: rgba(12,12,14,.95); }
+#page-life .lf-wpin { position: absolute; left: 50%; top: -6px; width: 0; height: 0; transform: translateX(-50%);
+                      border: 11px solid transparent; border-top: 18px solid var(--ink, #f4f4f5); border-bottom: 0; }
+@keyframes lf-wheel-in { from { opacity: 0; transform: translate(-50%, -50%) scale(.85); } }
+@media (prefers-reduced-motion: reduce) { #page-life .lf-wh { transition-duration: .2s; } #page-life .lf-wheel { animation: none; } }
+
+/* ---------- round 7 (Oliver 15.11. late) ---------- */
+/* „… beginnt“ where the running ± sum shows */
+#page-life .lf-delta.lf-fl { white-space: nowrap; }
+/* dead (life ≤ 0): a skull over the field, flat and quiet like the rest – the field stays usable (no taps caught) */
+#page-life .lf-dead { position: absolute; inset: 0; z-index: auto; display: grid; place-items: center; pointer-events: none; opacity: 0;
+                      background: rgba(6,6,8,.55); transition: opacity .3s ease-in-out; }
+#page-life .lf-dead svg { width: min(78cqw, 82cqh, 280px); height: auto; fill: none; stroke: rgba(244,244,245,.5); stroke-width: .9;
+                          stroke-linecap: round; stroke-linejoin: round; }
+#page-life .lf-in.dead .lf-dead { opacity: 1; }
+/* (the skull lies behind the name, the number and the ± – they stay readable and usable) */
+#page-life .lf-in { container-type: size; }
+/* the artist line: just text, never a key; two commanders – one line each, stacked */
+#page-life .lf-credit { pointer-events: none !important; }
+#page-life .lf-credit > span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* commander damage: every opponent's tile the same size – a split tile's halves share it */
+#page-life .lf-mx sup { display: none; }
+/* legal 15.11.: the name never cut – the line breaks between „© WotC ·“ and „Ill. {name}“ instead; ≥ 10 px; readable on the
+   picture (lighter than before, the soft dark shadow under it) */
+#page-life .lf-row .lf-credit { white-space: normal; overflow: visible; text-overflow: clip; color: rgba(244,244,245,.66); font-size: 10.5px; line-height: 1.25;
+                               text-shadow: 0 1px 2px rgba(0,0,0,.95), 0 0 6px rgba(0,0,0,.8); }
+#page-life .lf-credit > span { white-space: normal; overflow: visible; text-overflow: clip; }
+#page-life .lf-credit > span > i { font-style: normal; white-space: nowrap; display: inline-block; }
+#page-life .lf-credit > span > i:last-child { white-space: normal; overflow-wrap: anywhere; }   /* (a very long name wraps – never cut) */
+#page-life .lf-credit.two { display: flex; gap: 8px; }
+#page-life .lf-credit.two > span { flex: 1 1 0; min-width: 0; }
+
+/* ---------- round 7b (Oliver 15.11. late): a circle hanging outside a point of a group's circle (Spiel → Einrichten) – the
+   view pans on; the group's other points, its line and the main group fade; the point is the back arrow there ---------- */
+#page-life .lf-rs { transition: opacity .3s ease-in-out; }
+#page-life .lf-sub > .lf-ring { transition: opacity .45s ease-in-out; }
+#page-life .lf-radial[data-g2]:not([data-g2=""]) .lf-sub:not(.lf-nest) .lf-rs:not(.on) { opacity: 0; pointer-events: none; }
+#page-life .lf-radial[data-g2]:not([data-g2=""]) .lf-sub:not(.lf-nest) > .lf-ring { opacity: 0; }
+#page-life .lf-radial[data-g2]:not([data-g2=""]) .lf-rk.on { opacity: 0; }
+/* every circle that comes into view builds itself like the ring: icons clockwise from 12 o'clock, then its line from
+   12 o'clock, then the words – it starts while the view is still panning */
+#page-life .lf-sub { --sd: 180ms; }
+#page-life .lf-sub.on.intro { transition-delay: 0s; transition-duration: 0s; }
+#page-life .lf-sub.intro .lf-rs i { animation: lf-in-ico calc(var(--lf-t) * 150ms) cubic-bezier(.2, .8, .3, 1) both;
+  animation-delay: calc(var(--sd) + var(--lf-t) * var(--k, 0) * 35ms); }
+#page-life .lf-sub.intro > .lf-ring circle { stroke-dasharray: 100 100; animation: lf-in-line calc(var(--lf-t) * 240ms) cubic-bezier(.4, 0, .2, 1) calc(var(--sd) + var(--lf-t) * 70ms) both; }
+#page-life .lf-sub.intro .lf-rs span { animation: lf-in-txt calc(var(--lf-t) * 120ms) ease-out both;
+  animation-delay: calc(var(--sd) + var(--lf-t) * (180ms + var(--k, 0) * 25ms)); }
+#page-life .lf-sub.intro .lf-rres { animation: lf-in-txt calc(var(--lf-t) * 120ms) ease-out both; animation-delay: calc(var(--sd) + var(--lf-t) * 180ms); }
+@media (prefers-reduced-motion: reduce) { #page-life .lf-sub.intro :is(.lf-rs i, .lf-rs span, .lf-ring circle, .lf-rres) { animation: none; } }
+/* (the circles' layers let taps through – only their keys catch them: a nested circle never covers the way back) */
+#page-life .lf-sub.on { pointer-events: none; }
+#page-life .lf-sub.on .lf-rs:not(:disabled) { pointer-events: auto; }
+#page-life .lf-radial[data-g2]:not([data-g2=""]) .lf-sub:not(.lf-nest) .lf-rs:not(.on) { pointer-events: none; }
+/* legal Q5 (15.11.): the artist line with every picture – also in an open field and on the opponents' tiles */
+#page-life .lf-credbar { position: absolute; left: 0; right: 0; bottom: 4px; z-index: 4; display: flex; justify-content: center; pointer-events: none; padding: 0 8px; }
+#page-life .lf-credbar .lf-credit { color: rgba(244,244,245,.66); font: 10.5px/1.25 "Inter", system-ui, sans-serif; text-align: center;
+                                    text-shadow: 0 1px 2px rgba(0,0,0,.95), 0 0 6px rgba(0,0,0,.8); background: none; }
+#page-life .lf-mcred { position: absolute; left: 4px; right: 4px; bottom: 3px; z-index: 1; pointer-events: none; text-align: center; font-style: normal;
+                       font: 10px/1.2 "Inter", system-ui, sans-serif; color: rgba(244,244,245,.72); text-shadow: 0 1px 2px rgba(0,0,0,.95), 0 0 6px rgba(0,0,0,.8); }
+#page-life .lf-mcred > i { font-style: normal; display: inline-block; white-space: nowrap; }
+#page-life .lf-mcred > i:last-child { white-space: normal; overflow-wrap: anywhere; }
+/* (15.11. late) the artist line on a line of its own at the very bottom of the field: the whole width between the corners
+   (grip, gear), centred; a long name wraps only between words – never cut, never broken in the middle (legal 15.11.) */
+#page-life .lf-foot { flex: none; position: relative; z-index: 2; display: flex; justify-content: center; margin: 2px 30px 0; min-height: 0; pointer-events: none; }
+#page-life .lf-foot .lf-credit { flex: 0 1 auto; max-width: 100%; margin: 0; padding: 0; background: none; text-align: center; white-space: normal; overflow: visible; text-overflow: clip;
+                                 color: rgba(244,244,245,.66); font: 10.5px/1.25 "Inter", system-ui, sans-serif; text-shadow: 0 1px 2px rgba(0,0,0,.95), 0 0 6px rgba(0,0,0,.8); }
+#page-life .lf-foot .lf-credit.two { gap: 14px; }
+#page-life .lf-credit > span > i:last-child { overflow-wrap: normal; }
+#page-life :is(.lf.focus, .lf.banded) .lf-cell:not(.isbig) .lf-foot { visibility: hidden; }
+/* the footer line keeps clear of the gear by its own margin (the old corner rules for the row don't squeeze it); two
+   commanders: side by side when there is room, else the second line below the first – never on top of each other */
+#page-life .lf-in[data-hubb] .lf-foot .lf-credit { margin: 0; max-width: 100%; }
+#page-life .lf-in[data-hubb="start"] .lf-foot { margin-left: 48px; }
+#page-life .lf-in[data-hubb="end"] .lf-foot { margin-right: 48px; }
+#page-life .lf-in[data-hubb="mid"] .lf-foot { justify-content: flex-start; }
+#page-life .lf-in[data-hubb="mid"] .lf-foot .lf-credit { max-width: calc(50% - 38px); }
+#page-life .lf-foot .lf-credit.two { flex-wrap: wrap; justify-content: center; column-gap: 14px; row-gap: 1px; }
+#page-life .lf-foot .lf-credit.two > span { flex: 0 1 auto; min-width: 0; }
+
+/* (16.11.) a short field (8 seats, or 4 across): no room for a line of its own below the little table - the artist line
+   stands beside it at the field's bottom, out of the flow, right-aligned: "(c) WotC" over "Ill. name", partners one under
+   the other. A word too long for the room runs out to the left (over the table) - never cut, never broken in a word. */
+@container (max-height: 260px) {
+  #page-life .lf-foot { position: absolute; left: 86px; right: 8px; bottom: 6px; margin: 0; justify-content: flex-end; }
+  #page-life .lf-foot .lf-credit, #page-life .lf-foot .lf-credit.two { display: flex; flex-direction: column; flex-wrap: nowrap; align-items: flex-end; gap: 2px; max-width: 100%;
+                                   text-align: right; font-size: 10px; line-height: 1.2; }
+  #page-life .lf-foot .lf-credit > span { display: flex; flex-direction: column; align-items: flex-end; flex: none; max-width: 100%; }
+  #page-life .lf-foot .lf-credit > span > i { flex: none; max-width: 100%; }
+  #page-life .lf-foot .lf-credit > span > i:last-child { min-width: min-content; }
+  /* the seat grip in this bottom corner: the line / the table keep clear of it */
+  #page-life .lf-in[data-grip="br"] .lf-foot { right: 36px; }
+  #page-life .lf-in[data-grip="bl"]:not([data-hubb]) .lf-row { margin-left: 30px; max-width: calc(100% - 30px); }
+  #page-life .lf-in[data-grip="bl"]:not([data-hubb]) .lf-foot { left: 116px; }
+  #page-life .lf-in[data-hubb="start"] .lf-foot { left: 122px; margin-left: 0; }
+  #page-life .lf-in[data-hubb="end"] .lf-foot { right: 56px; margin-right: 0; }
+  #page-life .lf-in[data-hubb="mid"] .lf-foot { justify-content: flex-end; }
+  #page-life .lf-in[data-hubb="mid"] .lf-foot .lf-credit { max-width: 100%; }
+}
+@container (max-height: 160px) { #page-life .lf-foot { left: 60px; } #page-life .lf-in[data-hubb="start"] .lf-foot { left: 100px; } #page-life .lf-in[data-grip="bl"]:not([data-hubb]) .lf-foot { left: 90px; } }
+@container (max-height: 180px) and (max-width: 200px) { #page-life .lf-foot { left: 60px; } #page-life .lf-in[data-hubb="start"] .lf-foot { left: 100px; } #page-life .lf-in[data-grip="bl"]:not([data-hubb]) .lf-foot { left: 90px; } }
+/* a very small field with two commanders: two artist lines have no room beside the number - then no picture (the seat's
+   colour) and no line; never a picture without its line (legal Q5) */
+@container (max-height: 160px) { #page-life .lf-in:has(.lf-foot .lf-credit.two) :is(.lf-art img, .lf-foot) { display: none; } }
+@container (max-height: 180px) and (max-width: 200px) { #page-life .lf-in:has(.lf-foot .lf-credit.two) :is(.lf-art img, .lf-foot) { display: none; } }
+/* (16.11.) the damage view with four tiles side by side on a very narrow phone: only there a column with a partner in it
+   is twice as wide again (two halves side by side, each +/- at least 44 px); everywhere else everyone has the same room */
+@container (max-width: 340px) { #page-life .lf-map.big.c4 { grid-template-columns: var(--cw) !important; } }
+/* (16.11., lead: legal Q5 in the damage view) where a picture's artist line has no room, there is no picture - the
+   seat's colour instead: a tile's half under 88 px wide, and the opened field's own picture when the field is short
+   (its line would lie on the tiles) */
+@container (max-width: 87px) { #page-life .lf-mx :is(.lf-mart, .lf-mcred) { display: none; } #page-life .lf-mx:has(.lf-mart)::after { display: none; } }
+@container (max-height: 300px) { #page-life .lf-in:has(> .lf-panel) :is(.lf-art img, .lf-credbar) { display: none; } }
+/* (16.11., lead) a narrow tile in the damage view (8 seats across, or a very narrow phone): the name over the whole
+   width, the "2x" key on a line of its own below it, the number below that - nothing under the key; the rows a little
+   taller so each +/- keeps its 44 px */
+@container (max-width: 87px) {
+  #page-life .lf-mc.big:has(.lf-two) small { left: 0; right: 0; padding: 0 3px; text-align: center; }
+  #page-life .lf-mc.big .lf-two { top: 19px; right: 50%; transform: translateX(50%); min-height: 20px; padding: 0 7px; }
+  #page-life .lf-mc.big:has(.lf-two) .lf-mh { margin-top: 40px; }
+}
+@container (max-width: 340px) { #page-life .lf-map.big.c4 { grid-template-rows: none !important; grid-auto-rows: minmax(128px, 1fr); } }
+/* (16.11., lead) a tile between 88 and 130 px (8 seats upright): the number and its two signs set closer so "- 0 +"
+   stands whole inside the tile - the + was pushed out of sight */
+@container (min-width: 88px) and (max-width: 130px) {
+  #page-life .lf-mnum { font-size: 30px; gap: .08em; }
+  #page-life .lf-mnum i { font-size: .8em; width: .7em; }
+  #page-life .lf-mx b { padding: 0 4px; }
+}
+/* a lone 6 or 9: a plain line under it in the text colour – the fields are turned (Oliver 04.12.2026) */
+#page-life .u69 { text-decoration: underline currentColor; text-decoration-thickness: .06em; text-underline-offset: .08em; text-decoration-skip-ink: none; }

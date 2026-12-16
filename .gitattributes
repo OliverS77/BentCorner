@@ -10,3 +10,6 @@
 *.ps1 text eol=crlf
 # device nicknames: PC and web hash the same bytes (lead 12.11.2026) – never converted
 system/nicknames.json -text
+web/scan/vendor/** -text
+web/scan/logic/nicknames.json -text
+web/scan/test/boxgate-vectors.json text eol=lf

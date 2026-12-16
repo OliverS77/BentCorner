@@ -1,0 +1,276 @@
+/* 29.11.2026 (Oliver 30.11.: Orbit as its own page, like the PC): #page-orbit (pages/orbit.js) is drawn by the same module – the same styles */
+/* Orbit (pages/trade.js): the Orbit line, the folders as a segment, the lists as tiles – desktop TradePage, phone layout */
+:is(#page-trade, #page-orbit) .pbody { display: flex; flex-direction: column; overflow-y: auto; scrollbar-width: none; padding: 0 2px 56px; }
+:is(#page-trade, #page-orbit) .pbody::-webkit-scrollbar { display: none; }
+:is(#page-trade, #page-orbit) .tr-sub { color: var(--dim); font-size: 13px; margin-top: 0; flex: none; min-height: 44px; display: flex; align-items: center; }   /* as high as the keys top right: the Orbit line starts below them (Oliver 29.11.) */
+:is(#page-trade, #page-orbit) .tr-sub b { color: var(--text); font: 600 15px "Barlow"; letter-spacing: .02em; margin-right: 8px; }
+:is(#page-trade, #page-orbit) .tr-orbit { display: flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 10px; padding: 0 2px;
+                        border-bottom: 1px solid var(--line); color: var(--text2); font-size: 13px; text-decoration: none; flex: none;
+                        -webkit-tap-highlight-color: transparent; }
+:is(#page-trade, #page-orbit) .tr-orbit svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+:is(#page-trade, #page-orbit) .tr-orbit span { flex: 1; min-width: 0; }
+:is(#page-trade, #page-orbit) .tr-orbit b { font-weight: 500; color: var(--text); white-space: nowrap; }
+:is(#page-trade, #page-orbit) .tr-orbit:active b { color: var(--hi); }
+
+:is(#page-trade, #page-orbit) .tr-folders { margin-top: 16px; flex: none; }
+:is(#page-trade, #page-orbit) .tr-folders { overflow-x: auto; scrollbar-width: none; }
+:is(#page-trade, #page-orbit) .tr-folders::-webkit-scrollbar { display: none; }
+:is(#page-trade, #page-orbit) .tr-folders button { flex: none; padding: 0 12px; white-space: nowrap; }   /* four folders: the row swipes */
+:is(#page-trade, #page-orbit) .tr-folders small { font: 11px var(--mono); letter-spacing: 0; opacity: .8; }
+:is(#page-trade, #page-orbit) .tr-why { margin-top: 10px; flex: none; }
+
+:is(#page-trade, #page-orbit) .tr-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 14px; flex: none; }
+@media (min-width: 430px) { :is(#page-trade, #page-orbit) .tr-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+:is(#page-trade, #page-orbit) .tr-tile { border-radius: 14px; background: var(--surface); box-shadow: 0 0 0 1px var(--line); padding: 8px; text-align: left;
+                       display: flex; flex-direction: column; gap: 4px; min-width: 0; color: var(--text); -webkit-tap-highlight-color: transparent; }
+:is(#page-trade, #page-orbit) .tr-tile:active { transform: scale(.97); }
+:is(#page-trade, #page-orbit) .tr-tile b { font-size: 14px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+:is(#page-trade, #page-orbit) .tr-tile small { font-size: 12px; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* the list's picture: the WHOLE card, never cut or zoomed (artist/© line – legal 15.11.), grey when it has none */
+:is(#page-trade, #page-orbit) .tr-art { display: flex; align-items: center; justify-content: center; width: 100%; height: auto; aspect-ratio: 4 / 3;
+                      padding: 6px 0; box-sizing: border-box; border-radius: 9px; overflow: hidden; background: var(--line); }
+:is(#page-trade, #page-orbit) .tr-art img { display: block; width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 4.6% / 3.3%; filter: none; transform: none; }
+:is(#page-trade, #page-orbit) .tr-new { align-items: center; justify-content: center; min-height: 150px; color: var(--text2); background: none;
+                      box-shadow: inset 0 0 0 1px var(--line2); }
+:is(#page-trade, #page-orbit) .tr-plus { font-size: 28px; line-height: 1; color: var(--text2); }
+:is(#page-trade, #page-orbit) .tr-new.on { grid-column: 1 / -1; min-height: 0; align-items: stretch; background: var(--surface); }
+:is(#page-trade, #page-orbit) .tr-new .search { flex: none; }   /* .search grows in a row; here the tile is a column */
+:is(#page-trade, #page-orbit) .tr-keys { display: flex; gap: 8px; justify-content: flex-end; margin-top: 8px; }
+
+/* friends from files (pages/trade-friends.js): the strip like the desktop's FriendRail, questions inline (no pop-ups) */
+:is(#page-trade, #page-orbit) .tr-friends { flex: none; }
+:is(#page-trade, #page-orbit) .tr-fhint { margin-top: 14px; }
+:is(#page-trade, #page-orbit) .tr-fkeys { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+:is(#page-trade, #page-orbit) .tr-fkeys .key { flex: 1 1 auto; min-width: 0; }
+:is(#page-trade, #page-orbit) .tr-strip { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 14px -2px 0; padding: 2px;
+                        -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent); }
+:is(#page-trade, #page-orbit) .tr-strip::-webkit-scrollbar { display: none; }
+:is(#page-trade, #page-orbit) .tr-fr { flex: none; width: 64px; display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--dim);
+                     opacity: .72; transition: opacity .2s, color .2s; -webkit-tap-highlight-color: transparent; }
+:is(#page-trade, #page-orbit) .tr-fr.on { opacity: 1; color: var(--hi); }
+:is(#page-trade, #page-orbit) .tr-ava { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--surface);
+                      box-shadow: 0 0 0 1px var(--line); font: 600 17px "Barlow"; color: var(--text2); }
+:is(#page-trade, #page-orbit) .tr-fr.on .tr-ava { box-shadow: 0 0 0 1.5px var(--hi); color: var(--hi); }
+:is(#page-trade, #page-orbit) .tr-fadd .tr-ava { background: none; box-shadow: inset 0 0 0 1px var(--line2); font-size: 22px; }
+:is(#page-trade, #page-orbit) .tr-fnm { max-width: 64px; font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+:is(#page-trade, #page-orbit) .tr-fline { display: flex; align-items: baseline; gap: 10px; margin-top: 12px; }
+:is(#page-trade, #page-orbit) .tr-fline b { font: 600 18px "Barlow"; color: var(--text); }
+:is(#page-trade, #page-orbit) .tr-fline small { color: var(--dim); font-size: 12px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:is(#page-trade, #page-orbit) .tr-fnote { margin-top: 6px; color: var(--text2); font-size: 13px; line-height: 1.45; white-space: pre-wrap; }
+:is(#page-trade, #page-orbit) .tr-ask, :is(#page-trade, #page-orbit) .tr-imp { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+:is(#page-trade, #page-orbit) .tr-ask p, :is(#page-trade, #page-orbit) .tr-imp p { color: var(--text2); font-size: 13px; line-height: 1.5; }
+:is(#page-trade, #page-orbit) .tr-imp.bad { color: var(--text); }
+:is(#page-trade, #page-orbit) p.tr-imp { padding-bottom: 2px; }
+:is(#page-trade, #page-orbit) .tr-ask textarea, :is(#page-trade, #page-orbit) .tr-impname { flex: none; width: 100%; height: auto; min-height: 44px; padding: 10px 12px; margin-top: 8px;
+                                                       font: inherit; resize: vertical; }
+
+/* one friend's page (pages/trade-friend.js): tabs as a swipeable row, chips, card tiles 63:88 – read-only */
+:is(#page-trade, #page-orbit) .tr-friend { flex: none; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+:is(#page-trade, #page-orbit) .tr-mine { height: 36px; padding: 0 14px; }
+:is(#page-trade, #page-orbit) .tr-tabs { display: flex; gap: 2px; margin-top: 12px; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--line); }
+:is(#page-trade, #page-orbit) .tr-tabs::-webkit-scrollbar { display: none; }
+:is(#page-trade, #page-orbit) .tr-tabs button { flex: none; height: 40px; padding: 0 12px; color: var(--dim); font: 600 12px "Barlow"; letter-spacing: .1em;
+                              text-transform: uppercase; white-space: nowrap; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+:is(#page-trade, #page-orbit) .tr-tabs button.on { color: var(--hi); border-bottom-color: var(--hi); }
+:is(#page-trade, #page-orbit) .tr-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+:is(#page-trade, #page-orbit) .tr-count { margin-top: 10px; color: var(--dim); font: 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+:is(#page-trade, #page-orbit) .tr-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 8px; margin-top: 10px; grid-auto-flow: row dense; }
+@media (min-width: 430px) { :is(#page-trade, #page-orbit) .tr-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+:is(#page-trade, #page-orbit) .tr-card { display: flex; flex-direction: column; gap: 3px; min-width: 0; text-align: left; color: var(--text); -webkit-tap-highlight-color: transparent; }
+:is(#page-trade, #page-orbit) .tr-card:active { transform: scale(.97); }
+:is(#page-trade, #page-orbit) .tr-card[disabled] { opacity: .6; }
+:is(#page-trade, #page-orbit) .tr-cimg { width: 100%; height: auto; aspect-ratio: 63 / 88; border-radius: 6% / 4.3%; }
+:is(#page-trade, #page-orbit) .tr-card b { font-size: 12px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+:is(#page-trade, #page-orbit) .tr-card small { font-size: 11px; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+:is(#page-trade, #page-orbit) .tr-prof { display: flex; gap: 14px; align-items: center; margin-top: 16px; }
+:is(#page-trade, #page-orbit) .tr-prof div { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+:is(#page-trade, #page-orbit) .tr-prof b { font: 600 20px "Barlow"; color: var(--text); }
+:is(#page-trade, #page-orbit) .tr-prof small { color: var(--dim); font-size: 13px; }
+:is(#page-trade, #page-orbit) .tr-ava.big { width: 64px; height: 64px; font-size: 26px; flex: none; }
+/* the friend's card back instead of the initial (FriendRail / friend profile), selection = the ring like before */
+:is(#page-trade, #page-orbit) .tr-ava.tr-back, :is(#page-trade, #page-orbit) .tr-ava.tr-back.big { width: auto; height: auto; background: none; border-radius: 0; box-shadow: none; }
+:is(#page-trade, #page-orbit) .tr-ava.tr-back .pback { display: block; }
+:is(#page-trade, #page-orbit) .tr-fr.on .tr-ava.tr-back { box-shadow: none; }
+:is(#page-trade, #page-orbit) .tr-fr.on .tr-ava.tr-back .pback { box-shadow: 0 0 0 1.5px var(--hi); }
+:is(#page-trade, #page-orbit) .tr-friend > .tr-notetext { flex: none; width: 100%; height: auto; min-height: 120px; padding: 12px; margin-top: 12px; font: inherit; resize: vertical; }
+
+/* the "Trade" tab (pages/trade-swap.js): You get | You give, bright = in the trade, dim = not (no ticks), the line at the bottom */
+:is(#page-trade, #page-orbit) .tr-sides { margin-top: 12px; }
+:is(#page-trade, #page-orbit) .tr-sides button { flex: 1; }
+:is(#page-trade, #page-orbit) .tr-sides small { font: 11px var(--mono); letter-spacing: 0; opacity: .8; }
+:is(#page-trade, #page-orbit) .tr-card { transition: opacity .2s, transform .18s var(--spring); }
+:is(#page-trade, #page-orbit) .tr-card.off { opacity: .38; }
+:is(#page-trade, #page-orbit) .tr-bar { position: sticky; bottom: 0; z-index: 2; margin: 14px -2px 0; padding: 10px 2px 12px; background: var(--bg);
+                      border-top: 1px solid var(--line); box-shadow: 0 -10px 16px -12px var(--dark); }
+:is(#page-trade, #page-orbit) .tr-sum { color: var(--text2); font-size: 13px; line-height: 1.5; }
+:is(#page-trade, #page-orbit) .tr-sum b { color: var(--text); font-weight: 500; }
+:is(#page-trade, #page-orbit) .tr-bal { color: var(--hi); }
+:is(#page-trade, #page-orbit) .tr-dim { color: var(--dim); }
+:is(#page-trade, #page-orbit) .tr-cash { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+:is(#page-trade, #page-orbit) .tr-cash .search { flex: 1; min-width: 0; height: 40px; }
+:is(#page-trade, #page-orbit) .tr-cash span { color: var(--text2); }
+:is(#page-trade, #page-orbit) .tr-cmon span { flex: 1; min-width: 0; color: var(--text); }   /* Core: the friend's amount, the key at the right */
+:is(#page-trade, #page-orbit) .tr-cmon .key { flex: none; }
+:is(#page-trade, #page-orbit) .tr-bar .key[disabled] { opacity: .45; }
+:is(#page-trade, #page-orbit) .tr-cttl { display: block; font: 600 16px "Barlow"; color: var(--text); }
+:is(#page-trade, #page-orbit) .tr-info { margin-top: 8px; white-space: pre-wrap; color: var(--text2); font-size: 12.5px; line-height: 1.55; max-height: 40vh; overflow-y: auto; }
+:is(#page-trade, #page-orbit) .tr-opts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+:is(#page-trade, #page-orbit) .tr-opts .pill { height: auto; min-height: 32px; padding: 6px 12px; text-align: left; line-height: 1.3; white-space: normal;
+                             max-width: 100%; box-sizing: border-box; }   /* long switch texts wrap, same margin both sides */
+
+/* grey notes on this page (legal: money, friend files) – small, under what they explain */
+:is(#page-trade, #page-orbit) .why { color: var(--dim); font-size: 13px; line-height: 1.5; margin-top: 8px; }
+
+/* Trade offers (pages/trade-offers.js): one block per trade, open ones bright, done ones dim */
+:is(#page-trade, #page-orbit) .tr-offers { display: flex; flex-direction: column; margin-top: 12px; flex: none; }
+:is(#page-trade, #page-orbit) .tr-offer { padding: 12px 0; border-bottom: 1px solid var(--line); }
+:is(#page-trade, #page-orbit) .tr-offer.done { opacity: .6; }
+:is(#page-trade, #page-orbit) .tr-oh { display: flex; align-items: baseline; gap: 10px; }
+:is(#page-trade, #page-orbit) .tr-oh b { font: 600 17px "Barlow"; color: var(--text); }
+:is(#page-trade, #page-orbit) .tr-oh span { color: var(--text2); font-size: 13px; }
+:is(#page-trade, #page-orbit) .tr-offer small { display: block; margin-top: 2px; color: var(--dim); font: 11px var(--mono); letter-spacing: .04em; }
+:is(#page-trade, #page-orbit) .tr-offer > p { margin-top: 6px; color: var(--text2); font-size: 13px; }
+
+/* friends: sorting and folders (FriendRail head) – inline dropdowns, nothing dims */
+:is(#page-trade, #page-orbit) .tr-fbar { display: flex; gap: 8px; margin-top: 14px; }
+:is(#page-trade, #page-orbit) .tr-fbar .tr-rev { min-width: 36px; padding: 0 10px; }
+:is(#page-trade, #page-orbit) .tr-fdrop, :is(#page-trade, #page-orbit) .tr-ask > small { display: block; }
+:is(#page-trade, #page-orbit) .tr-fdrop { margin-top: 8px; padding: 10px 0 2px; border-top: 1px solid var(--line); }
+:is(#page-trade, #page-orbit) .tr-fdrop > small, :is(#page-trade, #page-orbit) .tr-ask > small, :is(#page-trade, #page-orbit) .tr-qa small { display: block; color: var(--dim); font-size: 11px;
+  letter-spacing: .08em; text-transform: uppercase; margin-bottom: 6px; }
+:is(#page-trade, #page-orbit) .tr-frow { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+:is(#page-trade, #page-orbit) .tr-frow > span { flex: 1; min-width: 0; color: var(--text); font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:is(#page-trade, #page-orbit) .tr-frow .search { flex: 1; min-width: 0; height: 40px; padding: 0 12px; }
+:is(#page-trade, #page-orbit) .tr-frow .key { flex: none; }
+:is(#page-trade, #page-orbit) .tr-fold { flex: none; align-self: flex-start; display: flex; flex-direction: column; align-items: flex-start; justify-content: center;
+  height: 44px; max-width: 96px; padding: 0 10px; margin-left: 6px; border-left: 1px solid var(--line2); color: var(--dim); text-align: left;
+  -webkit-tap-highlight-color: transparent; transition: color .2s; }
+:is(#page-trade, #page-orbit) .tr-fold span { font: 600 12px "Barlow"; letter-spacing: .06em; text-transform: uppercase; max-width: 100%;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:is(#page-trade, #page-orbit) .tr-fold small { font-size: 11px; }
+:is(#page-trade, #page-orbit) .tr-fold.open { color: var(--text2); }
+:is(#page-trade, #page-orbit) .tr-fold:not(.open) small::after { content: " ›"; }
+
+/* a friend's card: the quick actions as a full row under the card's row (ForeignFriend's panel); the others dim a little */
+:is(#page-trade, #page-orbit) .tr-cards.qa .tr-card:not(.on) { opacity: .55; }
+:is(#page-trade, #page-orbit) .tr-qa { grid-column: 1 / -1; display: grid; grid-template-rows: 1fr; }
+:is(#page-trade, #page-orbit) .tr-qa > div { min-height: 0; overflow: hidden; padding: 12px 12px 10px; border-radius: 12px; background: var(--surface);
+  box-shadow: 0 0 0 1px var(--line); }
+:is(#page-trade, #page-orbit) .tr-qa.new { animation: tr-qa-open .28s var(--spring, ease-out); }
+:is(#page-trade, #page-orbit) .tr-qa.new > div { animation: tr-qa-fade .28s ease-out; }
+:is(#page-trade, #page-orbit) .tr-qa .tr-chips { margin: 0; }
+:is(#page-trade, #page-orbit) .tr-qa .tr-fkeys { flex-direction: column; }   /* long words ("In den Tausch – du bekommst sie"): one key per row */
+@keyframes tr-qa-open { from { grid-template-rows: 0fr; } to { grid-template-rows: 1fr; } }
+@keyframes tr-qa-fade { from { opacity: 0; } to { opacity: 1; } }
+html.calm :is(#page-trade, #page-orbit) .tr-qa.new, html.calm :is(#page-trade, #page-orbit) .tr-qa.new > div { animation: none; }
+
+/* "+ New list" with the game (qtrade_lists.listGames): pills under the name, the open game first */
+:is(#page-trade, #page-orbit) .tr-lgames { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+:is(#page-trade, #page-orbit) .tr-waiting { margin-top: 10px; }
+
+/* friends over all games (Mehrspiel d): a friend from another game – the game's short name under the name; their games */
+:is(#page-trade, #page-orbit) .tr-fg { font: 600 9px var(--mono); letter-spacing: .08em; color: var(--dim); margin-top: -2px; }
+:is(#page-trade, #page-orbit) .tr-fgames { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+:is(#page-trade, #page-orbit) .tr-fhint2 { margin-top: 10px; }
+
+/* the trade's notes under the cards (the bar keeps only the sum and the keys) */
+:is(#page-trade, #page-orbit) .tr-notes { margin-top: 12px; }
+:is(#page-trade, #page-orbit) .tr-notes .why + .why { margin-top: 8px; }
+/* the counter-offer under an offer (library 03.11., qtrade._counter_dialog): a card per row, − n + at the right (44 px,
+   the count in a fixed width – nothing moves), a card at 0 dimmed until shared */
+:is(#page-trade, #page-orbit) .tr-cedit { margin-top: 10px; padding-top: 4px; border-top: 1px solid var(--line); }
+:is(#page-trade, #page-orbit) .tr-ch { margin: 12px 0 4px; color: var(--dim); font: 600 11px/1.2 Barlow, Inter, sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+:is(#page-trade, #page-orbit) .tr-crow { display: flex; align-items: center; gap: 10px; padding: 4px 0; }
+:is(#page-trade, #page-orbit) .tr-crow.off .tr-cn { opacity: .38; }
+:is(#page-trade, #page-orbit) .tr-cn { flex: 1; min-width: 0; }
+:is(#page-trade, #page-orbit) .tr-cn b { display: block; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+:is(#page-trade, #page-orbit) .tr-cn small { display: block; margin-top: 1px; color: var(--dim); font: 11px var(--mono); letter-spacing: .04em; }
+:is(#page-trade, #page-orbit) .tr-cq { display: flex; align-items: center; gap: 6px; flex: none; }
+:is(#page-trade, #page-orbit) .tr-cq .key { width: 44px; height: 44px; min-height: 44px; padding: 0; }
+:is(#page-trade, #page-orbit) .tr-cq .q { width: 3.2em; text-align: center; font-variant-numeric: tabular-nums; }
+
+/* friends through the mailbox (pages/relay-ui.js, library 07.11.): your ID, add a friend, requests – above the rail */
+:is(#page-trade, #page-orbit) .rl { margin: 4px 0 14px; display: grid; gap: 8px; }
+:is(#page-trade, #page-orbit) .rl-me { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+:is(#page-trade, #page-orbit) .rl-me small { color: var(--text2); font-size: 13px; }
+:is(#page-trade, #page-orbit) .rl-code { font: 600 16px var(--mono); letter-spacing: .06em; color: var(--text); }
+:is(#page-trade, #page-orbit) .rl-add { display: grid; gap: 8px; }
+:is(#page-trade, #page-orbit) .rl-in { min-height: 48px; font: 600 16px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+:is(#page-trade, #page-orbit) .rl-head { margin: 8px 0 0; color: var(--dim); font-size: 12px; font-weight: 600; letter-spacing: .06em; }
+:is(#page-trade, #page-orbit) .rl-req { display: grid; grid-template-columns: 44px 1fr; gap: 6px 12px; align-items: center; }
+:is(#page-trade, #page-orbit) .rl-req .tr-fkeys { grid-column: 1 / -1; }
+:is(#page-trade, #page-orbit) .rl-who { display: grid; min-width: 0; }
+:is(#page-trade, #page-orbit) .rl-who b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:is(#page-trade, #page-orbit) .rl-who small { color: var(--text2); font-size: 13px; }
+:is(#page-trade, #page-orbit) .tr-mail { margin: 6px 0 0; }
+
+/* Orbit → Shared with friends (pages/trade-shared.js, library 07.11.): rows with a switch, chips = what goes out */
+:is(#page-trade, #page-orbit) .sh { display: grid; gap: 0; margin-top: 4px; }
+:is(#page-trade, #page-orbit) .sh-card { padding: 14px; border-radius: 14px; border: 1px solid var(--line2); background: var(--surface); margin-bottom: 8px; }
+:is(#page-trade, #page-orbit) .sh-card p { margin: 0 0 8px; color: var(--text); font-size: 14px; line-height: 1.45; }
+:is(#page-trade, #page-orbit) .sh-keys { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+:is(#page-trade, #page-orbit) .sh-keys .key { min-height: 48px; }
+:is(#page-trade, #page-orbit) .sh-line { margin: 8px 0 0; color: var(--text2); font-size: 13px; line-height: 1.45; }
+:is(#page-trade, #page-orbit) .sh-row { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 6px 0; border-top: 1px solid var(--line); opacity: .55; }
+:is(#page-trade, #page-orbit) .sh-row.on { opacity: 1; }
+:is(#page-trade, #page-orbit) .sh-main { flex: 1 1 auto; min-width: 0; display: grid; gap: 4px; }
+:is(#page-trade, #page-orbit) .sh-main b { font-size: 15px; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:is(#page-trade, #page-orbit) .sh-main small { color: var(--text2); font-size: 12px; }
+:is(#page-trade, #page-orbit) .sh-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+:is(#page-trade, #page-orbit) .sh-chips .pill { pointer-events: none; }
+:is(#page-trade, #page-orbit) .sh-always { color: var(--text2); font-size: 13px; padding: 0 6px; }
+:is(#page-trade, #page-orbit) .sh-sw { flex: none; width: 56px; height: 44px; display: grid; place-items: center; }
+:is(#page-trade, #page-orbit) .sh-sw i { width: 40px; height: 24px; border-radius: 12px; background: var(--line2); position: relative; transition: background .15s; }
+:is(#page-trade, #page-orbit) .sh-sw i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%;
+                              background: var(--dim); transition: transform .15s, background .15s; }
+:is(#page-trade, #page-orbit) .sh-sw.on i { background: var(--text2); }
+:is(#page-trade, #page-orbit) .sh-sw.on i::after { transform: translateX(16px); background: var(--bg); }
+:is(#page-trade, #page-orbit) .sh-sync-head { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; }
+:is(#page-trade, #page-orbit) .sh-sync { margin-top: 8px; min-height: 48px; }
+:is(#page-trade, #page-orbit) .sh-sync.dim { opacity: .5; }
+:is(#page-trade, #page-orbit) .sh-info { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 4px 6px; margin-top: 8px; }
+:is(#page-trade, #page-orbit) .sh-info p { grid-column: 1 / -1; margin: 0 0 6px; }
+:is(#page-trade, #page-orbit) .sh-ok { color: var(--text); font-size: 14px; }
+@media (prefers-reduced-motion: reduce) { :is(#page-trade, #page-orbit) .sh-sw i, :is(#page-trade, #page-orbit) .sh-sw i::after { transition: none; } }
+/* a friend has moved (pages/relay-ui.js): the line and two equal keys */
+:is(#page-trade, #page-orbit) .rl-move { display: grid; gap: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
+:is(#page-trade, #page-orbit) .rl-move-t { margin: 0; color: var(--text); font-size: 14px; line-height: 1.45; }
+:is(#page-trade, #page-orbit) .rl-keys2 { display: grid; grid-template-columns: 1fr 1fr; margin-top: 0; }
+/* the friend's binders under their profile (W2 library 14.11.2026, qtrade_friends.friendProfile): one row each, thumb-high;
+   an expired post dimmed (selection = brightness) */
+:is(#page-trade, #page-orbit) .tr-fbline { margin-top: 18px; }
+:is(#page-trade, #page-orbit) .tr-fbinders { display: flex; flex-direction: column; margin-top: 6px; }
+:is(#page-trade, #page-orbit) .tr-fbinder { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; min-height: 48px;
+  padding: 12px 2px; border-bottom: 1px solid var(--line); color: var(--text); text-decoration: none; }
+:is(#page-trade, #page-orbit) .tr-fbinder span { font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:is(#page-trade, #page-orbit) .tr-fbinder small { flex: none; font: 11px var(--mono); letter-spacing: .06em; color: var(--muted); }
+:is(#page-trade, #page-orbit) .tr-fbinder.old { color: var(--dim); }
+/* Orbit, tab "Friends": the trade offers under the friends get a small heading (29.11.2026) */
+:is(#page-trade, #page-orbit) .tr-ofh { margin-top: 22px; font: 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); font-weight: 400; }
+/* Lists home (Oliver 29.11.2026): the folders as boxes, two per row – pictogram, name, how many; one still to come grey */
+#page-trade .tr-home { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 14px; flex: none; }
+#page-trade .tr-box { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-height: 112px; padding: 14px;
+                      border-radius: 14px; background: var(--surface); box-shadow: 0 0 0 1px var(--line); color: var(--text); text-align: left;
+                      -webkit-tap-highlight-color: transparent; transition: transform .18s var(--spring, ease-out); }
+#page-trade .tr-box:active { transform: scale(.97); }
+#page-trade .tr-box svg { width: 26px; height: 26px; margin-bottom: auto; fill: none; stroke: currentColor; stroke-width: 1.7;
+                          stroke-linecap: round; stroke-linejoin: round; color: var(--text2); }
+#page-trade .tr-box b { font: 600 16px "Barlow"; letter-spacing: .02em; }
+#page-trade .tr-box small { font: 11px var(--mono); color: var(--dim); letter-spacing: .04em; margin-top: -2px; }
+#page-trade .tr-box.off { opacity: .38; background: none; box-shadow: inset 0 0 0 1px var(--line2); }
+#page-trade .tr-box.off { pointer-events: none; }   /* a picture, nothing to tap (logic/tradehome.js ALERTS_BOX) */
+/* Lists, folder "Binders" (29.11.2026): the profile's grid without its heading (the folder names it) */
+#page-trade .tr-binders > h3.sec { display: none; }
+#page-trade .tr-binders .pf-binders { margin-top: 14px; }
+/* reporting a mailbox friend (Oliver 30.11.2026): the form in the page under the friend's keys */
+:is(#page-trade, #page-orbit) .tr-report > b { display: block; font-size: 15px; font-weight: 600; color: var(--hi); }
+:is(#page-trade, #page-orbit) .tr-report .tr-chips { margin-top: 6px; }
+:is(#page-trade, #page-orbit) .tr-rpnote { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; }
+:is(#page-trade, #page-orbit) .tr-rpnote .search { flex: none; }
+:is(#page-trade, #page-orbit) .tr-rpblock { margin-top: 8px; }
+/* deck sharing (04.12.2026): a shared deck's row leads to its switch in Deck info */
+:is(#page-trade, #page-orbit) .sh-go { flex: none; min-width: 44px; min-height: 44px; display: grid; place-items: center; text-decoration: none; }
+/* the friend's profile: BINDERS and DECKS as sections (the rows: .tr-fbinder like the binders, a deck in two lines) */
+:is(#page-trade, #page-orbit) .tr-fbinder.ds-frow { flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; padding: 8px 0; }
+:is(#page-trade, #page-orbit) .tr-fbinder.ds-frow span { max-width: 100%; }
+:is(#page-trade, #page-orbit) .ds-fhead { margin: 16px 0 6px; font: 600 11px var(--mono); letter-spacing: .12em; color: var(--muted); }

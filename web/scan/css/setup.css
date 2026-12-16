@@ -1,0 +1,84 @@
+/* First-run setup (pages/setup.js) – one step at a time; the Orbit levels look like the profile's (profile.css is scoped) */
+#page-setup .pbody { display: flex; flex-direction: column; overflow-y: auto; scrollbar-width: none; padding: 0 2px 140px; }   /* the last line clears the nav */
+#page-setup .pbody::-webkit-scrollbar { display: none; }
+#page-setup .su-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-top: 6px; flex: none;
+  font: 11px var(--mono); letter-spacing: .1em; color: var(--dim); }
+#page-setup .su-bg { text-align: right; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#page-setup .su-bg.busy { color: var(--text2); }
+#page-setup .su-step { display: flex; flex-direction: column; flex: none; animation: su-in .3s var(--spring, ease-out); }
+@keyframes su-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+html.calm #page-setup .su-step { animation: none; }
+#page-setup h2 { margin-top: 18px; font: 600 24px/1.2 "Barlow"; color: var(--text); }
+#page-setup .su-text { margin-top: 10px; color: var(--text2); font-size: 15px; line-height: 1.5; }
+#page-setup .su-note { margin-top: 10px; color: var(--dim); font-size: 13px; line-height: 1.5; }
+#page-setup .su-name { display: flex; flex-direction: column; gap: 6px; margin-top: 18px; color: var(--text2); font-size: 13px; }
+#page-setup .su-name .search { flex: none; }
+#page-setup .su-back { display: flex; align-items: center; gap: 12px; margin-top: 14px; padding: 8px 0; color: var(--text); text-decoration: none; }
+#page-setup .su-back span { flex: 1; }
+#page-setup .su-back .chev { color: var(--muted); }
+#page-setup .su-keys { display: flex; gap: 8px; margin-top: 22px; flex: none; }
+#page-setup .su-keys .key { flex: 1 1 auto; min-width: 0; }
+#page-setup .su-keys + .su-keys { margin-top: 10px; }
+/* setup 0.9.8 (lead 13.11., library's PC plan): the top line with the download + ▶ Play, the game tiles (selection =
+   brightness, no ticks), the „▸ More“ folds, the finish page's bar */
+#page-setup .su-right { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+#page-setup .su-play { flex: none; }
+#page-setup .su-langs .key { flex: 1 1 0; }
+#page-setup .su-games { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 8px; margin-top: 18px; }
+#page-setup .su-game { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 16px 8px;
+                       height: auto; min-height: 52px; text-align: center; opacity: .55; transition: opacity .2s; }   /* a long name wraps: the tile grows with it (.key is 52 px) */
+#page-setup .su-game:hover, #page-setup .su-game:focus-visible { opacity: .85; }
+#page-setup .su-game.on { opacity: 1; }
+#page-setup .su-game small { color: var(--dim); font-size: 12px; }
+#page-setup .su-err { color: var(--text); }
+#page-setup .su-more { margin-top: 14px; color: var(--text2); font-size: 14px; }
+#page-setup .su-more summary { cursor: pointer; list-style: none; color: var(--text2); }
+#page-setup .su-more summary::-webkit-details-marker { display: none; }
+#page-setup .su-more summary::before { content: "▸ "; }
+#page-setup .su-more[open] summary::before { content: "▾ "; }
+#page-setup .su-bar { height: 6px; margin-top: 12px; border-radius: 3px; background: var(--line2); overflow: hidden; }
+#page-setup .su-bar i { display: block; height: 100%; background: var(--text2); transition: width .3s; }
+html.calm #page-setup .su-bar i { transition: none; }
+#page-setup p a { color: var(--text); text-decoration: underline; text-decoration-color: var(--line2); text-underline-offset: 3px; }
+/* Orbit: the slider is pages/orbitslider.js (ui.css .os-*); here only the notes and the age row */
+#page-setup .orb-note { color: var(--dim); font-size: 13px; line-height: 1.5; margin-top: 10px; }
+#page-setup .orb-terms a { color: var(--text2); text-decoration: underline; text-decoration-color: var(--line2); text-underline-offset: 3px; }
+/* the round profile button sits top right (profilemenu.js, 14 px + 44 px): the save note keeps clear of it (tour 07.11.) */
+#page-setup .su-top { padding-right: calc(var(--corner) - 14px); }
+#page-setup .su-n { flex: none; white-space: nowrap; }   /* „Schritt 4 von 5“ stays one line next to the loading line */
+
+/* the home screen page (pages/homescreen.js, Oliver 12.12.2026): three drawn steps – the picture left, its caption
+   right, a wobbly arrow from one to the next. Our own drawings, tilted a little (playful); calm = straight */
+#page-setup .su-home h2 { margin-top: 16px; }
+#page-setup .su-home .su-text { margin-top: 6px; }
+#page-setup .su-hsteps { list-style: none; margin: 14px 0 0; padding: 0; position: relative; }
+#page-setup .su-hsteps li { display: flex; align-items: center; gap: 14px; height: 104px; position: relative; }
+#page-setup .su-hsteps .pic { width: 150px; height: 92px; flex: none; border-radius: 14px; background: var(--surface); box-shadow: 0 0 0 1px var(--line);
+                              position: relative; overflow: hidden; }
+#page-setup .su-hsteps li:nth-child(1) .pic { transform: rotate(-1.6deg); }
+#page-setup .su-hsteps li:nth-child(2) .pic { transform: rotate(1.3deg); }
+#page-setup .su-hsteps li:nth-child(3) .pic { transform: rotate(-1deg); }
+html.calm #page-setup .su-hsteps .pic, html.calm #page-setup .su-hsteps .n { transform: none; }
+#page-setup .su-hsteps .pic svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+#page-setup .su-hsteps .n { position: absolute; left: -7px; top: 0; width: 26px; height: 26px; border-radius: 50%; background: var(--hi); color: var(--bg);
+                            font: 600 15px "Barlow"; display: grid; place-items: center; z-index: 2; transform: rotate(-6deg); }
+#page-setup .su-hsteps .tx { font-size: 16px; line-height: 1.3; color: var(--text); min-width: 0; }
+#page-setup .su-hsteps .su-share { width: 15px; height: 17px; vertical-align: -3px; margin: 0 1px; fill: none; stroke: currentColor; stroke-width: 1.7;
+                                   stroke-linecap: round; stroke-linejoin: round; }
+#page-setup .su-hsteps .arrow { position: absolute; left: 152px; width: 44px; height: 44px; z-index: 3; pointer-events: none; }
+#page-setup .su-hsteps .arrow path { fill: none; stroke: var(--text2); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+#page-setup .su-hsteps .ink { fill: none; stroke: var(--text2); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+#page-setup .su-hsteps .ink.hi { stroke: var(--hi); stroke-width: 2; }
+#page-setup .su-hsteps .ink.dim { stroke: var(--line2); }
+#page-setup .su-hsteps .fill { fill: var(--line); }
+#page-setup .su-hsteps .dots { fill: var(--hi); }
+#page-setup .su-hsteps .own { fill: var(--bg); stroke: var(--hi); stroke-width: 1.6; }
+#page-setup .su-hsteps .glow { fill: none; stroke: var(--hi); stroke-width: 1.4; stroke-dasharray: 2 4; stroke-linecap: round; }
+#page-setup .su-hsteps .lbl { font: 500 8px "Inter"; fill: var(--text); }
+#page-setup .su-hsteps .lbl.dim { fill: var(--dim); }
+/* the iPhone's note (legal 12.12.: small, but easy to read – the only guard against a collection that seems lost) */
+#page-setup .su-hnote { display: flex; gap: 10px; align-items: flex-start; margin: 10px 0 0; padding: 10px 12px; border-radius: 12px;
+                        box-shadow: 0 0 0 1px var(--line2); font-size: 14px; line-height: 1.4; color: var(--text); }
+#page-setup .su-hnote svg { width: 20px; height: 20px; flex: none; margin-top: 1px; fill: none; stroke: var(--hi); stroke-width: 1.7;
+                            stroke-linecap: round; stroke-linejoin: round; }
+#page-setup .su-home > .su-note { margin-top: 12px; color: var(--muted); }

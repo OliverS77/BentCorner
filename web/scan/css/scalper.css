@@ -1,0 +1,21 @@
+/* pages/scalper.js – the mini game: the playfield (a canvas 480 × 640, scaled to the width) and the row under it */
+#page-scalper .pbody { padding-bottom: 110px; scrollbar-width: none; }
+#page-scalper .pbody::-webkit-scrollbar { display: none; }
+.sc-wrap { max-width: 480px; margin: 8px auto 0; }
+/* only the field takes the finger: no scrolling, no zoom, no menu, no selection while playing */
+.sc-cv { display: block; width: 100%; aspect-ratio: 480 / 640; touch-action: none; -webkit-user-select: none; user-select: none;
+         -webkit-touch-callout: none; border-radius: 16px; }
+.sc-row { max-width: 480px; margin: 12px auto 0; display: flex; align-items: center; gap: 12px; }
+.sc-help { flex: 1; font-size: 12px; color: var(--muted); line-height: 1.4; }
+.sc-pause { flex: none; height: 44px; padding: 0 16px; font-size: 13px; }
+/* in the first-run setup (mount): "Back to setup" above the field, the strip when the download is done */
+.sc-mount .sc-top { max-width: 480px; margin: 0 auto 8px; display: flex; }
+.sc-mount .sc-back { padding: 0 16px; font-size: 13px; }
+.sc-mount .sc-done { max-width: 480px; margin: 0 auto 8px; padding: 10px 12px; border-radius: 12px; box-shadow: 0 0 0 1px var(--line);
+                     display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.sc-mount .sc-done[hidden] { display: none; }
+.sc-mount .sc-done p { flex: 1 1 180px; font-size: 13px; }
+.sc-mount .sc-done-keys { display: flex; gap: 8px; }
+.sc-mount .sc-done .key { padding: 0 16px; font-size: 13px; }
+/* the page head shows the game's name as written – never in capitals (legal 14.11.2026; .head h1 is uppercase elsewhere) */
+#page-scalper .head h1 { text-transform: none; }

@@ -1,0 +1,66 @@
+/* „Koppeln neu“ (pages/account-ui.js): Settings › Account, the sign-in field, the whole window (removed / deleted) */
+.ac-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 6px 0; }
+.ac-row > .ac-code, .ac-row > .ac-in { flex: 1 1 100%; }   /* the code / the field whole on a phone – the key below it */
+.ac-code { flex: 1; min-height: 52px; border-radius: 12px; display: grid; place-items: center; padding: 8px 12px;
+  background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); color: var(--text); font: inherit; }
+.ac-code b { font-family: ui-monospace, Consolas, monospace; font-size: 17px; letter-spacing: .06em; word-spacing: .3em; text-align: center; }
+.ac-hidden { overflow: hidden; }   /* Oliver 10.12.: hidden = blurred (a stand-in, never the key), no dots */
+.ac-hidden b { filter: blur(7px); user-select: none; -webkit-user-select: none; pointer-events: none; }
+.ac-red { margin: 8px 0; }
+body { --ac-red: #ff5252; }   /* the PC's RED_COLOR (accountui.py) */
+:root[data-theme="light"] body { --ac-red: #c62828; }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) body { --ac-red: #c62828; } }
+.ac-redl { color: var(--ac-red); font-weight: 600; font-size: 15px; line-height: 1.45; margin: 2px 0; }
+.ac-keys { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
+.ac-keys .key, .ac-row .key { padding: 0 16px; }
+.ac-two .key { flex: 1; }
+.ac-note, .ac-ask { border-radius: 12px; padding: 10px 12px; margin: 8px 0; box-shadow: inset 0 0 0 1px var(--line); }
+.ac-h { color: var(--text); font-weight: 600; }
+.ac-in { flex: 1; min-width: 0; font-family: ui-monospace, Consolas, monospace; text-transform: uppercase; }
+.ac-devs .dl-row { display: flex; align-items: center; gap: 8px; min-height: 52px; }
+.ac-devs .dl-txt { flex: 1; display: flex; flex-direction: column; }
+.ac-devs .dl-sub { color: var(--text2); font-size: 13px; }
+.ac-devs .dl-keys { display: flex; gap: 8px; align-items: center; }
+.ac-devs .ac-edit { flex-wrap: wrap; }
+.ac-name { flex: 1 1 180px; min-width: 0; }   /* the rename field: plain text, not the code's monospace (.ac-in) */
+.ac-delrow { margin-top: 18px; }
+.ac-busy { color: var(--text2); }
+@keyframes ac-blink { 50% { box-shadow: 0 0 0 2px var(--hi); } }
+.ac-blink { animation: ac-blink 1s ease-in-out 4; }
+@media (prefers-reduced-motion: reduce) { .ac-blink { animation: none; box-shadow: 0 0 0 2px var(--hi); } }
+.ac-veil { position: fixed; inset: 0; z-index: 1000; background: var(--bg); overflow: auto; display: grid; place-items: center; padding: 20px; }
+.ac-lock { max-width: 420px; width: 100%; }
+.ac-lock h2 { font-size: 20px; line-height: 1.3; margin: 0 0 12px; }
+.ac-lock .why { font-size: 15px; line-height: 1.45; }
+/* lead/library 09.12. (Oliver B+C, PC = web): more air – 14 px between the lines, text at most 640 px wide,
+   16 px between the boxes */
+.st-account .why, .st-account .ac-redl, .st-onlinfo .rs-note { margin: 14px 0 0; max-width: 640px; }
+/* Oliver 10.12. (point 5): „What is on the server“ – two columns without lines, left bold (PC qsetpages SERVER_ROWS) */
+.rs-srv { display: grid; grid-template-columns: minmax(0, 46%) minmax(0, 1fr); gap: 6px 14px; margin: 12px 0 0; max-width: 640px; }
+.rs-srv b { font-weight: 600; color: var(--text); }
+.rs-srv span { color: var(--text2); }
+.st-onlinfo .rs-e2e b { font-weight: 600; color: var(--text); }
+/* the switch to another account (Oliver 10.12.): a quiet link under „Add a device“, the step below it */
+/* 0.9.14: „I have an account ›“ – a row like the settings list, opens the key field in its place */
+.ac-haverow { width: 100%; min-height: 52px; margin-top: 14px; display: flex; align-items: center; gap: 12px; padding: 8px 2px; border: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: none; color: var(--text); font: inherit; font-size: 16px; text-align: left; cursor: pointer; }
+.ac-haverow > span { flex: 1; }
+.ac-haverow .chev { color: var(--muted); font-weight: 400; }
+.ac-orbit .ac-orbit-on { margin-top: 16px; color: var(--text); }
+.ac-orbit .ac-keys { margin-top: 12px; }
+.ac-swrow { margin: 10px 0 0; }
+.ac-swlink { background: none; border: 0; padding: 0; color: var(--text2); font: inherit; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.ac-sw .ac-small { font-size: .9em; color: var(--text2); margin-top: 6px; }
+.ac-sw .ac-swkeys { flex-direction: column; align-items: stretch; }
+/* point 3: „backup“ a link inside the sentence */
+.ac-link { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.ac-top { margin: 0 0 16px; }
+.ac-note, .ac-ask { padding: 14px 16px; margin: 16px 0; }
+.ac-keys { margin: 16px 0; }
+.st-account .sec { margin-top: 24px; }
+.ac-move { margin: 16px 0; }
+/* the join question in the sign-in box (D, 09.12.): also in the setup and in the whole window, where devices.css doesn't
+   reach – the same look as on „Your devices“ (keys not on their edge, [Merge] not glued to the counts) */
+.ac-join .dl-jm-head { font-size: 17px; line-height: 1.35; margin: 0 0 6px; }
+.ac-join .dl-jm .dv-keys { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.ac-join .dv-keys .key { min-height: 48px; padding: 0 8px; }
+.ac-join .key.small { min-width: 44px; height: 44px; padding: 0 12px; }

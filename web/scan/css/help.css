@@ -1,0 +1,40 @@
+/* Help & licenses (pages/help.js) – headings and dividers, no boxes; links in the text colour, underlined; tokens only */
+#page-help .pbody { display: flex; flex-direction: column; overflow-x: hidden; scrollbar-width: none; padding-bottom: 56px; }
+#page-help .pbody::-webkit-scrollbar { display: none; }
+#page-help .sec { margin-top: 26px; font: 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dim);
+                  font-weight: 400; padding-bottom: 6px; border-bottom: 1px solid var(--line); flex: none; }
+#page-help .hlp-h { font: 600 19px "Barlow"; letter-spacing: .02em; color: var(--hi); margin-top: 14px; flex: none; }
+#page-help .hlp-lead { color: var(--text2); font-size: 14px; line-height: 1.5; margin-top: 6px; flex: none; }
+
+/* a fact: quiet label over its text */
+#page-help .hlp-fact { padding: 12px 2px; border-bottom: 1px solid var(--line); flex: none; }
+#page-help .hlp-fact b { display: block; font: 10.5px var(--mono); letter-spacing: .1em; text-transform: uppercase;
+                         color: var(--muted); font-weight: 400; margin-bottom: 4px; }
+#page-help .hlp-fact p, #page-help .hlp-note { color: var(--text2); font-size: 14px; line-height: 1.5; }
+#page-help .hlp-note { margin-top: 10px; flex: none; overflow-wrap: anywhere; }
+
+/* thanks and notices per game */
+#page-help .hlp-group { padding: 10px 2px 12px; border-bottom: 1px solid var(--line); flex: none; }
+#page-help .hlp-group h4 { font-size: 15px; font-weight: 500; color: var(--text); }
+#page-help .hlp-group ul { list-style: none; margin-top: 6px; }
+#page-help .hlp-group li { color: var(--text2); font-size: 14px; line-height: 1.6; }
+#page-help .hlp-group .hlp-note { margin-top: 6px; }
+
+#page-help .hlp-act { flex: none; }
+#page-help .hlp-act .lrow { min-height: 48px; }
+#page-help .pbody > .list { flex: none; }
+
+#page-help p a, #page-help li a { color: var(--text); text-decoration: underline; text-decoration-color: var(--line2);
+                                   text-underline-offset: 3px; }
+#page-help p a:active, #page-help li a:active { color: var(--hi); }
+
+/* licenses (#/help/licenses): our LICENSES.txt as a page – lists like the sources, full texts folded */
+#page-help .hlp-lic { flex: none; }
+#page-help .hlp-lic ul { list-style: none; padding: 4px 2px 10px; border-bottom: 1px solid var(--line); }
+#page-help .hlp-lic li { color: var(--text2); font-size: 14px; line-height: 1.5; padding: 6px 0; overflow-wrap: anywhere; }
+#page-help .hlp-lic a { color: var(--text); text-decoration: underline; text-decoration-color: var(--line2); text-underline-offset: 3px; }
+#page-help .hlp-licfull { border-bottom: 1px solid var(--line); padding: 12px 2px; }
+#page-help .hlp-licfull summary { color: var(--text); font-size: 15px; cursor: pointer; }
+#page-help .hlp-licfull pre { margin-top: 10px; white-space: pre-wrap; overflow-wrap: anywhere; font: 11.5px/1.5 var(--mono);
+                              color: var(--text2); }
+#page-help .hlp-gpl { white-space: pre-wrap; font: 11px/1.5 var(--mono); color: var(--text2); margin-top: 12px; overflow-wrap: anywhere; }

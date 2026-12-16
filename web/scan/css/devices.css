@@ -1,0 +1,68 @@
+/* Your devices (pages/devices.js, only the sync test version) – like Settings: rows, wide keys, quiet notes; tokens only */
+:is(#page-devices, #page-setup .dv-setup) .dv { display: flex; flex-direction: column; gap: 10px; padding-bottom: 56px; }
+:is(#page-devices, #page-setup .dv-setup) .dv-sec { margin-top: 18px; font: 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dim);
+                        font-weight: 400; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+:is(#page-devices, #page-setup .dv-setup) .dv-sec:first-child { margin-top: 6px; }
+:is(#page-devices, #page-setup .dv-setup) .dv-ok { font: 600 17px "Barlow"; color: var(--hi); }
+:is(#page-devices, #page-setup .dv-setup) .dv-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+:is(#page-devices, #page-setup .dv-setup) .dv-code { display: flex; flex-direction: column; gap: 4px; color: var(--muted); font: 10.5px var(--mono);
+                         letter-spacing: .1em; text-transform: uppercase; }
+:is(#page-devices, #page-setup .dv-setup) .dv-code input { font: 500 22px var(--mono); letter-spacing: .12em; text-transform: uppercase; text-align: center;
+                               padding: 10px 8px; color: var(--hi); background: var(--surface); border: 1px solid var(--line2);
+                               border-radius: 10px; }
+:is(#page-devices, #page-setup .dv-setup) .dv-cam { position: relative; width: 100%; aspect-ratio: 1 / 1; border-radius: 14px; overflow: hidden; background: #000; }
+:is(#page-devices, #page-setup .dv-setup) .dv-cam video { width: 100%; height: 100%; object-fit: cover; display: block; }
+:is(#page-devices, #page-setup .dv-setup) .dv-ask { display: flex; flex-direction: column; gap: 8px; padding: 12px 2px; border-top: 1px solid var(--line);
+                        border-bottom: 1px solid var(--line); }
+:is(#page-devices, #page-setup .dv-setup) .dv-ask p { color: var(--text); font-size: 14.5px; line-height: 1.5; }
+:is(#page-devices, #page-setup .dv-setup) .dv-two { display: flex; gap: 10px; }
+:is(#page-devices, #page-setup .dv-setup) .dv-two .key { flex: 1; }
+:is(#page-devices, #page-setup .dv-setup) .dv-busy { color: var(--text2); font-size: 14px; }
+:is(#page-devices, #page-setup .dv-setup) .dv-err { color: var(--text); font-size: 14px; line-height: 1.45; }
+:is(#page-devices, #page-setup .dv-setup) .key.armed { color: var(--hi); border-color: var(--hi); }
+/* a long page scrolls without a bar eating the right margin (like help.css) */
+:is(#page-devices, #page-setup .dv-setup) .pbody { overflow-x: hidden; scrollbar-width: none; }
+:is(#page-devices, #page-setup .dv-setup) .pbody::-webkit-scrollbar { display: none; }
+/* the states set aside – one line each with its own keys (lead 07.11.) */
+:is(#page-devices, #page-setup .dv-setup) .dv-aside { display: flex; flex-direction: column; gap: 8px; padding: 10px 0; border-top: 1px solid var(--line); }
+:is(#page-devices, #page-setup .dv-setup) .dv-keys { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+:is(#page-devices, #page-setup .dv-setup) .dv-keys .key { min-height: 48px; padding: 0 8px; }
+/* .key.small's padding lived only in card.css (not loaded here): „Umbenennen“ and the row keys sat on their edge (lead 08.11.) */
+:is(#page-devices, #page-setup .dv-setup) .key.small { min-width: 44px; height: 44px; padding: 0 12px; }
+:is(#page-devices, #page-setup .dv-setup) .fx .key.wide { margin-top: 12px; }
+/* showing a code here (ports 07.11.): the turning sphere and the code, blurred until "Show" (like the desktop) */
+:is(#page-devices, #page-setup .dv-setup) .dv-sphere { display: flex; justify-content: center; margin: 8px 0; }
+:is(#page-devices, #page-setup .dv-setup) .dv-sphere canvas { width: min(300px, 80vw); height: auto; aspect-ratio: 1 / 1; border-radius: 50%; }
+:is(#page-devices, #page-setup .dv-setup) .dv-paircode { font-family: "Cascadia Mono", Consolas, "Courier New", monospace; font-size: 30px; letter-spacing: 2px;
+  text-align: center; padding: 10px; border: 1px solid var(--line); border-radius: 14px; background: var(--dark); margin: 6px 0; user-select: all; }
+:is(#page-devices, #page-setup .dv-setup) .blur { filter: blur(9px); }
+:is(#page-devices, #page-setup .dv-setup) .dv-left { align-self: center; opacity: 0.8; }
+
+/* a device's name (PLAN-EINFACH B): normal text, left – not a code */
+:is(#page-devices, #page-setup .dv-setup) .dv-code input.dl-name, :is(#page-devices, #page-setup .dv-setup) .dv-code input.dl-jname { font: 400 16px "Inter", system-ui, sans-serif; letter-spacing: normal;
+  text-transform: none; text-align: left; }
+/* both have data: four equal keys, one under the other, full width (lead 07.11.) */
+:is(#page-devices, #page-setup .dv-setup) .dv-keys.dl-choice { grid-template-columns: 1fr; }
+:is(#page-devices, #page-setup .dv-setup) .dv-keys.dl-add { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* box headings 16 px (library PLAN-EINFACH D) – not the small mono labels any more */
+:is(#page-devices, #page-setup .dv-setup) .dv-sec { font: 600 16px/1.3 "Inter", system-ui, sans-serif; letter-spacing: normal; text-transform: none; color: var(--text); }
+/* Geräte verbinden, Fassung A (PC desk-geraete-a): „Add a device“ as two halves side by side, stacked when narrow;
+   the blurred „Tap to show a code“ field; the merge sentence a little bigger („deutlich“, Oliver 30.11.) */
+:is(#page-devices, #page-setup .dv-setup) .dl-halves { display: flex; flex-wrap: wrap; gap: 16px 28px; margin-top: 6px; }
+:is(#page-devices, #page-setup .dv-setup) .dl-half { flex: 1 1 260px; min-width: 0; }
+:is(#page-devices, #page-setup .dv-setup) .dl-half-h { margin: 0 0 8px; font-size: 13px; }
+:is(#page-devices, #page-setup .dv-setup) .key.dl-tap { display: inline-flex; align-items: center; gap: 10px; max-width: 100%;
+  text-transform: none; letter-spacing: normal; font: 500 14px "Inter", system-ui, sans-serif; padding: 0 16px; }   /* a sentence like the PC's field, not a key label */
+:is(#page-devices, #page-setup .dv-setup) .key.dl-tap .dl-dots { letter-spacing: 1px; color: var(--muted); filter: blur(.6px); }
+:is(#page-devices, #page-setup .dv-setup) .dl-consent { margin-bottom: 10px; }
+#page-setup .su-join { margin-top: 18px; }   /* A-5: the field under the switch blocks, not glued to them */
+:is(#page-devices, #page-setup .dv-setup) .dl-jm-head { font-size: 17px; line-height: 1.35; margin: 0 0 6px; }
+:is(#page-devices, #page-setup .dv-setup) .dl-merged p { margin: 0 0 6px; line-height: 1.6; }
+:is(#page-devices, #page-setup .dv-setup) .dl-merged .key { vertical-align: baseline; }
+/* A-9: „Sign out this device ›“ – a quiet fold in the own row, not a key */
+:is(#page-devices, #page-setup .dv-setup) .dl-outlink { background: none; border: 0; padding: 6px 2px; color: var(--text2); font: inherit; font-size: 13px;
+  white-space: nowrap; cursor: pointer; }
+:is(#page-devices, #page-setup .dv-setup) .dl-outlink:hover, :is(#page-devices, #page-setup .dv-setup) .dl-outlink[aria-expanded="true"] { color: var(--text); }
+:is(#page-devices, #page-setup .dv-setup) .key.dl-tap { justify-content: flex-start; text-align: left; }
+:is(#page-devices, #page-setup .dv-setup) .key.dl-tap .dl-dots { flex: none; white-space: nowrap; }
+:is(#page-devices, #page-setup .dv-setup) .dl-jm .dv-keys { margin-top: 10px; }   /* [Merge] not glued to the counts line */
