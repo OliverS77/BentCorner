@@ -387,7 +387,9 @@ async function openScan() {
   if (!(await ready)) { closeCamera(); nav.replace("#/start"); return; }   // the start screen says what failed
   if ($("scan").hidden) return;      // left meanwhile
   try { localStorage.setItem(STARTED_KEY, "1"); } catch (e) { /* ignore */ }
-  navigator.serviceWorker?.controller?.postMessage("prune");   // old versions of the large files can go
+  // old versions of the large files can go – in Orbit Core without the price index (legal 20.12.2026: no price fetch in Core)
+  store(GLOBAL).get("settings", "orbit").then(r => pricesOn(r), () => false)
+    .then(p => navigator.serviceWorker?.controller?.postMessage({ prune: true, prices: p }));
   scanning = true;
   appMark("loop");
   Scanner.flushNames?.();   // S2: the deferred languages now, in slices, while the first card comes
