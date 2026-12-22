@@ -26,6 +26,7 @@ import * as Adv from "../logic/advsearch.js";
 import { openAdv, drawChips, resetUndo, word } from "../lib-adv.js";
 import { trw } from "./deckinfo.js";
 import { esc, tr, addShared, foldInfo } from "../i18n.js";
+import { decodePart } from "../router.js";
 import { choices, ddButton, openSheet, stripPrints, printStripHtml, wirePrintStrip } from "../ui.js";
 import shared from "../i18n/shared.js";
 import dsTexts from "../i18n/deckshare.js";
@@ -378,7 +379,7 @@ async function openEditor(id) {
 // a deck a friend shares with me (#/decks/friend/<address>/<game>/<deck id>): the copy here, looked at like an own deck
 // with my card pack, my collection and my prices – never edited, never saved (PC: library's desk-deckteilen)
 async function openFriendDeck(code, g, id) {
-  code = decodeURIComponent(code || ""); g = decodeURIComponent(g || ""); id = decodeURIComponent(id || "");
+  code = decodePart(code || ""); g = decodePart(g || ""); id = decodePart(id || "");
   if (ed?.view && ed.orig.id === id && ed.view.code === code) return;
   const entry = g === game() ? (await DF.friendDecks(x => ctx.store.forGame(x), g, code)).find(d => d.id === id) : null;
   // gone (the sharing ended) or another game: nothing to show – back to Orbit, after this page has finished showing
@@ -442,7 +443,7 @@ function editorHtml() {
     `<button class="key" data-step="-1"${ed.hist.can(-1) ? "" : " disabled"} aria-label="${esc(t("dk_undo"))}">↶</button>` +
     `<button class="key" data-step="1"${ed.hist.can(1) ? "" : " disabled"} aria-label="${esc(t("dk_redo"))}">↷</button>` +
     `<button class="key" data-emenu aria-label="${esc(t("dk_menu"))}">⋯</button></div>` +
-    `<div class="dk-sum"><b class="${ok ? "ok" : ""}">${a.count}${a.size ? " / " + a.size : ""}</b>` +
+    `<div class="dk-sum"><b class="${ok ? "ok" : ""}">${esc(a.count)}${a.size ? " / " + esc(a.size) : ""}</b>` +
     (a.identity ? `<span class="mcost">${[...a.identity].map(c => `<i class="ms">${esc(c)}</i>`).join("")}</span>` : "") +
     (priced ? `<span>${esc(money(a.price))}</span>` : "") +
     (deck.format === "commander" ? `<span>${esc(tr("Bracket"))} ${a.bracket}</span>` : "") + `</div>` +
@@ -468,7 +469,7 @@ function viewHtml() {
   let html = `<div class="dk-head ds-view"><div class="ds-vhead"><button class="key" data-dsback>← ${esc(t("ds_back"))}</button>` +
     `<h2 class="ds-vname">${esc(deck.name)}</h2></div>` +
     `<p class="ds-by">${esc(t("ds_by", { name: ed.view.name }))}${deck.format ? ` · ${esc(fmtName(deck.format))}` : ""}</p>` +
-    `<div class="dk-sum"><b class="${ok ? "ok" : ""}">${a.count}${a.size ? " / " + a.size : ""}</b>` +
+    `<div class="dk-sum"><b class="${ok ? "ok" : ""}">${esc(a.count)}${a.size ? " / " + esc(a.size) : ""}</b>` +
     (a.identity ? `<span class="mcost">${[...a.identity].map(c => `<i class="ms">${esc(c)}</i>`).join("")}</span>` : "") +
     (priced ? `<span>≈ ${esc(money(a.price))}</span>` : "") +
     (deck.format === "commander" ? `<span>${esc(tr("Bracket"))} ${a.bracket}</span>` : "") + `</div>` +

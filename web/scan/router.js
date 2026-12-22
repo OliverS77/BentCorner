@@ -6,11 +6,14 @@ import { takeBack, settled, sheetOpen, closeSheet } from "./ui.js";
 let handler = null;       // (route) => void – the shell shows it
 let current = null;
 
+// one part of an address as text; a broken percent sign is kept as it stands (an unknown page then leads to the library)
+export const decodePart = s => { try { return decodeURIComponent(s); } catch (e) { return String(s); } };
+
 // "#/decks/abc123?tab=main" -> { key: "decks", path: ["abc123"], query: { tab: "main" }, hash }
 export function parse(hash = location.hash) {
   const h = (hash || "").replace(/^#\/?/, "");
   const [p, q = ""] = h.split("?");
-  const parts = p.split("/").filter(Boolean).map(decodeURIComponent);
+  const parts = p.split("/").filter(Boolean).map(decodePart);
   return { key: parts[0] || "", path: parts.slice(1), query: Object.fromEntries(new URLSearchParams(q)), hash: "#/" + h };
 }
 

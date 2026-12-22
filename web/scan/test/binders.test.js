@@ -91,3 +91,14 @@ test("F4: the binder page draws a synced slot – the label is the card, or „U
   assert.match(src, /B\.complete\(bs\.list\(\)/);
   assert.match(src, /t\("bnd_unknown"\)/);
 });
+
+// 22.12.2026: a page has 1 to 10 columns and rows (the app offers 2 to 4); a wrong value is set to an allowed one
+test("a friend's binder: columns and rows within 1 to 10, every card stays", () => {
+  const slots = [["ecc", "57", "en", 0, 1], null];
+  const size = (cols, rows) => { const { b } = B.fromFriend({ name: "x", cols, rows, slots }); assert.equal(b.slots.length, 2); return [b.cols, b.rows]; };
+  assert.deepEqual(size(400000, 3), [10, 3]);
+  assert.deepEqual(size("x", -1), [3, 3]);
+  assert.deepEqual(size(undefined, null), [3, 3]);
+  for (const [c, r] of B.SIZES) assert.deepEqual(size(c, r), [c, r]);
+  assert.ok(B.perPage({ cols: 400000, rows: 400000 }) <= 100, "a binder already stored here, too");
+});

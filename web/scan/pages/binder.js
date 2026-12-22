@@ -27,6 +27,7 @@ import * as B from "../logic/binders.js";
 import * as LO from "../logic/listops.js";
 import { binderCtx, binderValue, slotPrice, saveSums, loadSum } from "../lib-binders.js";
 import { switchGame } from "../shell.js";
+import { decodePart } from "../router.js";
 import { store } from "../store.js";
 import { pricesOn } from "../logic/orbit.js";
 import { cardsText } from "../lib-lists.js";
@@ -70,7 +71,7 @@ export default {
   },
   async show(el, p) {
     root = el;
-    const path = (p?.path || []).map(x => decodeURIComponent(x));
+    const path = (p?.path || []).map(decodePart);
     const friend = path[0] === "friend" && path.length >= 4 ? { code: path[1], game: path[2], slot: path[3] } : null;
     const g = friend ? (friend.game !== ctx.game.key ? friend.game : null)
       : path.length > 1 && path[0] !== ctx.game.key ? path[0] : null;
@@ -171,7 +172,7 @@ function draw() {
           (fr && !s.sid ? `<span class="pk-t">${esc(String(s.set || "").toUpperCase())}<br>#${esc(s.number || "")}</span>` : "") + `</button>`
         : `<button type="button" class="${cls}" data-i="${i}" aria-label="${editing ? "+" : esc(t("bnd_empty"))}">${editing ? `<span class="plus">+</span>` : ""}</button>`;
     }
-    pages += `<div class="bnd-page" style="--cols:${b.cols};--rows:${b.rows}">${cells}</div>`;
+    pages += `<div class="bnd-page" style="--cols:${B.side(b.cols)};--rows:${B.side(b.rows)}">${cells}</div>`;
   }
   root.innerHTML =
     `<div class="bnd${sel >= 0 ? " selecting" : ""}${editing ? " editing" : " viewing"}">` +

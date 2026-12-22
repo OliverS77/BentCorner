@@ -33,6 +33,7 @@ import { marketLinks, shopNote } from "../logic/shoplinks.js";
 import { cardLinks } from "../logic/cardlinks.js";
 import { pricesOn } from "../logic/orbit.js";
 import { esc, tr, addShared, OUT } from "../i18n.js";
+import { decodePart } from "../router.js";
 import { veilHtml, PRICES_NOTE } from "../veil.js";
 import { foldHtml, wireFolds, stripPrints as allPrints, printStripHtml, wirePrintStrip } from "../ui.js";
 import shared from "../i18n/shared.js";
@@ -80,7 +81,7 @@ export default {
   },
   async show(el, p) {
     root = el;
-    const id = decodeURIComponent((p && p.path && p.path[0]) || "");
+    const id = decodePart((p && p.path && p.path[0]) || "");
     window.__bcCardId = id;   // the zoom back to the library's tile (shell.js)
     if (id !== cardId) {
       cardId = id;

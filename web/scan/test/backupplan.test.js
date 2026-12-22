@@ -176,3 +176,46 @@ test("0.9.15 p (legal 12.12., PC = web): a file brings Full Orbit only where thi
   assert.ok(S.includes('if (k === `${GLOBAL}|settings|orbit_age` && cur.value?.v?.ok === true) ageHere = true;'));
   assert.ok(S.includes('.plan(file, have, { withIdentity, ageHere });'));
 });
+
+// 22.12.2026: number fields are numbers after loading – a wrong value is set to an allowed one, nothing is refused or lost
+const docs1 = (...docs) => BP.plan({ format: "x", v: 1, docs }, new Map(), { now: 1000 });
+test("number fields from a file: a wrong value becomes an allowed one, the rest of the document stays", () => {
+  const { write, n } = docs1(
+    { g: "mtg", c: "decks", _k: "d1", name: "Deck", _t: 1, tokens: { Treasure: "x", Clue: 2 },
+      cards: [{ sid: "a", count: "<i>x</i>", board: "main" }, { sid: "b", count: "3", board: "main" }, { sid: "c", count: 4, board: "side" }, { sid: "d", board: "main" }] },
+    { g: "mtg", c: "lists", _k: "binders", _t: 1, version: 1, binders: [
+      { id: "b1", name: "A", cols: "x", rows: 400000, slots: [null, { sid: "a" }] }, { id: "b2", name: "B", cols: 4, rows: 3, slots: [] }] },
+    { g: "mtg", c: "sessions", _k: "s1", _t: 1, id: "s1", info: { title: "Log", packs_planned: "x" }, packs: [] },
+    { g: "mtg", c: "items", _k: "i1", _t: 1, id: "a_0", count: "x", trade: "2" });
+  assert.equal(n.added, 4);
+  const [d, b, s, i] = write;
+  assert.deepEqual(d.cards.map(c => c.count), [1, 3, 4, undefined]);
+  assert.deepEqual(d.cards.map(c => c.sid), ["a", "b", "c", "d"]);
+  assert.deepEqual(d.tokens, { Treasure: 0, Clue: 2 });
+  assert.deepEqual(b.binders.map(x => [x.cols, x.rows]), [[3, 10], [4, 3]]);
+  assert.deepEqual(b.binders[0].slots, [null, { sid: "a" }]);
+  assert.deepEqual(s.info, { title: "Log", packs_planned: 0 });
+  assert.deepEqual([i.count, i.trade], [1, 2]);
+});
+
+test("an ordinary older backup arrives unchanged", () => {
+  const docs = [
+    { g: "mtg", c: "decks", _k: "d1", id: "d1", name: "Deck", format: "commander", commanders: ["z"], _t: 1, tokens: { Clue: 0 }, notes: "",
+      cards: [{ sid: "a", count: 1, board: "main" }, { sid: "b", count: 37 }], built: true },
+    { g: "mtg", c: "decks", _k: "d2", id: "d2", name: "Old", _t: 1 },
+    { g: "mtg", c: "lists", _k: "binders", id: "binders", _t: 1, version: 1, binders: [{ id: "b", cols: 2, rows: 2, slots: [] }, { id: "o", slots: [null] }] },
+    { g: "mtg", c: "lists", _k: "l1", id: "l1", _t: 1, name: "List", items: { u1: 2 } },
+    { g: "mtg", c: "sessions", _k: "s1", id: "s1", _t: 1, info: { packs_planned: 10, paid: 12.5 }, packs: [{ cards: [] }] },
+    { g: "mtg", c: "sessions", _k: "s2", id: "s2", _t: 1, packs: [] },
+    { g: "mtg", c: "items", _k: "i1", id: "a_0", _t: 1, count: 3, trade: 0, price: 1.25 },
+    { g: "mtg", c: "items", _k: "i2", id: "a_0", _t: 1 },
+  ];
+  const before = JSON.parse(JSON.stringify(docs));
+  assert.deepEqual(docs1(...docs).write, before);
+});
+
+test("the deck page writes the card count as text", () => {
+  const src = readFileSync(new URL("../pages/decks.js", import.meta.url), "utf-8");
+  assert.equal(src.split("${esc(a.count)}").length - 1, 2);
+  assert.doesNotMatch(src, />\$\{a\.count\}/);
+});

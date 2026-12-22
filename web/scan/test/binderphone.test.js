@@ -64,3 +64,12 @@ describe("binder on the phone (W2)", () => {
     assert.match(css, /overscroll-behavior-x: contain/);
   });
 });
+
+// 22.12.2026: a link with a broken percent sign opens the app (the unknown page leads to the start) instead of stopping it
+test("router: a broken percent sign in the address is kept as text", async () => {
+  const src = readFileSync(new URL("../router.js", import.meta.url), "utf-8").replace(/^import .*$/m, "");
+  const { parse } = await import("data:text/javascript;base64," + Buffer.from(src).toString("base64"));
+  assert.deepEqual(parse("#/%E0"), { key: "%E0", path: [], query: {}, hash: "#/%E0" });
+  assert.deepEqual(parse("#/decks/a%20b/%zz?tab=main"), { key: "decks", path: ["a b", "%zz"], query: { tab: "main" }, hash: "#/decks/a%20b/%zz?tab=main" });
+  for (const p of ["binder", "card", "decks"]) assert.doesNotMatch(readFileSync(new URL(`../pages/${p}.js`, import.meta.url), "utf-8"), /decodeURIComponent/, p);
+});

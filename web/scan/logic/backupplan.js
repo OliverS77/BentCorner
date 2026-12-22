@@ -87,6 +87,41 @@ export const orbitFromFile = (d, ageHere) =>
 export const libraryFromFile = file => (file?.docs || []).some(d => d && d.g === "*" && d.c === "settings" && d._k === "share_library" && d.v === true);
 
 // have: Map "g|c|k" -> _t of what this device holds; ageHere: this device has its own age answer (orbit_age ok)
+// 22.12.2026: number fields are numbers after loading. A right value stays as it is; a number written as text becomes the
+// number, anything else the field's default – nothing is refused and nothing else of the document is touched.
+const asNum = (v, dflt) => (typeof v === "number" && Number.isFinite(v)) ? v
+  : typeof v === "string" && v.trim() !== "" && Number.isFinite(Number(v)) ? Number(v) : dflt;
+function numbers(o, dflts) {   // {field: default} -> o itself when all is right, else a copy; a missing field stays missing
+  let out = o;
+  for (const [k, dflt] of Object.entries(dflts)) {
+    if (o?.[k] === undefined || o[k] === null) continue;
+    const v = asNum(o[k], dflt);
+    if (v !== o[k]) { if (out === o) out = { ...o }; out[k] = v; }
+  }
+  return out;
+}
+// columns or rows of a binder page: 1 to 10 (binders.js SIZES offers 2 to 4); no number or less than 1 = the usual 3
+export const side = v => { const n = Math.trunc(Number(v) || 0); return n >= 1 ? Math.min(10, n) : 3; };
+const eachOf = (list, f) => { const out = list.map(f); return out.some((x, i) => x !== list[i]) ? out : list; };
+const isObj = o => !!o && typeof o === "object" && !Array.isArray(o);
+function numberFields(d) {
+  let out = d;
+  const set = (k, v) => { if (v !== d[k]) out = { ...out, [k]: v }; };
+  if (d.c === "decks") {
+    if (Array.isArray(d.cards)) set("cards", eachOf(d.cards, c => (isObj(c) ? numbers(c, { count: 1 }) : c)));
+    if (isObj(d.tokens)) set("tokens", numbers(d.tokens, Object.fromEntries(Object.keys(d.tokens).map(k => [k, 0]))));
+  } else if (d.c === "lists" && Array.isArray(d.binders)) {
+    set("binders", eachOf(d.binders, b => {
+      if (!isObj(b)) return b;
+      const n = { ...b };
+      for (const k of ["cols", "rows"]) if (b[k] !== undefined && b[k] !== null) n[k] = side(b[k]);
+      return n.cols === b.cols && n.rows === b.rows ? b : n;
+    }));
+  } else if (d.c === "sessions" && isObj(d.info)) set("info", numbers(d.info, { packs_planned: 0 }));
+  else if (d.c === "items") out = numbers(d, { count: 1, trade: 0 });
+  return out;
+}
+
 export function plan(file, have, { withIdentity = false, now = Date.now(), ageHere = false } = {}) {
   const n = { added: 0, updated: 0, kept: 0, skipped: 0 };
   const write = [];
@@ -100,7 +135,7 @@ export function plan(file, have, { withIdentity = false, now = Date.now(), ageHe
     let d = t === d0._t ? d0 : { ...d0, _t: t };
     if (fd) d = friendShell(d);
     if (force && d.c === "settings" && d._k === "relay") d = unfetched(d);
-    d = orbitFromFile(d, ageHere);
+    d = numberFields(orbitFromFile(d, ageHere));
     const k = [d.g, d.c, d._k].join("|");
     if (fd && have.has(k)) { n.kept++; continue; }
     if (!force && have.has(k) && have.get(k) >= t) { n.kept++; continue; }

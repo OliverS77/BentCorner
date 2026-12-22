@@ -11,6 +11,8 @@
 //   perPage(b), pages(b), slotOf(row, lang, foil), addCards(b, rows, at), setSlot(b, i, slot), move(b, i, j),
 //   moveTo(b, i, j), insertAt(b, j, slot), insertGap(b, i), removeSlot(b, i, close), value(b, owned, prices),
 //   ownedMap(items), progress(b, owned), missing(b, owned), sharePayload(b, owned)
+import { side } from "./backupplan.js";   // there: kept offline from the start, so loading a file never needs this module
+export { side };
 export const COLL = "lists";          // the store collection (beside "lists" and "wishlist")
 export const DOC = "binders";         // the document's id
 export const SIZES = [[3, 3], [4, 3], [2, 2]];   // 9-, 12- and 4-pocket pages (like real binder sleeves)
@@ -58,7 +60,7 @@ export class Binders {
 }
 
 // ---------- one binder ----------
-export const perPage = b => int(b.cols || 3) * int(b.rows || 3);
+export const perPage = b => side(b.cols) * side(b.rows);
 
 // number of pages (always even – spreads)
 export function pages(b) {
@@ -252,5 +254,5 @@ export function fromFriend(body, find = () => null) {
     if (s.length > 4 && s[4]) owned.set(ownKey(slot), 1);
     return slot;
   });
-  return { b: { id: body?.id || "", name: body?.name || "", cols: body?.cols || 3, rows: body?.rows || 3, slots }, owned };
+  return { b: { id: body?.id || "", name: body?.name || "", cols: side(body?.cols), rows: side(body?.rows), slots }, owned };
 }
