@@ -277,7 +277,8 @@ export function wireFriends(root) {
   on("report-ok", sendReport);
   wireOrder(root, on);
   on("ask-cancel", () => { ask = ""; redraw(); });
-  if (imp?.book) wireBooking(root, imp.book, redraw, () => { imp = null; redraw(); });
+  const bk = imp?.book;
+  if (bk) wireBooking(root, bk, redraw, () => { imp = null; redraw(); }, () => imp?.book === bk);
   wireFriendView(root, redraw, () => { pick = ""; ask = ""; resetFriend(); redraw(); }, async () => (await trade()).friend(pick) || (pickHome ? (await tradeIn(pickHome)).friend(pick) : null));
   on("remove-ok", () => drop(false));
   on("block-ok", () => drop(true));

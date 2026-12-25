@@ -24,6 +24,17 @@ const cardGame = (c, t) => (Array.isArray(c) && c.length > 6 && c[6] ? c[6] : nu
 export const COLL = "bookings";
 export const PENDING = "pending_trades";   // in store.global: parts of mixed trades for another game
 
+// One booking at a time, in every tab of this browser (Web Locks; without them: in this tab). What decides – is the ticket
+// booked already, what is in the library – is read inside, never before.
+let last = Promise.resolve();
+export function exclusive(fn) {
+  const locks = globalThis.navigator?.locks;
+  if (locks?.request) return locks.request("bc-booking", fn);
+  const run = last.then(fn);
+  last = run.catch(() => null);
+  return run;
+}
+
 // In the order they were booked (the desktop file's list order).
 export async function load(store) {
   return (await store.all(COLL)).filter(Boolean).sort((a, b) => (a.t || 0) - (b.t || 0));
@@ -84,6 +95,11 @@ function entries(get, cardsDb, entryFromRow, session) {
   }
   return [out, missing];
 }
+
+// The received cards this device's card data doesn't know (or all of them while it isn't loaded). A trade with one of them is
+// not booked at all: the given copies would leave the library while the received card never gets there.
+export const unknownOf = (get, cardsDb) =>
+  (get || []).filter(c => (cardsDb ? cardsDb(String(c[0]).toLowerCase(), String(c[1])) : null) == null);
 
 // Book a trade (t: ticket). -> booking. Saves collection, session and booking.
 // opts: prefer, cardsDb, entryFromRow, foreign (cards of the same trade from other games – greyed out in the session),
@@ -164,30 +180,39 @@ export function foreignOf(p, skip, cur) {
 }
 
 // book a mixed trade: the open game's part now (if it has cards, or the ticket has no other game), the others wait.
-// -> {booking (or null), waiting: [game]}. o: {store, global, coll, t, give, get, partner, game, opts (bookTrade's)}
+// All or nothing: a received card of the open game that the card data doesn't know -> {booking: null, waiting: [], unknown:
+// [card]} and nothing is written anywhere.
+// -> {booking (or null), waiting: [game], unknown: []}. o: {store, global, coll, t, give, get, partner, game, opts (bookTrade's)}
 export async function bookMixed(o) {
   const p = parts(o.give, o.get, o.t, o.game);
   const others = Object.keys(p.other);
+  const unknown = unknownOf(p.here.get, o.opts?.cardsDb);
+  if (unknown.length) return { booking: null, waiting: [], unknown };
   let booking = null;
   if (p.here.give.length || p.here.get.length || !others.length)
     booking = await bookTrade(o.store, o.coll, o.t, p.here.give, p.here.get, o.partner,
                               { ...(o.opts || {}), game: o.game, foreign: foreignOf(p, o.game, o.game) });
   for (const g of others)
     await addPending(o.global, g, o.t, p.other[g].give, p.other[g].get, o.partner, foreignOf(p, g, o.game));
-  return { booking, waiting: others };
+  return { booking, waiting: others, unknown: [] };
 }
 
-// the open game's waiting parts, booked now (a ticket booked here before is skipped). -> how many were booked
+// the open game's waiting parts, booked now (a ticket booked here before is skipped). A part with a received card the card
+// data doesn't know (yet) stays waiting, whole, for the next time; a part leaves the queue only after it was booked.
+// -> how many were booked
 // opts: bookTrade's, plus titleOf(partner) (the log's title) and after(booking) (trade.after_trade – the page's)
 export async function applyPending(global, store, coll, game, opts = {}) {
   const { titleOf = null, after = null, ...rest } = opts;
   let n = 0;
-  for (const x of await takePending(global, game)) {
-    if (await byTicket(store, x.ticket?.id)) continue;
+  const items = (await global.all(PENDING)).filter(x => x && x.game === game).sort((a, b) => (a.t || 0) - (b.t || 0));
+  for (const x of items) {
+    if (await byTicket(store, x.ticket?.id)) { await global.del(PENDING, x.id); continue; }
+    if (unknownOf(x.get, rest.cardsDb).length) continue;
     const partner = x.partner || ["", ""];
     const b = await bookTrade(store, coll, x.ticket, x.give || [], x.get || [], partner,
                               { ...rest, game, foreign: x.foreign || [], ...(titleOf ? { title: titleOf(partner) } : {}) });
     if (after) await after(b);
+    await global.del(PENDING, x.id);
     n++;
   }
   return n;

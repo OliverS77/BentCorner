@@ -15,19 +15,25 @@ export async function runPending(ctx) {
   const waiting = await ctx.store.global.all(bookings.PENDING).catch(() => []);
   if (!waiting.some(x => x && x.game === game)) return 0;
   await ctx.cards.ready;   // the log's cards need this game's pack (carddb.by_prints)
+  return bookings.exclusive(() => ctx.game.key === game ? book(ctx, game) : 0);
+}
+
+// inside bookings.exclusive: two runs at once (the game opened twice in a row, a second tab) never book a part twice
+async function book(ctx, game) {
+  const store = ctx.store;   // this game's, also when another one is opened while it writes (ctx.store follows the open game)
   const raw = ctx.cards.raw?.();
   const cardsDb = (s, n) => {
     const k = raw?.pack ? resolve([[s, n, "en", 0, 1, ""]], raw).ok[0]?.card : null;
     return k ? ctx.cards.get(k.id) || k : null;
   };
-  const coll = await Collection.load(ctx.store);
-  const tr0 = await Trade.load(ctx.store, coll);
-  const n = await bookings.applyPending(ctx.store.global, ctx.store, coll, game, {
+  const coll = await Collection.load(store);
+  const tr0 = await Trade.load(store, coll);
+  const n = await bookings.applyPending(store.global, store, coll, game, {
     cardsDb, titleOf: p => t("sw_log", { name: p?.[1] || "?" }),
     after: b => tr0.afterTrade(coll, b.taken, b.get, true, true) });
   if (!n) return 0;
   await tr0.save();
-  await coll.save(ctx.store);
+  await coll.save(store);
   ctx.ui.toast(t("pn_booked", { n, game: ctx.game.name }));
   return n;
 }

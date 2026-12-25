@@ -106,13 +106,24 @@ export function swap({ items, wishes, friend, myHave, priceOf = () => null, item
 export const VALUE_NOTE = "Estimated value: {value} (guide value from {source}, fetched once a day. No guarantee – the shop shows the current price.)";
 export const priceSource = game => (game === "mtg" ? "Cardmarket" : "TCGplayer");
 
-export function balance(get, give, money = 0, prices = true) {
+// loaded: false = the day's prices aren't there (yet): a side with a card that has no price has no sum either (null, „–“),
+// and there is no balance (bal null) – never a made-up 0,00 €. Once they are there, a card without a price counts 0.
+export function balance(get, give, money = 0, prices = true, loaded = true) {
   if (!get.length && !give.length) return { kind: "none" };
   const g = get.filter(r => r.checked), v = give.filter(r => r.checked);
   if (!prices) return { kind: "count", ng: g.reduce((s, r) => s + r.count, 0), nv: v.reduce((s, r) => s + r.count, 0) };
-  const gs = g.reduce((s, r) => s + (r.price || 0) * r.count, 0), vs = v.reduce((s, r) => s + (r.price || 0) * r.count, 0);
-  const m = Number(money) || 0, diff = gs - vs - m;
+  const sum = rows => (!loaded && rows.some(r => r.price == null) ? null : rows.reduce((s, r) => s + (r.price || 0) * r.count, 0));
+  const gs = sum(g), vs = sum(v), m = Number(money) || 0;
+  if (gs == null || vs == null) return { kind: "eur", gs, vs, money: m, diff: null, bal: null };
+  const diff = gs - vs - m;
   return { kind: "eur", gs, vs, money: m, diff, bal: Math.abs(diff) < 1 ? "even" : diff > 0 ? "get" : "give" };
+}
+
+// the prices came (or went) after the trade was counted: the same rows with today's price, in swap()'s order – what is
+// checked, the counts and the cards added by hand stay. priceOf(row) -> € or null
+export function reprice(rows, priceOf) {
+  for (const r of rows) r.price = priceOf(r) ?? null;
+  rows.sort((a, b) => (b.price || 0) - (a.price || 0));   // stable
 }
 
 // tradeview.add_other(game, "get", row) in the same game (ForeignFriend "Add to the trade – you get it"): one more of that

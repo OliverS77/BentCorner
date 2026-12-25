@@ -29,6 +29,26 @@ export async function me() {
 }
 export const pricesNow = async () => orbit.pricesOn(await ctx.store.global.get("settings", "orbit").catch(() => null));
 
+// the card data loads on first use (gamedata.js) – what shows prices here needs it: asked once per owner (the trade, the
+// dialog), then drawn again; the day's prices come after it ("bc-prices")
+const asked = new WeakSet();
+export function needPack(owner, redraw) {
+  if (asked.has(owner) || ctx.cards.raw?.()?.pack) return;
+  asked.add(owner);
+  Promise.resolve(ctx.cards.ready).then(() => { if (ctx.cards.raw?.()?.pack) redraw(); }, () => { /* offline: „–“ stays */ });
+}
+
+// booking and sharing wait for this game's card data (said in a note) – after a failed load a tap loads it again.
+// -> is it there, and still the same game's?
+export async function packReady() {
+  const game = ctx.game.key, there = () => !!ctx.cards.raw?.()?.pack;
+  if (there()) return true;
+  ctx.ui.toast(t("pack_loading"));
+  await Promise.resolve(ctx.cards.ready).catch(() => null);
+  if (!there() && ctx.game.key === game) await Games.packLoad().catch(() => null);
+  return there() && ctx.game.key === game;
+}
+
 // carddb.by_prints for this game's pack: (set lowercase, number) -> card with today's price, or null
 export function cardsDb() {
   const raw = ctx.cards.raw?.();
@@ -36,6 +56,12 @@ export function cardsDb() {
     const k = raw?.pack ? resolve([[s, n, "en", 0, 1, ""]], raw).ok[0]?.card : null;
     return k ? ctx.cards.get(k.id) || k : null;
   };
+}
+
+// a side's sum – null („–“) while the day's prices aren't there and a card has none (as logic/tradeswap.js balance)
+function sumOf(cards, db) {
+  const [sum, unknown] = bookings.pricesOf(cards, db);
+  return unknown && !ctx.prices?.day ? null : sum;
 }
 
 // a closing ticket -> what the confirmation needs. c: {t, prefer, have, wish}; null when it isn't mine
@@ -58,7 +84,7 @@ export async function plan(c) {
   const [, short] = bookings.plan(coll, give, c.prefer || null);
   const prices = await pricesNow();
   return { give, get, allGive, allGet, other, partner, short, prices, money: ticket.moneyFromMe(c.t, my.id),
-           gs: prices ? bookings.pricesOf(get, db)[0] : null, vs: prices ? bookings.pricesOf(give, db)[0] : null };
+           gs: prices ? sumOf(get, db) : null, vs: prices ? sumOf(give, db) : null };
 }
 
 // the same print once with its count ("2× Counterspell" – trade.samePrint) – the ticket keeps one line per copy
@@ -94,11 +120,19 @@ export async function bookingHtml(c) {
     `<button type="button" class="key on" data-bk-act="ok">${esc(tr("Book trade"))}</button></div></div>`;
 }
 
-// the switches and the two keys; done(booking | null) afterwards
-export function wireBooking(root, c, redraw, done) {
+// the switches and the two keys; done(booking | null) afterwards. open(): this confirmation is still the one shown – cancelled
+// or changed while the card data loads, it books nothing any more
+export function wireBooking(root, c, redraw, done, open = () => true) {
+  needPack(c, redraw);
   for (const b of root.querySelectorAll("[data-bk-opt]")) b.addEventListener("click", () => { c[b.dataset.bkOpt] = !c[b.dataset.bkOpt]; redraw(); });
-  root.querySelector('[data-bk-act="cancel"]')?.addEventListener("click", () => done(null));
-  root.querySelector('[data-bk-act="ok"]')?.addEventListener("click", async () => done(await book(c)));
+  root.querySelector('[data-bk-act="cancel"]')?.addEventListener("click", () => { if (!c.writing) done(null); });
+  root.querySelector('[data-bk-act="ok"]')?.addEventListener("click", async () => {
+    if (c.busy) return;   // the card data may take a moment: a second tap books nothing twice – nor one after the booking
+    c.busy = true;
+    let b;
+    try { b = await book(c, open); } finally { c.writing = false; if (!b) c.busy = false; }
+    if (b !== undefined) done(b);
+  });
 }
 
 // -> the booking, or a message when the ticket was booked before
@@ -107,22 +141,46 @@ export async function already(tk) {
   return old ? t("tk_redeemed", { n: ticket.label(tk), d: new Date(old.t * 1000).toLocaleDateString("de-DE") }) : "";   // the desktop's %d.%m.%Y
 }
 
-async function book(c) {
+// -> the booking; null: not mine; undefined: nothing booked, the dialog stays – without this game's card data the
+// received cards could not go into the library, while the given ones would already be gone
+async function book(c, open) {
+  const game = ctx.game.key, pack = await packReady();
+  if (!open() || ctx.game.key !== game) return undefined;
+  c.writing = true;
+  return bookings.exclusive(() => write(c, pack));
+}
+
+// inside bookings.exclusive
+async function write(c, pack) {
+  const store = ctx.store;   // this game's, also when another one is opened while it writes (ctx.store follows the open game)
+  const game = ctx.game.key;
+  const old = await already(c.t);
+  if (old) { ctx.ui.toast(old); return null; }   // booked meanwhile (another tab)
+  // c.was: the offer's status when this confirmation opened. Every tab makes its own closing ticket, so the ticket ID
+  // can't tell – an offer that was booked, declined or withdrawn meanwhile is not booked here
+  const now = c.was ? (await offers.get(store.global, c.t.x))?.status : null;
+  if (now && now !== c.was) { ctx.ui.toast(t("of_" + now)); return null; }
   const p = await plan(c);
   if (!p) return null;
-  const coll = await Collection.load(ctx.store);
+  if (ctx.game.key !== game) return undefined;   // nothing written yet
+  if (p.get.length && !pack) { ctx.ui.toast(t("load_failed")); return undefined; }
+  const coll = await Collection.load(store);
   // this game's part now, the others wait in store.global (one undo step over both stores – logic/undo.js WATCH)
-  const r = await bookings.bookMixed({ store: ctx.store, global: ctx.store.global, coll, t: c.t, give: p.allGive, get: p.allGet,
-    partner: p.partner, game: ctx.game.key,
+  const r = await bookings.bookMixed({ store: store, global: store.global, coll, t: c.t, give: p.allGive, get: p.allGet,
+    partner: p.partner, game,
     opts: { prefer: c.prefer || null, cardsDb: cardsDb(), title: t("sw_log", { name: p.partner[1] || "?" }) } });
+  if (r.unknown.length) {   // all or nothing: the dialog stays, nothing was written
+    ctx.ui.toast(t("sw_unknown", { name: p.get.find(x => r.unknown.some(u => u[0] === x[0] && u[1] === x[1]))?.[5] || `${String(r.unknown[0][0]).toUpperCase()} #${r.unknown[0][1]}` }));
+    return undefined;
+  }
   const b = r.booking || { id: null, taken: [], waiting: r.waiting };
   if (r.booking) {
-    const tr0 = await Trade.load(ctx.store, coll);
+    const tr0 = await Trade.load(store, coll);
     tr0.afterTrade(coll, b.taken, p.get, c.have, c.wish);
     await tr0.save();
-    await coll.save(ctx.store);
+    await coll.save(store);
   }
-  if (c.t.x && await offers.get(ctx.store.global, c.t.x)) await offers.setStatus(ctx.store.global, c.t.x, "accepted");
+  if (c.t.x && await offers.get(store.global, c.t.x)) await offers.setStatus(store.global, c.t.x, "accepted");
   ctx.ui.toast(t("sw_booked", { n: ticket.label(c.t) }) +
     (r.waiting.length ? " · " + tr("Will be booked the next time you open: ") + r.waiting.map(g => Games.game(g)?.name || g).join(", ") : ""));
   return b;

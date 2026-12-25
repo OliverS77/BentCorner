@@ -99,6 +99,7 @@ export default {
   sw_more: ["… and {n} more", "… und {n} weitere"],
   sw_title: ["Trade with {name} · Ticket Nº {n}", "Tausch mit {name} · Ticket Nº {n}"],
   sw_booked: ["Trade booked · Ticket Nº {n} – the new cards are under the Log", "Tausch gebucht · Ticket Nº {n} – die neuen Karten stehen im Log"],
+  sw_unknown: ["Not booked – “{name}” is missing from your card data. Nothing was changed.", "Nicht gebucht – „{name}“ fehlt in deinen Kartendaten. Nichts wurde geändert."],
   sw_log: ["Trade with {name}", "Tausch mit {name}"],   // the log's title (bookings opts.title)
   // tickets (T2): tradeview receive_ticket / book_ticket (legacy_de RULES); the grey note is legal's (02.11.2026)
   tk_share_counter: ["Share counteroffer …", "Gegenangebot teilen …"],

@@ -27,7 +27,8 @@ const tl = (key, vars = {}) => t(key, vars);
 
 async function png(tk, mine, theirs, getRows, giveRows) {
   const code = await ticket.bits(tk).catch(() => null);
-  const prices = await pricesNow();   // Core: cards and counts only on the receipt (lead 02.11.)
+  // Core: cards and counts only on the receipt (lead 02.11.) – and so without the day's prices: no made-up 0,00 € totals
+  const prices = await pricesNow() && !!ctx.prices?.day;
   const lay = offerLayout(mine, theirs, samePrint(getRows), samePrint(giveRows), { tk, code, t: tl, now: new Date(tk.t * 1000), prices });
   await Promise.all([document.fonts?.load?.('600 16px "Barlow"', "⇄✦"), document.fonts?.load?.('16px "Inter"', "⇄✦")]).catch(() => {});   // BC Symbols
   await document.fonts?.ready;

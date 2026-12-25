@@ -15,7 +15,7 @@ import { GAME_SHORT } from "../logic/sessions.js";
 import * as offers from "../logic/offers.js";
 import * as ticket from "../logic/ticket.js";
 import { Trade } from "../logic/trade.js";
-import { me, cardsDb, pricesNow, bookingHtml, wireBooking } from "./trade-book.js";
+import { me, cardsDb, pricesNow, needPack, packReady, bookingHtml, wireBooking } from "./trade-book.js";
 import { shareTicket } from "./trade-ticket.js";
 import { moneyText } from "../logic/tradelib.js";
 import { cardsText } from "../lib-lists.js";
@@ -45,9 +45,14 @@ async function rowsOf(cards) {
              count: Math.trunc(Number(c[4] || 1)), price, lang: c[2] || "en", foil: !!c[3] };
   });
 }
+let sharing = false;   // the share keys wait for the card data: one ticket, however often they are tapped
 async function show(tk) {   // show_ticket: the image again (to share), from my side
   const my = await me(), sd = ticket.side(tk, my.id);
   if (!sd) return;
+  if (sharing) return;
+  sharing = true;
+  const there = await packReady().finally(() => { sharing = false; });
+  if (!there) { ctx.ui.toast(t("load_failed")); return; }   // no ticket before the card data is there
   await shareTicket(tk, [my.name, null], [sd[2][1] || "", null], await rowsOf(sd[1]), await rowsOf(sd[0]));
 }
 
@@ -92,7 +97,7 @@ export async function offersHtml() {
 }
 
 // ---------- the counter-offer (qtrade._counter_dialog), inline ----------
-const eur = v => fmt(v, "EUR");
+const eur = v => (v == null ? "–" : fmt(v, "EUR"));
 async function editHtml(o) {
   const priced = await pricesNow();
   const [gr, vr] = [await rowsOf(edit.get), await rowsOf(edit.give)];
@@ -106,7 +111,8 @@ async function editHtml(o) {
   const block = (side, title, cards, rows) => `<p class="tr-ch">${esc(title)}</p>` +
     (cards.length ? cards.map((c, i) => row(side, c, rows[i], i)).join("") : `<p class="why">${esc(tr("nothing"))}</p>`);
   const n = cards => cards.reduce((s, c) => s + Math.trunc(Number(c[4] || 0)), 0);
-  const v = (cards, rows) => cards.reduce((s, c, i) => s + (rows[i].price || 0) * Math.trunc(Number(c[4] || 0)), 0);
+  // the day's prices aren't there and a card has none: no sum („–“), as logic/tradeswap.js balance
+  const v = (cards, rows) => (!ctx.prices?.day && cards.some((c, i) => rows[i].price == null && Math.trunc(Number(c[4] || 0)) > 0)) ? null : cards.reduce((s, c, i) => s + (rows[i].price || 0) * Math.trunc(Number(c[4] || 0)), 0);
   let sum = esc(t("sw_count", { a: cardsText(n(edit.get)), b: cardsText(n(edit.give)) }));
   if (priced) sum += ` · <b>${esc(tr("You get"))}</b> ${esc(eur(v(edit.get, gr)))} · <b>${esc(tr("You give"))}</b> ${esc(eur(v(edit.give, vr)))}` +
     (Math.abs(edit.money) >= 0.01 ? esc(` · ${edit.money > 0 ? tr("you pay") : tr("you get")} ${eur(Math.abs(edit.money))}`) : "");
@@ -142,6 +148,7 @@ async function gone(tid, why) {
 
 // openFriend(fid, offer, myId): the friend's Trade tab with this offer as context (pages/trade-friends.js)
 export function wireOffers(root, redraw, openFriend) {
+  if (edit) needPack(edit, redraw);
   const on = (k, fn) => { for (const b of root.querySelectorAll(`[data-of="${k}"]`)) b.addEventListener("click", () => fn(b.dataset.tid)); };
   on("decline", async tid => { await offers.setStatus(G(), tid, "declined"); await gone(tid, "declined"); ask = null; redraw(); });
   on("withdraw", async tid => { await offers.setStatus(G(), tid, "withdrawn"); await gone(tid, "withdrawn"); ask = null; redraw(); });
@@ -162,7 +169,7 @@ export function wireOffers(root, redraw, openFriend) {
     if (ask?.tid === tid) { ask = null; redraw(); return; }
     const o = await offers.get(G(), tid), lt = o && offers.latest(o);
     if (!lt) return;
-    ask = { tid, c: { t: lt, prefer: null, have: true, wish: true }, closing: true };
+    ask = { tid, c: { t: lt, prefer: null, have: true, wish: true, was: o.status }, closing: true };
     redraw();
   });
   on("show", async tid => { const o = await offers.get(G(), tid); if (o) await show(offers.latest(o)); });
@@ -172,7 +179,7 @@ export function wireOffers(root, redraw, openFriend) {
     if (!sd) return;
     const final = ticket.create([my.id, my.name], [sd[2][0], sd[2][1]], sd[0], sd[1],
                                 { tradeId: o.id, version: Math.trunc(Number(lt.n || 1)), kind: "f", money: ticket.moneyFromMe(lt, my.id), game: ctx.game.key });
-    ask = { tid, c: { t: final, prefer: null, have: true, wish: true }, final, partner: sd[2] };
+    ask = { tid, c: { t: final, prefer: null, have: true, wish: true, was: o.status }, final, partner: sd[2] };
     redraw();
   });
   const change = async tid => {   // edit_offer_in_trade – needs the friend's trade file
@@ -210,7 +217,15 @@ export function wireOffers(root, redraw, openFriend) {
   root.querySelector('[data-ce="keep"]')?.addEventListener("click", () => { edit.drop = false; redraw(); });
   root.querySelector('[data-ce="add"]')?.addEventListener("click", e => { const tid = e.currentTarget.dataset.tid; edit = null; change(tid); });
   root.querySelector('[data-ce="share"]')?.addEventListener("click", async e => {   // tradeview.counter_offer, then show_ticket
-    const o = await offers.get(G(), e.currentTarget.dataset.tid), my = await me();
+    const ed = edit, mailed = await offers.get(G(), e.currentTarget.dataset.tid).then(x => RL.mailCode(x?.partner?.[0]));
+    if (!mailed) {   // it goes out as an image right away: not recorded as sent before the card data is there
+      if (sharing) return;
+      sharing = true;
+      const there = await packReady().finally(() => { sharing = false; });
+      if (!there) { ctx.ui.toast(t("load_failed")); return; }
+    }
+    if (!edit || edit !== ed) return;   // closed meanwhile
+    const o = await offers.get(G(), ed.tid), my = await me();
     const nt = o && CO.counterOffer(o, { id: my.id, name: my.name }, edit.give, edit.get,   // Core: keep the amount (null) or "Remove amount" (0)
                                       (await pricesNow()) ? edit.money : (edit.drop ? 0 : null), { game: ctx.game.key });
     if (!nt) return;
@@ -219,7 +234,8 @@ export function wireOffers(root, redraw, openFriend) {
     redraw();
     if (!(await RL.mailCode(o.partner?.[0]))) await show(nt);   // a mailbox friend: "Send to <name>" in the row instead
   });
-  if (ask?.c) wireBooking(root, ask.c, redraw, async b => {
+  const c = ask?.c;
+  if (c) wireBooking(root, c, redraw, async b => {
     const a = ask;
     ask = null;
     if (b && a.closing) await offers.setStatus(G(), a.tid, "accepted");   // the friend's closing ticket: booked, done
@@ -229,5 +245,5 @@ export function wireOffers(root, redraw, openFriend) {
       if (!(await RL.mailCode(a.partner?.[0]))) await show(a.final);
     }
     redraw();
-  });
+  }, () => ask?.c === c);
 }
