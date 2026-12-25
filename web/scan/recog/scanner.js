@@ -67,6 +67,9 @@ const TOPK = 8;
 // the filtered scan ("Only these sets", aiscan.FOCUS_EPS): a window takes the chosen sets' ranking when its best print
 // overall is at most this much better than the best in the sets (the full search stays the check)
 const FOCUS_EPS = 0.02;
+// … and with the name read, the chosen sets' print this far ahead of their other prints of the name is the card
+// (aiscan.FOCUS_GAP, measured on the PC benches 25.12.2026) – instead of FP_PRINT_GAP against every set
+const FOCUS_GAP = 0.06;
 const ASK_MAX = 6;
 const AGREE = 2;            // the same result twice in a row before it counts (a hand moving through)
 const EMPTY_EDGES = 0.02;   // edge density below this = no card in the frame (aiscan: Canny mean / 255 < 0.02)
@@ -1618,13 +1621,16 @@ export function lineRows(name, line, sure = true) {
   return [];
 }
 
-// all prints of a name for the question, the fingerprint's order first
-function printsOf(name, list) {
+// all prints of a name for the question, the fingerprint's order first; sets chosen and the card is from there (a list
+// ranked among them, focused()): only their prints, and the suggestion's stamped twin in the promo set
+export function printsOf(name, list) {
   const seen = new Set(), out = [];
+  const row = i => ({set: cards[i][2], number: cards[i][3]});
+  const offered = i => !list.focus || focusSets.has(String(cards[i][2]).toLowerCase()) || stampTwins(row(i), row(list[0][0]));
   for (const [i, s] of list) if (faces(i).includes(name) && !seen.has(i)) { seen.add(i); out.push(entry(i, s)); }
   for (const i of byFace.get(name) || []) {
     if (out.length >= ASK_MAX) break;
-    if (!seen.has(i)) { seen.add(i); out.push(entry(i)); }
+    if (!seen.has(i) && offered(i)) { seen.add(i); out.push(entry(i)); }
   }
   return out.slice(0, ASK_MAX);
 }
@@ -1882,14 +1888,15 @@ function searchOnly(q, k, only, t0) {
 
 // "Only these sets" (recognizer.focus_sets, fingerprint.rows_of_sets): the fingerprint rows of these set codes,
 // ascending, built once per choice; [] / null = no filter
-let focusOnly = null, focusKey = null;
+let focusOnly = null, focusKey = null, focusSets = new Set();
 export function setFocus(codes) {
   const key = (codes || []).join(",");
   if (key === focusKey) return;
   focusKey = key;
   focusOnly = null;
+  focusSets = new Set((codes || []).map(c => String(c).toLowerCase()));
   if (!key || !cards) return;
-  const want = new Set(codes.map(c => String(c).toLowerCase())), out = [];
+  const want = focusSets, out = [];
   for (let j = 0; j < count; j++) {
     const r = fpCard ? fpCard[j] : j;
     if (want.has(String(cards[r][2]).toLowerCase())) out.push(j);
@@ -1938,7 +1945,16 @@ export function focused(vec) {
   const fl = search(vec, TOPK, focusOnly);
   if (!fl.length || !gl.length || gl[0][1] - fl[0][1] > FOCUS_EPS) return gl;
   const g = cards[fl[0][0]][4];
-  return g && (groups.get(g) || []).length > 1 ? gl : fl;
+  if (g && (groups.get(g) || []).length > 1) return gl;
+  fl.focus = true;   // ranked among the chosen sets (printClear, printsOf)
+  return fl;
+}
+
+// the name is read and the best print has it: is it clearly this print? (the next print of the same card far enough behind)
+export function printClear(list) {
+  const [top, sim] = list[0];
+  const same = list.slice(1).find(([i]) => cards[i][1] === cards[top][1]);
+  return !same || sim - same[1] >= (list.focus ? FOCUS_GAP : FP_PRINT_GAP);
 }
 
 // the app's _clear_fingerprint: rank 1 leads the next other card and the next print of the same card
@@ -2329,8 +2345,7 @@ async function scanOnce(video0, frameRect, {onStage, onCheck} = {}, quad = null)
   if (!res && (name || lineOk(line))) {
     const [top, sim] = lists[0][0];
     if (name && faces(top).includes(name)) {   // name read and the fingerprint agrees: it decides the print
-      const same = lists[0].slice(1).find(([i]) => cards[i][1] === cards[top][1]);
-      res = !same || sim - same[1] >= FP_PRINT_GAP ? {status: "ok", row: top, sim}
+      res = printClear(lists[0]) ? {status: "ok", row: top, sim}
           : {status: "ask", cands: printsOf(name, lists[0]), sim, code: "print", how: "which print? – please choose"};
     } else if (name) {   // name and fingerprint disagree: ask (never count against what's written on the card)
       const both = [...printsOf(name, lists[0]).slice(0, 3), ...lists[0].map(([i, s]) => entry(i, s))];

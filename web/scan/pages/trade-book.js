@@ -58,10 +58,11 @@ export function cardsDb() {
   };
 }
 
-// a side's sum – null („–“) while the day's prices aren't there and a card has none (as logic/tradeswap.js balance)
+// a side's sum – null („–“) while the day's prices aren't there and a card has none, and when no card of the side has
+// a price (as logic/tradeswap.js balance)
 function sumOf(cards, db) {
   const [sum, unknown] = bookings.pricesOf(cards, db);
-  return unknown && !ctx.prices?.day ? null : sum;
+  return unknown && (!ctx.prices?.day || unknown === cards.length) ? null : sum;
 }
 
 // a closing ticket -> what the confirmation needs. c: {t, prefer, have, wish}; null when it isn't mine

@@ -64,13 +64,32 @@ function place() {
   document.documentElement.style.setProperty("--xn", h + "px");
   document.documentElement.classList.toggle("xn", h > 0);
 }
+// the line about cards missing from a trade (pages/tradefixnote.js): {get() -> {text, keys: [[key, text]]}, act(key)} or
+// null. After the crash line and the expiry, before the no-code tip
+let trade = null, redraw = () => {};
+export function setTradeLine(x) { if (trade === x) return; trade = x; redraw(); }
+function showTrade() {
+  const b = boxOf(), x = trade, { text, keys } = x.get();
+  b.innerHTML = `<p>${esc(text)}</p><div class="xnote-keys">` +
+    keys.map(([k, s]) => `<button type="button" class="key small" data-xp="${esc(k)}">${esc(s)}</button>`).join("") +
+    `<button type="button" class="key small xnote-x" data-xp="close" aria-label="${esc(t("xn_close"))}" title="${esc(t("xn_close"))}">✕</button></div>`;
+  const all = [...b.querySelectorAll("[data-xp]")];
+  for (const k of all) k.addEventListener("click", () => {
+    for (const o of all) o.disabled = true;   // one tap; act() puts the next line there (or none)
+    x.act(k.dataset.xp);
+  });
+  b.hidden = onScan();
+  place();
+}
 let sync = true;
 async function show(G, go) {
   // a crash after the update first (PC: backupui.update_notice_due before the expiry) – also without the sync
   const pre = await preOffer().catch(() => null);
   if (pre) return showPre();
+  if (!sync && trade) return showTrade();
   if (!sync) return drop();
   const e = await E.noticeDue(G).catch(() => null);
+  if (!e && trade) return showTrade();
   // the expiry first (it is about losing the backup); else the no-code tip (A-10) in the same place
   if (!e && await nocodeDue(G).catch(() => false)) return showNocode(G, go);
   if (!e) { if (box) { box.remove(); box = null; ro?.disconnect(); ro = null; place(); } return; }
@@ -157,6 +176,7 @@ function showPre() {
 export function mountNotice(G, go, { sync: on = true } = {}) {
   sync = on;
   const again = () => show(G, go).catch(() => {});
+  redraw = again;
   again();
   addEventListener("bc-syncstate", again);
   addEventListener("bc-lang", () => (box ? again() : null));   // a language switch redraws the open notice

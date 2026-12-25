@@ -271,6 +271,12 @@ export class State {
     return ent.alive !== null && (ent.dead === null || cmpH(ent.alive, ent.dead) > 0);
   }
 
+  // known as deleted: a delete was seen and nothing newer – not merely „isn't here“ (never arrived, sorted out …)
+  deleted(kind, key) {
+    const ent = this.entry(kind, key, false);
+    return !!ent && ent.dead !== null && (ent.alive === null || cmpH(ent.dead, ent.alive) >= 0);
+  }
+
   // -> the entry as the user sees it ({field: value}, counters included) or null
   value(kind, key) {
     if (!this.present(kind, key)) return null;

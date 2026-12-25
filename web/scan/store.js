@@ -305,6 +305,7 @@ export function store(game) {
     game: g,
     get: async (c, key) => strip(await run("readonly", s => req(s.get([g, c, String(key)])))),
     all: async c => (await run("readonly", s => req(s.index("gc").getAll([g, c])))).map(strip),
+    keys: async c => (await run("readonly", s => req(s.index("gc").getAllKeys([g, c])))).map(k => String(k[2])),   // without reading the documents
     async each(c, fn) {
       await run("readonly", s => new Promise((ok, no) => {
         const r = s.index("gc").openCursor([g, c]);

@@ -8,6 +8,10 @@ addTexts({
   rmc_title: ["Data from before the removal", "Daten vor dem Entfernen"],
   rmc_line: ["Deleted on {date}: {what}. The backup stays only here on this device until {until}, then it deletes itself.",
              "Gelöscht am {date}: {what}. Die Sicherung bleibt nur hier auf diesem Gerät bis {until}, dann löscht sie sich selbst."],
+  // made before cards missing from a trade were added (pages/tradefixnote.js) – nothing was deleted there
+  rmc_title_repair: ["Before cards were added from a trade", "Vor dem Nachtragen aus einem Tausch"],
+  rmc_repair: ["As of {date}: {what}. The backup stays only here on this device until {until}, then it deletes itself.",
+               "Stand vom {date}: {what}. Die Sicherung bleibt nur hier auf diesem Gerät bis {until}, dann löscht sie sich selbst."],
   rmc_nothing: ["nothing but settings", "nur Einstellungen"],
   rmc_back: ["Bring back", "Zurückholen"],
   rmc_drop: ["Delete", "Löschen"],
@@ -34,10 +38,14 @@ export async function html(ui, { kind = null } = {}) {
   const list = (await S.removedCopies().catch(() => [])).filter(c => kind === "update" ? c.kind === "update" : c.kind !== "update");
   if (!list.length) return ui.msg ? `<p class="why rmc-done">${esc(ui.msg)}</p>` : "";
   const { whatText } = await import("./devices.js");
-  let h = kind === "update" ? "" : `<h3 class="sec">${esc(t("rmc_title"))}</h3>`;
+  if (kind !== "update") list.sort((a, b) => (a.kind === "repair") - (b.kind === "repair"));   // stable: the newest first in each part
+  const titleOf = c => (c.kind === "repair" ? "rmc_title_repair" : "rmc_title");
+  let part = titleOf(list[0]);
+  let h = kind === "update" ? "" : `<h3 class="sec">${esc(t(part))}</h3>`;
   for (const c of list) {
+    if (kind !== "update" && titleOf(c) !== part) h += `<h3 class="sec">${esc(t(part = titleOf(c)))}</h3>`;
     const what = whatText(c.summary || {}) || t("rmc_nothing");
-    const line = c.kind === "update" ? t("rmc_update") : t("rmc_line", { date: day(c.at), what, until: day(c.until) });
+    const line = c.kind === "update" ? t("rmc_update") : t(c.kind === "repair" ? "rmc_repair" : "rmc_line", { date: day(c.at), what, until: day(c.until) });
     h += `<div class="rmc-row" data-id="${esc(c.id)}" data-kind="${esc(c.kind)}"><p class="why">${esc(line)}</p>`;
     if (ui.ask === c.id) {
       h += `<p class="rmc-ask"><b>${esc(t("rmc_drop_ask"))}</b></p><div class="st-two">` +

@@ -1476,13 +1476,15 @@ async function main() {
   if (Q.get("screen") === "lib") nav.replace("#/lib");
 }
 
-// parts of mixed trades waiting for the open game (pages/pending.js – loaded only when something waits)
-function pending() {
-  store(GLOBAL).all("pending_trades").then(xs => {
-    if (xs.some(x => x && x.game === Games.activeGame().key))
-      import("./pages/pending.js").then(m => m.runPending(ctx())).then(n => { if (n) loadLib(store(Games.activeGame().key)); })
-        .catch(e => console.warn("pending:", e));
-  }).catch(() => {});
+// parts of mixed trades waiting for the open game (pages/pending.js – loaded only when something waits), then the line
+// about received cards that never arrived or can't be booked yet (pages/tradefixnote.js)
+async function pending() {
+  const again = () => loadLib(store(Games.activeGame().key));
+  try {
+    const xs = await store(GLOBAL).all("pending_trades");
+    if (xs.some(x => x && x.game === Games.activeGame().key) && await (await import("./pages/pending.js")).runPending(ctx())) again();
+  } catch (e) { console.warn("pending:", e); }
+  try { await (await import("./pages/tradefixnote.js")).run(ctx(), again); } catch (e) { console.warn("missing cards:", e); }
 }
 
 // the active game's running session (resumed) – the library reloads after each save, in the background

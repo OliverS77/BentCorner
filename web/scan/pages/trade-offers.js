@@ -17,7 +17,7 @@ import * as ticket from "../logic/ticket.js";
 import { Trade } from "../logic/trade.js";
 import { me, cardsDb, pricesNow, needPack, packReady, bookingHtml, wireBooking } from "./trade-book.js";
 import { shareTicket } from "./trade-ticket.js";
-import { moneyText } from "../logic/tradelib.js";
+import { moneyText, rowsSum } from "../logic/tradelib.js";
 import { cardsText } from "../lib-lists.js";
 import * as RL from "./relay-ui.js";   // tickets through the mailbox (lead 07.11., desktop qtrade.py / qimport._offer_mail)
 // under the send key (legal 07.11., library e6f87bb7: the mailbox now answers within the minute while used – W1)
@@ -112,7 +112,10 @@ async function editHtml(o) {
     (cards.length ? cards.map((c, i) => row(side, c, rows[i], i)).join("") : `<p class="why">${esc(tr("nothing"))}</p>`);
   const n = cards => cards.reduce((s, c) => s + Math.trunc(Number(c[4] || 0)), 0);
   // the day's prices aren't there and a card has none: no sum („–“), as logic/tradeswap.js balance
-  const v = (cards, rows) => (!ctx.prices?.day && cards.some((c, i) => rows[i].price == null && Math.trunc(Number(c[4] || 0)) > 0)) ? null : cards.reduce((s, c, i) => s + (rows[i].price || 0) * Math.trunc(Number(c[4] || 0)), 0);
+  const v = (cards, rows) => {
+    const inIt = cards.map((c, i) => ({ price: rows[i].price, count: Math.trunc(Number(c[4] || 0)) })).filter(r => r.count > 0);
+    return !ctx.prices?.day && inIt.some(r => r.price == null) ? null : rowsSum(inIt);
+  };
   let sum = esc(t("sw_count", { a: cardsText(n(edit.get)), b: cardsText(n(edit.give)) }));
   if (priced) sum += ` · <b>${esc(tr("You get"))}</b> ${esc(eur(v(edit.get, gr)))} · <b>${esc(tr("You give"))}</b> ${esc(eur(v(edit.give, vr)))}` +
     (Math.abs(edit.money) >= 0.01 ? esc(` · ${edit.money > 0 ? tr("you pay") : tr("you get")} ${eur(Math.abs(edit.money))}`) : "");

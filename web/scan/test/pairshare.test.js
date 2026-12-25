@@ -92,11 +92,20 @@ test("the line names what goes out – name and card back always", async () => {
   assert.equal(await SH.pairLine(ctx, "", true), "If the person accepts, you share: your name, your card back and your library (cards, counts).");
 });
 
-test("the price line at the trade: legal's sentence, the source that fits the game", async () => {
+test("the price line at the trade: legal's sentence, the source of the cards in the value", async () => {
   const S = await import("../logic/tradeswap.js"), I = await import("../i18n.js");
-  assert.equal(S.priceSource("mtg"), "Cardmarket");
-  assert.equal(S.priceSource("yugioh"), "TCGplayer");
-  assert.equal(S.priceSource("pokemon"), "TCGplayer");
+  const cm = { price: 2, est: false, checked: true }, est = { ...cm, est: true };
+  for (const g of ["mtg", "pokemon"]) {
+    assert.equal(S.priceSource([cm], g), "Cardmarket", g);
+    assert.equal(S.priceSource([est], g), "TCGplayer", g);
+    assert.equal(S.priceSource([est, cm], g), "Cardmarket/TCGplayer", g);
+  }
+  assert.equal(S.priceSource([cm], "yugioh"), "TCGplayer");
+  assert.equal(S.priceSource([{ ...cm, game: "yugioh" }], "mtg"), "TCGplayer", "another game's card: its own rule");
+  assert.equal(S.priceSource([{ ...cm, game: "mtg" }], "yugioh"), "Cardmarket");
+  assert.equal(S.priceSource([cm, { ...est, checked: false }], "mtg"), "Cardmarket", "unchecked: not in the value");
+  assert.equal(S.priceSource([cm, { ...est, price: null }], "mtg"), "Cardmarket", "no price: not in the value");
+  assert.deepEqual(["mtg", "yugioh", "pokemon"].map(g => S.priceSource([], g)), ["Cardmarket", "TCGplayer", "TCGplayer"]);
   assert.equal(I.tr(S.VALUE_NOTE, { value: "12,30 €", source: "Cardmarket" }),
                "Estimated value: 12,30 € (guide value from Cardmarket, fetched once a day. No guarantee – the shop shows the current price.)");
 });

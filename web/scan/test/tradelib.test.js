@@ -63,6 +63,23 @@ describe("Trade offer receipt", () => {
     });
   });
 
+  test("the price line names the source of the printed values; nothing else on the receipt changes", async () => {
+    const c = ref.offers.find(o => o.tk), code = await ticket.bits(c.tk), now = new Date(2026, 1, 1);
+    const cm = { name: "A", set: "lob", number: "1", count: 1, price: 2 }, est = { ...cm, est: true };
+    const lay = (get, give, tk = { ...c.tk, g: "mtg" }) => tradelib.offerLayout(["Ben", null], ["Kim", null], get, give, { tk, code, now });
+    const line = l => l.ops.filter(o => o[0] === "text" && String(o[7]).startsWith("Prices: ")).map(o => o[7]).join("|");
+    assert.equal(line(lay([cm], [cm])), "Prices: Cardmarket trend, no guarantee");
+    assert.equal(line(lay([est], [est])), "Prices: TCGplayer, converted, no guarantee");
+    assert.equal(line(lay([cm], [est])), "Prices: Cardmarket trend, ≈ TCGplayer converted, no guarantee");
+    assert.equal(line(lay([cm], [{ ...est, price: null }])), "Prices: Cardmarket trend, no guarantee");
+    const ygo = { ...c.tk, g: "yugioh" };
+    assert.equal(line(lay([cm], [], ygo)), "Prices: TCGplayer, no guarantee");   // not converted: not the word
+    assert.equal(line(lay([], [])), "Prices: Cardmarket trend, no guarantee");
+    const a = lay([cm], [cm]), b = lay([cm], [est]);
+    assert.deepEqual([b.W, b.H, b.cut], [a.W, a.H, a.cut]);
+    assert.deepEqual(b.ops.filter(o => o[0] === "mod"), a.ops.filter(o => o[0] === "mod"));
+  });
+
   test("JS's own pixel code fits the same grid", async () => {
     const c = ref.offers.find(o => o.tk);
     const code = await ticket.bits(c.tk);
@@ -87,4 +104,14 @@ describe("Trade offer receipt", () => {
     const long = texts.find(s => s.startsWith("1×"));
     assert.ok(long.endsWith("…") && long.length * 10 <= 560 + 10, long);
   });
+});
+
+test("receipt: a side where no card has a price says „–“ instead of 0,00 €, and there is no balance (z51)", () => {
+  const row = price => ({ name: "A", set: "ABC", number: "1", count: 1, price });
+  const out = (get, give) => tradelib.offerLayout(["Ben", null], ["Kim", null], get, give, {}).ops.filter(o => typeof o[o.length - 1] !== "undefined").map(o => o.find(x => typeof x === "string" && /€|–/.test(x) && x !== o[0])).filter(Boolean);
+  const none = out([row(null)], [row(3)]);
+  assert.ok(!none.some(x => /(^|\D)0,00/.test(x)), none.join(" | "));
+  assert.equal(none.filter(x => x === "–").length, 3, "the card, the total and the balance: " + none.join(" | "));
+  assert.ok(out([row(2)], [row(3)]).some(x => x.includes("-1,00")), "with prices the balance is there");
+  assert.equal(tradelib.rowsSum([]), 0, "no cards: really 0");
 });

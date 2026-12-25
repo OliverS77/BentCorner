@@ -7,6 +7,7 @@
 //   balance(get, give, money, prices) -> what the bottom line says (only checked rows)
 //   cardsOf(rows)                    checked rows -> ticket cards [set, number, lang, foil, count, name]
 import { proposal } from "./trade.js";
+import { rowsSum } from "./tradelib.js";
 
 const int = v => Math.trunc(Number(v) || 0);
 
@@ -101,18 +102,25 @@ export function swap({ items, wishes, friend, myHave, priceOf = () => null, item
 // update_trade_sum: {kind: "none"} when nothing matches at all; with prices {kind: "eur", gs, vs, money, diff, bal:
 // "even" | "get" | "give"}; Core {kind: "count", ng, nv} (cards only – no € anywhere in Core, lead 02.11.)
 // z8 (legal 16.12.2026, word for word): a fixed line under the trade sum – the estimated value of what you get, only
-// the source that fits the game. The web's euros: Magic = Cardmarket (Scryfall's daily data); Pokémon and Yu-Gi-Oh!
-// carry TCGplayer values only (server prices/webprices.py). Desktop: tradelib.price_sources / value_note.
+// the source of exactly these cards (z28). Desktop: tradelib.row_source / price_sources / value_note.
 export const VALUE_NOTE = "Estimated value: {value} (guide value from {source}, fetched once a day. No guarantee – the shop shows the current price.)";
-export const priceSource = game => (game === "mtg" ? "Cardmarket" : "TCGplayer");
+// one priced row: a euro estimated from dollars (≈) and every Yu-Gi-Oh! euro -> TCGplayer, a real euro -> Cardmarket
+const rowSource = (game, est) => (est || game === "yugioh" ? "TCGplayer" : "Cardmarket");
+// rows: the ones the value sums up (only checked, priced ones count); estOf(row): its euro is estimated (≈); game: the
+// open game (a row of another game carries its own). Nothing priced: the game's usual source on the web
+export function priceSource(rows, game, estOf = r => !!r.est) {
+  const got = new Set((rows || []).filter(r => r.checked && r.price).map(r => rowSource(r.game || game, estOf(r))));
+  return [...got].sort().join("/") || (game === "mtg" ? "Cardmarket" : "TCGplayer");
+}
 
 // loaded: false = the day's prices aren't there (yet): a side with a card that has no price has no sum either (null, „–“),
-// and there is no balance (bal null) – never a made-up 0,00 €. Once they are there, a card without a price counts 0.
+// and there is no balance (bal null) – never a made-up 0,00 €. Once they are there, a card without a price counts 0 –
+// unless no card of the side has one (rowsSum: null, z51).
 export function balance(get, give, money = 0, prices = true, loaded = true) {
   if (!get.length && !give.length) return { kind: "none" };
   const g = get.filter(r => r.checked), v = give.filter(r => r.checked);
   if (!prices) return { kind: "count", ng: g.reduce((s, r) => s + r.count, 0), nv: v.reduce((s, r) => s + r.count, 0) };
-  const sum = rows => (!loaded && rows.some(r => r.price == null) ? null : rows.reduce((s, r) => s + (r.price || 0) * r.count, 0));
+  const sum = rows => (!loaded && rows.some(r => r.price == null) ? null : rowsSum(rows));
   const gs = sum(g), vs = sum(v), m = Number(money) || 0;
   if (gs == null || vs == null) return { kind: "eur", gs, vs, money: m, diff: null, bal: null };
   const diff = gs - vs - m;

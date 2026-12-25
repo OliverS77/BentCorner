@@ -46,3 +46,27 @@ test("a new index builds the chosen rows again", () => {
   assert.equal(R.focusRows(), 2);
   assert.deepEqual(R.search(q, 2, Int32Array.from([1, 2])).map(([i]) => i), [1, 2]);
 });
+
+// Oliver 25.12.2026: FRA chosen, "Plains" read – asked with prints of every set although FRA 281 was clear
+test("name read, sets chosen: a smaller lead among these sets is enough, without a choice it is not", () => {
+  // Bolt: lea 118, m10 127 (the card); the angle gives leads of 9/127 = 0.071
+  index([[118, 0, 0, 0], [127, 0, 0, 0], [0, 127, 0, 0], [0, 0, 127, 0], [0, 0, 120, 30]]);
+  R.setFocus([]);
+  assert.equal(R.printClear(R.focused(q)), false);     // 0.071 < 0.12
+  R.setFocus(["m10", "lea"]);
+  const fl = R.focused(q);
+  assert.equal(fl[0][0], 1);
+  assert.equal(R.printClear(fl), true);                // 0.071 >= 0.06
+  index([[121, 0, 0, 0], [127, 0, 0, 0], [0, 127, 0, 0], [0, 0, 127, 0], [0, 0, 120, 30]]);
+  R.setFocus(["m10"]); R.setFocus(["m10", "lea"]);
+  assert.equal(R.printClear(R.focused(q)), false);     // 0.047: ask
+});
+
+test("the question offers only the chosen sets' prints – all of them when the card is from elsewhere", () => {
+  index([[120, 0, 0, 0], [127, 0, 0, 0], [0, 127, 0, 0], [0, 0, 127, 0], [0, 0, 120, 30]]);
+  R.setFocus([]); R.setFocus(["m10"]);
+  assert.deepEqual(R.printsOf("Bolt", R.focused(q)).map(c => c.set.toLowerCase()), ["m10"]);
+  index([[127, 0, 0, 0], [90, 60, 0, 0], [0, 127, 0, 0], [0, 0, 127, 0], [0, 0, 120, 30]]);
+  R.setFocus([]); R.setFocus(["m10"]);                 // the card is LEA's: the full search, both prints
+  assert.deepEqual(R.printsOf("Bolt", R.focused(q)).map(c => c.set.toLowerCase()).sort(), ["lea", "m10"]);
+});

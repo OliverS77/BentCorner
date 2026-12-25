@@ -79,6 +79,13 @@ test("balance: without the day's prices no sum and no balance; an empty side is 
   assert.deepEqual(S.balance([r(null, false)], [], 0, true, false), { kind: "eur", gs: 0, vs: 0, money: 0, diff: 0, bal: "even" });
   assert.equal(S.balance([r(null), r(3)], [], 0, true, true).gs, 3, "prices there: a card without one counts 0, as before");
 });
+// z51: the day's prices are there, but no card of a side has one
+test("balance: a side where no card has a price has no sum („–“), never 0,00 €", () => {
+  const r = (price, checked = true) => ({ name: "A", count: 2, price, checked });
+  assert.deepEqual(S.balance([r(null), r(null)], [r(3)], 0), { kind: "eur", gs: null, vs: 6, money: 0, diff: null, bal: null });
+  assert.equal(S.balance([r(null), r(3, false)], [r(3)], 0).gs, null, "an unticked card's price doesn't count");
+  assert.equal(S.balance([r(0)], [], 0).gs, 0, "a real price of 0 stays 0");
+});
 
 test("cold: „–“ instead of €0.00, the card data is asked for once; then counted again, ticks and side stay", async () => {
   const c = await cold();

@@ -79,7 +79,7 @@ export function plan(coll, give, prefer = null) {
 
 // Received cards -> session entries (one per copy). cardsDb(set lowercase, number) -> card row | null;
 // entryFromRow(row) -> session entry (like carddb.entry_from_row); session: a Session for setLang.
-function entries(get, cardsDb, entryFromRow, session) {
+export function entries(get, cardsDb, entryFromRow, session) {
   const now = timeNow();
   const out = [], missing = [];
   for (const c of get) {
@@ -218,6 +218,11 @@ export async function applyPending(global, store, coll, game, opts = {}) {
   return n;
 }
 
+// The log for cards added later to a booking whose own log isn't there (logic/tradefix.js): its ID comes from the booking,
+// so every device writes the same one.
+export const REPAIR = "repair-";
+export const repairLog = bookingId => REPAIR + bookingId;
+
 // Undo a trade: given copies come back, trade session is removed. -> true if the booking existed.
 export async function cancel(store, coll, bookingId) {
   const b = await store.get(COLL, bookingId);
@@ -235,6 +240,10 @@ export async function cancel(store, coll, bookingId) {
   if (b.session) {
     coll.remove_session(b.session);
     await undo.track("sessions", () => sessions.remove(store, b.session), "trade");
+  }
+  if (b.session !== repairLog(b.id) && await sessions.exists(store, repairLog(b.id))) {   // cards added later go too
+    coll.remove_session(repairLog(b.id));
+    await undo.track("sessions", () => sessions.remove(store, repairLog(b.id)), "trade");
   }
   await store.del(COLL, bookingId);
   await coll.save(store);   // the real Collection writes into the store it gets (logic/collection.js)

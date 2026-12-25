@@ -100,6 +100,19 @@ export default {
   sw_title: ["Trade with {name} · Ticket Nº {n}", "Tausch mit {name} · Ticket Nº {n}"],
   sw_booked: ["Trade booked · Ticket Nº {n} – the new cards are under the Log", "Tausch gebucht · Ticket Nº {n} – die neuen Karten stehen im Log"],
   sw_unknown: ["Not booked – “{name}” is missing from your card data. Nothing was changed.", "Nicht gebucht – „{name}“ fehlt in deinen Kartendaten. Nichts wurde geändert."],
+  // the line about cards missing from a trade (pages/tradefixnote.js) – the desktop's ui/tradefixui.py, the same words
+  tf_missing: ["Cards you received in a trade with {name} are missing: {cards}.", "Bei einem Tausch mit {name} fehlen erhaltene Karten: {cards}."],
+  tf_unknown_all: ["Your card data doesn't know them yet. You can add them as soon as it does.", "Deine Kartendaten kennen sie noch nicht. Nachtragen geht, sobald sie da sind."],
+  tf_unknown: ["Not in your card data yet: {cards}.", "Noch nicht in deinen Kartendaten: {cards}."],
+  tf_add: ["Add the cards", "Karten nachtragen"],
+  tf_have: ["I already added them", "Habe ich schon eingetragen"],
+  tf_ask_1: ["{cards} is already in your library. Add it anyway?", "{cards} ist schon in deiner Bibliothek. Trotzdem nachtragen?"],
+  tf_ask: ["{cards} are already in your library. Add them anyway?", "{cards} sind schon in deiner Bibliothek. Trotzdem nachtragen?"],
+  tf_anyway: ["Add anyway", "Trotzdem nachtragen"],
+  tf_added: ["Added: {cards}", "Nachgetragen: {cards}"],
+  tf_failed: ["That didn't work. Nothing was changed.", "Das hat nicht geklappt. Nichts wurde geändert."],
+  tf_waiting: ["A trade with {name} is still waiting. Not in your card data yet: {cards}. It is booked as soon as the card data has them.", "Ein Tausch mit {name} wartet noch. Noch nicht in deinen Kartendaten: {cards}. Gebucht wird, sobald sie dort stehen."],
+  tf_more: ["and {n} more", "und {n} weitere"],
   sw_log: ["Trade with {name}", "Tausch mit {name}"],   // the log's title (bookings opts.title)
   // tickets (T2): tradeview receive_ticket / book_ticket (legacy_de RULES); the grey note is legal's (02.11.2026)
   tk_share_counter: ["Share counteroffer …", "Gegenangebot teilen …"],
@@ -121,6 +134,9 @@ export default {
   trl_money: ["+ {m} from {payer} to {payee}", "+ {m} von {payer} an {payee}"],
   trl_balance: ["BALANCE FOR {name}", "BILANZ FÜR {name}"],
   trl_prices: ["Prices: Cardmarket trend, no guarantee", "Preise: Cardmarket-Trend, ohne Gewähr"],
+  trl_prices_conv: ["Prices: TCGplayer, converted, no guarantee", "Preise: TCGplayer, umgerechnet, ohne Gewähr"],   // legal 25.12.2026
+  trl_prices_both: ["Prices: Cardmarket trend, ≈ TCGplayer converted, no guarantee", "Preise: Cardmarket-Trend, ≈ TCGplayer umgerechnet, ohne Gewähr"],
+  trl_prices_tcg: ["Prices: TCGplayer, no guarantee", "Preise: TCGplayer, ohne Gewähr"],
   trl_ticket: ["TICKET", "TICKET"],
   trl_redeem: ["Redeem: Bent°Corner → Trade → Import", "Einlösen: Bent°Corner → Tausch → Importieren"],
   // Trade offers (T3): offers.py STATUS_TEXT, qtrade.FOLDERS, the desktop's empty text without "New log → Trade ticket"

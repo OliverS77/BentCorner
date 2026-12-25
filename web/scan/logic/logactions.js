@@ -92,7 +92,7 @@ export async function deletePack(store, sid, pi, { game = "mtg", tr = EN, runnin
 // ---------- to the trash ----------
 // The booking of a trade's log (its "Undo trade") or null
 export async function tradeOf(store, sid) {
-  return (await bookings.load(store)).find(b => b.session === sid) || null;
+  return (await bookings.load(store)).find(b => b.session === sid || bookings.repairLog(b.id) === sid) || null;
 }
 // How many copies of the log are in the library (the question's "{n} cards from it are in your collection.")
 export async function cardsInLibrary(store, sid) {

@@ -34,6 +34,9 @@ export const TEXTS = {
   trl_money: "+ {m} from {payer} to {payee}",
   trl_balance: "BALANCE FOR {name}",
   trl_prices: "Prices: Cardmarket trend, no guarantee",
+  trl_prices_conv: "Prices: TCGplayer, converted, no guarantee",
+  trl_prices_both: "Prices: Cardmarket trend, ≈ TCGplayer converted, no guarantee",
+  trl_prices_tcg: "Prices: TCGplayer, no guarantee",
   trl_ticket: "TICKET",
   trl_redeem: "Redeem: Bent°Corner → Trade → Import",
 };
@@ -42,6 +45,11 @@ export const english = (key, vars = {}) =>
   (TEXTS[key] ?? key).replace(/\{(\w+)\}/g, (m, k) => (k in vars ? String(vars[k]) : m));
 
 const count = r => Math.trunc(Number(r.count || 1)) || 1;
+
+// The value of a side's rows, or null („–“) when it has cards and none of them has a price: 0,00 € would claim they
+// are worth nothing (z51). No cards: 0. The desktop's tradelib.rows_sum.
+export const rowsSum = rows => (rows.length && rows.every(r => r.price == null) ? null
+  : rows.reduce((s, r) => s + (r.price || 0) * count(r), 0));   // added up one by one like the desktop (not sum())
 
 // ---------- Cards of one column ----------
 // settings: a plain object (the page keeps it); onChange() after every change, onChecks() when what is
@@ -109,9 +117,9 @@ export class Browser {
   refresh() {
     const rows = this.rows = this.shownRows();
     const n = rows.reduce((s, r) => s + count(r), 0);
-    const val = pySum(rows.map(r => (r.price || 0) * count(r)));
+    const valOf = rs => (rowsSum(rs) === null ? null : pySum(rs.map(r => (r.price || 0) * count(r)))), val = valOf(rows);
     if (this.checkable) {   // price of the checked cards, followed by all
-      const chk = pySum(rows.filter(r => r.checked).map(r => (r.price || 0) * count(r)));
+      const ck = rows.filter(r => r.checked), chk = valOf(ck);
       this.info = this.t("trl_info", { n, v: eur(chk) }) + " " + this.t("trl_info_all", { v: eur(val) });
     } else {
       this.info = this.t("trl_info", { n, v: eur(val) });
@@ -158,6 +166,17 @@ export function moneyText(tk, myId) {
   }
   const name = (tk.f || ["", ""])[1] || "?";
   return m < 0 ? ["tw_adds", { v: eur(-m), name }] : ["tw_wants", { v: eur(m), name }];
+}
+
+// The receipt's price line (legal 25.12.2026, word for word; the desktop's tradelib.price_line): the source of the values
+// printed above it, both sides. "converted" only where a value really is (≈, r.est). Rows without a price count only when
+// none has one. game: the open game (a row of another game carries its own). -> the key for t()
+export function priceLine(rows, game = "mtg") {
+  const priced = rows.filter(r => r.price), all = priced.length ? priced : rows;
+  const tcg = r => !!r.est || (r.game || game) === "yugioh";
+  if (!all.some(tcg)) return "trl_prices";
+  if (!all.every(tcg)) return "trl_prices_both";
+  return priced.some(r => r.est) ? "trl_prices_conv" : "trl_prices_tcg";
 }
 
 // ---------- Trade offer as an image (trade ticket) ----------
@@ -212,8 +231,7 @@ export function offerLayout(me, friend, getRows, giveRows, { tk = null, code = n
   [[t("trl_gets", { name: me[0] }), getRows], [t("trl_gets", { name: friend[0] }), giveRows]].forEach(([title, rows], k) => {
     text(L, y, R - L, 22, "left", "top", `0${k + 1} — ` + title.toUpperCase(), 13, C.muted, true);
     y += 40;
-    let total = 0.0;   // added up one by one like the desktop (not sum())
-    for (const r of rows) total += (r.price || 0) * count(r);
+    const total = rowsSum(rows);
     for (const r of rows.slice(0, SHOW)) {
       const n = count(r);
       text(L, y, R - L - 110, 24, "left", "center", `${n}×  ${r.name}`, 17, C.ink, true, false, false, R - L - 120);
@@ -250,10 +268,10 @@ export function offerLayout(me, friend, getRows, giveRows, { tk = null, code = n
   if (prices) {
     // balance from me's point of view: gets − gives − what me adds on top (m > 0: f pays o)
     const mePays = tk && (tk.f || ["", ""])[1] === me[0] ? money : -money;
-    const diff = sums[0] - sums[1] - mePays;
+    const diff = sums.includes(null) ? null : sums[0] - sums[1] - mePays;   // a side without a value: no balance
     text(L, y + 22, R - L, 30, "left", "center", t("trl_balance", { name: me[0] }).toUpperCase(), 13, C.muted, true);
     text(L, y + 22, R - L, 30, "right", "center", (diff > 0.005 ? "+" : "") + eur(diff), 22, C.ink, false, true);
-    text(L, y + 58, R - L, 18, "center", "top", t("trl_prices"), 12, C.muted);
+    text(L, y + 58, R - L, 18, "center", "top", t(priceLine([...getRows, ...giveRows], tk?.g)), 12, C.muted);
   }
   if (tk) {
     // stub: ticket number, hint, below it the pixel code (light blocks on the paper)
